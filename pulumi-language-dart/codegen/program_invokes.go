@@ -74,8 +74,7 @@ func (lowerer programLowerer) invokeArguments(
 		}
 		fields[index] = propertyFieldName(name, map[string]int{}) + ": .input(" + value + ")"
 	}
-	qualifier := programModuleAlias(function.Package, function.Module)
-	return qualifier + "." + function.ArgsClass + "(" + strings.Join(fields, ", ") + ")", nil
+	return ".new(" + strings.Join(fields, ", ") + ")", nil
 }
 
 func invokeExpression(expression model.Expression) *model.FunctionCallExpression {

@@ -2,7 +2,6 @@ package codegen
 
 import (
 	"fmt"
-	"strings"
 
 	"github.com/pulumi/pulumi/pkg/v3/codegen/hcl2/model"
 	"github.com/pulumi/pulumi/pkg/v3/codegen/pcl"
@@ -16,12 +15,9 @@ func (lowerer programLowerer) readResource(resource *pcl.ReadResource) (dartProg
 		return dartProgramResource{}, fmt.Errorf("invalid resource token %q", token)
 	}
 	className := sanitizeTypeName(toDartClassName(member))
-	stateClass := sanitizeTypeName(toDartClassName(member) + "State")
 	if resource.Schema != nil && resource.Schema.PackageReference != nil {
 		pkg = dartPackageNameForReference(pkg, resource.Schema.PackageReference)
-		var argsClass string
-		module, className, argsClass = programProviderResourceName(resource.Schema)
-		stateClass = strings.TrimSuffix(argsClass, "Args") + "State"
+		module, className = programProviderResourceName(resource.Schema)
 		if module == "" {
 			module = "index"
 		}
@@ -51,8 +47,8 @@ func (lowerer programLowerer) readResource(resource *pcl.ReadResource) (dartProg
 	return dartProgramResource{
 		Name: lowerer.names[resource.Name()], LogicalName: resource.LogicalName(), Type: "read",
 		ID: id, Package: pkg, Module: module, Class: className,
-		StateClass: stateClass, Inputs: inputs,
-		OptionsClass: "CustomResourceOptions", Options: options,
+		Inputs:  inputs,
+		Options: options,
 	}, nil
 }
 

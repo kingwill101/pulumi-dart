@@ -29,7 +29,7 @@ func (lowerer programLowerer) providerSchemaValueDartType(defaultPackage string,
 			pkg = defaultPackage
 		}
 		pkg = dartPackageNameForReference(pkg, resource.PackageReference)
-		module, className, _ := programProviderResourceName(resource)
+		module, className := programProviderResourceName(resource)
 		lowerer.imports[pkg+"\x00"+module] = dartProgramImport{Package: pkg, Module: module}
 		return programModuleAlias(pkg, module) + "." + className
 	case *schema.ArrayType:

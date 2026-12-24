@@ -41,7 +41,7 @@ func (lowerer programLowerer) typedProviderExpression(
 	case *schema.EnumType:
 		return lowerer.providerEnumExpression(defaultPackage, expression, typ)
 	case *schema.ObjectType:
-		return lowerer.providerObjectExpression(defaultPackage, expression, typ)
+		return lowerer.providerObjectExpression(defaultPackage, expression, typ, false)
 	case *schema.ArrayType:
 		return lowerer.providerArrayExpression(defaultPackage, expression, typ.ElementType, nullable)
 	case *schema.MapType:

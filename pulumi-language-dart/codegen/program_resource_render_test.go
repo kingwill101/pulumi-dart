@@ -12,8 +12,7 @@ func TestRenderDartProgramProviderResource(t *testing.T) {
 	resource := dartProgramResource{
 		Name: "res", LogicalName: "res", Type: "provider",
 		Package: "simple", Module: "index", Class: "ResourceType",
-		Inputs:       []dartProgramResourceInput{{Name: "value", Expression: "true"}},
-		OptionsClass: "CustomResourceOptions",
+		Inputs: []dartProgramResourceInput{{Name: "value", Expression: "true"}},
 		Options: []dartProgramResourceOption{
 			{Name: "protect", Expression: "true"},
 			{Name: "version", Expression: "'2.0.0'"},
@@ -21,7 +20,7 @@ func TestRenderDartProgramProviderResource(t *testing.T) {
 	}
 
 	assert.Equal(t,
-		"    final res = simple_index.ResourceType('res', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(protect: true, version: '2.0.0', ));\n",
+		"    final res = simple_index.ResourceType('res', args: .new(value: .input(true), ), options: .new(protect: true, version: '2.0.0', ));\n",
 		renderDartProgramResource(resource),
 	)
 }
@@ -55,10 +54,10 @@ func TestRenderDartProgramOutputRangeAwaitsStableEntries(t *testing.T) {
 func TestRenderDartReadInputs(t *testing.T) {
 	t.Parallel()
 	resource := dartProgramResource{
-		Name: "res", LogicalName: "res", Type: "read", Package: "simple", Module: "index", Class: "ResourceType", StateClass: "ResourceState", ID: "existing.id",
+		Name: "res", LogicalName: "res", Type: "read", Package: "simple", Module: "index", Class: "ResourceType", ID: "existing.id",
 		Inputs: []dartProgramResourceInput{{Name: "lookup", Expression: "'key'"}},
 	}
-	assert.Equal(t, "    final res = simple_index.ResourceType.get('res', .input(existing.id), state: simple_index.ResourceState(lookup: .input('key'), ));\n", renderDartProgramResource(resource))
+	assert.Equal(t, "    final res = simple_index.ResourceType.get('res', .input(existing.id), state: .new(lookup: .input('key'), ));\n", renderDartProgramResource(resource))
 }
 
 func TestRenderDartSecretUsesArgumentType(t *testing.T) {

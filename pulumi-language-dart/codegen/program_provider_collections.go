@@ -42,16 +42,17 @@ func (lowerer programLowerer) providerArrayExpression(
 		}
 		return fmt.Sprintf("pulumi.output(%s).apply<List<%s>>((value) => (value as List).cast<%s>())", value, element, element), nil
 	}
+	hasOutputs := model.ContainsOutputs(expression.Type())
 	items := make([]string, len(tuple.Expressions))
 	for index, item := range tuple.Expressions {
-		value, err := lowerer.typedProviderExpression(pkg, item, elementType)
+		value, err := lowerer.providerCollectionItem(pkg, item, elementType, hasOutputs)
 		if err != nil {
 			return "", err
 		}
 		items[index] = value
 	}
 	element := lowerer.providerSchemaValueDartType(pkg, elementType)
-	if model.ContainsOutputs(expression.Type()) {
+	if hasOutputs {
 		for index := range items {
 			items[index] = ".input(" + items[index] + ")"
 		}
@@ -89,7 +90,7 @@ func (lowerer programLowerer) providerMapExpression(
 		if err != nil {
 			return "", fmt.Errorf("map key: %w", err)
 		}
-		value, err := lowerer.typedProviderExpression(pkg, item.Value, elementType)
+		value, err := lowerer.providerCollectionItem(pkg, item.Value, elementType, hasOutputs)
 		if err != nil {
 			return "", fmt.Errorf("map value: %w", err)
 		}
@@ -103,4 +104,13 @@ func (lowerer programLowerer) providerMapExpression(
 		return "pulumi.inputMap<" + element + ">(<String, pulumi.Input<" + element + ">>{" + strings.Join(items, ", ") + "}) as pulumi.Input<Map<String, " + element + ">>", nil
 	}
 	return "<String, " + element + ">{" + strings.Join(items, ", ") + "}", nil
+}
+
+// Plain collection literals provide an explicit element type. For output
+// collections the item goes through Input.input(Object?), losing that context.
+func (lowerer programLowerer) providerCollectionItem(pkg string, item model.Expression, element schema.Type, hasOutputs bool) (string, error) {
+	if object, ok := unwrapProviderInputType(element).(*schema.ObjectType); ok && !hasOutputs && !(lowerer.componentMode && containsComponentConfigExpression(item)) {
+		return lowerer.providerObjectExpression(pkg, item, object, true)
+	}
+	return lowerer.typedProviderExpression(pkg, item, element)
 }

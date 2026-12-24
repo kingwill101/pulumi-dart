@@ -13,7 +13,7 @@ func renderDartProgramResource(resource dartProgramResource) string {
 }
 
 func renderDartProgramResourceValue(resource dartProgramResource, logicalName string) string {
-	options := renderDartProgramResourceOptions(resource)
+	options := renderDartProgramOptions(resource.Options)
 	if resource.PrefixLogicalName {
 		logicalName = "name + " + dartStringLiteral("-") + " + (" + logicalName + ")"
 	}
@@ -26,7 +26,7 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 			for _, input := range resource.Inputs {
 				fmt.Fprintf(&fields, "%s: .input(%s), ", input.Name, input.Expression)
 			}
-			state = ", state: " + qualifier + "." + resource.StateClass + "(" + fields.String() + ")"
+			state = ", state: .new(" + fields.String() + ")"
 		}
 		return fmt.Sprintf("%s.%s.get(%s, .input(%s)%s%s)", qualifier, resource.Class, logicalName, resource.ID, state, options)
 	case "provider":
@@ -49,13 +49,13 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 		)
 	case "stackReference":
 		return fmt.Sprintf(
-			"pulumi.StackReference(%s, args: pulumi.StackReferenceArgs(name: .input(%s)))",
+			"pulumi.StackReference(%s, args: .new(name: .input(%s)))",
 			logicalName,
 			resource.Input,
 		)
 	default:
 		return fmt.Sprintf(
-			"pulumi.Stash(%s, pulumi.StashArgs(input: .input(%s)))",
+			"pulumi.Stash(%s, .new(input: .input(%s)))",
 			logicalName,
 			resource.Input,
 		)
@@ -87,21 +87,6 @@ func renderRangedDartProgramResource(resource dartProgramResource) string {
 		)
 	}
 	return "    final " + resource.Name + " = " + collection + ";\n"
-}
-
-func renderDartProgramResourceOptions(resource dartProgramResource) string {
-	if len(resource.Options) == 0 {
-		return ""
-	}
-	className := resource.OptionsClass
-	if className == "" {
-		className = "CustomResourceOptions"
-	}
-	var fields strings.Builder
-	for _, option := range resource.Options {
-		fmt.Fprintf(&fields, "%s: %s, ", option.Name, option.Expression)
-	}
-	return ", options: pulumi." + className + "(" + fields.String() + ")"
 }
 
 func programPackageAlias(name string) string {

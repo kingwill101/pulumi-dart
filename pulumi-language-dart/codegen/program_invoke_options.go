@@ -20,7 +20,7 @@ func (lowerer programLowerer) invokeOptions(call *model.FunctionCallExpression) 
 	options, ok := pcl.InvokeOptions(call)
 	if !ok {
 		if lowerer.componentMode {
-			return "pulumi.InvokeOutputOptions(parent: this)", nil
+			return ".new(parent: this)", nil
 		}
 		return "", nil
 	}
@@ -42,5 +42,5 @@ func (lowerer programLowerer) invokeOptions(call *model.FunctionCallExpression) 
 	if lowerer.componentMode && !hasParent {
 		fields = append(fields, "parent: this")
 	}
-	return "pulumi.InvokeOutputOptions(" + strings.Join(fields, ", ") + ")", nil
+	return ".new(" + strings.Join(fields, ", ") + ")", nil
 }

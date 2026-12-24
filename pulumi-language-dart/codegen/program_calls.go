@@ -64,9 +64,7 @@ func (lowerer programLowerer) callArguments(expression model.Expression, method 
 		}
 		fields[index] = propertyFieldName(name, map[string]int{}) + ": .input(" + value + ")"
 	}
-	qualifier := programModuleAlias(method.Package, method.Module)
-	args := qualifier + "." + method.ArgsClass + "(" + strings.Join(fields, ", ") + ")"
-	return "args: " + args, nil
+	return "args: .new(" + strings.Join(fields, ", ") + ")", nil
 }
 
 func callMethodSchema(expression *model.FunctionCallExpression) (*schema.Function, error) {

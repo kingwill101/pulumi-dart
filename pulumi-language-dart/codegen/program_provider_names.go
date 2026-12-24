@@ -6,13 +6,12 @@ import (
 	"github.com/pulumi/pulumi/pkg/v3/codegen/schema"
 )
 
-func programProviderResourceName(resource *schema.Resource) (string, string, string) {
+func programProviderResourceName(resource *schema.Resource) (string, string) {
 	className := sanitizeTypeName(toDartClassName(tokenElementName(resource.Token)))
-	argsClass := sanitizeTypeName(toDartClassName(tokenElementName(resource.Token)) + "Args")
 	module := rootProgramModule(tokenModulePath(resource.Token))
 	pkg, err := resource.PackageReference.Definition()
 	if err != nil || pkg == nil {
-		return module, className, argsClass
+		return module, className
 	}
 
 	usedByModule := map[string]map[string]int{}
@@ -21,10 +20,7 @@ func programProviderResourceName(resource *schema.Resource) (string, string, str
 	if resolved, ok := named[resourceNamedTypeKey(resource.Token)]; ok {
 		className = resolved.Name
 	}
-	if spec, ok := packageSchemaFromPackage(pkg).Resources[resource.Token]; ok {
-		argsClass = spec.ArgsClass
-	}
-	return module, className, argsClass
+	return module, className
 }
 
 func rootProgramModule(module string) string {

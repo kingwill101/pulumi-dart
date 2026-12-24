@@ -28,7 +28,7 @@ func (lowerer programLowerer) providerResourceReferenceExpression(
 			pkg = defaultPackage
 		}
 		pkg = dartPackageNameForReference(pkg, resource.PackageReference)
-		module, className, _ := programProviderResourceName(resource)
+		module, className := programProviderResourceName(resource)
 		lowerer.imports[pkg+"\x00"+module] = dartProgramImport{Package: pkg, Module: module}
 		lowerer.addResourceReference(typ.Token, pkg, module, className)
 		dartType := programModuleAlias(pkg, module) + "." + className

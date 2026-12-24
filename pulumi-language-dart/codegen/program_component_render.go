@@ -93,16 +93,16 @@ func renderDartComponentInstanceValue(component dartProgramComponentInstance, na
 	}
 	args := ""
 	if len(component.Inputs) > 0 {
-		args = fmt.Sprintf(", args: %sArgs(%s)", component.Class, fields.String())
+		args = ", args: .new(" + fields.String() + ")"
 	}
 	if component.OmitRegistrationInputs {
 		args += ", registerInputs: false"
 	}
-	options := renderDartComponentOptions(component.Options)
+	options := renderDartProgramOptions(component.Options)
 	return fmt.Sprintf("%s(%s%s%s)", component.Class, name, args, options)
 }
 
-func renderDartComponentOptions(options []dartProgramResourceOption) string {
+func renderDartProgramOptions(options []dartProgramResourceOption) string {
 	if len(options) == 0 {
 		return ""
 	}
@@ -110,5 +110,5 @@ func renderDartComponentOptions(options []dartProgramResourceOption) string {
 	for _, option := range options {
 		fmt.Fprintf(&fields, "%s: %s, ", option.Name, option.Expression)
 	}
-	return ", options: pulumi.ComponentResourceOptions(" + fields.String() + ")"
+	return ", options: .new(" + fields.String() + ")"
 }

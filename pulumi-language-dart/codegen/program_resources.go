@@ -53,7 +53,7 @@ func (lowerer programLowerer) providerResource(
 		className = "ProviderProvider"
 	} else if resource.Schema != nil && resource.Schema.PackageReference != nil {
 		pkg = dartPackageNameForReference(pkg, resource.Schema.PackageReference)
-		module, className, _ = programProviderResourceName(resource.Schema)
+		module, className = programProviderResourceName(resource.Schema)
 		if module == "" {
 			module = "index"
 		}
@@ -85,15 +85,11 @@ func (lowerer programLowerer) providerResource(
 	if lowerer.componentMode && !hasProgramOption(options, "parent") {
 		options = append(options, dartProgramResourceOption{Name: "parent", Expression: "this"})
 	}
-	optionsClass := "CustomResourceOptions"
-	if resource.Schema != nil && resource.Schema.IsComponent {
-		optionsClass = "ComponentResourceOptions"
-	}
 	return dartProgramResource{
 		Name: name, LogicalName: resource.LogicalName(), Type: "provider",
 		PrefixLogicalName: lowerer.componentMode,
 		Package:           pkg, Module: module, Class: className,
-		Inputs: inputs, OptionsClass: optionsClass, Options: options,
+		Inputs: inputs, Options: options,
 		Range: rangeSpec,
 	}, nil
 }

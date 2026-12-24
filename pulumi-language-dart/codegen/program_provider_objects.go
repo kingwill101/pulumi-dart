@@ -10,7 +10,7 @@ import (
 )
 
 func (lowerer programLowerer) providerObjectExpression(
-	defaultPackage string, expression model.Expression, objectType *schema.ObjectType,
+	defaultPackage string, expression model.Expression, objectType *schema.ObjectType, contextual bool,
 ) (string, error) {
 	object, ok := expression.(*model.ObjectConsExpression)
 	if !ok {
@@ -33,8 +33,11 @@ func (lowerer programLowerer) providerObjectExpression(
 		}
 		fields[index] = propertyFieldName(name, map[string]int{}) + ": .input(" + value + ")"
 	}
-	qualifier := programModuleAlias(pkg, module)
-	return qualifier + "." + className + "(" + strings.Join(fields, ", ") + ")", nil
+	constructor := ".new"
+	if !contextual {
+		constructor = programModuleAlias(pkg, module) + "." + className
+	}
+	return constructor + "(" + strings.Join(fields, ", ") + ")", nil
 }
 
 func providerObjectTypeName(defaultPackage string, objectType *schema.ObjectType) (string, string, string) {

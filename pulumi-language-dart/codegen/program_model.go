@@ -74,9 +74,7 @@ type dartProgramResource struct {
 	Package           string
 	Module            string
 	Class             string
-	StateClass        string
 	Inputs            []dartProgramResourceInput
-	OptionsClass      string
 	Options           []dartProgramResourceOption
 	Range             *dartProgramResourceRange
 }
