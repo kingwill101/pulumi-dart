@@ -5,6 +5,7 @@ import 'package:test/test.dart';
 class _RecordingDeployment extends Deployment {
   int resourceTransformRegistrations = 0;
   int invokeTransformRegistrations = 0;
+  String? requiredPulumiVersion;
   ResourceTransform? lastResourceTransform;
   InvokeTransform? lastInvokeTransform;
 
@@ -66,6 +67,11 @@ class _RecordingDeployment extends Deployment {
     Resource? parent,
   ) {
     return Input.fromValue('urn:pulumi:stack::project::$type::$name');
+  }
+
+  @override
+  void requirePulumiVersion(String versionRange) {
+    requiredPulumiVersion = versionRange;
   }
 
   @override

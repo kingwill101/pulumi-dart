@@ -337,7 +337,7 @@ Latest local baseline snapshot (2026-12-24; see
 
 - `task test:coverage`: **PASS**
   - artifact: `packages/pulumi-dart/coverage/lcov.info` (gitignored)
-  - aggregate line coverage: `89.02%` filtered (excludes generated
+  - aggregate line coverage: `89.05%` filtered (excludes generated
     `lib/src/pulumirpc/`); `58.17%` unfiltered
 - `task test:mutation:dry:coverage`: **PASS (expected dry-run non-zero behavior handled by task)**
   - mutants found: `1299`
@@ -348,7 +348,7 @@ Current ratchet policy:
 
 - baseline enforcement command: `task test:coverage:ratchet`
 - baseline value: `29.27%` in `Taskfile.yml` (non-regression floor; current
-  observed filtered coverage is `89.02%` — floor not yet raised)
+  observed filtered coverage is `89.05%` — floor not yet raised)
 
 Priority mutation hotspots:
 

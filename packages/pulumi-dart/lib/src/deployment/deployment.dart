@@ -119,9 +119,7 @@ abstract class Deployment {
   EngineLogger get logger;
 
   /// Registers a requirement on the Pulumi CLI version used for this run.
-  void requirePulumiVersion(String versionRange) {
-    throw UnimplementedError('requirePulumiVersion is not implemented');
-  }
+  void requirePulumiVersion(String versionRange);
 
   /// Active root stack resource.
   Stack get stack;

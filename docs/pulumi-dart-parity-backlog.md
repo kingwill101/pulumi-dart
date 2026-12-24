@@ -7,20 +7,20 @@ Last updated: 2026-12-24
 Command:
 
 ```bash
-rg -n "TODO|FIXME|UnimplementedError" pulumi-language-dart packages/pulumi-dart \
-  -g '!**/testdata/published/**'
+rg -n "TODO|FIXME|UnimplementedError" pulumi-language-dart packages/pulumi-dart
 ```
 
-Current result (2026-12-24): no `TODO`/`FIXME` matches, and two
-`UnimplementedError` matches, both intentional and classified:
+Current result (2026-12-24): no matches anywhere in the scanned trees
+(including generated snapshots).
 
-- `pulumi-language-dart/codegen/program_not_implemented.go` — generator
-  emission for the PCL `notImplemented()` builtin, not a placeholder.
-- `packages/pulumi-dart/lib/src/deployment/deployment.dart` (`Deployment.requirePulumiVersion`) —
-  abstract-base default that throws; `DeploymentImpl` overrides it. Kept as the
-  documented base-class contract.
+The last two intentional hits were implemented rather than classified away:
 
-Generated snapshots under `testdata/published` are excluded from the scan.
+- `Deployment.requirePulumiVersion` is now an abstract method with no throwing
+  default body; `DeploymentImpl` provides the implementation (test fakes
+  implement it explicitly).
+- The PCL `notImplemented()` builtin now lowers to a runtime `StateError`
+  carrying the supplied message (matching Node's generic `Error`), instead of
+  emitting an `UnimplementedError` marker.
 
 This document captures the markers that were resolved in this change slice, their classification, and upstream behavior references used for parity decisions.
 
@@ -39,13 +39,11 @@ This document captures the markers that were resolved in this change slice, thei
 | `packages/pulumi-dart/lib/src/deployment/{call,invoke,deployment}.dart` package registration error swallowing | runtime | surface `registerPackage` failure deterministically and stop monitor RPC requiring `packageRef` | `pulumi/sdk/go/pulumi/context.go` invoke/call/register resource packageRef flows |
 | `packages/pulumi-dart/lib/src/deployment/deployment.dart` unchecked `ignoreChanges` path handling | runtime | validate invalid paths before RPC and preserve deterministic ordering | `pulumi/sdk/go/pulumi/context.go` request construction with `ignoreChanges` |
 | `packages/pulumi-dart/test/mocks/mock_monitor.dart` (`FIXME`/`UnimplementedError`) | test-only | replaced placeholders with concrete struct conversion and deterministic harness behavior | N/A (test harness-only parity support) |
-| `packages/pulumi-dart/test/core/*` (`UnimplementedError` in monitor fakes) | test-only | replaced with explicit `GrpcError.unimplemented`/`StateError` to avoid masked behavior | N/A (test harness-only parity support) |
+| `packages/pulumi-dart/test/core/*` (`UnimplementedError` in monitor fakes) | test-only | replaced with explicit `GrpcError.unimplemented`/`StateError` to avoid masked behavior; callback-server fakes now implement the `ICallbackServer` registration methods by recording calls | N/A (test harness-only parity support) |
 
 ## Obsolete/Deferred Classification Notes
 
-No production TODO/FIXME markers are deferred. The two `UnimplementedError`
-hits in the current inventory are intentional (see Inventory Method) and are
-not placeholders.
+No production TODO/FIXME/UnimplementedError markers remain.
 
 Obsolete placeholders removed outright:
 
@@ -62,10 +60,10 @@ Latest local baseline, refreshed 2026-12-24 via `task test:coverage` and
 `task test:mutation:dry:coverage` (artifacts are gitignored, so these numbers
 live only in this document):
 
-- line coverage: `89.02%` filtered (`packages/pulumi-dart/coverage/lcov.filtered.info`,
+- line coverage: `89.05%` filtered (`packages/pulumi-dart/coverage/lcov.filtered.info`,
   excludes generated `lib/src/pulumirpc/`; this is the figure the
   `test:coverage:ratchet` task compares against its 29.27% floor in
-  `Taskfile.yml`); `58.17%` unfiltered
+  `Taskfile.yml`); `58.18%` unfiltered
 - mutation dry run with coverage: 1299 mutants, 48 not covered
 
 Highest-volume mutation hotspots for follow-up slices:

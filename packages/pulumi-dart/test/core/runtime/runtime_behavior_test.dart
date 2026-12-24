@@ -30,6 +30,10 @@ Settings _cloneSettings(Settings settings) {
 class _FakeCallbackServer implements ICallbackServer {
   bool awaitCalled = false;
   bool shutdownCalled = false;
+  final List<ResourceHook> resourceHooks = [];
+  final List<ErrorHook> errorHooks = [];
+  final List<ResourceTransform> stackTransforms = [];
+  final List<InvokeTransform> stackInvokeTransforms = [];
 
   @override
   Future<void> awaitStackRegistrations() async {
@@ -42,29 +46,44 @@ class _FakeCallbackServer implements ICallbackServer {
   }
 
   @override
-  Future<String> registerErrorHook(ErrorHook hook) async =>
-      throw GrpcError.unimplemented('not implemented in test fake');
+  Future<String> registerErrorHook(ErrorHook hook) async {
+    errorHooks.add(hook);
+    return hook.name;
+  }
 
   @override
-  Future<String> registerResourceHook(ResourceHook hook) async =>
-      throw GrpcError.unimplemented('not implemented in test fake');
+  Future<String> registerResourceHook(ResourceHook hook) async {
+    resourceHooks.add(hook);
+    return hook.name;
+  }
 
   @override
-  void registerStackInvokeTransform(InvokeTransform callback) =>
-      throw GrpcError.unimplemented('not implemented in test fake');
+  void registerStackInvokeTransform(InvokeTransform callback) {
+    stackInvokeTransforms.add(callback);
+  }
 
   @override
   Future<Callback> registerStackInvokeTransformAsync(
     InvokeTransform callback,
-  ) async => throw GrpcError.unimplemented('not implemented in test fake');
+  ) async {
+    stackInvokeTransforms.add(callback);
+    return Callback()
+      ..token = 'fake-invoke-transform'
+      ..target = 'fake';
+  }
 
   @override
-  void registerStackTransform(ResourceTransform callback) =>
-      throw GrpcError.unimplemented('not implemented in test fake');
+  void registerStackTransform(ResourceTransform callback) {
+    stackTransforms.add(callback);
+  }
 
   @override
-  Future<Callback> registerTransform(ResourceTransform callback) async =>
-      throw GrpcError.unimplemented('not implemented in test fake');
+  Future<Callback> registerTransform(ResourceTransform callback) async {
+    stackTransforms.add(callback);
+    return Callback()
+      ..token = 'fake-transform'
+      ..target = 'fake';
+  }
 }
 
 void main() {
