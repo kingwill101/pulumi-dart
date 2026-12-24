@@ -72,7 +72,7 @@ func (lowerer programLowerer) invokeArguments(
 		if err != nil {
 			return "", fmt.Errorf("invoke input %q: %w", name, err)
 		}
-		fields[index] = propertyFieldName(name, map[string]int{}) + ": (" + value + ").input()"
+		fields[index] = propertyFieldName(name, map[string]int{}) + ": .input(" + value + ")"
 	}
 	qualifier := programModuleAlias(function.Package, function.Module)
 	return qualifier + "." + function.ArgsClass + "(" + strings.Join(fields, ", ") + ")", nil

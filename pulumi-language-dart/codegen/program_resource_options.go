@@ -79,7 +79,7 @@ func (lowerer programLowerer) resourceOptions(
 			return nil, fmt.Errorf("resource option %q: %w", candidate.name, err)
 		}
 		if candidate.input {
-			value = "(" + value + ").input()"
+			value = ".input(" + value + ")"
 		}
 		result = append(result, dartProgramResourceOption{
 			Name: candidate.name, Expression: value,

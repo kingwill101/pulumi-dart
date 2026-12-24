@@ -9,8 +9,8 @@ class InvokeComponent extends pulumi.ComponentResource {
 
   InvokeComponent(String name, {pulumi.ComponentResourceOptions? options})
       : super('components:index:InvokeComponent', name, const {}, options) {
-    final greeting = pulumi_multi_argument_invoke_index.multiArgumentInvokeOutput(('hello').input(), null, options: pulumi.InvokeOutputOptions(parent: this));
-    final providerConfig = pulumi_config_index.getConfigOutput(pulumi_config_index.GetConfigArgs(text: (pulumi.output(greeting.apply<dynamic>((value) => value.result)).apply<String>((value) => value as String)).input()), options: pulumi.InvokeOutputOptions(parent: this));
+    final greeting = pulumi_multi_argument_invoke_index.multiArgumentInvokeOutput(.input('hello'), null, options: pulumi.InvokeOutputOptions(parent: this));
+    final providerConfig = pulumi_config_index.getConfigOutput(pulumi_config_index.GetConfigArgs(text: .input(pulumi.output(greeting.apply<dynamic>((value) => value.result)).apply<String>((value) => value as String))), options: pulumi.InvokeOutputOptions(parent: this));
     result = pulumi.output(providerConfig.apply<dynamic>((value) => value.text));
     registerOutputs({'result': result, });
   }

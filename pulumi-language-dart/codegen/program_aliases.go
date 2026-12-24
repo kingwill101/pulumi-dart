@@ -36,7 +36,7 @@ func (lowerer programLowerer) aliasExpression(expression model.Expression) (stri
 			}
 			switch name {
 			case "name", "type", "stack", "project", "parentUrn":
-				value = "(" + value + ").input()"
+				value = ".input(" + value + ")"
 			case "parent", "noParent":
 			default:
 				return "", fmt.Errorf("unknown field %q", name)

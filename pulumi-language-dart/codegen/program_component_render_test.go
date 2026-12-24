@@ -66,7 +66,7 @@ func TestRenderDeferredOutputLifecycle(t *testing.T) {
 		renderDartDeferredStatement(dartProgramStatement{DeferredOutput: &declaration}),
 	)
 	assert.Equal(t,
-		"    laterResolve(pulumi.Input.asInput<bool>(source.value).toOutput());\n",
+		"    laterResolve(pulumi.Input.output<bool>(source.value));\n",
 		renderDartDeferredStatement(dartProgramStatement{DeferredResolution: &resolution}),
 	)
 }

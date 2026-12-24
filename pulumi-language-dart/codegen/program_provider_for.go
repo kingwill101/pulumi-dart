@@ -45,7 +45,7 @@ func (lowerer programLowerer) providerArrayForExpression(
 	result := "[" + loop + condition + " " + item + "]"
 	if isOutput {
 		element := lowerer.providerSchemaValueDartType(pkg, elementType)
-		inputs := "pulumi.inputList<" + element + ">(<pulumi.Input<" + element + ">>[" + loop + condition + " (" + item + ").input()]) as pulumi.Input<List<" + element + ">>"
+		inputs := "pulumi.inputList<" + element + ">(<pulumi.Input<" + element + ">>[" + loop + condition + " .input(" + item + ")]) as pulumi.Input<List<" + element + ">>"
 		result = "pulumi.output(" + collection + ").apply<List<" + element + ">>((collection) => " + inputs + ")"
 	}
 	return result, nil

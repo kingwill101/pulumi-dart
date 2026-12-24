@@ -102,7 +102,7 @@ func (lowerer programLowerer) functionCallExpression(expression *model.FunctionC
 		if len(arguments) != 2 {
 			return "", fmt.Errorf("getOutput expects two arguments")
 		}
-		return arguments[0] + ".getOutput((" + arguments[1] + ").input())", nil
+		return arguments[0] + ".getOutput(.input(" + arguments[1] + "))", nil
 	case "pulumiResourceName":
 		return resourceMetadataBuiltin(expression.Name, arguments, "getResourceName")
 	case "pulumiResourceType":

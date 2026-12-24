@@ -30,7 +30,7 @@ func (lowerer programLowerer) multiArgumentInvokeArguments(
 		if err != nil {
 			return "", fmt.Errorf("invoke input %q: %w", parameter.Name, err)
 		}
-		arguments[index] = "(" + value + ").input()"
+		arguments[index] = ".input(" + value + ")"
 	}
 	return strings.Join(arguments, ", "), nil
 }

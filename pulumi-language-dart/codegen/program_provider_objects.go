@@ -31,7 +31,7 @@ func (lowerer programLowerer) providerObjectExpression(
 		if err != nil {
 			return "", fmt.Errorf("property %q: %w", name, err)
 		}
-		fields[index] = propertyFieldName(name, map[string]int{}) + ": (" + value + ").input()"
+		fields[index] = propertyFieldName(name, map[string]int{}) + ": .input(" + value + ")"
 	}
 	qualifier := programModuleAlias(pkg, module)
 	return qualifier + "." + className + "(" + strings.Join(fields, ", ") + ")", nil

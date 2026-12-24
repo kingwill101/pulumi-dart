@@ -13,7 +13,7 @@ class GeneratedStack extends pulumi.Stack {
     _outputProperties = [
       pulumi.OutputProperty('explicitProviderValue', pulumi.output(pulumi.output(explicitRes.providerValue()).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
       pulumi.OutputProperty('explicitProvFromIdentity', pulumi.output(pulumi.output(explicitProv.identity()).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
-      pulumi.OutputProperty('explicitProvFromPrefixed', pulumi.output(pulumi.output(explicitProv.prefixed(args: pulumi_call_providers.ProviderPrefixedArgs(prefix: ('call-prefix-').input()))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
+      pulumi.OutputProperty('explicitProvFromPrefixed', pulumi.output(pulumi.output(explicitProv.prefixed(args: pulumi_call_providers.ProviderPrefixedArgs(prefix: .input('call-prefix-')))).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),
     ];
   }
 

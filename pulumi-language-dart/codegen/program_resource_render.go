@@ -24,11 +24,11 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 		if len(resource.Inputs) > 0 {
 			var fields strings.Builder
 			for _, input := range resource.Inputs {
-				fmt.Fprintf(&fields, "%s: (%s).input(), ", input.Name, input.Expression)
+				fmt.Fprintf(&fields, "%s: .input(%s), ", input.Name, input.Expression)
 			}
 			state = ", state: " + qualifier + "." + resource.StateClass + "(" + fields.String() + ")"
 		}
-		return fmt.Sprintf("%s.%s.get(%s, (%s).input()%s%s)", qualifier, resource.Class, logicalName, resource.ID, state, options)
+		return fmt.Sprintf("%s.%s.get(%s, .input(%s)%s%s)", qualifier, resource.Class, logicalName, resource.ID, state, options)
 	case "provider":
 		qualifier := programModuleAlias(resource.Package, resource.Module)
 		if len(resource.Inputs) == 0 {
@@ -36,7 +36,11 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 		}
 		var inputs strings.Builder
 		for _, input := range resource.Inputs {
-			fmt.Fprintf(&inputs, "%s: .input(%s), ", input.Name, input.Expression)
+			value := ".input(" + input.Expression + ")"
+			if input.Secret {
+				value = "pulumi.secretInput(" + value + ")"
+			}
+			fmt.Fprintf(&inputs, "%s: %s, ", input.Name, value)
 		}
 		return fmt.Sprintf(
 			"%s.%s(%s, args: .new(%s)%s)",
@@ -45,13 +49,13 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 		)
 	case "stackReference":
 		return fmt.Sprintf(
-			"pulumi.StackReference(%s, args: pulumi.StackReferenceArgs(name: (%s).input()))",
+			"pulumi.StackReference(%s, args: pulumi.StackReferenceArgs(name: .input(%s)))",
 			logicalName,
 			resource.Input,
 		)
 	default:
 		return fmt.Sprintf(
-			"pulumi.Stash(%s, pulumi.StashArgs(input: (%s).input()))",
+			"pulumi.Stash(%s, pulumi.StashArgs(input: .input(%s)))",
 			logicalName,
 			resource.Input,
 		)

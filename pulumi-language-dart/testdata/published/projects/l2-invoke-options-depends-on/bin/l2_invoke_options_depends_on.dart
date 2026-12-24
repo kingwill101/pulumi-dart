@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final first = pulumi_simple_invoke_index.StringResource('first', args: .new(text: .input('first hello'), ));
-    final data = pulumi_simple_invoke_index.myInvokeOutput(pulumi_simple_invoke_index.MyInvokeArgs(value: ('hello').input()), options: pulumi.InvokeOutputOptions(dependsOn: [first]));
+    final data = pulumi_simple_invoke_index.myInvokeOutput(pulumi_simple_invoke_index.MyInvokeArgs(value: .input('hello')), options: pulumi.InvokeOutputOptions(dependsOn: [first]));
     final second = pulumi_simple_invoke_index.StringResource('second', args: .new(text: .input(pulumi.output(data.apply<dynamic>((value) => value.result)).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [

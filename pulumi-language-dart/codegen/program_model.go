@@ -88,6 +88,7 @@ type dartProgramResourceRange struct {
 }
 
 type dartProgramResourceInput struct {
+	Secret     bool
 	Name       string
 	Expression string
 }

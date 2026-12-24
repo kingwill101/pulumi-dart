@@ -68,12 +68,14 @@ func (lowerer programLowerer) providerResource(
 	}
 	inputs := make([]dartProgramResourceInput, len(resource.Inputs))
 	for index, input := range resource.Inputs {
-		expression, err := lowerer.providerInputExpression(resource, pkg, input.Name, input.Value)
+		property := resourceInputProperty(resource, input.Name)
+		expression, err := lowerer.providerInputExpression(resource, property, pkg, input.Name, input.Value)
 		if err != nil {
 			return dartProgramResource{}, fmt.Errorf("input %q: %w", input.Name, err)
 		}
 		inputs[index] = dartProgramResourceInput{
 			Name: propertyFieldName(input.Name, map[string]int{}), Expression: expression,
+			Secret: property != nil && property.Secret,
 		}
 	}
 	options, err := lowerer.resourceOptions(resource.Options)

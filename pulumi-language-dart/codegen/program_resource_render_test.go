@@ -51,3 +51,21 @@ func TestRenderDartProgramOutputRangeAwaitsStableEntries(t *testing.T) {
 		renderDartProgramResource(resource),
 	)
 }
+
+func TestRenderDartReadInputs(t *testing.T) {
+	t.Parallel()
+	resource := dartProgramResource{
+		Name: "res", LogicalName: "res", Type: "read", Package: "simple", Module: "index", Class: "ResourceType", StateClass: "ResourceState", ID: "existing.id",
+		Inputs: []dartProgramResourceInput{{Name: "lookup", Expression: "'key'"}},
+	}
+	assert.Equal(t, "    final res = simple_index.ResourceType.get('res', .input(existing.id), state: simple_index.ResourceState(lookup: .input('key'), ));\n", renderDartProgramResource(resource))
+}
+
+func TestRenderDartSecretUsesArgumentType(t *testing.T) {
+	t.Parallel()
+	resource := dartProgramResource{
+		Name: "res", LogicalName: "res", Type: "provider", Package: "simple", Module: "index", Class: "ResourceType",
+		Inputs: []dartProgramResourceInput{{Name: "value", Expression: "source.value", Secret: true}},
+	}
+	assert.Equal(t, "    final res = simple_index.ResourceType('res', args: .new(value: pulumi.secretInput(.input(source.value)), ));\n", renderDartProgramResource(resource))
+}

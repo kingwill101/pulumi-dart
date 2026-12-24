@@ -10,22 +10,10 @@ import (
 )
 
 func (lowerer programLowerer) providerInputExpression(
-	resource *pcl.Resource, defaultPackage, name string, expression model.Expression,
+	resource *pcl.Resource, property *schema.Property, defaultPackage, name string, expression model.Expression,
 ) (string, error) {
-	property := resourceInputProperty(resource, name)
-	propertyType := schema.Type(nil)
-	if property != nil {
-		propertyType = property.Type
-	}
-	if propertyType != nil {
-		value, err := lowerer.typedProviderExpression(defaultPackage, expression, propertyType)
-		if err != nil {
-			return "", err
-		}
-		if property.Secret {
-			value = "pulumi.secretInput((" + value + ").input())"
-		}
-		return value, nil
+	if property != nil && property.Type != nil {
+		return lowerer.typedProviderExpression(defaultPackage, expression, property.Type)
 	}
 	if modelNumberArrayInput(resource, name) {
 		return lowerer.numberTupleExpression(expression)

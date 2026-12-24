@@ -7,7 +7,7 @@ func renderDartDeferredStatement(statement dartProgramStatement) string {
 		return fmt.Sprintf("    final (%s, %sResolve) = pulumi.deferredOutput<%s>();\n", statement.DeferredOutput.Name, statement.DeferredOutput.Name, statement.DeferredOutput.DartType)
 	}
 	if statement.DeferredResolution != nil {
-		return fmt.Sprintf("    %sResolve(pulumi.Input.asInput<%s>(%s).toOutput());\n", statement.DeferredResolution.Name, statement.DeferredResolution.DartType, statement.DeferredResolution.Expression)
+		return fmt.Sprintf("    %sResolve(pulumi.Input.output<%s>(%s));\n", statement.DeferredResolution.Name, statement.DeferredResolution.DartType, statement.DeferredResolution.Expression)
 	}
 	return ""
 }

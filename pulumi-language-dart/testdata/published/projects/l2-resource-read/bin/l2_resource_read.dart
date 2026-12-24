@@ -6,7 +6,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final res = pulumi_read_index.ResourceType.get('res', ('existing-id').input(), state: pulumi_read_index.ResourceState(lookup: ('existing-key').input(), ));
+    final res = pulumi_read_index.ResourceType.get('res', .input('existing-id'), state: pulumi_read_index.ResourceState(lookup: .input('existing-key'), ));
 
     _outputProperties = [
       pulumi.OutputProperty('resourceId', pulumi.output(res.id).apply<Object?>((value) => value)),

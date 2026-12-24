@@ -53,7 +53,7 @@ func (lowerer programLowerer) providerArrayExpression(
 	element := lowerer.providerSchemaValueDartType(pkg, elementType)
 	if model.ContainsOutputs(expression.Type()) {
 		for index := range items {
-			items[index] = "(" + items[index] + ").input()"
+			items[index] = ".input(" + items[index] + ")"
 		}
 		return "pulumi.inputList<" + element + ">(<pulumi.Input<" + element + ">>[" + strings.Join(items, ", ") + "]) as pulumi.Input<List<" + element + ">>", nil
 	}
@@ -82,6 +82,7 @@ func (lowerer programLowerer) providerMapExpression(
 		}
 		return fmt.Sprintf("pulumi.output(%s).apply<Map<String, %s>>((value) => (value as Map).cast<String, %s>())", value, element, element), nil
 	}
+	hasOutputs := model.ContainsOutputs(expression.Type())
 	items := make([]string, len(object.Items))
 	for index, item := range object.Items {
 		key, err := lowerer.expression(item.Key)
@@ -92,14 +93,13 @@ func (lowerer programLowerer) providerMapExpression(
 		if err != nil {
 			return "", fmt.Errorf("map value: %w", err)
 		}
+		if hasOutputs {
+			value = ".input(" + value + ")"
+		}
 		items[index] = key + ": " + value
 	}
 	element := lowerer.providerSchemaValueDartType(pkg, elementType)
-	if model.ContainsOutputs(expression.Type()) {
-		for index, item := range items {
-			parts := strings.SplitN(item, ": ", 2)
-			items[index] = parts[0] + ": (" + parts[1] + ").input()"
-		}
+	if hasOutputs {
 		return "pulumi.inputMap<" + element + ">(<String, pulumi.Input<" + element + ">>{" + strings.Join(items, ", ") + "}) as pulumi.Input<Map<String, " + element + ">>", nil
 	}
 	return "<String, " + element + ">{" + strings.Join(items, ", ") + "}", nil
