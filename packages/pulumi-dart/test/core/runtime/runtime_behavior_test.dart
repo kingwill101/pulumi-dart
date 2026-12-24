@@ -43,28 +43,28 @@ class _FakeCallbackServer implements ICallbackServer {
 
   @override
   Future<String> registerErrorHook(ErrorHook hook) async =>
-      throw UnimplementedError();
+      throw GrpcError.unimplemented('not implemented in test fake');
 
   @override
   Future<String> registerResourceHook(ResourceHook hook) async =>
-      throw UnimplementedError();
+      throw GrpcError.unimplemented('not implemented in test fake');
 
   @override
   void registerStackInvokeTransform(InvokeTransform callback) =>
-      throw UnimplementedError();
+      throw GrpcError.unimplemented('not implemented in test fake');
 
   @override
   Future<Callback> registerStackInvokeTransformAsync(
     InvokeTransform callback,
-  ) async => throw UnimplementedError();
+  ) async => throw GrpcError.unimplemented('not implemented in test fake');
 
   @override
   void registerStackTransform(ResourceTransform callback) =>
-      throw UnimplementedError();
+      throw GrpcError.unimplemented('not implemented in test fake');
 
   @override
   Future<Callback> registerTransform(ResourceTransform callback) async =>
-      throw UnimplementedError();
+      throw GrpcError.unimplemented('not implemented in test fake');
 }
 
 void main() {

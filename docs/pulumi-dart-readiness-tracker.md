@@ -332,28 +332,31 @@ Impact:
 
 Status: **In Progress**
 
-Latest local baseline snapshot (2026-02-27):
+Latest local baseline snapshot (2026-12-24; see
+`docs/pulumi-dart-parity-backlog.md`):
 
 - `task test:coverage`: **PASS**
-  - artifact: `pulumi-dart/coverage/lcov.info`
-  - aggregate line coverage: `29.39%`
+  - artifact: `packages/pulumi-dart/coverage/lcov.info` (gitignored)
+  - aggregate line coverage: `89.02%` filtered (excludes generated
+    `lib/src/pulumirpc/`); `58.17%` unfiltered
 - `task test:mutation:dry:coverage`: **PASS (expected dry-run non-zero behavior handled by task)**
-  - mutants found: `902`
-  - not covered by tests: `250`
-  - report: `pulumi-dart/mutation-test-report/mutation-test-report.html`
+  - mutants found: `1299`
+  - not covered by tests: `48`
+  - report: `packages/pulumi-dart/mutation-test-report/mutation-test-report.html`
 
 Current ratchet policy:
 
 - baseline enforcement command: `task test:coverage:ratchet`
-- baseline value: `29.27%` (non-regression floor, current observed `29.39%`)
+- baseline value: `29.27%` in `Taskfile.yml` (non-regression floor; current
+  observed filtered coverage is `89.02%` — floor not yet raised)
 
 Priority mutation hotspots:
 
-1. `lib/src/deployment/deployment.dart` (173)
-2. `lib/src/callback_server.dart` (152)
-3. `lib/src/resource/resource.dart` (134)
-4. `lib/src/serializer.dart` (123)
-5. `lib/src/deserializer.dart` (89)
+1. `lib/src/deployment/deployment.dart` (369)
+2. `lib/src/resource/resource.dart` (164)
+3. `lib/src/callback_server.dart` (159)
+4. `lib/src/serializer.dart` (142)
+5. `lib/src/deserializer.dart` (109)
 
 Backlog/reference document:
 
