@@ -1291,17 +1291,17 @@ func TestPackageAddNamespaceDart(t *testing.T) {
 	resourceMetadataPath := filepath.Join(e.CWD, "sdks", "my-namespace-mypkg", "lib", "src", "index", "resource_metadata.dart")
 	resourceMetadataSource, err := os.ReadFile(resourceMetadataPath)
 	require.NoError(t, err)
-	assert.Contains(t, string(resourceMetadataSource), "class ResourceMetadata")
+	assert.Contains(t, string(resourceMetadataSource), "class const ResourceMetadata({")
 
 	resourceArgsPath := filepath.Join(e.CWD, "sdks", "my-namespace-mypkg", "lib", "src", "index", "resource_args.dart")
 	resourceArgsSource, err := os.ReadFile(resourceArgsPath)
 	require.NoError(t, err)
-	assert.Contains(t, string(resourceArgsSource), "class ResourceArgs")
+	assert.Contains(t, string(resourceArgsSource), "class const ResourceArgs({")
 
 	getResourceResultPath := filepath.Join(e.CWD, "sdks", "my-namespace-mypkg", "lib", "src", "index", "get_resource_result.dart")
 	getResourceResultSource, err := os.ReadFile(getResourceResultPath)
 	require.NoError(t, err)
-	assert.Contains(t, string(getResourceResultSource), "class GetResourceResult")
+	assert.Contains(t, string(getResourceResultSource), "class const GetResourceResult({")
 
 	getResourcePath := filepath.Join(e.CWD, "sdks", "my-namespace-mypkg", "lib", "src", "index", "functions.dart")
 	getResourceSource, err := os.ReadFile(getResourcePath)
