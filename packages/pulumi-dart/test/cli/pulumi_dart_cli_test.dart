@@ -85,7 +85,7 @@ void main() {
       expect(exitCode, 0);
       expect(
         capturedUrl,
-        'https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.1.1/scripts/install-pulumi-language-dart.sh',
+        'https://raw.githubusercontent.com/kingwill101/pulumi-dart/pulumi-v3.2.0/scripts/install-pulumi-language-dart.sh',
       );
       expect(capturedScriptPath, contains('install-pulumi-language-dart.sh'));
       expect(

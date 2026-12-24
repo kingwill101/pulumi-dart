@@ -4,7 +4,7 @@ import 'dart:io';
 const defaultPulumiDartRepo = 'kingwill101/pulumi-dart';
 // Keep this aligned with the package release tag so installed CLIs bootstrap
 // from immutable source rather than a moving repository branch.
-const defaultPulumiDartRef = 'pulumi-v3.1.1';
+const defaultPulumiDartRef = 'pulumi-v3.2.0';
 
 /// Runs the `pulumi-dart` utility CLI and returns the desired process exit
 /// code.

@@ -103,7 +103,7 @@ Useful options:
 pulumi-dart install-language-host --version v3.0.0
 pulumi-dart install-language-host --install-dir "$HOME/bin"
 pulumi-dart install-language-host --repo kingwill101/pulumi-dart
-pulumi-dart install-language-host --ref pulumi-v3.1.1
+pulumi-dart install-language-host --ref pulumi-v3.2.0
 ```
 
 By default, the CLI downloads the installer from its own immutable package
