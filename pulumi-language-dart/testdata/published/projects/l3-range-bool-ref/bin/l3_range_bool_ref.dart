@@ -8,8 +8,8 @@ class GeneratedStack extends pulumi.Stack {
   GeneratedStack() {
     final config = pulumi.Config();
     final createBool = config.requireBoolean('createBool');
-    final boolResource = (createBool) ? pulumi_nestedobject_index.Target('boolResource', args: pulumi_nestedobject_index.TargetArgs(name: pulumi.Input.asInput('bool-resource'), )) : null;
-    final boolTarget = pulumi_nestedobject_index.Target('boolTarget', args: pulumi_nestedobject_index.TargetArgs(name: pulumi.Input.asInput(pulumi.output(pulumi.output([boolResource?.name, '+']).apply<String>((values) => values.map((value) => value.toString()).join())).apply<String>((value) => (value).toString())), ));
+    final boolResource = (createBool) ? pulumi_nestedobject_index.Target('boolResource', args: .new(name: .input('bool-resource'), )) : null;
+    final boolTarget = pulumi_nestedobject_index.Target('boolTarget', args: .new(name: .input(pulumi.output(pulumi.output([boolResource?.name, '+']).apply<String>((values) => values.map((value) => value.toString()).join())).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [
     ];

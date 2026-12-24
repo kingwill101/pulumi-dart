@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'microsoft_common_azure_app_push_receiver.dart';

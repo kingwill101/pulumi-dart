@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'configuration_value_with_secrets.dart';
+import 'configuration_value_without_secrets.dart';
 
 /// {@template pulumi_hybridnetwork_configuration_group_value_args_doc}
 /// The set of arguments for ConfigurationGroupValue.
@@ -56,4 +57,52 @@ class const ConfigurationGroupValueArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class ConfigurationGroupValueArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Open' =>
+      ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithoutSecrets(
+        ConfigurationValueWithoutSecrets.fromMap(map),
+      ),
+    'Secret' =>
+      ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithSecrets(
+        ConfigurationValueWithSecrets.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConfigurationGroupValueArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithoutSecrets(
+  final ConfigurationValueWithoutSecrets value,
+) extends ConfigurationGroupValueArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Open',
+    ...value.toMap(),
+  };
+}
+
+final class const ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithSecrets(
+  final ConfigurationValueWithSecrets value,
+) extends ConfigurationGroupValueArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Secret',
+    ...value.toMap(),
+  };
 }

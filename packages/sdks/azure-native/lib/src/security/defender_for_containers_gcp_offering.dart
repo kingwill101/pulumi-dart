@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'defender_for_containers_gcp_offering_data_pipeline_native_cloud_connection.dart';

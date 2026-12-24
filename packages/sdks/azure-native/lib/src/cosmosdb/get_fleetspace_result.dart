@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'fleetspace_properties_response_throughput_pool_configuration.dart';

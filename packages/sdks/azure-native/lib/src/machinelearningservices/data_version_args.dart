@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'mltable_data.dart';
+import 'uri_file_data_version.dart';
+import 'uri_folder_data_version.dart';
 
 /// {@template pulumi_machinelearningservices_data_version_args_doc}
 /// The set of arguments for DataVersion.
@@ -47,4 +49,52 @@ class const DataVersionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class DataVersionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'mltable' => DataVersionArgsPropertiesUnionAsMLTableData(
+      MLTableData.fromMap(map),
+    ),
+    'uri_file' => DataVersionArgsPropertiesUnionAsUriFileDataVersion(
+      UriFileDataVersion.fromMap(map),
+    ),
+    'uri_folder' => DataVersionArgsPropertiesUnionAsUriFolderDataVersion(
+      UriFolderDataVersion.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DataVersionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DataVersionArgsPropertiesUnionAsMLTableData(
+  final MLTableData value,
+) extends DataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'mltable', ...value.toMap()};
+}
+
+final class const DataVersionArgsPropertiesUnionAsUriFileDataVersion(
+  final UriFileDataVersion value,
+) extends DataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_file', ...value.toMap()};
+}
+
+final class const DataVersionArgsPropertiesUnionAsUriFolderDataVersion(
+  final UriFolderDataVersion value,
+) extends DataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_folder', ...value.toMap()};
 }

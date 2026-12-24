@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'settings.dart';
 
 /// {@template pulumi_index_component_args_doc}
@@ -14,7 +13,10 @@ class const ComponentArgs({
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
-      'settings': pulumi.Input.mapInputValue<Settings, Map<String, dynamic>>(settings, (value) => value.toMap()),
+      'settings': pulumi.Input.mapInputValue<Settings, Map<String, dynamic>>(
+        settings,
+        (value) => value.toMap(),
+      ),
     };
   }
 

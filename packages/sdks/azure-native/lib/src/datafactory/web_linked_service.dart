@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'web_anonymous_authentication.dart';
+import 'web_basic_authentication.dart';
+import 'web_client_certificate_authentication.dart';
 
 /// Web linked service.
 class const WebLinkedService({
@@ -83,4 +84,65 @@ class const WebLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'authenticationType' wire property.
+sealed class WebLinkedServiceTypePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['authenticationType']) {
+    'Anonymous' =>
+      WebLinkedServiceTypePropertiesUnionAsWebAnonymousAuthentication(
+        WebAnonymousAuthentication.fromMap(map),
+      ),
+    'Basic' => WebLinkedServiceTypePropertiesUnionAsWebBasicAuthentication(
+      WebBasicAuthentication.fromMap(map),
+    ),
+    'ClientCertificate' =>
+      WebLinkedServiceTypePropertiesUnionAsWebClientCertificateAuthentication(
+        WebClientCertificateAuthentication.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WebLinkedServiceTypePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WebLinkedServiceTypePropertiesUnionAsWebAnonymousAuthentication(
+  final WebAnonymousAuthentication value,
+) extends WebLinkedServiceTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'Anonymous',
+    ...value.toMap(),
+  };
+}
+
+final class const WebLinkedServiceTypePropertiesUnionAsWebBasicAuthentication(
+  final WebBasicAuthentication value,
+) extends WebLinkedServiceTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'Basic',
+    ...value.toMap(),
+  };
+}
+
+final class const WebLinkedServiceTypePropertiesUnionAsWebClientCertificateAuthentication(
+  final WebClientCertificateAuthentication value,
+) extends WebLinkedServiceTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'ClientCertificate',
+    ...value.toMap(),
+  };
 }

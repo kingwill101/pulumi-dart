@@ -6,12 +6,12 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final ass = pulumi_asset_archive_index.AssetResource('ass', args: pulumi_asset_archive_index.AssetResourceArgs(value: pulumi.Input.asInput(pulumi.FileAsset('../test.txt')), ));
-    final arc = pulumi_asset_archive_index.ArchiveResource('arc', args: pulumi_asset_archive_index.ArchiveResourceArgs(value: pulumi.Input.asInput(pulumi.FileArchive('../archive.tar')), ));
-    final dir = pulumi_asset_archive_index.ArchiveResource('dir', args: pulumi_asset_archive_index.ArchiveResourceArgs(value: pulumi.Input.asInput(pulumi.FileArchive('../folder')), ));
-    final assarc = pulumi_asset_archive_index.ArchiveResource('assarc', args: pulumi_asset_archive_index.ArchiveResourceArgs(value: pulumi.Input.asInput(pulumi.AssetArchive({'string': pulumi.StringAsset('file contents'), 'file': pulumi.FileAsset('../test.txt'), 'folder': pulumi.FileArchive('../folder'), 'archive': pulumi.FileArchive('../archive.tar')})), ));
-    final remoteass = pulumi_asset_archive_index.AssetResource('remoteass', args: pulumi_asset_archive_index.AssetResourceArgs(value: pulumi.Input.asInput(pulumi.RemoteAsset('https://raw.githubusercontent.com/pulumi/pulumi/7b0eb7fb10694da2f31c0d15edf671df843e0d4c/cmd/pulumi-test-language/tests/testdata/l2-resource-asset-archive/test.txt')), ));
-    final remotearc = pulumi_asset_archive_index.ArchiveResource('remotearc', args: pulumi_asset_archive_index.ArchiveResourceArgs(value: pulumi.Input.asInput(pulumi.RemoteArchive('https://raw.githubusercontent.com/pulumi/pulumi/7b0eb7fb10694da2f31c0d15edf671df843e0d4c/cmd/pulumi-test-language/tests/testdata/l2-resource-asset-archive/archive.tar')), ));
+    final ass = pulumi_asset_archive_index.AssetResource('ass', args: .new(value: .input(pulumi.FileAsset('../test.txt')), ));
+    final arc = pulumi_asset_archive_index.ArchiveResource('arc', args: .new(value: .input(pulumi.FileArchive('../archive.tar')), ));
+    final dir = pulumi_asset_archive_index.ArchiveResource('dir', args: .new(value: .input(pulumi.FileArchive('../folder')), ));
+    final assarc = pulumi_asset_archive_index.ArchiveResource('assarc', args: .new(value: .input(pulumi.AssetArchive({'string': pulumi.StringAsset('file contents'), 'file': pulumi.FileAsset('../test.txt'), 'folder': pulumi.FileArchive('../folder'), 'archive': pulumi.FileArchive('../archive.tar')})), ));
+    final remoteass = pulumi_asset_archive_index.AssetResource('remoteass', args: .new(value: .input(pulumi.RemoteAsset('https://raw.githubusercontent.com/pulumi/pulumi/7b0eb7fb10694da2f31c0d15edf671df843e0d4c/cmd/pulumi-test-language/tests/testdata/l2-resource-asset-archive/test.txt')), ));
+    final remotearc = pulumi_asset_archive_index.ArchiveResource('remotearc', args: .new(value: .input(pulumi.RemoteArchive('https://raw.githubusercontent.com/pulumi/pulumi/7b0eb7fb10694da2f31c0d15edf671df843e0d4c/cmd/pulumi-test-language/tests/testdata/l2-resource-asset-archive/archive.tar')), ));
 
     _outputProperties = [
       pulumi.OutputProperty('assetOutput', pulumi.output(pulumi.FileAsset('../test.txt')).apply<Object?>((value) => value)),

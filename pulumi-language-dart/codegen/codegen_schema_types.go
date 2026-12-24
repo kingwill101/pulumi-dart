@@ -71,6 +71,15 @@ func dartSchemaUnionTypeSpec(
 	useReferences bool,
 	provider string,
 ) packageTypeSpec {
+	if useReferences && union.Discriminator != "" {
+		tokens := make([]string, len(union.ElementTypes))
+		for i, t := range union.ElementTypes {
+			tokens[i] = providerUnionTypeToken(t)
+		}
+		if tagged := taggedObjectUnion(union.Discriminator, union.Mapping, tokens, named); tagged != nil {
+			return packageTypeSpec{Kind: "dynamic", DartType: "dynamic", TaggedUnion: tagged}
+		}
+	}
 	var common *packageTypeSpec
 	for _, element := range union.ElementTypes {
 		if element == nil {

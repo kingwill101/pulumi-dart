@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'apache_tomcat_aksworkload_deployment_model_custom_properties_response.dart';
 import 'health_error_model_response.dart';
+import 'iisaksworkload_deployment_model_custom_properties_response.dart';
 import 'workload_deployment_model_properties_response_current_job.dart';
 import 'workload_instance_model_properties_response.dart';
 
@@ -172,4 +172,52 @@ class const WorkloadDeploymentModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties' =>
+      WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse(
+        ApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse.fromMap(
+          map,
+        ),
+      ),
+    'IISAKSWorkloadDeploymentModelCustomProperties' =>
+      WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomPropertiesResponse(
+        IISAKSWorkloadDeploymentModelCustomPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse(
+  final ApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse value,
+) extends WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomPropertiesResponse(
+  final IISAKSWorkloadDeploymentModelCustomPropertiesResponse value,
+) extends WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'IISAKSWorkloadDeploymentModelCustomProperties',
+    ...value.toMap(),
+  };
 }

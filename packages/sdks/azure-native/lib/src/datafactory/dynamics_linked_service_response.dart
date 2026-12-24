@@ -1,10 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'credential_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// Dynamics linked service.
 class const DynamicsLinkedServiceResponse({
@@ -179,4 +179,90 @@ class const DynamicsLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DynamicsLinkedServiceResponsePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      DynamicsLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      DynamicsLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DynamicsLinkedServiceResponsePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const DynamicsLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends DynamicsLinkedServiceResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const DynamicsLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends DynamicsLinkedServiceResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DynamicsLinkedServiceResponseServicePrincipalCredentialUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      DynamicsLinkedServiceResponseServicePrincipalCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      DynamicsLinkedServiceResponseServicePrincipalCredentialUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DynamicsLinkedServiceResponseServicePrincipalCredentialUnion discriminator',
+    ),
+  };
+}
+
+final class const DynamicsLinkedServiceResponseServicePrincipalCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends DynamicsLinkedServiceResponseServicePrincipalCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const DynamicsLinkedServiceResponseServicePrincipalCredentialUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends DynamicsLinkedServiceResponseServicePrincipalCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

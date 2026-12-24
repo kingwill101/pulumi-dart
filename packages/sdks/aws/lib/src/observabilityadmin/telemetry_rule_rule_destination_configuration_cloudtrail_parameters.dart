@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'telemetry_rule_rule_destination_configuration_cloudtrail_parameters_advanced_event_selector.dart';

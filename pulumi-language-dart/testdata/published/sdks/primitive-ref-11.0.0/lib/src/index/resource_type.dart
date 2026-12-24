@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data.dart';
 import 'resource_args.dart';
 
@@ -14,12 +15,15 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'primitive-ref:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '11.0.0').merge(options),
-        ) {
-    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+         'primitive-ref:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '11.0.0').merge(options),
+       ) {
+    data = registerOutput<Data>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -31,6 +35,9 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    data = registerOutput<Data>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 }

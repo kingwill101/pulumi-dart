@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'scheduled_query_recently_failed_run_query_insights_response_query_temporal_range_maxis.dart';

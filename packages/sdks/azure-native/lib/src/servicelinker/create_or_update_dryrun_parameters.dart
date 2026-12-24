@@ -1,10 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'access_key_info_base.dart';
+import 'azure_resource.dart';
 import 'configuration_info.dart';
+import 'confluent_bootstrap_server.dart';
+import 'confluent_schema_registry.dart';
+import 'easy_auth_microsoft_entra_idauth_info.dart';
 import 'public_network_solution.dart';
+import 'secret_auth_info.dart';
 import 'secret_store.dart';
+import 'self_hosted_server.dart';
+import 'service_principal_certificate_auth_info.dart';
+import 'service_principal_secret_auth_info.dart';
+import 'system_assigned_identity_auth_info.dart';
+import 'user_account_auth_info.dart';
+import 'user_assigned_identity_auth_info.dart';
 import 'vnet_solution.dart';
 
 /// The dryrun parameters for creation or update a linker
@@ -98,4 +108,195 @@ class const CreateOrUpdateDryrunParameters({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class CreateOrUpdateDryrunParametersAuthInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'accessKey' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsAccessKeyInfoBase(
+        AccessKeyInfoBase.fromMap(map),
+      ),
+    'easyAuthMicrosoftEntraID' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+        EasyAuthMicrosoftEntraIDAuthInfo.fromMap(map),
+      ),
+    'secret' => CreateOrUpdateDryrunParametersAuthInfoUnionAsSecretAuthInfo(
+      SecretAuthInfo.fromMap(map),
+    ),
+    'servicePrincipalCertificate' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+        ServicePrincipalCertificateAuthInfo.fromMap(map),
+      ),
+    'servicePrincipalSecret' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+        ServicePrincipalSecretAuthInfo.fromMap(map),
+      ),
+    'systemAssignedIdentity' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+        SystemAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    'userAccount' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAccountAuthInfo(
+        UserAccountAuthInfo.fromMap(map),
+      ),
+    'userAssignedIdentity' =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+        UserAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CreateOrUpdateDryrunParametersAuthInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsAccessKeyInfoBase(
+  final AccessKeyInfoBase value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'accessKey', ...value.toMap()};
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+  final EasyAuthMicrosoftEntraIDAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'easyAuthMicrosoftEntraID',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsSecretAuthInfo(
+  final SecretAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'secret', ...value.toMap()};
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+  final ServicePrincipalCertificateAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+  final ServicePrincipalSecretAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+  final SystemAssignedIdentityAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'systemAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAccountAuthInfo(
+  final UserAccountAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'userAccount', ...value.toMap()};
+}
+
+final class const CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+  final UserAssignedIdentityAuthInfo value,
+) extends CreateOrUpdateDryrunParametersAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'userAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class CreateOrUpdateDryrunParametersTargetServiceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureResource' =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsAzureResource(
+        AzureResource.fromMap(map),
+      ),
+    'ConfluentBootstrapServer' =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentBootstrapServer(
+        ConfluentBootstrapServer.fromMap(map),
+      ),
+    'ConfluentSchemaRegistry' =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentSchemaRegistry(
+        ConfluentSchemaRegistry.fromMap(map),
+      ),
+    'SelfHostedServer' =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsSelfHostedServer(
+        SelfHostedServer.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CreateOrUpdateDryrunParametersTargetServiceUnion discriminator',
+    ),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersTargetServiceUnionAsAzureResource(
+  final AzureResource value,
+) extends CreateOrUpdateDryrunParametersTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AzureResource', ...value.toMap()};
+}
+
+final class const CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentBootstrapServer(
+  final ConfluentBootstrapServer value,
+) extends CreateOrUpdateDryrunParametersTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentBootstrapServer',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentSchemaRegistry(
+  final ConfluentSchemaRegistry value,
+) extends CreateOrUpdateDryrunParametersTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentSchemaRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateOrUpdateDryrunParametersTargetServiceUnionAsSelfHostedServer(
+  final SelfHostedServer value,
+) extends CreateOrUpdateDryrunParametersTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SelfHostedServer',
+    ...value.toMap(),
+  };
 }

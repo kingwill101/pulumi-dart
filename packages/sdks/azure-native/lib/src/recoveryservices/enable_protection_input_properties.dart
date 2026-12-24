@@ -1,6 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'a2_across_cluster_migration_enable_protection_input.dart';
+import 'a2_aenable_protection_input.dart';
+import 'hyper_vreplica_azure_enable_protection_input.dart';
+import 'in_mage_azure_v2_enable_protection_input.dart';
+import 'in_mage_enable_protection_input.dart';
+import 'in_mage_rcm_enable_protection_input.dart';
 
 /// Enable protection input properties.
 class const EnableProtectionInputProperties({
@@ -37,4 +42,100 @@ class const EnableProtectionInputProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class EnableProtectionInputPropertiesProviderSpecificDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'A2A' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2AEnableProtectionInput(
+        A2AEnableProtectionInput.fromMap(map),
+      ),
+    'A2ACrossClusterMigration' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2ACrossClusterMigrationEnableProtectionInput(
+        A2ACrossClusterMigrationEnableProtectionInput.fromMap(map),
+      ),
+    'HyperVReplicaAzure' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsHyperVReplicaAzureEnableProtectionInput(
+        HyperVReplicaAzureEnableProtectionInput.fromMap(map),
+      ),
+    'InMage' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageEnableProtectionInput(
+        InMageEnableProtectionInput.fromMap(map),
+      ),
+    'InMageAzureV2' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageAzureV2EnableProtectionInput(
+        InMageAzureV2EnableProtectionInput.fromMap(map),
+      ),
+    'InMageRcm' =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageRcmEnableProtectionInput(
+        InMageRcmEnableProtectionInput.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown EnableProtectionInputPropertiesProviderSpecificDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2AEnableProtectionInput(
+  final A2AEnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'A2A', ...value.toMap()};
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2ACrossClusterMigrationEnableProtectionInput(
+  final A2ACrossClusterMigrationEnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'A2ACrossClusterMigration',
+    ...value.toMap(),
+  };
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsHyperVReplicaAzureEnableProtectionInput(
+  final HyperVReplicaAzureEnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVReplicaAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageEnableProtectionInput(
+  final InMageEnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'InMage', ...value.toMap()};
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageAzureV2EnableProtectionInput(
+  final InMageAzureV2EnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageAzureV2',
+    ...value.toMap(),
+  };
+}
+
+final class const EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageRcmEnableProtectionInput(
+  final InMageRcmEnableProtectionInput value,
+) extends EnableProtectionInputPropertiesProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageRcm',
+    ...value.toMap(),
+  };
 }

@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Linked service for Amazon S3 Compatible.
 class const AmazonS3CompatibleLinkedService({
@@ -115,4 +115,47 @@ class const AmazonS3CompatibleLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AmazonS3CompatibleLinkedServiceSecretAccessKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AmazonS3CompatibleLinkedServiceSecretAccessKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AmazonS3CompatibleLinkedServiceSecretAccessKeyUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AmazonS3CompatibleLinkedServiceSecretAccessKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const AmazonS3CompatibleLinkedServiceSecretAccessKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AmazonS3CompatibleLinkedServiceSecretAccessKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AmazonS3CompatibleLinkedServiceSecretAccessKeyUnionAsSecureString(
+  final SecureString value,
+) extends AmazonS3CompatibleLinkedServiceSecretAccessKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

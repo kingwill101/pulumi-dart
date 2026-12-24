@@ -10,8 +10,16 @@ import (
 func Enum(declaration dartir.Enum) []byte {
 	var b strings.Builder
 	b.WriteString("import 'package:pulumi/pulumi.dart' as pulumi;\n\n")
+	annotation := "@override"
+	for _, value := range declaration.Values {
+		if value.Name == "override" {
+			b.WriteString("import 'dart:core' as core show override;\nimport 'dart:core';\n\n")
+			annotation = "@core.override"
+			break
+		}
+	}
 	WriteDocComment(&b, "", declaration.Docs)
-	fmt.Fprintf(&b, "enum %s(@override final %s wireValue) implements pulumi.PulumiEnum<%s> {\n", declaration.Name, declaration.UnderlyingType, declaration.UnderlyingType)
+	fmt.Fprintf(&b, "enum %s(%s final %s wireValue) implements pulumi.PulumiEnum<%s> {\n", declaration.Name, annotation, declaration.UnderlyingType, declaration.UnderlyingType)
 	for index, value := range declaration.Values {
 		suffix := ","
 		if index == len(declaration.Values)-1 {

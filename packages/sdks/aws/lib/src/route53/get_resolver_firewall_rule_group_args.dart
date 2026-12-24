@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_route53_get_resolver_firewall_rule_group_get_resolver_firewall_rule_group_args_doc}

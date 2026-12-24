@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_item.dart';
 import 'some_resource_args.dart';
 
@@ -14,12 +15,21 @@ class SomeResource extends pulumi.CustomResource {
     SomeResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'snake_names:cool_module:some_resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '33.0.0').merge(options),
-        ) {
-    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeObjectList(value, OutputItem.fromMap))));
+         'snake_names:cool_module:some_resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '33.0.0').merge(options),
+       ) {
+    theOutput = registerOutput<Map<String, List<OutputItem>>>(
+      'the_output',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeObjectList(value, OutputItem.fromMap),
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SomeResource] resource.
@@ -31,6 +41,15 @@ class SomeResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    theOutput = registerOutput<Map<String, List<OutputItem>>>('the_output', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeObjectList(value, OutputItem.fromMap))));
+    theOutput = registerOutput<Map<String, List<OutputItem>>>(
+      'the_output',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeObjectList(value, OutputItem.fromMap),
+        ),
+      ),
+    );
   }
 }

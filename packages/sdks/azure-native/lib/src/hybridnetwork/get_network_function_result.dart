@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_service_identity_response.dart';
+import 'network_function_value_with_secrets_response.dart';
+import 'network_function_value_without_secrets_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getNetworkFunction.
@@ -78,4 +78,52 @@ class const GetNetworkFunctionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class GetNetworkFunctionResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Open' =>
+      GetNetworkFunctionResultPropertiesUnionAsNetworkFunctionValueWithoutSecretsResponse(
+        NetworkFunctionValueWithoutSecretsResponse.fromMap(map),
+      ),
+    'Secret' =>
+      GetNetworkFunctionResultPropertiesUnionAsNetworkFunctionValueWithSecretsResponse(
+        NetworkFunctionValueWithSecretsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetNetworkFunctionResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetNetworkFunctionResultPropertiesUnionAsNetworkFunctionValueWithoutSecretsResponse(
+  final NetworkFunctionValueWithoutSecretsResponse value,
+) extends GetNetworkFunctionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Open',
+    ...value.toMap(),
+  };
+}
+
+final class const GetNetworkFunctionResultPropertiesUnionAsNetworkFunctionValueWithSecretsResponse(
+  final NetworkFunctionValueWithSecretsResponse value,
+) extends GetNetworkFunctionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Secret',
+    ...value.toMap(),
+  };
 }

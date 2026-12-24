@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_cni_addon_args.dart';
 
 /// VpcCniAddon manages the configuration of the Amazon VPC CNI plugin for Kubernetes by leveraging the EKS managed add-on.
@@ -13,10 +14,10 @@ class VpcCniAddon extends pulumi.ComponentResource {
     VpcCniAddonArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'eks:index:VpcCniAddon',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
-          remote: true,
-        );
+         'eks:index:VpcCniAddon',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
+         remote: true,
+       );
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class const Data({
@@ -7,10 +5,7 @@ class const Data({
   required final pulumi.Input<String> public,
 }) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'private': private,
-      'public': public,
-    };
+    return <String, dynamic>{'private': private, 'public': public};
   }
 
   factory fromMap(Map<String, dynamic> map) {

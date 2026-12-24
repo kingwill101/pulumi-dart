@@ -1,9 +1,17 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aks.dart';
+import 'aml_compute.dart';
+import 'compute_instance.dart';
+import 'data_factory.dart';
+import 'data_lake_analytics.dart';
+import 'databricks.dart';
+import 'hdinsight.dart';
+import 'kubernetes.dart';
 import 'managed_service_identity.dart';
 import 'sku.dart';
+import 'synapse_spark.dart';
+import 'virtual_machine.dart';
 
 /// {@template pulumi_machinelearningservices_compute_args_doc}
 /// The set of arguments for Compute.
@@ -87,4 +95,142 @@ class const ComputeArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'computeType' wire property.
+sealed class ComputeArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['computeType']) {
+    'AKS' => ComputeArgsPropertiesUnionAsAKS(AKS.fromMap(map)),
+    'AmlCompute' => ComputeArgsPropertiesUnionAsAmlCompute(
+      AmlCompute.fromMap(map),
+    ),
+    'ComputeInstance' => ComputeArgsPropertiesUnionAsComputeInstance(
+      ComputeInstance.fromMap(map),
+    ),
+    'DataFactory' => ComputeArgsPropertiesUnionAsDataFactory(
+      DataFactory.fromMap(map),
+    ),
+    'DataLakeAnalytics' => ComputeArgsPropertiesUnionAsDataLakeAnalytics(
+      DataLakeAnalytics.fromMap(map),
+    ),
+    'Databricks' => ComputeArgsPropertiesUnionAsDatabricks(
+      Databricks.fromMap(map),
+    ),
+    'HDInsight' => ComputeArgsPropertiesUnionAsHDInsight(
+      HDInsight.fromMap(map),
+    ),
+    'Kubernetes' => ComputeArgsPropertiesUnionAsKubernetes(
+      Kubernetes.fromMap(map),
+    ),
+    'SynapseSpark' => ComputeArgsPropertiesUnionAsSynapseSpark(
+      SynapseSpark.fromMap(map),
+    ),
+    'VirtualMachine' => ComputeArgsPropertiesUnionAsVirtualMachine(
+      VirtualMachine.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ComputeArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsAKS(final AKS value)
+    extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'computeType': 'AKS', ...value.toMap()};
+}
+
+final class const ComputeArgsPropertiesUnionAsAmlCompute(final AmlCompute value)
+    extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'AmlCompute',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsComputeInstance(
+  final ComputeInstance value,
+) extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'ComputeInstance',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsDataFactory(
+  final DataFactory value,
+) extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'DataFactory',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsDataLakeAnalytics(
+  final DataLakeAnalytics value,
+) extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'DataLakeAnalytics',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsDatabricks(final Databricks value)
+    extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'Databricks',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsHDInsight(final HDInsight value)
+    extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'HDInsight',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsKubernetes(final Kubernetes value)
+    extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'Kubernetes',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsSynapseSpark(
+  final SynapseSpark value,
+) extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'SynapseSpark',
+    ...value.toMap(),
+  };
+}
+
+final class const ComputeArgsPropertiesUnionAsVirtualMachine(
+  final VirtualMachine value,
+) extends ComputeArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeType': 'VirtualMachine',
+    ...value.toMap(),
+  };
 }

@@ -1,9 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_serialization_response.dart';
+import 'azure_sql_reference_input_data_source_response.dart';
+import 'blob_reference_input_data_source_response.dart';
 import 'compression_response.dart';
+import 'csv_serialization_response.dart';
 import 'diagnostics_response.dart';
+import 'file_reference_input_data_source_response.dart';
+import 'json_serialization_response.dart';
+import 'parquet_serialization_response.dart';
 
 /// The properties that are associated with an input containing reference data.
 class const ReferenceInputPropertiesResponse({
@@ -75,4 +80,123 @@ class const ReferenceInputPropertiesResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ReferenceInputPropertiesResponseDatasourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'File' =>
+      ReferenceInputPropertiesResponseDatasourceUnionAsFileReferenceInputDataSourceResponse(
+        FileReferenceInputDataSourceResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/Server/Database' =>
+      ReferenceInputPropertiesResponseDatasourceUnionAsAzureSqlReferenceInputDataSourceResponse(
+        AzureSqlReferenceInputDataSourceResponse.fromMap(map),
+      ),
+    'Microsoft.Storage/Blob' =>
+      ReferenceInputPropertiesResponseDatasourceUnionAsBlobReferenceInputDataSourceResponse(
+        BlobReferenceInputDataSourceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ReferenceInputPropertiesResponseDatasourceUnion discriminator',
+    ),
+  };
+}
+
+final class const ReferenceInputPropertiesResponseDatasourceUnionAsFileReferenceInputDataSourceResponse(
+  final FileReferenceInputDataSourceResponse value,
+) extends ReferenceInputPropertiesResponseDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'File', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesResponseDatasourceUnionAsAzureSqlReferenceInputDataSourceResponse(
+  final AzureSqlReferenceInputDataSourceResponse value,
+) extends ReferenceInputPropertiesResponseDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Sql/Server/Database',
+    ...value.toMap(),
+  };
+}
+
+final class const ReferenceInputPropertiesResponseDatasourceUnionAsBlobReferenceInputDataSourceResponse(
+  final BlobReferenceInputDataSourceResponse value,
+) extends ReferenceInputPropertiesResponseDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/Blob',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ReferenceInputPropertiesResponseSerializationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Avro' =>
+      ReferenceInputPropertiesResponseSerializationUnionAsAvroSerializationResponse(
+        AvroSerializationResponse.fromMap(map),
+      ),
+    'Csv' =>
+      ReferenceInputPropertiesResponseSerializationUnionAsCsvSerializationResponse(
+        CsvSerializationResponse.fromMap(map),
+      ),
+    'Json' =>
+      ReferenceInputPropertiesResponseSerializationUnionAsJsonSerializationResponse(
+        JsonSerializationResponse.fromMap(map),
+      ),
+    'Parquet' =>
+      ReferenceInputPropertiesResponseSerializationUnionAsParquetSerializationResponse(
+        ParquetSerializationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ReferenceInputPropertiesResponseSerializationUnion discriminator',
+    ),
+  };
+}
+
+final class const ReferenceInputPropertiesResponseSerializationUnionAsAvroSerializationResponse(
+  final AvroSerializationResponse value,
+) extends ReferenceInputPropertiesResponseSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Avro', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesResponseSerializationUnionAsCsvSerializationResponse(
+  final CsvSerializationResponse value,
+) extends ReferenceInputPropertiesResponseSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Csv', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesResponseSerializationUnionAsJsonSerializationResponse(
+  final JsonSerializationResponse value,
+) extends ReferenceInputPropertiesResponseSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Json', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesResponseSerializationUnionAsParquetSerializationResponse(
+  final ParquetSerializationResponse value,
+) extends ReferenceInputPropertiesResponseSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Parquet', ...value.toMap()};
 }

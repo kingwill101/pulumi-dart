@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deluxe_args.dart';
 import 'holder.dart';
 import 'int_enum.dart';
@@ -18,22 +19,40 @@ class Deluxe extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Deluxe]. {@macro pulumi_index_deluxe_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Deluxe(
-    String name, {
-    DeluxeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'enum:index:Deluxe',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '30.0.0').merge(options),
-        ) {
-    arrayOfEnum = registerOutput<List<StringEnum>?>('arrayOfEnum', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeEnumList(value, StringEnum.fromValue)));
-    holder = registerOutput<Holder?>('holder', decoder: (raw) => pulumi.decodeNullableObject(raw, Holder.fromMap));
-    mapOfEnum = registerOutput<Map<String, IntEnum>?>('mapOfEnum', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeEnumMap(value, IntEnum.fromValue)));
-    numberEnum = registerOutput<NumberEnum?>('numberEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, NumberEnum.fromValue));
+  Deluxe(String name, {DeluxeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'enum:index:Deluxe',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '30.0.0').merge(options),
+      ) {
+    arrayOfEnum = registerOutput<List<StringEnum>?>(
+      'arrayOfEnum',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumList(value, StringEnum.fromValue),
+      ),
+    );
+    holder = registerOutput<Holder?>(
+      'holder',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Holder.fromMap),
+    );
+    mapOfEnum = registerOutput<Map<String, IntEnum>?>(
+      'mapOfEnum',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumMap(value, IntEnum.fromValue),
+      ),
+    );
+    numberEnum = registerOutput<NumberEnum?>(
+      'numberEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, NumberEnum.fromValue),
+    );
     unionEnum = registerOutput<dynamic>('unionEnum');
-    wordyEnum = registerOutput<WordyEnum?>('wordyEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, WordyEnum.fromValue));
+    wordyEnum = registerOutput<WordyEnum?>(
+      'wordyEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, WordyEnum.fromValue),
+    );
   }
 
   /// Creates a typed reference to an existing [Deluxe] resource.
@@ -45,11 +64,32 @@ class Deluxe extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    arrayOfEnum = registerOutput<List<StringEnum>?>('arrayOfEnum', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeEnumList(value, StringEnum.fromValue)));
-    holder = registerOutput<Holder?>('holder', decoder: (raw) => pulumi.decodeNullableObject(raw, Holder.fromMap));
-    mapOfEnum = registerOutput<Map<String, IntEnum>?>('mapOfEnum', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeEnumMap(value, IntEnum.fromValue)));
-    numberEnum = registerOutput<NumberEnum?>('numberEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, NumberEnum.fromValue));
+    arrayOfEnum = registerOutput<List<StringEnum>?>(
+      'arrayOfEnum',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumList(value, StringEnum.fromValue),
+      ),
+    );
+    holder = registerOutput<Holder?>(
+      'holder',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Holder.fromMap),
+    );
+    mapOfEnum = registerOutput<Map<String, IntEnum>?>(
+      'mapOfEnum',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeEnumMap(value, IntEnum.fromValue),
+      ),
+    );
+    numberEnum = registerOutput<NumberEnum?>(
+      'numberEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, NumberEnum.fromValue),
+    );
     unionEnum = registerOutput<dynamic>('unionEnum');
-    wordyEnum = registerOutput<WordyEnum?>('wordyEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, WordyEnum.fromValue));
+    wordyEnum = registerOutput<WordyEnum?>(
+      'wordyEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, WordyEnum.fromValue),
+    );
   }
 }

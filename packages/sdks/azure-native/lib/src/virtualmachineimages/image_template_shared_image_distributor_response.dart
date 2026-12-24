@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'distribute_versioner_latest_response.dart';
+import 'distribute_versioner_source_response.dart';
 import 'target_region_response.dart';
 
 /// Distribute via Azure Compute Gallery.
@@ -118,4 +118,44 @@ class ImageTemplateSharedImageDistributorResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'scheme' wire property.
+sealed class ImageTemplateSharedImageDistributorResponseVersioningUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['scheme']) {
+    'Latest' =>
+      ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerLatestResponse(
+        DistributeVersionerLatestResponse.fromMap(map),
+      ),
+    'Source' =>
+      ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerSourceResponse(
+        DistributeVersionerSourceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ImageTemplateSharedImageDistributorResponseVersioningUnion discriminator',
+    ),
+  };
+}
+
+final class const ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerLatestResponse(
+  final DistributeVersionerLatestResponse value,
+) extends ImageTemplateSharedImageDistributorResponseVersioningUnion {
+  @override
+  Map<String, dynamic> toMap() => {'scheme': 'Latest', ...value.toMap()};
+}
+
+final class const ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerSourceResponse(
+  final DistributeVersionerSourceResponse value,
+) extends ImageTemplateSharedImageDistributorResponseVersioningUnion {
+  @override
+  Map<String, dynamic> toMap() => {'scheme': 'Source', ...value.toMap()};
 }

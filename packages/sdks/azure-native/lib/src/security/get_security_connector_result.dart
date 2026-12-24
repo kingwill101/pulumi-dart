@@ -1,7 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aws_environment_data_response.dart';
+import 'azure_dev_ops_scope_environment_data_response.dart';
+import 'docker_hub_environment_data_response.dart';
+import 'gcp_project_environment_data_response.dart';
+import 'github_scope_environment_data_response.dart';
+import 'gitlab_scope_environment_data_response.dart';
+import 'jfrog_environment_data_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getSecurityConnector.
@@ -109,4 +114,120 @@ class const GetSecurityConnectorResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'environmentType' wire property.
+sealed class GetSecurityConnectorResultEnvironmentDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['environmentType']) {
+    'AwsAccount' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsAwsEnvironmentDataResponse(
+        AwsEnvironmentDataResponse.fromMap(map),
+      ),
+    'AzureDevOpsScope' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsAzureDevOpsScopeEnvironmentDataResponse(
+        AzureDevOpsScopeEnvironmentDataResponse.fromMap(map),
+      ),
+    'DockerHubOrganization' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsDockerHubEnvironmentDataResponse(
+        DockerHubEnvironmentDataResponse.fromMap(map),
+      ),
+    'GcpProject' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsGcpProjectEnvironmentDataResponse(
+        GcpProjectEnvironmentDataResponse.fromMap(map),
+      ),
+    'GithubScope' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsGithubScopeEnvironmentDataResponse(
+        GithubScopeEnvironmentDataResponse.fromMap(map),
+      ),
+    'GitlabScope' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsGitlabScopeEnvironmentDataResponse(
+        GitlabScopeEnvironmentDataResponse.fromMap(map),
+      ),
+    'JFrogArtifactory' =>
+      GetSecurityConnectorResultEnvironmentDataUnionAsJFrogEnvironmentDataResponse(
+        JFrogEnvironmentDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetSecurityConnectorResultEnvironmentDataUnion discriminator',
+    ),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsAwsEnvironmentDataResponse(
+  final AwsEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'AwsAccount',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsAzureDevOpsScopeEnvironmentDataResponse(
+  final AzureDevOpsScopeEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'AzureDevOpsScope',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsDockerHubEnvironmentDataResponse(
+  final DockerHubEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'DockerHubOrganization',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsGcpProjectEnvironmentDataResponse(
+  final GcpProjectEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GcpProject',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsGithubScopeEnvironmentDataResponse(
+  final GithubScopeEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GithubScope',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsGitlabScopeEnvironmentDataResponse(
+  final GitlabScopeEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GitlabScope',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecurityConnectorResultEnvironmentDataUnionAsJFrogEnvironmentDataResponse(
+  final JFrogEnvironmentDataResponse value,
+) extends GetSecurityConnectorResultEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'JFrogArtifactory',
+    ...value.toMap(),
+  };
 }

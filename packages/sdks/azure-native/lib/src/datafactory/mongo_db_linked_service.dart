@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Linked service for MongoDb data source.
 class const MongoDbLinkedService({
@@ -137,4 +137,46 @@ class const MongoDbLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class MongoDbLinkedServicePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      MongoDbLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => MongoDbLinkedServicePasswordUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown MongoDbLinkedServicePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const MongoDbLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends MongoDbLinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const MongoDbLinkedServicePasswordUnionAsSecureString(
+  final SecureString value,
+) extends MongoDbLinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

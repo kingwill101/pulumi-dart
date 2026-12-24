@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'basic_authentication.dart';
+import 'client_cert_authentication.dart';
+import 'oauth_authentication.dart';
 
 class const HttpRequest({
   /// Gets or sets the authentication method of the request.
@@ -43,4 +45,60 @@ class const HttpRequest({
       uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HttpRequestAuthenticationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ActiveDirectoryOAuth' =>
+      HttpRequestAuthenticationUnionAsOAuthAuthentication(
+        OAuthAuthentication.fromMap(map),
+      ),
+    'Basic' => HttpRequestAuthenticationUnionAsBasicAuthentication(
+      BasicAuthentication.fromMap(map),
+    ),
+    'ClientCertificate' =>
+      HttpRequestAuthenticationUnionAsClientCertAuthentication(
+        ClientCertAuthentication.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HttpRequestAuthenticationUnion discriminator',
+    ),
+  };
+}
+
+final class const HttpRequestAuthenticationUnionAsOAuthAuthentication(
+  final OAuthAuthentication value,
+) extends HttpRequestAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ActiveDirectoryOAuth',
+    ...value.toMap(),
+  };
+}
+
+final class const HttpRequestAuthenticationUnionAsBasicAuthentication(
+  final BasicAuthentication value,
+) extends HttpRequestAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Basic', ...value.toMap()};
+}
+
+final class const HttpRequestAuthenticationUnionAsClientCertAuthentication(
+  final ClientCertAuthentication value,
+) extends HttpRequestAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ClientCertificate',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_core_network_function_template.dart';
+import 'azure_operator_nexus_network_function_template.dart';
 
 /// Virtual network function network function definition version properties.
 class const VirtualNetworkFunctionNetworkFunctionDefinitionVersion({
@@ -46,4 +47,49 @@ class const VirtualNetworkFunctionNetworkFunctionDefinitionVersion({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'nfviType' wire property.
+sealed class VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['nfviType']) {
+    'AzureCore' =>
+      VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureCoreNetworkFunctionTemplate(
+        AzureCoreNetworkFunctionTemplate.fromMap(map),
+      ),
+    'AzureOperatorNexus' =>
+      VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureOperatorNexusNetworkFunctionTemplate(
+        AzureOperatorNexusNetworkFunctionTemplate.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion discriminator',
+    ),
+  };
+}
+
+final class const VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureCoreNetworkFunctionTemplate(
+  final AzureCoreNetworkFunctionTemplate value,
+) extends
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion {
+  @override
+  Map<String, dynamic> toMap() => {'nfviType': 'AzureCore', ...value.toMap()};
+}
+
+final class const VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureOperatorNexusNetworkFunctionTemplate(
+  final AzureOperatorNexusNetworkFunctionTemplate value,
+) extends
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'nfviType': 'AzureOperatorNexus',
+    ...value.toMap(),
+  };
 }

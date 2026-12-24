@@ -11,7 +11,7 @@ func TestRenderDartProgramProviderResource(t *testing.T) {
 
 	resource := dartProgramResource{
 		Name: "res", LogicalName: "res", Type: "provider",
-		Package: "simple", Module: "index", Class: "ResourceType", ArgsClass: "ResourceArgs",
+		Package: "simple", Module: "index", Class: "ResourceType",
 		Inputs:       []dartProgramResourceInput{{Name: "value", Expression: "true"}},
 		OptionsClass: "CustomResourceOptions",
 		Options: []dartProgramResourceOption{
@@ -21,7 +21,7 @@ func TestRenderDartProgramProviderResource(t *testing.T) {
 	}
 
 	assert.Equal(t,
-		"    final res = simple_index.ResourceType('res', args: simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(protect: true, version: '2.0.0', ));\n",
+		"    final res = simple_index.ResourceType('res', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(protect: true, version: '2.0.0', ));\n",
 		renderDartProgramResource(resource),
 	)
 }
@@ -31,7 +31,7 @@ func TestRenderDartProgramProviderResourceWithoutArgs(t *testing.T) {
 
 	resource := dartProgramResource{
 		Name: "block", LogicalName: "block", Type: "provider",
-		Package: "sync", Module: "index", Class: "Block", ArgsClass: "BlockArgs",
+		Package: "sync", Module: "index", Class: "Block",
 	}
 
 	assert.Equal(t, "    final block = sync_index.Block('block');\n", renderDartProgramResource(resource))
@@ -42,7 +42,7 @@ func TestRenderDartProgramOutputRangeAwaitsStableEntries(t *testing.T) {
 
 	resource := dartProgramResource{
 		Name: "item", LogicalName: "item", Type: "provider",
-		Package: "simple", Module: "index", Class: "ResourceType", ArgsClass: "ResourceArgs",
+		Package: "simple", Module: "index", Class: "ResourceType",
 		Range: &dartProgramResourceRange{Expression: "source.values", Kind: "list", IsOutput: true},
 	}
 

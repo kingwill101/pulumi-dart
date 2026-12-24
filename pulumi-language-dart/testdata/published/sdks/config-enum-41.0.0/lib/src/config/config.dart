@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../index/my_enum.dart';
 
 /// Configuration values for the config-enum package.
@@ -19,7 +18,10 @@ class ConfigEnumConfig {
 
   MyEnum? get aEnum {
     final raw = _raw('aEnum');
-    return switch (raw) { null => null, final guardedValue => MyEnum.fromValue(guardedValue as String) };
+    return switch (raw) {
+      null => null,
+      final guardedValue => MyEnum.fromValue(guardedValue),
+    };
   }
 
   MyEnum requireAEnum() {
@@ -46,7 +48,6 @@ class ConfigEnumConfig {
   }
 
   bool get aStringIsSecret => _isSecret('aString');
-
 }
 
 const config = ConfigEnumConfig();

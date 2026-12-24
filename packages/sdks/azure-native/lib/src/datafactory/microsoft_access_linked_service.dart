@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Microsoft Access linked service.
 class const MicrosoftAccessLinkedService({
@@ -117,4 +117,88 @@ class const MicrosoftAccessLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class MicrosoftAccessLinkedServiceCredentialUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      MicrosoftAccessLinkedServiceCredentialUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => MicrosoftAccessLinkedServiceCredentialUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown MicrosoftAccessLinkedServiceCredentialUnion discriminator',
+    ),
+  };
+}
+
+final class const MicrosoftAccessLinkedServiceCredentialUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends MicrosoftAccessLinkedServiceCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const MicrosoftAccessLinkedServiceCredentialUnionAsSecureString(
+  final SecureString value,
+) extends MicrosoftAccessLinkedServiceCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class MicrosoftAccessLinkedServicePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      MicrosoftAccessLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => MicrosoftAccessLinkedServicePasswordUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown MicrosoftAccessLinkedServicePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const MicrosoftAccessLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends MicrosoftAccessLinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const MicrosoftAccessLinkedServicePasswordUnionAsSecureString(
+  final SecureString value,
+) extends MicrosoftAccessLinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

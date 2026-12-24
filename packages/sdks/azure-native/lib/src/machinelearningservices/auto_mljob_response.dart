@@ -1,11 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
+import 'classification_response.dart';
+import 'forecasting_response.dart';
+import 'image_classification_multilabel_response.dart';
+import 'image_classification_response.dart';
+import 'image_instance_segmentation_response.dart';
+import 'image_object_detection_response.dart';
 import 'job_resource_configuration_response.dart';
 import 'job_service_response.dart';
+import 'managed_identity_response.dart';
 import 'notification_setting_response.dart';
 import 'queue_settings_response.dart';
+import 'regression_response.dart';
+import 'text_classification_multilabel_response.dart';
+import 'text_classification_response.dart';
+import 'text_ner_response.dart';
+import 'user_identity_response.dart';
 
 /// AutoMLJob class.
 /// Use this class for executing AutoML tasks like Classification/Regression etc.
@@ -230,4 +241,204 @@ class AutoMLJobResponse {
       taskDetails: pulumi.decodeInput(map['taskDetails'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class AutoMLJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => AutoMLJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => AutoMLJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => AutoMLJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AutoMLJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const AutoMLJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends AutoMLJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends AutoMLJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const AutoMLJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends AutoMLJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'taskType' wire property.
+sealed class AutoMLJobResponseTaskDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['taskType']) {
+    'Classification' =>
+      AutoMLJobResponseTaskDetailsUnionAsClassificationResponse(
+        ClassificationResponse.fromMap(map),
+      ),
+    'Forecasting' => AutoMLJobResponseTaskDetailsUnionAsForecastingResponse(
+      ForecastingResponse.fromMap(map),
+    ),
+    'ImageClassification' =>
+      AutoMLJobResponseTaskDetailsUnionAsImageClassificationResponse(
+        ImageClassificationResponse.fromMap(map),
+      ),
+    'ImageClassificationMultilabel' =>
+      AutoMLJobResponseTaskDetailsUnionAsImageClassificationMultilabelResponse(
+        ImageClassificationMultilabelResponse.fromMap(map),
+      ),
+    'ImageInstanceSegmentation' =>
+      AutoMLJobResponseTaskDetailsUnionAsImageInstanceSegmentationResponse(
+        ImageInstanceSegmentationResponse.fromMap(map),
+      ),
+    'ImageObjectDetection' =>
+      AutoMLJobResponseTaskDetailsUnionAsImageObjectDetectionResponse(
+        ImageObjectDetectionResponse.fromMap(map),
+      ),
+    'Regression' => AutoMLJobResponseTaskDetailsUnionAsRegressionResponse(
+      RegressionResponse.fromMap(map),
+    ),
+    'TextClassification' =>
+      AutoMLJobResponseTaskDetailsUnionAsTextClassificationResponse(
+        TextClassificationResponse.fromMap(map),
+      ),
+    'TextClassificationMultilabel' =>
+      AutoMLJobResponseTaskDetailsUnionAsTextClassificationMultilabelResponse(
+        TextClassificationMultilabelResponse.fromMap(map),
+      ),
+    'TextNER' => AutoMLJobResponseTaskDetailsUnionAsTextNerResponse(
+      TextNerResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AutoMLJobResponseTaskDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsClassificationResponse(
+  final ClassificationResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'Classification',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsForecastingResponse(
+  final ForecastingResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'taskType': 'Forecasting', ...value.toMap()};
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsImageClassificationResponse(
+  final ImageClassificationResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'ImageClassification',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsImageClassificationMultilabelResponse(
+  final ImageClassificationMultilabelResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'ImageClassificationMultilabel',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsImageInstanceSegmentationResponse(
+  final ImageInstanceSegmentationResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'ImageInstanceSegmentation',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsImageObjectDetectionResponse(
+  final ImageObjectDetectionResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'ImageObjectDetection',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsRegressionResponse(
+  final RegressionResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'taskType': 'Regression', ...value.toMap()};
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsTextClassificationResponse(
+  final TextClassificationResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'TextClassification',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsTextClassificationMultilabelResponse(
+  final TextClassificationMultilabelResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'taskType': 'TextClassificationMultilabel',
+    ...value.toMap(),
+  };
+}
+
+final class const AutoMLJobResponseTaskDetailsUnionAsTextNerResponse(
+  final TextNerResponse value,
+) extends AutoMLJobResponseTaskDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'taskType': 'TextNER', ...value.toMap()};
 }

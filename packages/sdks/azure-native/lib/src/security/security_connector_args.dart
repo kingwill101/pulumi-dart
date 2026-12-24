@@ -1,6 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aws_environment_data.dart';
+import 'azure_dev_ops_scope_environment_data.dart';
+import 'docker_hub_environment_data.dart';
+import 'gcp_project_environment_data.dart';
+import 'github_scope_environment_data.dart';
+import 'gitlab_scope_environment_data.dart';
+import 'jfrog_environment_data.dart';
 
 /// {@template pulumi_security_security_connector_args_doc}
 /// The set of arguments for SecurityConnector.
@@ -85,4 +91,120 @@ class const SecurityConnectorArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'environmentType' wire property.
+sealed class SecurityConnectorArgsEnvironmentDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['environmentType']) {
+    'AwsAccount' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsAwsEnvironmentData(
+        AwsEnvironmentData.fromMap(map),
+      ),
+    'AzureDevOpsScope' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsAzureDevOpsScopeEnvironmentData(
+        AzureDevOpsScopeEnvironmentData.fromMap(map),
+      ),
+    'DockerHubOrganization' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsDockerHubEnvironmentData(
+        DockerHubEnvironmentData.fromMap(map),
+      ),
+    'GcpProject' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGcpProjectEnvironmentData(
+        GcpProjectEnvironmentData.fromMap(map),
+      ),
+    'GithubScope' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGithubScopeEnvironmentData(
+        GithubScopeEnvironmentData.fromMap(map),
+      ),
+    'GitlabScope' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGitlabScopeEnvironmentData(
+        GitlabScopeEnvironmentData.fromMap(map),
+      ),
+    'JFrogArtifactory' =>
+      SecurityConnectorArgsEnvironmentDataUnionAsJFrogEnvironmentData(
+        JFrogEnvironmentData.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SecurityConnectorArgsEnvironmentDataUnion discriminator',
+    ),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsAwsEnvironmentData(
+  final AwsEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'AwsAccount',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsAzureDevOpsScopeEnvironmentData(
+  final AzureDevOpsScopeEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'AzureDevOpsScope',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsDockerHubEnvironmentData(
+  final DockerHubEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'DockerHubOrganization',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsGcpProjectEnvironmentData(
+  final GcpProjectEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GcpProject',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsGithubScopeEnvironmentData(
+  final GithubScopeEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GithubScope',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsGitlabScopeEnvironmentData(
+  final GitlabScopeEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'GitlabScope',
+    ...value.toMap(),
+  };
+}
+
+final class const SecurityConnectorArgsEnvironmentDataUnionAsJFrogEnvironmentData(
+  final JFrogEnvironmentData value,
+) extends SecurityConnectorArgsEnvironmentDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'environmentType': 'JFrogArtifactory',
+    ...value.toMap(),
+  };
 }

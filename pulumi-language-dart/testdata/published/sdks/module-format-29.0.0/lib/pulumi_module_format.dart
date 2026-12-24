@@ -1,9 +1,12 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'package:pulumi_module_format/index_concat_world.dart' as module_index_concat_world;
-import 'package:pulumi_module_format/index_resource.dart' as module_index_resource;
+import 'package:pulumi_module_format/index_concat_world.dart'
+    as module_index_concat_world;
+import 'package:pulumi_module_format/index_resource.dart'
+    as module_index_resource;
 import 'package:pulumi_module_format/mod.dart' as module_mod;
-import 'package:pulumi_module_format/mod_concat_world.dart' as module_mod_concat_world;
+import 'package:pulumi_module_format/mod_concat_world.dart'
+    as module_mod_concat_world;
 import 'package:pulumi_module_format/mod_resource.dart' as module_mod_resource;
 import 'package:pulumi_module_format/providers.dart' as module_providers;
 

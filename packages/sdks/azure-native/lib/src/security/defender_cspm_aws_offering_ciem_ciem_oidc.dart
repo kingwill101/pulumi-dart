@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AWS Defender CSPM Permissions Management OIDC (open id connect) connection configurations

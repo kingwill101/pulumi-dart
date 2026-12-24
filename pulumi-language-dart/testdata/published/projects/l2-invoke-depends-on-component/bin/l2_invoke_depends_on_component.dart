@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     pulumi.ResourceReferenceRegistry.register('component:index:Custom', (urn) => pulumi_component_index.Custom.reference(urn));
-    final target = pulumi_component_index.ComponentCustomRefOutput('target', args: pulumi_component_index.ComponentCustomRefOutputArgs(value: pulumi.Input.asInput('checked'), ));
+    final target = pulumi_component_index.ComponentCustomRefOutput('target', args: .new(value: .input('checked'), ));
     final data = pulumi_component_index.identity2Output(pulumi_component_index.IdentityInvokeArgs(input: ('reachable').input()), options: pulumi.InvokeOutputOptions(dependsOn: [target]));
 
     _outputProperties = [

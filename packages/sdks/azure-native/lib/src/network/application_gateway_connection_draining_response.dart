@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection draining allows open connections to a backend server to be active for a specified time after the backend server got removed from the configuration.

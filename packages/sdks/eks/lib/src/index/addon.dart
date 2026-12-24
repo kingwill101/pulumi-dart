@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'addon_args.dart';
 
 /// Addon manages an EKS add-on.
@@ -13,10 +14,10 @@ class Addon extends pulumi.ComponentResource {
     AddonArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'eks:index:Addon',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
-          remote: true,
-        );
+         'eks:index:Addon',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
+         remote: true,
+       );
 }

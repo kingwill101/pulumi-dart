@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Hubspot Service linked service.
 class const HubspotLinkedService({
@@ -136,4 +136,130 @@ class const HubspotLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HubspotLinkedServiceAccessTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HubspotLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => HubspotLinkedServiceAccessTokenUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown HubspotLinkedServiceAccessTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const HubspotLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HubspotLinkedServiceAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HubspotLinkedServiceAccessTokenUnionAsSecureString(
+  final SecureString value,
+) extends HubspotLinkedServiceAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HubspotLinkedServiceClientSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HubspotLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => HubspotLinkedServiceClientSecretUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown HubspotLinkedServiceClientSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const HubspotLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HubspotLinkedServiceClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HubspotLinkedServiceClientSecretUnionAsSecureString(
+  final SecureString value,
+) extends HubspotLinkedServiceClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HubspotLinkedServiceRefreshTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HubspotLinkedServiceRefreshTokenUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => HubspotLinkedServiceRefreshTokenUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown HubspotLinkedServiceRefreshTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const HubspotLinkedServiceRefreshTokenUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HubspotLinkedServiceRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HubspotLinkedServiceRefreshTokenUnionAsSecureString(
+  final SecureString value,
+) extends HubspotLinkedServiceRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

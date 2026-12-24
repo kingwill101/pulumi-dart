@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'workload_network_dhcp_relay.dart';
+import 'workload_network_dhcp_server.dart';
 
 /// {@template pulumi_avs_workload_network_dhcp_args_doc}
 /// The set of arguments for WorkloadNetworkDhcp.
@@ -45,4 +46,43 @@ class const WorkloadNetworkDhcpArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'dhcpType' wire property.
+sealed class WorkloadNetworkDhcpArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dhcpType']) {
+    'RELAY' => WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpRelay(
+      WorkloadNetworkDhcpRelay.fromMap(map),
+    ),
+    'SERVER' =>
+      WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpServer(
+        WorkloadNetworkDhcpServer.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WorkloadNetworkDhcpArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpRelay(
+  final WorkloadNetworkDhcpRelay value,
+) extends WorkloadNetworkDhcpArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dhcpType': 'RELAY', ...value.toMap()};
+}
+
+final class const WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpServer(
+  final WorkloadNetworkDhcpServer value,
+) extends WorkloadNetworkDhcpArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dhcpType': 'SERVER', ...value.toMap()};
 }

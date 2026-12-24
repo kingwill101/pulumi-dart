@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// All identity configuration for Customer-managed key settings defining which identity should be used to auth to Key Vault.

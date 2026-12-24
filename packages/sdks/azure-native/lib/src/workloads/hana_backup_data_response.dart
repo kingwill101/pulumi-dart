@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'dbbackup_policy_properties_response.dart';
+import 'existing_recovery_services_vault_response.dart';
+import 'new_recovery_services_vault_response.dart';
 import 'sslconfiguration_response.dart';
 
 /// Defines the HANA Backup data for a virtual instance for SAP.
@@ -83,4 +83,44 @@ class const HanaBackupDataResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'vaultType' wire property.
+sealed class HanaBackupDataResponseRecoveryServicesVaultUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['vaultType']) {
+    'Existing' =>
+      HanaBackupDataResponseRecoveryServicesVaultUnionAsExistingRecoveryServicesVaultResponse(
+        ExistingRecoveryServicesVaultResponse.fromMap(map),
+      ),
+    'New' =>
+      HanaBackupDataResponseRecoveryServicesVaultUnionAsNewRecoveryServicesVaultResponse(
+        NewRecoveryServicesVaultResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HanaBackupDataResponseRecoveryServicesVaultUnion discriminator',
+    ),
+  };
+}
+
+final class const HanaBackupDataResponseRecoveryServicesVaultUnionAsExistingRecoveryServicesVaultResponse(
+  final ExistingRecoveryServicesVaultResponse value,
+) extends HanaBackupDataResponseRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'Existing', ...value.toMap()};
+}
+
+final class const HanaBackupDataResponseRecoveryServicesVaultUnionAsNewRecoveryServicesVaultResponse(
+  final NewRecoveryServicesVaultResponse value,
+) extends HanaBackupDataResponseRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'New', ...value.toMap()};
 }

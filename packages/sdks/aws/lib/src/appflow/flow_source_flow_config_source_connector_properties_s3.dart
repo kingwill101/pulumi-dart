@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'flow_source_flow_config_source_connector_properties_s3_s3_input_format_config.dart';

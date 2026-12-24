@@ -6,14 +6,14 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final class_ = pulumi_simple_index.ResourceType('class', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final export = pulumi_simple_index.ResourceType('export', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final mod = pulumi_simple_index.ResourceType('mod', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final import = pulumi_simple_index.ResourceType('import', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final object_ = pulumi_simple_index.ResourceType('object', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final self = pulumi_simple_index.ResourceType('self', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final this_ = pulumi_simple_index.ResourceType('this', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final if_ = pulumi_simple_index.ResourceType('if', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
+    final class_ = pulumi_simple_index.ResourceType('class', args: .new(value: .input(true), ));
+    final export = pulumi_simple_index.ResourceType('export', args: .new(value: .input(true), ));
+    final mod = pulumi_simple_index.ResourceType('mod', args: .new(value: .input(true), ));
+    final import = pulumi_simple_index.ResourceType('import', args: .new(value: .input(true), ));
+    final object_ = pulumi_simple_index.ResourceType('object', args: .new(value: .input(true), ));
+    final self = pulumi_simple_index.ResourceType('self', args: .new(value: .input(true), ));
+    final this_ = pulumi_simple_index.ResourceType('this', args: .new(value: .input(true), ));
+    final if_ = pulumi_simple_index.ResourceType('if', args: .new(value: .input(true), ));
 
     _outputProperties = [
       pulumi.OutputProperty('class', pulumi.output(class_).apply<Object?>((value) => value)),

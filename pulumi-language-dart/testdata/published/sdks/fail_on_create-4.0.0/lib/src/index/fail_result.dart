@@ -1,17 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by fail.
-class const FailResult({
-  final String? message,
-  final bool? value,
-}) {
+class const FailResult({final String? message, final bool? value}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'value': ?value,
-    };
+    return <String, dynamic>{'message': ?message, 'value': ?value};
   }
 
   factory fromMap(Map<String, dynamic> map) {

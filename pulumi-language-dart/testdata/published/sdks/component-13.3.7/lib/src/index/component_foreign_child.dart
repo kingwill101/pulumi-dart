@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_foreign_child_args.dart';
 
 /// A component resource that creates a child custom resource from another package (simple), using the provider passed for that package in the component's providers map.
@@ -14,12 +15,12 @@ class ComponentForeignChild extends pulumi.ComponentResource {
     ComponentForeignChildArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'component:index:ComponentForeignChild',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
-          remote: true,
-        ) {
+         'component:index:ComponentForeignChild',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
+         remote: true,
+       ) {
     value = registerOutput<bool?>('value');
   }
 }

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'registry_endpoint_trusted_signing_key_config_map.dart';
+import 'registry_endpoint_trusted_signing_key_secret.dart';
 
 /// RegistryEndpointTrustedSettings properties
 class const RegistryEndpointTrustedSettings({
@@ -19,4 +20,44 @@ class const RegistryEndpointTrustedSettings({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RegistryEndpointTrustedSettingsTrustedSigningKeysUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ConfigMap' =>
+      RegistryEndpointTrustedSettingsTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeyConfigMap(
+        RegistryEndpointTrustedSigningKeyConfigMap.fromMap(map),
+      ),
+    'Secret' =>
+      RegistryEndpointTrustedSettingsTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeySecret(
+        RegistryEndpointTrustedSigningKeySecret.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RegistryEndpointTrustedSettingsTrustedSigningKeysUnion discriminator',
+    ),
+  };
+}
+
+final class const RegistryEndpointTrustedSettingsTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeyConfigMap(
+  final RegistryEndpointTrustedSigningKeyConfigMap value,
+) extends RegistryEndpointTrustedSettingsTrustedSigningKeysUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ConfigMap', ...value.toMap()};
+}
+
+final class const RegistryEndpointTrustedSettingsTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeySecret(
+  final RegistryEndpointTrustedSigningKeySecret value,
+) extends RegistryEndpointTrustedSettingsTrustedSigningKeysUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Secret', ...value.toMap()};
 }

@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'forwarding_configuration.dart';
+import 'redirect_configuration.dart';
 import 'routing_rule_update_parameters_web_application_firewall_policy_link.dart';
 import 'sub_resource.dart';
 
@@ -104,4 +104,52 @@ class const RoutingRule({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'odataType' wire property.
+sealed class RoutingRuleRouteConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration' =>
+      RoutingRuleRouteConfigurationUnionAsForwardingConfiguration(
+        ForwardingConfiguration.fromMap(map),
+      ),
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration' =>
+      RoutingRuleRouteConfigurationUnionAsRedirectConfiguration(
+        RedirectConfiguration.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RoutingRuleRouteConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const RoutingRuleRouteConfigurationUnionAsForwardingConfiguration(
+  final ForwardingConfiguration value,
+) extends RoutingRuleRouteConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const RoutingRuleRouteConfigurationUnionAsRedirectConfiguration(
+  final RedirectConfiguration value,
+) extends RoutingRuleRouteConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration',
+    ...value.toMap(),
+  };
 }

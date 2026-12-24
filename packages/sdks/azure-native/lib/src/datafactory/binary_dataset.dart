@@ -1,11 +1,23 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_location.dart';
+import 'amazon_s3_location.dart';
+import 'azure_blob_fslocation.dart';
+import 'azure_blob_storage_location.dart';
+import 'azure_data_lake_store_location.dart';
+import 'azure_file_storage_location.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'file_server_location.dart';
+import 'ftp_server_location.dart';
+import 'google_cloud_storage_location.dart';
+import 'hdfs_location.dart';
+import 'http_server_location.dart';
+import 'lake_house_location.dart';
 import 'linked_service_reference.dart';
+import 'oracle_cloud_storage_location.dart';
 import 'parameter_specification.dart';
+import 'sftp_location.dart';
 
 /// Binary dataset.
 class const BinaryDataset({
@@ -111,4 +123,204 @@ class const BinaryDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class BinaryDatasetLocationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleLocation' =>
+      BinaryDatasetLocationUnionAsAmazonS3CompatibleLocation(
+        AmazonS3CompatibleLocation.fromMap(map),
+      ),
+    'AmazonS3Location' => BinaryDatasetLocationUnionAsAmazonS3Location(
+      AmazonS3Location.fromMap(map),
+    ),
+    'AzureBlobFSLocation' => BinaryDatasetLocationUnionAsAzureBlobFSLocation(
+      AzureBlobFSLocation.fromMap(map),
+    ),
+    'AzureBlobStorageLocation' =>
+      BinaryDatasetLocationUnionAsAzureBlobStorageLocation(
+        AzureBlobStorageLocation.fromMap(map),
+      ),
+    'AzureDataLakeStoreLocation' =>
+      BinaryDatasetLocationUnionAsAzureDataLakeStoreLocation(
+        AzureDataLakeStoreLocation.fromMap(map),
+      ),
+    'AzureFileStorageLocation' =>
+      BinaryDatasetLocationUnionAsAzureFileStorageLocation(
+        AzureFileStorageLocation.fromMap(map),
+      ),
+    'FileServerLocation' => BinaryDatasetLocationUnionAsFileServerLocation(
+      FileServerLocation.fromMap(map),
+    ),
+    'FtpServerLocation' => BinaryDatasetLocationUnionAsFtpServerLocation(
+      FtpServerLocation.fromMap(map),
+    ),
+    'GoogleCloudStorageLocation' =>
+      BinaryDatasetLocationUnionAsGoogleCloudStorageLocation(
+        GoogleCloudStorageLocation.fromMap(map),
+      ),
+    'HdfsLocation' => BinaryDatasetLocationUnionAsHdfsLocation(
+      HdfsLocation.fromMap(map),
+    ),
+    'HttpServerLocation' => BinaryDatasetLocationUnionAsHttpServerLocation(
+      HttpServerLocation.fromMap(map),
+    ),
+    'LakeHouseLocation' => BinaryDatasetLocationUnionAsLakeHouseLocation(
+      LakeHouseLocation.fromMap(map),
+    ),
+    'OracleCloudStorageLocation' =>
+      BinaryDatasetLocationUnionAsOracleCloudStorageLocation(
+        OracleCloudStorageLocation.fromMap(map),
+      ),
+    'SftpLocation' => BinaryDatasetLocationUnionAsSftpLocation(
+      SftpLocation.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown BinaryDatasetLocationUnion discriminator',
+    ),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAmazonS3CompatibleLocation(
+  final AmazonS3CompatibleLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAmazonS3Location(
+  final AmazonS3Location value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3Location',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAzureBlobFSLocation(
+  final AzureBlobFSLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAzureBlobStorageLocation(
+  final AzureBlobStorageLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAzureDataLakeStoreLocation(
+  final AzureDataLakeStoreLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsAzureFileStorageLocation(
+  final AzureFileStorageLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsFileServerLocation(
+  final FileServerLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsFtpServerLocation(
+  final FtpServerLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FtpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsGoogleCloudStorageLocation(
+  final GoogleCloudStorageLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsHdfsLocation(
+  final HdfsLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HdfsLocation', ...value.toMap()};
+}
+
+final class const BinaryDatasetLocationUnionAsHttpServerLocation(
+  final HttpServerLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsLakeHouseLocation(
+  final LakeHouseLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsOracleCloudStorageLocation(
+  final OracleCloudStorageLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const BinaryDatasetLocationUnionAsSftpLocation(
+  final SftpLocation value,
+) extends BinaryDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SftpLocation', ...value.toMap()};
 }

@@ -150,6 +150,31 @@ pulumi package add aws@7.20.0
 pulumi package add ./provider.schema.json
 ```
 
+### Writing resource inputs in Dart 3.13
+
+Dart can infer the argument class and input types from the resource constructor.
+For example, with `package:pulumi_aws/s3.dart` imported as `s3`, a stack can
+declare a bucket like this.
+
+```dart
+final bucket = s3.Bucket(
+  'website',
+  args: .new(forceDestroy: .input(false)),
+);
+```
+
+`.input(...)` accepts a plain value, an existing input, or an output. When
+passing a plain value, `.fromValue(...)` also checks its type at compile time.
+
+For a direct property with a complete discriminator mapping to local object
+types, the SDK also generates a sealed union alongside its argument class.
+For example, Azure Native's `DataConnectorPropertiesCredentialsUnion.fromMap`
+selects a credentials variant by the `kind` field. Pass the resulting value
+directly to `DataConnectorProperties(credentials: value)` or use an exhaustive
+`switch` to inspect it. The typed factory throws `FormatException` for an
+unknown tag. The original input field still accepts a wire map through
+`.input(...)` for variants introduced by newer providers.
+
 ## Templates and libraries
 
 Maintained project templates are documented in

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'linked_integration_runtime_key_authorization.dart';
+import 'linked_integration_runtime_rbac_authorization.dart';
 
 /// Self-hosted integration runtime.
 class const SelfHostedIntegrationRuntime({
@@ -35,4 +36,52 @@ class const SelfHostedIntegrationRuntime({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'authorizationType' wire property.
+sealed class SelfHostedIntegrationRuntimeLinkedInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['authorizationType']) {
+    'Key' =>
+      SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeKeyAuthorization(
+        LinkedIntegrationRuntimeKeyAuthorization.fromMap(map),
+      ),
+    'RBAC' =>
+      SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeRbacAuthorization(
+        LinkedIntegrationRuntimeRbacAuthorization.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SelfHostedIntegrationRuntimeLinkedInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeKeyAuthorization(
+  final LinkedIntegrationRuntimeKeyAuthorization value,
+) extends SelfHostedIntegrationRuntimeLinkedInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authorizationType': 'Key',
+    ...value.toMap(),
+  };
+}
+
+final class const SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeRbacAuthorization(
+  final LinkedIntegrationRuntimeRbacAuthorization value,
+) extends SelfHostedIntegrationRuntimeLinkedInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authorizationType': 'RBAC',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'reference_input_properties.dart';
+import 'stream_input_properties.dart';
 
 /// The set of arguments for Input.
 class const InputArgsType({
@@ -47,4 +48,42 @@ class const InputArgsType({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class InputArgsTypePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Reference' => InputArgsTypePropertiesUnionAsReferenceInputProperties(
+      ReferenceInputProperties.fromMap(map),
+    ),
+    'Stream' => InputArgsTypePropertiesUnionAsStreamInputProperties(
+      StreamInputProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown InputArgsTypePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const InputArgsTypePropertiesUnionAsReferenceInputProperties(
+  final ReferenceInputProperties value,
+) extends InputArgsTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Reference', ...value.toMap()};
+}
+
+final class const InputArgsTypePropertiesUnionAsStreamInputProperties(
+  final StreamInputProperties value,
+) extends InputArgsTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Stream', ...value.toMap()};
 }

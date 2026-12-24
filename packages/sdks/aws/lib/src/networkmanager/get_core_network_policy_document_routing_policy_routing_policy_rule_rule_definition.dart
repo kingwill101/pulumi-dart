@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_core_network_policy_document_routing_policy_routing_policy_rule_rule_definition_action.dart';

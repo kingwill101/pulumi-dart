@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_call_index_mine_args.dart';
 import 'resource_call_index_mine_result.dart';
 import 'resource_index_mine_args.dart';
@@ -15,11 +16,11 @@ class ResourceIndexMine extends pulumi.CustomResource {
     ResourceIndexMineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'index-mod:indexMine:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '35.0.0').merge(options),
-        ) {
+         'index-mod:indexMine:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '35.0.0').merge(options),
+       ) {
     text = registerOutput<String>('text');
   }
 

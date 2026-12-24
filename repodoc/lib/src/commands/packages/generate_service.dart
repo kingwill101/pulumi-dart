@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package_version.dart';
 import 'pubspec_dependencies.dart';
 import 'schema_normalization.dart';
+import 'sdk_process.dart';
 import 'authored_example_service.dart';
 import '../../infrastructure/dart_cli.dart';
 
@@ -200,25 +201,12 @@ Future<void> main(List<String> args) async {
     }
 
     stdout.writeln('[${i + 1}/${selectedProviders.length}] ${provider.name}');
-    final result = await Process.start(
-      'pulumi',
-      [
-        'package',
-        'gen-sdk',
-        schemaPath,
-        '--language',
-        'dart',
-        '--out',
-        outputPath,
-      ],
-      workingDirectory: repoRoot.path,
+    final status = await generateDartSdk(
+      schema: schemaPath,
+      root: repoRoot,
+      output: outputDir,
       environment: providerEnvironment,
-      runInShell: false,
     );
-
-    await stdout.addStream(result.stdout);
-    await stderr.addStream(result.stderr);
-    final status = await result.exitCode;
     if (status != 0) {
       stderr.writeln('Generation failed for ${provider.name} (exit $status).');
       exitCode = status;
@@ -259,15 +247,12 @@ Future<void> main(List<String> args) async {
       destinationPubspec,
       dependencyConstraints,
     );
-    // Format the whole package in a single dart process so committed SDKs
-    // follow dart format conventions without per-file process spawns.
-    // `pub get` first refreshes the package language version (the formatter
-    // gates Dart 3.13 syntax on the SDK constraint in package_config).
+    // The language host formats lib before handing off the SDK.
     final dartCli = DartCli.resolve(environment: providerEnvironment);
-    final pubGet = await dartCli.run(
-      ['pub', 'get'],
-      workingDirectory: destinationDir.path,
-    );
+    final pubGet = await dartCli.run([
+      'pub',
+      'get',
+    ], workingDirectory: destinationDir.path);
     if (pubGet.exitCode != 0) {
       throw ProcessException(
         'dart',
@@ -276,11 +261,13 @@ Future<void> main(List<String> args) async {
         pubGet.exitCode,
       );
     }
-    final format = await dartCli.run(['format', destinationDir.path]);
+    final example = Directory(_joinPath([destinationDir.path, 'example']));
+    if (!example.existsSync()) continue;
+    final format = await dartCli.run(['format', example.path]);
     if (format.exitCode != 0) {
       throw ProcessException(
         'dart',
-        ['format', destinationDir.path],
+        ['format', example.path],
         '${format.stdout}${format.stderr}',
         format.exitCode,
       );

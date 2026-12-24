@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'bandit_policy.dart';
+import 'median_stopping_policy.dart';
+import 'truncation_selection_policy.dart';
 
 /// Model sweeping and hyperparameter sweeping related settings.
 class const ImageSweepSettings({
@@ -29,4 +31,60 @@ class const ImageSweepSettings({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'policyType' wire property.
+sealed class ImageSweepSettingsEarlyTerminationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['policyType']) {
+    'Bandit' => ImageSweepSettingsEarlyTerminationUnionAsBanditPolicy(
+      BanditPolicy.fromMap(map),
+    ),
+    'MedianStopping' =>
+      ImageSweepSettingsEarlyTerminationUnionAsMedianStoppingPolicy(
+        MedianStoppingPolicy.fromMap(map),
+      ),
+    'TruncationSelection' =>
+      ImageSweepSettingsEarlyTerminationUnionAsTruncationSelectionPolicy(
+        TruncationSelectionPolicy.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ImageSweepSettingsEarlyTerminationUnion discriminator',
+    ),
+  };
+}
+
+final class const ImageSweepSettingsEarlyTerminationUnionAsBanditPolicy(
+  final BanditPolicy value,
+) extends ImageSweepSettingsEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'policyType': 'Bandit', ...value.toMap()};
+}
+
+final class const ImageSweepSettingsEarlyTerminationUnionAsMedianStoppingPolicy(
+  final MedianStoppingPolicy value,
+) extends ImageSweepSettingsEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'policyType': 'MedianStopping',
+    ...value.toMap(),
+  };
+}
+
+final class const ImageSweepSettingsEarlyTerminationUnionAsTruncationSelectionPolicy(
+  final TruncationSelectionPolicy value,
+) extends ImageSweepSettingsEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'policyType': 'TruncationSelection',
+    ...value.toMap(),
+  };
 }

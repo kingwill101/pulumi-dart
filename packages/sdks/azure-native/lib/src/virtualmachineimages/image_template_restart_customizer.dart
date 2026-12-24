@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reboots a VM and waits for it to come back online (Windows). Corresponds to Packer windows-restart provisioner

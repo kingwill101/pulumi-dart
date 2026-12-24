@@ -1,10 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'credential_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// Rest Service linked service.
 class const RestServiceLinkedServiceResponse({
@@ -230,4 +230,221 @@ class const RestServiceLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RestServiceLinkedServiceResponseClientSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      RestServiceLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      RestServiceLinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RestServiceLinkedServiceResponseClientSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends RestServiceLinkedServiceResponseClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends RestServiceLinkedServiceResponseClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RestServiceLinkedServiceResponsePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      RestServiceLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      RestServiceLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RestServiceLinkedServiceResponsePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const RestServiceLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends RestServiceLinkedServiceResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RestServiceLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends RestServiceLinkedServiceResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnion discriminator',
+    ),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends
+    RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends
+    RestServiceLinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RestServiceLinkedServiceResponseServicePrincipalKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      RestServiceLinkedServiceResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      RestServiceLinkedServiceResponseServicePrincipalKeyUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RestServiceLinkedServiceResponseServicePrincipalKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends RestServiceLinkedServiceResponseServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RestServiceLinkedServiceResponseServicePrincipalKeyUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends RestServiceLinkedServiceResponseServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

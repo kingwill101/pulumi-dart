@@ -1,8 +1,15 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_serialization.dart';
+import 'blob_stream_input_data_source.dart';
 import 'compression.dart';
+import 'csv_serialization.dart';
+import 'event_hub_stream_input_data_source.dart';
+import 'event_hub_v2_stream_input_data_source.dart';
+import 'gateway_message_bus_stream_input_data_source.dart';
+import 'io_thub_stream_input_data_source.dart';
+import 'json_serialization.dart';
+import 'parquet_serialization.dart';
 
 /// The properties that are associated with an input containing stream data.
 class const StreamInputProperties({
@@ -57,4 +64,150 @@ class const StreamInputProperties({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class StreamInputPropertiesDatasourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'GatewayMessageBus' =>
+      StreamInputPropertiesDatasourceUnionAsGatewayMessageBusStreamInputDataSource(
+        GatewayMessageBusStreamInputDataSource.fromMap(map),
+      ),
+    'Microsoft.Devices/IotHubs' =>
+      StreamInputPropertiesDatasourceUnionAsIoTHubStreamInputDataSource(
+        IoTHubStreamInputDataSource.fromMap(map),
+      ),
+    'Microsoft.EventHub/EventHub' =>
+      StreamInputPropertiesDatasourceUnionAsEventHubV2StreamInputDataSource(
+        EventHubV2StreamInputDataSource.fromMap(map),
+      ),
+    'Microsoft.ServiceBus/EventHub' =>
+      StreamInputPropertiesDatasourceUnionAsEventHubStreamInputDataSource(
+        EventHubStreamInputDataSource.fromMap(map),
+      ),
+    'Microsoft.Storage/Blob' =>
+      StreamInputPropertiesDatasourceUnionAsBlobStreamInputDataSource(
+        BlobStreamInputDataSource.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown StreamInputPropertiesDatasourceUnion discriminator',
+    ),
+  };
+}
+
+final class const StreamInputPropertiesDatasourceUnionAsGatewayMessageBusStreamInputDataSource(
+  final GatewayMessageBusStreamInputDataSource value,
+) extends StreamInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GatewayMessageBus',
+    ...value.toMap(),
+  };
+}
+
+final class const StreamInputPropertiesDatasourceUnionAsIoTHubStreamInputDataSource(
+  final IoTHubStreamInputDataSource value,
+) extends StreamInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Devices/IotHubs',
+    ...value.toMap(),
+  };
+}
+
+final class const StreamInputPropertiesDatasourceUnionAsEventHubV2StreamInputDataSource(
+  final EventHubV2StreamInputDataSource value,
+) extends StreamInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.EventHub/EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const StreamInputPropertiesDatasourceUnionAsEventHubStreamInputDataSource(
+  final EventHubStreamInputDataSource value,
+) extends StreamInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.ServiceBus/EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const StreamInputPropertiesDatasourceUnionAsBlobStreamInputDataSource(
+  final BlobStreamInputDataSource value,
+) extends StreamInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/Blob',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class StreamInputPropertiesSerializationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Avro' => StreamInputPropertiesSerializationUnionAsAvroSerialization(
+      AvroSerialization.fromMap(map),
+    ),
+    'Csv' => StreamInputPropertiesSerializationUnionAsCsvSerialization(
+      CsvSerialization.fromMap(map),
+    ),
+    'Json' => StreamInputPropertiesSerializationUnionAsJsonSerialization(
+      JsonSerialization.fromMap(map),
+    ),
+    'Parquet' => StreamInputPropertiesSerializationUnionAsParquetSerialization(
+      ParquetSerialization.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown StreamInputPropertiesSerializationUnion discriminator',
+    ),
+  };
+}
+
+final class const StreamInputPropertiesSerializationUnionAsAvroSerialization(
+  final AvroSerialization value,
+) extends StreamInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Avro', ...value.toMap()};
+}
+
+final class const StreamInputPropertiesSerializationUnionAsCsvSerialization(
+  final CsvSerialization value,
+) extends StreamInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Csv', ...value.toMap()};
+}
+
+final class const StreamInputPropertiesSerializationUnionAsJsonSerialization(
+  final JsonSerialization value,
+) extends StreamInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Json', ...value.toMap()};
+}
+
+final class const StreamInputPropertiesSerializationUnionAsParquetSerialization(
+  final ParquetSerialization value,
+) extends StreamInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Parquet', ...value.toMap()};
 }

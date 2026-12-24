@@ -1,8 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'blob_events_trigger_response.dart';
+import 'blob_trigger_response.dart';
+import 'chaining_trigger_response.dart';
+import 'custom_events_trigger_response.dart';
+import 'multiple_pipeline_trigger_response.dart';
+import 'rerun_tumbling_window_trigger_response.dart';
+import 'schedule_trigger_response.dart';
 import 'system_data_response.dart';
+import 'tumbling_window_trigger_response.dart';
 
 /// Result data returned by getTrigger.
 class const GetTriggerResult({
@@ -56,4 +62,124 @@ class const GetTriggerResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetTriggerResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'BlobEventsTrigger' =>
+      GetTriggerResultPropertiesUnionAsBlobEventsTriggerResponse(
+        BlobEventsTriggerResponse.fromMap(map),
+      ),
+    'BlobTrigger' => GetTriggerResultPropertiesUnionAsBlobTriggerResponse(
+      BlobTriggerResponse.fromMap(map),
+    ),
+    'ChainingTrigger' =>
+      GetTriggerResultPropertiesUnionAsChainingTriggerResponse(
+        ChainingTriggerResponse.fromMap(map),
+      ),
+    'CustomEventsTrigger' =>
+      GetTriggerResultPropertiesUnionAsCustomEventsTriggerResponse(
+        CustomEventsTriggerResponse.fromMap(map),
+      ),
+    'MultiplePipelineTrigger' =>
+      GetTriggerResultPropertiesUnionAsMultiplePipelineTriggerResponse(
+        MultiplePipelineTriggerResponse.fromMap(map),
+      ),
+    'RerunTumblingWindowTrigger' =>
+      GetTriggerResultPropertiesUnionAsRerunTumblingWindowTriggerResponse(
+        RerunTumblingWindowTriggerResponse.fromMap(map),
+      ),
+    'ScheduleTrigger' =>
+      GetTriggerResultPropertiesUnionAsScheduleTriggerResponse(
+        ScheduleTriggerResponse.fromMap(map),
+      ),
+    'TumblingWindowTrigger' =>
+      GetTriggerResultPropertiesUnionAsTumblingWindowTriggerResponse(
+        TumblingWindowTriggerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetTriggerResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetTriggerResultPropertiesUnionAsBlobEventsTriggerResponse(
+  final BlobEventsTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'BlobEventsTrigger',
+    ...value.toMap(),
+  };
+}
+
+final class const GetTriggerResultPropertiesUnionAsBlobTriggerResponse(
+  final BlobTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'BlobTrigger', ...value.toMap()};
+}
+
+final class const GetTriggerResultPropertiesUnionAsChainingTriggerResponse(
+  final ChainingTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ChainingTrigger', ...value.toMap()};
+}
+
+final class const GetTriggerResultPropertiesUnionAsCustomEventsTriggerResponse(
+  final CustomEventsTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'CustomEventsTrigger',
+    ...value.toMap(),
+  };
+}
+
+final class const GetTriggerResultPropertiesUnionAsMultiplePipelineTriggerResponse(
+  final MultiplePipelineTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MultiplePipelineTrigger',
+    ...value.toMap(),
+  };
+}
+
+final class const GetTriggerResultPropertiesUnionAsRerunTumblingWindowTriggerResponse(
+  final RerunTumblingWindowTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'RerunTumblingWindowTrigger',
+    ...value.toMap(),
+  };
+}
+
+final class const GetTriggerResultPropertiesUnionAsScheduleTriggerResponse(
+  final ScheduleTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ScheduleTrigger', ...value.toMap()};
+}
+
+final class const GetTriggerResultPropertiesUnionAsTumblingWindowTriggerResponse(
+  final TumblingWindowTriggerResponse value,
+) extends GetTriggerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TumblingWindowTrigger',
+    ...value.toMap(),
+  };
 }

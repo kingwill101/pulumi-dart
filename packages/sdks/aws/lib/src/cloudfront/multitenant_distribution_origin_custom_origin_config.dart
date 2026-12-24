@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'multitenant_distribution_origin_custom_origin_config_origin_mtls_config.dart';

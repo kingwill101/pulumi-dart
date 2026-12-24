@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'json_format.dart';
 import 'linked_service_reference.dart';
+import 'orc_format.dart';
 import 'parameter_specification.dart';
+import 'parquet_format.dart';
+import 'text_format.dart';
 
 /// The Azure Data Lake Storage Gen2 storage.
 class const AzureBlobFSDataset({
@@ -124,4 +127,72 @@ class const AzureBlobFSDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureBlobFSDatasetFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => AzureBlobFSDatasetFormatUnionAsAvroFormat(
+      AvroFormat.fromMap(map),
+    ),
+    'JsonFormat' => AzureBlobFSDatasetFormatUnionAsJsonFormat(
+      JsonFormat.fromMap(map),
+    ),
+    'OrcFormat' => AzureBlobFSDatasetFormatUnionAsOrcFormat(
+      OrcFormat.fromMap(map),
+    ),
+    'ParquetFormat' => AzureBlobFSDatasetFormatUnionAsParquetFormat(
+      ParquetFormat.fromMap(map),
+    ),
+    'TextFormat' => AzureBlobFSDatasetFormatUnionAsTextFormat(
+      TextFormat.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AzureBlobFSDatasetFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureBlobFSDatasetFormatUnionAsAvroFormat(
+  final AvroFormat value,
+) extends AzureBlobFSDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const AzureBlobFSDatasetFormatUnionAsJsonFormat(
+  final JsonFormat value,
+) extends AzureBlobFSDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const AzureBlobFSDatasetFormatUnionAsOrcFormat(
+  final OrcFormat value,
+) extends AzureBlobFSDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const AzureBlobFSDatasetFormatUnionAsParquetFormat(
+  final ParquetFormat value,
+) extends AzureBlobFSDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const AzureBlobFSDatasetFormatUnionAsTextFormat(
+  final TextFormat value,
+) extends AzureBlobFSDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

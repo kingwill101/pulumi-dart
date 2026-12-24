@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'web_acl_rule_statement_xss_match_statement_field_to_match_cookies_match_pattern.dart';

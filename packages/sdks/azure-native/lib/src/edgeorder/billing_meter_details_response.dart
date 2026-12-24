@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'pav2_meter_details_response.dart';
+import 'purchase_meter_details_response.dart';
 import 'term_type_details_response.dart';
 
 /// Holds billing meter details for each type of billing.
@@ -50,4 +50,44 @@ class const BillingMeterDetailsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'billingType' wire property.
+sealed class BillingMeterDetailsResponseMeterDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['billingType']) {
+    'Pav2' =>
+      BillingMeterDetailsResponseMeterDetailsUnionAsPav2MeterDetailsResponse(
+        Pav2MeterDetailsResponse.fromMap(map),
+      ),
+    'Purchase' =>
+      BillingMeterDetailsResponseMeterDetailsUnionAsPurchaseMeterDetailsResponse(
+        PurchaseMeterDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown BillingMeterDetailsResponseMeterDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const BillingMeterDetailsResponseMeterDetailsUnionAsPav2MeterDetailsResponse(
+  final Pav2MeterDetailsResponse value,
+) extends BillingMeterDetailsResponseMeterDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'billingType': 'Pav2', ...value.toMap()};
+}
+
+final class const BillingMeterDetailsResponseMeterDetailsUnionAsPurchaseMeterDetailsResponse(
+  final PurchaseMeterDetailsResponse value,
+) extends BillingMeterDetailsResponseMeterDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'billingType': 'Purchase', ...value.toMap()};
 }

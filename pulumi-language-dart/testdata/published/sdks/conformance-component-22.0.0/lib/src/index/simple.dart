@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'simple_args.dart';
 
 class Simple extends pulumi.ComponentResource {
@@ -13,12 +14,12 @@ class Simple extends pulumi.ComponentResource {
     SimpleArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'conformance-component:index:Simple',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '22.0.0').merge(options),
-          remote: true,
-        ) {
+         'conformance-component:index:Simple',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '22.0.0').merge(options),
+         remote: true,
+       ) {
     value = registerOutput<bool?>('value');
   }
 }

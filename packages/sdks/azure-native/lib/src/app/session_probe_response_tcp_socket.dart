@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TCPSocket specifies an action involving a TCP port. TCP hooks not yet supported.

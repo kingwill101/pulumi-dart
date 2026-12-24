@@ -1,6 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'auto_forecast_horizon_response.dart';
+import 'auto_seasonality_response.dart';
+import 'auto_target_lags_response.dart';
+import 'auto_target_rolling_window_size_response.dart';
+import 'custom_forecast_horizon_response.dart';
+import 'custom_seasonality_response.dart';
+import 'custom_target_lags_response.dart';
+import 'custom_target_rolling_window_size_response.dart';
 
 /// Forecasting specific parameters.
 class ForecastingSettingsResponse {
@@ -154,4 +161,164 @@ class ForecastingSettingsResponse {
       useStl: pulumi.decodeOptionalInput(map['useStl'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class ForecastingSettingsResponseForecastHorizonUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' =>
+      ForecastingSettingsResponseForecastHorizonUnionAsAutoForecastHorizonResponse(
+        AutoForecastHorizonResponse.fromMap(map),
+      ),
+    'Custom' =>
+      ForecastingSettingsResponseForecastHorizonUnionAsCustomForecastHorizonResponse(
+        CustomForecastHorizonResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ForecastingSettingsResponseForecastHorizonUnion discriminator',
+    ),
+  };
+}
+
+final class const ForecastingSettingsResponseForecastHorizonUnionAsAutoForecastHorizonResponse(
+  final AutoForecastHorizonResponse value,
+) extends ForecastingSettingsResponseForecastHorizonUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const ForecastingSettingsResponseForecastHorizonUnionAsCustomForecastHorizonResponse(
+  final CustomForecastHorizonResponse value,
+) extends ForecastingSettingsResponseForecastHorizonUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class ForecastingSettingsResponseSeasonalityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' =>
+      ForecastingSettingsResponseSeasonalityUnionAsAutoSeasonalityResponse(
+        AutoSeasonalityResponse.fromMap(map),
+      ),
+    'Custom' =>
+      ForecastingSettingsResponseSeasonalityUnionAsCustomSeasonalityResponse(
+        CustomSeasonalityResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ForecastingSettingsResponseSeasonalityUnion discriminator',
+    ),
+  };
+}
+
+final class const ForecastingSettingsResponseSeasonalityUnionAsAutoSeasonalityResponse(
+  final AutoSeasonalityResponse value,
+) extends ForecastingSettingsResponseSeasonalityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const ForecastingSettingsResponseSeasonalityUnionAsCustomSeasonalityResponse(
+  final CustomSeasonalityResponse value,
+) extends ForecastingSettingsResponseSeasonalityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class ForecastingSettingsResponseTargetLagsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' =>
+      ForecastingSettingsResponseTargetLagsUnionAsAutoTargetLagsResponse(
+        AutoTargetLagsResponse.fromMap(map),
+      ),
+    'Custom' =>
+      ForecastingSettingsResponseTargetLagsUnionAsCustomTargetLagsResponse(
+        CustomTargetLagsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ForecastingSettingsResponseTargetLagsUnion discriminator',
+    ),
+  };
+}
+
+final class const ForecastingSettingsResponseTargetLagsUnionAsAutoTargetLagsResponse(
+  final AutoTargetLagsResponse value,
+) extends ForecastingSettingsResponseTargetLagsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const ForecastingSettingsResponseTargetLagsUnionAsCustomTargetLagsResponse(
+  final CustomTargetLagsResponse value,
+) extends ForecastingSettingsResponseTargetLagsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class ForecastingSettingsResponseTargetRollingWindowSizeUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' =>
+      ForecastingSettingsResponseTargetRollingWindowSizeUnionAsAutoTargetRollingWindowSizeResponse(
+        AutoTargetRollingWindowSizeResponse.fromMap(map),
+      ),
+    'Custom' =>
+      ForecastingSettingsResponseTargetRollingWindowSizeUnionAsCustomTargetRollingWindowSizeResponse(
+        CustomTargetRollingWindowSizeResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ForecastingSettingsResponseTargetRollingWindowSizeUnion discriminator',
+    ),
+  };
+}
+
+final class const ForecastingSettingsResponseTargetRollingWindowSizeUnionAsAutoTargetRollingWindowSizeResponse(
+  final AutoTargetRollingWindowSizeResponse value,
+) extends ForecastingSettingsResponseTargetRollingWindowSizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const ForecastingSettingsResponseTargetRollingWindowSizeUnionAsCustomTargetRollingWindowSizeResponse(
+  final CustomTargetRollingWindowSizeResponse value,
+) extends ForecastingSettingsResponseTargetRollingWindowSizeUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
 }

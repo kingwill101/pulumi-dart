@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'application_insights_topology_discovery_rule_properties.dart';
+import 'resource_graph_query_discovery_rule_properties.dart';
 
 /// {@template pulumi_monitor_discovery_rule_args_doc}
 /// The set of arguments for DiscoveryRule.
@@ -56,4 +57,52 @@ class const DiscoveryRuleArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'discoveryRuleKind' wire property.
+sealed class DiscoveryRuleArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['discoveryRuleKind']) {
+    'ApplicationInsightsTopology' =>
+      DiscoveryRuleArgsPropertiesUnionAsApplicationInsightsTopologyDiscoveryRuleProperties(
+        ApplicationInsightsTopologyDiscoveryRuleProperties.fromMap(map),
+      ),
+    'ResourceGraphQuery' =>
+      DiscoveryRuleArgsPropertiesUnionAsResourceGraphQueryDiscoveryRuleProperties(
+        ResourceGraphQueryDiscoveryRuleProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DiscoveryRuleArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DiscoveryRuleArgsPropertiesUnionAsApplicationInsightsTopologyDiscoveryRuleProperties(
+  final ApplicationInsightsTopologyDiscoveryRuleProperties value,
+) extends DiscoveryRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discoveryRuleKind': 'ApplicationInsightsTopology',
+    ...value.toMap(),
+  };
+}
+
+final class const DiscoveryRuleArgsPropertiesUnionAsResourceGraphQueryDiscoveryRuleProperties(
+  final ResourceGraphQueryDiscoveryRuleProperties value,
+) extends DiscoveryRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discoveryRuleKind': 'ResourceGraphQuery',
+    ...value.toMap(),
+  };
 }

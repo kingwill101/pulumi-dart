@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum MyEnum(@override final String wireValue) implements pulumi.PulumiEnum<String> {
+enum MyEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   one("one"),
   two("two"),
   three("three");

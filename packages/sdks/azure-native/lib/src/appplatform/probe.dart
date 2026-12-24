@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'exec_action.dart';
+import 'httpget_action.dart';
+import 'tcpsocket_action.dart';
 
 /// Probe describes a health check to be performed against an App Instance to determine whether it is alive or ready to receive traffic.
 class Probe {
@@ -84,4 +86,47 @@ class Probe {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ProbeProbeActionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ExecAction' => ProbeProbeActionUnionAsExecAction(ExecAction.fromMap(map)),
+    'HTTPGetAction' => ProbeProbeActionUnionAsHTTPGetAction(
+      HTTPGetAction.fromMap(map),
+    ),
+    'TCPSocketAction' => ProbeProbeActionUnionAsTCPSocketAction(
+      TCPSocketAction.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown ProbeProbeActionUnion discriminator'),
+  };
+}
+
+final class const ProbeProbeActionUnionAsExecAction(final ExecAction value)
+    extends ProbeProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ExecAction', ...value.toMap()};
+}
+
+final class const ProbeProbeActionUnionAsHTTPGetAction(
+  final HTTPGetAction value,
+) extends ProbeProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HTTPGetAction', ...value.toMap()};
+}
+
+final class const ProbeProbeActionUnionAsTCPSocketAction(
+  final TCPSocketAction value,
+) extends ProbeProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TCPSocketAction', ...value.toMap()};
 }

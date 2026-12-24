@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'kubernetes_online_deployment.dart';
+import 'managed_online_deployment.dart';
 import 'managed_service_identity.dart';
 import 'sku.dart';
 
@@ -97,4 +97,51 @@ class const OnlineDeploymentArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointComputeType' wire property.
+sealed class OnlineDeploymentArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['endpointComputeType']) {
+        'Kubernetes' =>
+          OnlineDeploymentArgsPropertiesUnionAsKubernetesOnlineDeployment(
+            KubernetesOnlineDeployment.fromMap(map),
+          ),
+        'Managed' =>
+          OnlineDeploymentArgsPropertiesUnionAsManagedOnlineDeployment(
+            ManagedOnlineDeployment.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown OnlineDeploymentArgsPropertiesUnion discriminator',
+        ),
+      };
+}
+
+final class const OnlineDeploymentArgsPropertiesUnionAsKubernetesOnlineDeployment(
+  final KubernetesOnlineDeployment value,
+) extends OnlineDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointComputeType': 'Kubernetes',
+    ...value.toMap(),
+  };
+}
+
+final class const OnlineDeploymentArgsPropertiesUnionAsManagedOnlineDeployment(
+  final ManagedOnlineDeployment value,
+) extends OnlineDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointComputeType': 'Managed',
+    ...value.toMap(),
+  };
 }

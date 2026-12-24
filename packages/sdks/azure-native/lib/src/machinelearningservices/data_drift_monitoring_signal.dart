@@ -1,8 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'all_features.dart';
 import 'feature_importance_settings.dart';
+import 'feature_subset.dart';
+import 'fixed_input_data.dart';
+import 'rolling_input_data.dart';
+import 'static_input_data.dart';
+import 'top_nfeatures_by_attribution.dart';
 
 class const DataDriftMonitoringSignal({
   /// A dictionary that maps feature names to their respective data types.
@@ -81,4 +85,164 @@ class const DataDriftMonitoringSignal({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'filterType' wire property.
+sealed class DataDriftMonitoringSignalFeaturesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['filterType']) {
+    'AllFeatures' => DataDriftMonitoringSignalFeaturesUnionAsAllFeatures(
+      AllFeatures.fromMap(map),
+    ),
+    'FeatureSubset' => DataDriftMonitoringSignalFeaturesUnionAsFeatureSubset(
+      FeatureSubset.fromMap(map),
+    ),
+    'TopNByAttribution' =>
+      DataDriftMonitoringSignalFeaturesUnionAsTopNFeaturesByAttribution(
+        TopNFeaturesByAttribution.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataDriftMonitoringSignalFeaturesUnion discriminator',
+    ),
+  };
+}
+
+final class const DataDriftMonitoringSignalFeaturesUnionAsAllFeatures(
+  final AllFeatures value,
+) extends DataDriftMonitoringSignalFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'AllFeatures',
+    ...value.toMap(),
+  };
+}
+
+final class const DataDriftMonitoringSignalFeaturesUnionAsFeatureSubset(
+  final FeatureSubset value,
+) extends DataDriftMonitoringSignalFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'FeatureSubset',
+    ...value.toMap(),
+  };
+}
+
+final class const DataDriftMonitoringSignalFeaturesUnionAsTopNFeaturesByAttribution(
+  final TopNFeaturesByAttribution value,
+) extends DataDriftMonitoringSignalFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'TopNByAttribution',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class DataDriftMonitoringSignalProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' => DataDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+      FixedInputData.fromMap(map),
+    ),
+    'Rolling' => DataDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+      RollingInputData.fromMap(map),
+    ),
+    'Static' => DataDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+      StaticInputData.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DataDriftMonitoringSignalProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const DataDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+  final FixedInputData value,
+) extends DataDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const DataDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+  final RollingInputData value,
+) extends DataDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const DataDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+  final StaticInputData value,
+) extends DataDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class DataDriftMonitoringSignalReferenceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' => DataDriftMonitoringSignalReferenceDataUnionAsFixedInputData(
+      FixedInputData.fromMap(map),
+    ),
+    'Rolling' => DataDriftMonitoringSignalReferenceDataUnionAsRollingInputData(
+      RollingInputData.fromMap(map),
+    ),
+    'Static' => DataDriftMonitoringSignalReferenceDataUnionAsStaticInputData(
+      StaticInputData.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DataDriftMonitoringSignalReferenceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const DataDriftMonitoringSignalReferenceDataUnionAsFixedInputData(
+  final FixedInputData value,
+) extends DataDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const DataDriftMonitoringSignalReferenceDataUnionAsRollingInputData(
+  final RollingInputData value,
+) extends DataDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const DataDriftMonitoringSignalReferenceDataUnionAsStaticInputData(
+  final StaticInputData value,
+) extends DataDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }

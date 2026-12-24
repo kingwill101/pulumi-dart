@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'akri_connector_template_runtime_image_configuration.dart';
+import 'akri_connector_template_runtime_stateful_set_configuration.dart';
 
 /// AkriConnectorTemplateManagedConfiguration properties.
 class const AkriConnectorTemplateManagedConfiguration({
@@ -30,4 +31,54 @@ class const AkriConnectorTemplateManagedConfiguration({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'managedConfigurationType' wire property.
+sealed class AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['managedConfigurationType']) {
+    'ImageConfiguration' =>
+      AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeImageConfiguration(
+        AkriConnectorTemplateRuntimeImageConfiguration.fromMap(map),
+      ),
+    'StatefulSetConfiguration' =>
+      AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeStatefulSetConfiguration(
+        AkriConnectorTemplateRuntimeStatefulSetConfiguration.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeImageConfiguration(
+  final AkriConnectorTemplateRuntimeImageConfiguration value,
+) extends
+    AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'managedConfigurationType': 'ImageConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeStatefulSetConfiguration(
+  final AkriConnectorTemplateRuntimeStatefulSetConfiguration value,
+) extends
+    AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'managedConfigurationType': 'StatefulSetConfiguration',
+    ...value.toMap(),
+  };
 }

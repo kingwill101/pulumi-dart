@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IaaS VM workload-specific backup item representing an Azure Resource Manager virtual machine.

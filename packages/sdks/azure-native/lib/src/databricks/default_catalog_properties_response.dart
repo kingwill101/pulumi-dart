@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// These properties lets user specify default catalog properties during workspace creation. Not allowed in Serverless ComputeMode workspace.

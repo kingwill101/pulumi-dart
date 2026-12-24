@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../internal/package_registration.dart' as package_registration;
 
 class Goodbye extends pulumi.CustomResource {
@@ -13,12 +14,12 @@ class Goodbye extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'goodbye:index:Goodbye',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-          registerPackageRequest: package_registration.registerPackageRequest,
-        ) {
+         'goodbye:index:Goodbye',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+         registerPackageRequest: package_registration.registerPackageRequest,
+       ) {
     parameterValue = registerOutput<String>('parameterValue');
   }
 
@@ -29,7 +30,7 @@ class Goodbye extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          registerPackageRequest: package_registration.registerPackageRequest,
+        registerPackageRequest: package_registration.registerPackageRequest,
         isResourceReference: true,
       ) {
     parameterValue = registerOutput<String>('parameterValue');

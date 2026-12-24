@@ -10,35 +10,6 @@ import (
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
 )
 
-func writeGeneratedSources(
-	directory string,
-	packageName string,
-	spec *codegen.PackageSchema,
-	record func(string),
-) error {
-	libDirectory := filepath.Join(directory, "lib")
-	if err := os.MkdirAll(filepath.Join(libDirectory, "src"), 0o700); err != nil {
-		return fmt.Errorf("failed to create generated SDK source directory: %w", err)
-	}
-	generated, err := codegen.GeneratePackage(codegen.PackageInput{
-		Schema: spec, PackageName: packageName, SDKLibraryName: packageName + "_sdk",
-	})
-	if err != nil {
-		return fmt.Errorf("failed to generate Dart package: %w", err)
-	}
-	for _, file := range generated.Files {
-		outputPath, err := codegen.SafeOutputPath(libDirectory, filepath.FromSlash(file.Path))
-		if err != nil {
-			return fmt.Errorf("invalid generated Dart source path %q: %w", file.Path, err)
-		}
-		if err := writeGeneratedFile(outputPath, file.Contents); err != nil {
-			return fmt.Errorf("failed to write generated Dart source file %s: %w", file.Path, err)
-		}
-		record(outputPath)
-	}
-	return nil
-}
-
 func writeGeneratedExtraFiles(
 	req *pulumirpc.GeneratePackageRequest,
 	packageName string,

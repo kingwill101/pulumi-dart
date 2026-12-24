@@ -1,7 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'log_schedule_policy.dart';
+import 'long_term_retention_policy.dart';
+import 'long_term_schedule_policy.dart';
+import 'simple_retention_policy.dart';
+import 'simple_schedule_policy.dart';
+import 'simple_schedule_policy_v2.dart';
 import 'snapshot_backup_additional_details.dart';
 import 'tiering_policy.dart';
 
@@ -74,4 +78,126 @@ class const SubProtectionPolicy({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class SubProtectionPolicyRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['retentionPolicyType']) {
+        'LongTermRetentionPolicy' =>
+          SubProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+            LongTermRetentionPolicy.fromMap(map),
+          ),
+        'SimpleRetentionPolicy' =>
+          SubProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+            SimpleRetentionPolicy.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown SubProtectionPolicyRetentionPolicyUnion discriminator',
+        ),
+      };
+}
+
+final class const SubProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+  final LongTermRetentionPolicy value,
+) extends SubProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const SubProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+  final SimpleRetentionPolicy value,
+) extends SubProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class SubProtectionPolicySchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['schedulePolicyType']) {
+        'LogSchedulePolicy' =>
+          SubProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(
+            LogSchedulePolicy.fromMap(map),
+          ),
+        'LongTermSchedulePolicy' =>
+          SubProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(
+            LongTermSchedulePolicy.fromMap(map),
+          ),
+        'SimpleSchedulePolicy' =>
+          SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(
+            SimpleSchedulePolicy.fromMap(map),
+          ),
+        'SimpleSchedulePolicyV2' =>
+          SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(
+            SimpleSchedulePolicyV2.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown SubProtectionPolicySchedulePolicyUnion discriminator',
+        ),
+      };
+}
+
+final class const SubProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(
+  final LogSchedulePolicy value,
+) extends SubProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const SubProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(
+  final LongTermSchedulePolicy value,
+) extends SubProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(
+  final SimpleSchedulePolicy value,
+) extends SubProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(
+  final SimpleSchedulePolicyV2 value,
+) extends SubProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

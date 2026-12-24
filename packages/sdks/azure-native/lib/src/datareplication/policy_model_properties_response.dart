@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'hyper_vto_az_stack_hcipolicy_model_custom_properties_response.dart';
+import 'vmware_to_az_stack_hcipolicy_model_custom_properties_response.dart';
 
 /// Policy model properties.
 class const PolicyModelPropertiesResponse({
@@ -29,4 +30,50 @@ class const PolicyModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class PolicyModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'HyperVToAzStackHCI' =>
+      PolicyModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIPolicyModelCustomPropertiesResponse(
+        HyperVToAzStackHCIPolicyModelCustomPropertiesResponse.fromMap(map),
+      ),
+    'VMwareToAzStackHCI' =>
+      PolicyModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIPolicyModelCustomPropertiesResponse(
+        VMwareToAzStackHCIPolicyModelCustomPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PolicyModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const PolicyModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIPolicyModelCustomPropertiesResponse(
+  final HyperVToAzStackHCIPolicyModelCustomPropertiesResponse value,
+) extends PolicyModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVToAzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const PolicyModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIPolicyModelCustomPropertiesResponse(
+  final VMwareToAzStackHCIPolicyModelCustomPropertiesResponse value,
+) extends PolicyModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareToAzStackHCI',
+    ...value.toMap(),
+  };
 }

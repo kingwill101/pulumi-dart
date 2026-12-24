@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'channel_encoder_settings_video_description_codec_settings_frame_capture_settings.dart';

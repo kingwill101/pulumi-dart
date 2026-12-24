@@ -1,7 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'deployment_configuration_response.dart';
+import 'deployment_with_osconfiguration_response.dart';
+import 'discovery_configuration_response.dart';
 import 'managed_rgconfiguration_response.dart';
 import 'sapvirtual_instance_error_response.dart';
 import 'sapvirtual_instance_identity_response.dart';
@@ -139,4 +140,66 @@ class const GetSapVirtualInstanceResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class GetSapVirtualInstanceResultConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Deployment' =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDeploymentConfigurationResponse(
+        DeploymentConfigurationResponse.fromMap(map),
+      ),
+    'DeploymentWithOSConfig' =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDeploymentWithOSConfigurationResponse(
+        DeploymentWithOSConfigurationResponse.fromMap(map),
+      ),
+    'Discovery' =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDiscoveryConfigurationResponse(
+        DiscoveryConfigurationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetSapVirtualInstanceResultConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const GetSapVirtualInstanceResultConfigurationUnionAsDeploymentConfigurationResponse(
+  final DeploymentConfigurationResponse value,
+) extends GetSapVirtualInstanceResultConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Deployment',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSapVirtualInstanceResultConfigurationUnionAsDeploymentWithOSConfigurationResponse(
+  final DeploymentWithOSConfigurationResponse value,
+) extends GetSapVirtualInstanceResultConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'DeploymentWithOSConfig',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSapVirtualInstanceResultConfigurationUnionAsDiscoveryConfigurationResponse(
+  final DiscoveryConfigurationResponse value,
+) extends GetSapVirtualInstanceResultConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Discovery',
+    ...value.toMap(),
+  };
 }

@@ -1,7 +1,19 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_read_settings_response.dart';
+import 'amazon_s3_read_settings_response.dart';
+import 'azure_blob_fsread_settings_response.dart';
+import 'azure_blob_storage_read_settings_response.dart';
+import 'azure_data_lake_store_read_settings_response.dart';
+import 'azure_file_storage_read_settings_response.dart';
+import 'file_server_read_settings_response.dart';
+import 'ftp_read_settings_response.dart';
+import 'google_cloud_storage_read_settings_response.dart';
+import 'hdfs_read_settings_response.dart';
+import 'http_read_settings_response.dart';
+import 'lake_house_read_settings_response.dart';
+import 'oracle_cloud_storage_read_settings_response.dart';
+import 'sftp_read_settings_response.dart';
 import 'xml_read_settings_response.dart';
 
 /// A copy activity Xml source.
@@ -81,4 +93,215 @@ class const XmlSourceResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class XmlSourceResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        AmazonS3CompatibleReadSettingsResponse.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+        AmazonS3ReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        AzureBlobFSReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        AzureBlobStorageReadSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        AzureDataLakeStoreReadSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        AzureFileStorageReadSettingsResponse.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+        FileServerReadSettingsResponse.fromMap(map),
+      ),
+    'FtpReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+        FtpReadSettingsResponse.fromMap(map),
+      ),
+    'GoogleCloudStorageReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        GoogleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'HdfsReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+        HdfsReadSettingsResponse.fromMap(map),
+      ),
+    'HttpReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+        HttpReadSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+        LakeHouseReadSettingsResponse.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        OracleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'SftpReadSettings' =>
+      XmlSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+        SftpReadSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown XmlSourceResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+  final AmazonS3CompatibleReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+  final AmazonS3ReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+  final AzureBlobFSReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+  final AzureBlobStorageReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+  final AzureDataLakeStoreReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+  final AzureFileStorageReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+  final FileServerReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+  final FtpReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+  final GoogleCloudStorageReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+  final HdfsReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+  final HttpReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+  final LakeHouseReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+  final OracleCloudStorageReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const XmlSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+  final SftpReadSettingsResponse value,
+) extends XmlSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

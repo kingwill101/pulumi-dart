@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dyn_list_to_dyn_args.dart';
 import 'dyn_list_to_dyn_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<DynListToDynResult> dynListToDynOutput(
   DynListToDynArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'any-type-function:index:dynListToDyn',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(DynListToDynResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'any-type-function:index:dynListToDyn',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(DynListToDynResult.fromMap);
 }

@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// Linked service for Quickbase.
 class const QuickbaseLinkedServiceResponse({
@@ -95,4 +95,47 @@ class const QuickbaseLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class QuickbaseLinkedServiceResponseUserTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      QuickbaseLinkedServiceResponseUserTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      QuickbaseLinkedServiceResponseUserTokenUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown QuickbaseLinkedServiceResponseUserTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const QuickbaseLinkedServiceResponseUserTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends QuickbaseLinkedServiceResponseUserTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const QuickbaseLinkedServiceResponseUserTokenUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends QuickbaseLinkedServiceResponseUserTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

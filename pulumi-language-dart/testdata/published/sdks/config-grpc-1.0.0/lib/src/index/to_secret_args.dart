@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tbool1.dart';
 import 'tbool2.dart';
 import 'tbool3.dart';
@@ -187,30 +186,126 @@ class const ToSecretArgs({
       'num1': ?num1,
       'num2': ?num2,
       'num3': ?num3,
-      'objBool1': ?pulumi.Input.mapOptionalInputValue<Tbool1, Map<String, dynamic>>(objBool1, (value) => value.toMap()),
-      'objBool2': ?pulumi.Input.mapOptionalInputValue<Tbool2, Map<String, dynamic>>(objBool2, (value) => value.toMap()),
-      'objBool3': ?pulumi.Input.mapOptionalInputValue<Tbool3, Map<String, dynamic>>(objBool3, (value) => value.toMap()),
-      'objInt1': ?pulumi.Input.mapOptionalInputValue<Tint1, Map<String, dynamic>>(objInt1, (value) => value.toMap()),
-      'objInt2': ?pulumi.Input.mapOptionalInputValue<Tint2, Map<String, dynamic>>(objInt2, (value) => value.toMap()),
-      'objInt3': ?pulumi.Input.mapOptionalInputValue<Tint3, Map<String, dynamic>>(objInt3, (value) => value.toMap()),
-      'objNum1': ?pulumi.Input.mapOptionalInputValue<Tnum1, Map<String, dynamic>>(objNum1, (value) => value.toMap()),
-      'objNum2': ?pulumi.Input.mapOptionalInputValue<Tnum2, Map<String, dynamic>>(objNum2, (value) => value.toMap()),
-      'objNum3': ?pulumi.Input.mapOptionalInputValue<Tnum3, Map<String, dynamic>>(objNum3, (value) => value.toMap()),
-      'objSecretBool1': ?pulumi.Input.mapOptionalInputValue<TsecretBool1, Map<String, dynamic>>(objSecretBool1, (value) => value.toMap()),
-      'objSecretBool2': ?pulumi.Input.mapOptionalInputValue<TsecretBool2, Map<String, dynamic>>(objSecretBool2, (value) => value.toMap()),
-      'objSecretBool3': ?pulumi.Input.mapOptionalInputValue<TsecretBool3, Map<String, dynamic>>(objSecretBool3, (value) => value.toMap()),
-      'objSecretInt1': ?pulumi.Input.mapOptionalInputValue<TsecretInt1, Map<String, dynamic>>(objSecretInt1, (value) => value.toMap()),
-      'objSecretInt2': ?pulumi.Input.mapOptionalInputValue<TsecretInt2, Map<String, dynamic>>(objSecretInt2, (value) => value.toMap()),
-      'objSecretInt3': ?pulumi.Input.mapOptionalInputValue<TsecretInt3, Map<String, dynamic>>(objSecretInt3, (value) => value.toMap()),
-      'objSecretNum1': ?pulumi.Input.mapOptionalInputValue<TsecretNum1, Map<String, dynamic>>(objSecretNum1, (value) => value.toMap()),
-      'objSecretNum2': ?pulumi.Input.mapOptionalInputValue<TsecretNum2, Map<String, dynamic>>(objSecretNum2, (value) => value.toMap()),
-      'objSecretNum3': ?pulumi.Input.mapOptionalInputValue<TsecretNum3, Map<String, dynamic>>(objSecretNum3, (value) => value.toMap()),
-      'objSecretString1': ?pulumi.Input.mapOptionalInputValue<TsecretString1, Map<String, dynamic>>(objSecretString1, (value) => value.toMap()),
-      'objSecretString2': ?pulumi.Input.mapOptionalInputValue<TsecretString2, Map<String, dynamic>>(objSecretString2, (value) => value.toMap()),
-      'objSecretString3': ?pulumi.Input.mapOptionalInputValue<TsecretString3, Map<String, dynamic>>(objSecretString3, (value) => value.toMap()),
-      'objString1': ?pulumi.Input.mapOptionalInputValue<Tstring1, Map<String, dynamic>>(objString1, (value) => value.toMap()),
-      'objString2': ?pulumi.Input.mapOptionalInputValue<Tstring2, Map<String, dynamic>>(objString2, (value) => value.toMap()),
-      'objString3': ?pulumi.Input.mapOptionalInputValue<Tstring3, Map<String, dynamic>>(objString3, (value) => value.toMap()),
+      'objBool1':
+          ?pulumi.Input.mapOptionalInputValue<Tbool1, Map<String, dynamic>>(
+            objBool1,
+            (value) => value.toMap(),
+          ),
+      'objBool2':
+          ?pulumi.Input.mapOptionalInputValue<Tbool2, Map<String, dynamic>>(
+            objBool2,
+            (value) => value.toMap(),
+          ),
+      'objBool3':
+          ?pulumi.Input.mapOptionalInputValue<Tbool3, Map<String, dynamic>>(
+            objBool3,
+            (value) => value.toMap(),
+          ),
+      'objInt1':
+          ?pulumi.Input.mapOptionalInputValue<Tint1, Map<String, dynamic>>(
+            objInt1,
+            (value) => value.toMap(),
+          ),
+      'objInt2':
+          ?pulumi.Input.mapOptionalInputValue<Tint2, Map<String, dynamic>>(
+            objInt2,
+            (value) => value.toMap(),
+          ),
+      'objInt3':
+          ?pulumi.Input.mapOptionalInputValue<Tint3, Map<String, dynamic>>(
+            objInt3,
+            (value) => value.toMap(),
+          ),
+      'objNum1':
+          ?pulumi.Input.mapOptionalInputValue<Tnum1, Map<String, dynamic>>(
+            objNum1,
+            (value) => value.toMap(),
+          ),
+      'objNum2':
+          ?pulumi.Input.mapOptionalInputValue<Tnum2, Map<String, dynamic>>(
+            objNum2,
+            (value) => value.toMap(),
+          ),
+      'objNum3':
+          ?pulumi.Input.mapOptionalInputValue<Tnum3, Map<String, dynamic>>(
+            objNum3,
+            (value) => value.toMap(),
+          ),
+      'objSecretBool1':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretBool1,
+            Map<String, dynamic>
+          >(objSecretBool1, (value) => value.toMap()),
+      'objSecretBool2':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretBool2,
+            Map<String, dynamic>
+          >(objSecretBool2, (value) => value.toMap()),
+      'objSecretBool3':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretBool3,
+            Map<String, dynamic>
+          >(objSecretBool3, (value) => value.toMap()),
+      'objSecretInt1':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretInt1,
+            Map<String, dynamic>
+          >(objSecretInt1, (value) => value.toMap()),
+      'objSecretInt2':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretInt2,
+            Map<String, dynamic>
+          >(objSecretInt2, (value) => value.toMap()),
+      'objSecretInt3':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretInt3,
+            Map<String, dynamic>
+          >(objSecretInt3, (value) => value.toMap()),
+      'objSecretNum1':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretNum1,
+            Map<String, dynamic>
+          >(objSecretNum1, (value) => value.toMap()),
+      'objSecretNum2':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretNum2,
+            Map<String, dynamic>
+          >(objSecretNum2, (value) => value.toMap()),
+      'objSecretNum3':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretNum3,
+            Map<String, dynamic>
+          >(objSecretNum3, (value) => value.toMap()),
+      'objSecretString1':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretString1,
+            Map<String, dynamic>
+          >(objSecretString1, (value) => value.toMap()),
+      'objSecretString2':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretString2,
+            Map<String, dynamic>
+          >(objSecretString2, (value) => value.toMap()),
+      'objSecretString3':
+          ?pulumi.Input.mapOptionalInputValue<
+            TsecretString3,
+            Map<String, dynamic>
+          >(objSecretString3, (value) => value.toMap()),
+      'objString1':
+          ?pulumi.Input.mapOptionalInputValue<Tstring1, Map<String, dynamic>>(
+            objString1,
+            (value) => value.toMap(),
+          ),
+      'objString2':
+          ?pulumi.Input.mapOptionalInputValue<Tstring2, Map<String, dynamic>>(
+            objString2,
+            (value) => value.toMap(),
+          ),
+      'objString3':
+          ?pulumi.Input.mapOptionalInputValue<Tstring3, Map<String, dynamic>>(
+            objString3,
+            (value) => value.toMap(),
+          ),
       'secretBool1': ?secretBool1,
       'secretBool2': ?secretBool2,
       'secretBool3': ?secretBool3,
@@ -237,93 +332,327 @@ class const ToSecretArgs({
       int1: pulumi.decodeOptionalInput(map['int1'], pulumi.decodeInt),
       int2: pulumi.decodeOptionalInput(map['int2'], pulumi.decodeInt),
       int3: pulumi.decodeOptionalInput(map['int3'], pulumi.decodeInt),
-      listBool1: pulumi.decodeOptionalInput(map['listBool1'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listBool2: pulumi.decodeOptionalInput(map['listBool2'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listBool3: pulumi.decodeOptionalInput(map['listBool3'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listInt1: pulumi.decodeOptionalInput(map['listInt1'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listInt2: pulumi.decodeOptionalInput(map['listInt2'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listInt3: pulumi.decodeOptionalInput(map['listInt3'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listNum1: pulumi.decodeOptionalInput(map['listNum1'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listNum2: pulumi.decodeOptionalInput(map['listNum2'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listNum3: pulumi.decodeOptionalInput(map['listNum3'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listSecretBool1: pulumi.decodeOptionalInput(map['listSecretBool1'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listSecretBool2: pulumi.decodeOptionalInput(map['listSecretBool2'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listSecretBool3: pulumi.decodeOptionalInput(map['listSecretBool3'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
-      listSecretInt1: pulumi.decodeOptionalInput(map['listSecretInt1'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listSecretInt2: pulumi.decodeOptionalInput(map['listSecretInt2'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listSecretInt3: pulumi.decodeOptionalInput(map['listSecretInt3'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
-      listSecretNum1: pulumi.decodeOptionalInput(map['listSecretNum1'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listSecretNum2: pulumi.decodeOptionalInput(map['listSecretNum2'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listSecretNum3: pulumi.decodeOptionalInput(map['listSecretNum3'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
-      listSecretString1: pulumi.decodeOptionalInput(map['listSecretString1'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      listSecretString2: pulumi.decodeOptionalInput(map['listSecretString2'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      listSecretString3: pulumi.decodeOptionalInput(map['listSecretString3'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      listString1: pulumi.decodeOptionalInput(map['listString1'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      listString2: pulumi.decodeOptionalInput(map['listString2'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      listString3: pulumi.decodeOptionalInput(map['listString3'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
-      mapBool1: pulumi.decodeOptionalInput(map['mapBool1'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapBool2: pulumi.decodeOptionalInput(map['mapBool2'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapBool3: pulumi.decodeOptionalInput(map['mapBool3'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapInt1: pulumi.decodeOptionalInput(map['mapInt1'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapInt2: pulumi.decodeOptionalInput(map['mapInt2'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapInt3: pulumi.decodeOptionalInput(map['mapInt3'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapNum1: pulumi.decodeOptionalInput(map['mapNum1'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapNum2: pulumi.decodeOptionalInput(map['mapNum2'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapNum3: pulumi.decodeOptionalInput(map['mapNum3'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapSecretBool1: pulumi.decodeOptionalInput(map['mapSecretBool1'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapSecretBool2: pulumi.decodeOptionalInput(map['mapSecretBool2'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapSecretBool3: pulumi.decodeOptionalInput(map['mapSecretBool3'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
-      mapSecretInt1: pulumi.decodeOptionalInput(map['mapSecretInt1'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapSecretInt2: pulumi.decodeOptionalInput(map['mapSecretInt2'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapSecretInt3: pulumi.decodeOptionalInput(map['mapSecretInt3'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
-      mapSecretNum1: pulumi.decodeOptionalInput(map['mapSecretNum1'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapSecretNum2: pulumi.decodeOptionalInput(map['mapSecretNum2'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapSecretNum3: pulumi.decodeOptionalInput(map['mapSecretNum3'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
-      mapSecretString1: pulumi.decodeOptionalInput(map['mapSecretString1'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
-      mapSecretString2: pulumi.decodeOptionalInput(map['mapSecretString2'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
-      mapSecretString3: pulumi.decodeOptionalInput(map['mapSecretString3'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
-      mapString1: pulumi.decodeOptionalInput(map['mapString1'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
-      mapString2: pulumi.decodeOptionalInput(map['mapString2'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
-      mapString3: pulumi.decodeOptionalInput(map['mapString3'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      listBool1: pulumi.decodeOptionalInput(
+        map['listBool1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listBool2: pulumi.decodeOptionalInput(
+        map['listBool2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listBool3: pulumi.decodeOptionalInput(
+        map['listBool3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listInt1: pulumi.decodeOptionalInput(
+        map['listInt1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listInt2: pulumi.decodeOptionalInput(
+        map['listInt2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listInt3: pulumi.decodeOptionalInput(
+        map['listInt3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listNum1: pulumi.decodeOptionalInput(
+        map['listNum1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listNum2: pulumi.decodeOptionalInput(
+        map['listNum2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listNum3: pulumi.decodeOptionalInput(
+        map['listNum3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listSecretBool1: pulumi.decodeOptionalInput(
+        map['listSecretBool1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listSecretBool2: pulumi.decodeOptionalInput(
+        map['listSecretBool2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listSecretBool3: pulumi.decodeOptionalInput(
+        map['listSecretBool3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
+      listSecretInt1: pulumi.decodeOptionalInput(
+        map['listSecretInt1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listSecretInt2: pulumi.decodeOptionalInput(
+        map['listSecretInt2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listSecretInt3: pulumi.decodeOptionalInput(
+        map['listSecretInt3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      listSecretNum1: pulumi.decodeOptionalInput(
+        map['listSecretNum1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listSecretNum2: pulumi.decodeOptionalInput(
+        map['listSecretNum2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listSecretNum3: pulumi.decodeOptionalInput(
+        map['listSecretNum3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+      listSecretString1: pulumi.decodeOptionalInput(
+        map['listSecretString1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      listSecretString2: pulumi.decodeOptionalInput(
+        map['listSecretString2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      listSecretString3: pulumi.decodeOptionalInput(
+        map['listSecretString3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      listString1: pulumi.decodeOptionalInput(
+        map['listString1'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      listString2: pulumi.decodeOptionalInput(
+        map['listString2'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      listString3: pulumi.decodeOptionalInput(
+        map['listString3'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mapBool1: pulumi.decodeOptionalInput(
+        map['mapBool1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapBool2: pulumi.decodeOptionalInput(
+        map['mapBool2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapBool3: pulumi.decodeOptionalInput(
+        map['mapBool3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapInt1: pulumi.decodeOptionalInput(
+        map['mapInt1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapInt2: pulumi.decodeOptionalInput(
+        map['mapInt2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapInt3: pulumi.decodeOptionalInput(
+        map['mapInt3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapNum1: pulumi.decodeOptionalInput(
+        map['mapNum1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapNum2: pulumi.decodeOptionalInput(
+        map['mapNum2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapNum3: pulumi.decodeOptionalInput(
+        map['mapNum3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapSecretBool1: pulumi.decodeOptionalInput(
+        map['mapSecretBool1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapSecretBool2: pulumi.decodeOptionalInput(
+        map['mapSecretBool2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapSecretBool3: pulumi.decodeOptionalInput(
+        map['mapSecretBool3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+      mapSecretInt1: pulumi.decodeOptionalInput(
+        map['mapSecretInt1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapSecretInt2: pulumi.decodeOptionalInput(
+        map['mapSecretInt2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapSecretInt3: pulumi.decodeOptionalInput(
+        map['mapSecretInt3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeInt),
+      ),
+      mapSecretNum1: pulumi.decodeOptionalInput(
+        map['mapSecretNum1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapSecretNum2: pulumi.decodeOptionalInput(
+        map['mapSecretNum2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapSecretNum3: pulumi.decodeOptionalInput(
+        map['mapSecretNum3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
+      mapSecretString1: pulumi.decodeOptionalInput(
+        map['mapSecretString1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mapSecretString2: pulumi.decodeOptionalInput(
+        map['mapSecretString2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mapSecretString3: pulumi.decodeOptionalInput(
+        map['mapSecretString3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mapString1: pulumi.decodeOptionalInput(
+        map['mapString1'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mapString2: pulumi.decodeOptionalInput(
+        map['mapString2'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      mapString3: pulumi.decodeOptionalInput(
+        map['mapString3'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
       num1: pulumi.decodeOptionalInput(map['num1'], pulumi.decodeNumber),
       num2: pulumi.decodeOptionalInput(map['num2'], pulumi.decodeNumber),
       num3: pulumi.decodeOptionalInput(map['num3'], pulumi.decodeNumber),
-      objBool1: pulumi.decodeOptionalObjectInput(map['objBool1'], Tbool1.fromMap),
-      objBool2: pulumi.decodeOptionalObjectInput(map['objBool2'], Tbool2.fromMap),
-      objBool3: pulumi.decodeOptionalObjectInput(map['objBool3'], Tbool3.fromMap),
+      objBool1: pulumi.decodeOptionalObjectInput(
+        map['objBool1'],
+        Tbool1.fromMap,
+      ),
+      objBool2: pulumi.decodeOptionalObjectInput(
+        map['objBool2'],
+        Tbool2.fromMap,
+      ),
+      objBool3: pulumi.decodeOptionalObjectInput(
+        map['objBool3'],
+        Tbool3.fromMap,
+      ),
       objInt1: pulumi.decodeOptionalObjectInput(map['objInt1'], Tint1.fromMap),
       objInt2: pulumi.decodeOptionalObjectInput(map['objInt2'], Tint2.fromMap),
       objInt3: pulumi.decodeOptionalObjectInput(map['objInt3'], Tint3.fromMap),
       objNum1: pulumi.decodeOptionalObjectInput(map['objNum1'], Tnum1.fromMap),
       objNum2: pulumi.decodeOptionalObjectInput(map['objNum2'], Tnum2.fromMap),
       objNum3: pulumi.decodeOptionalObjectInput(map['objNum3'], Tnum3.fromMap),
-      objSecretBool1: pulumi.decodeOptionalObjectInput(map['objSecretBool1'], TsecretBool1.fromMap),
-      objSecretBool2: pulumi.decodeOptionalObjectInput(map['objSecretBool2'], TsecretBool2.fromMap),
-      objSecretBool3: pulumi.decodeOptionalObjectInput(map['objSecretBool3'], TsecretBool3.fromMap),
-      objSecretInt1: pulumi.decodeOptionalObjectInput(map['objSecretInt1'], TsecretInt1.fromMap),
-      objSecretInt2: pulumi.decodeOptionalObjectInput(map['objSecretInt2'], TsecretInt2.fromMap),
-      objSecretInt3: pulumi.decodeOptionalObjectInput(map['objSecretInt3'], TsecretInt3.fromMap),
-      objSecretNum1: pulumi.decodeOptionalObjectInput(map['objSecretNum1'], TsecretNum1.fromMap),
-      objSecretNum2: pulumi.decodeOptionalObjectInput(map['objSecretNum2'], TsecretNum2.fromMap),
-      objSecretNum3: pulumi.decodeOptionalObjectInput(map['objSecretNum3'], TsecretNum3.fromMap),
-      objSecretString1: pulumi.decodeOptionalObjectInput(map['objSecretString1'], TsecretString1.fromMap),
-      objSecretString2: pulumi.decodeOptionalObjectInput(map['objSecretString2'], TsecretString2.fromMap),
-      objSecretString3: pulumi.decodeOptionalObjectInput(map['objSecretString3'], TsecretString3.fromMap),
-      objString1: pulumi.decodeOptionalObjectInput(map['objString1'], Tstring1.fromMap),
-      objString2: pulumi.decodeOptionalObjectInput(map['objString2'], Tstring2.fromMap),
-      objString3: pulumi.decodeOptionalObjectInput(map['objString3'], Tstring3.fromMap),
-      secretBool1: pulumi.decodeOptionalInput(map['secretBool1'], pulumi.decodeBool),
-      secretBool2: pulumi.decodeOptionalInput(map['secretBool2'], pulumi.decodeBool),
-      secretBool3: pulumi.decodeOptionalInput(map['secretBool3'], pulumi.decodeBool),
-      secretInt1: pulumi.decodeOptionalInput(map['secretInt1'], pulumi.decodeInt),
-      secretInt2: pulumi.decodeOptionalInput(map['secretInt2'], pulumi.decodeInt),
-      secretInt3: pulumi.decodeOptionalInput(map['secretInt3'], pulumi.decodeInt),
-      secretNum1: pulumi.decodeOptionalInput(map['secretNum1'], pulumi.decodeNumber),
-      secretNum2: pulumi.decodeOptionalInput(map['secretNum2'], pulumi.decodeNumber),
-      secretNum3: pulumi.decodeOptionalInput(map['secretNum3'], pulumi.decodeNumber),
-      secretString1: pulumi.decodeOptionalInput(map['secretString1'], pulumi.decodeString),
-      secretString2: pulumi.decodeOptionalInput(map['secretString2'], pulumi.decodeString),
-      secretString3: pulumi.decodeOptionalInput(map['secretString3'], pulumi.decodeString),
+      objSecretBool1: pulumi.decodeOptionalObjectInput(
+        map['objSecretBool1'],
+        TsecretBool1.fromMap,
+      ),
+      objSecretBool2: pulumi.decodeOptionalObjectInput(
+        map['objSecretBool2'],
+        TsecretBool2.fromMap,
+      ),
+      objSecretBool3: pulumi.decodeOptionalObjectInput(
+        map['objSecretBool3'],
+        TsecretBool3.fromMap,
+      ),
+      objSecretInt1: pulumi.decodeOptionalObjectInput(
+        map['objSecretInt1'],
+        TsecretInt1.fromMap,
+      ),
+      objSecretInt2: pulumi.decodeOptionalObjectInput(
+        map['objSecretInt2'],
+        TsecretInt2.fromMap,
+      ),
+      objSecretInt3: pulumi.decodeOptionalObjectInput(
+        map['objSecretInt3'],
+        TsecretInt3.fromMap,
+      ),
+      objSecretNum1: pulumi.decodeOptionalObjectInput(
+        map['objSecretNum1'],
+        TsecretNum1.fromMap,
+      ),
+      objSecretNum2: pulumi.decodeOptionalObjectInput(
+        map['objSecretNum2'],
+        TsecretNum2.fromMap,
+      ),
+      objSecretNum3: pulumi.decodeOptionalObjectInput(
+        map['objSecretNum3'],
+        TsecretNum3.fromMap,
+      ),
+      objSecretString1: pulumi.decodeOptionalObjectInput(
+        map['objSecretString1'],
+        TsecretString1.fromMap,
+      ),
+      objSecretString2: pulumi.decodeOptionalObjectInput(
+        map['objSecretString2'],
+        TsecretString2.fromMap,
+      ),
+      objSecretString3: pulumi.decodeOptionalObjectInput(
+        map['objSecretString3'],
+        TsecretString3.fromMap,
+      ),
+      objString1: pulumi.decodeOptionalObjectInput(
+        map['objString1'],
+        Tstring1.fromMap,
+      ),
+      objString2: pulumi.decodeOptionalObjectInput(
+        map['objString2'],
+        Tstring2.fromMap,
+      ),
+      objString3: pulumi.decodeOptionalObjectInput(
+        map['objString3'],
+        Tstring3.fromMap,
+      ),
+      secretBool1: pulumi.decodeOptionalInput(
+        map['secretBool1'],
+        pulumi.decodeBool,
+      ),
+      secretBool2: pulumi.decodeOptionalInput(
+        map['secretBool2'],
+        pulumi.decodeBool,
+      ),
+      secretBool3: pulumi.decodeOptionalInput(
+        map['secretBool3'],
+        pulumi.decodeBool,
+      ),
+      secretInt1: pulumi.decodeOptionalInput(
+        map['secretInt1'],
+        pulumi.decodeInt,
+      ),
+      secretInt2: pulumi.decodeOptionalInput(
+        map['secretInt2'],
+        pulumi.decodeInt,
+      ),
+      secretInt3: pulumi.decodeOptionalInput(
+        map['secretInt3'],
+        pulumi.decodeInt,
+      ),
+      secretNum1: pulumi.decodeOptionalInput(
+        map['secretNum1'],
+        pulumi.decodeNumber,
+      ),
+      secretNum2: pulumi.decodeOptionalInput(
+        map['secretNum2'],
+        pulumi.decodeNumber,
+      ),
+      secretNum3: pulumi.decodeOptionalInput(
+        map['secretNum3'],
+        pulumi.decodeNumber,
+      ),
+      secretString1: pulumi.decodeOptionalInput(
+        map['secretString1'],
+        pulumi.decodeString,
+      ),
+      secretString2: pulumi.decodeOptionalInput(
+        map['secretString2'],
+        pulumi.decodeString,
+      ),
+      secretString3: pulumi.decodeOptionalInput(
+        map['secretString3'],
+        pulumi.decodeString,
+      ),
       string1: pulumi.decodeOptionalInput(map['string1'], pulumi.decodeString),
       string2: pulumi.decodeOptionalInput(map['string2'], pulumi.decodeString),
       string3: pulumi.decodeOptionalInput(map['string3'], pulumi.decodeString),

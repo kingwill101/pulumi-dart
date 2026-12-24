@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'catalog_table_open_table_format_input_iceberg_input_iceberg_table_input_partition_spec_field.dart';

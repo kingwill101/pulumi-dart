@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_aargs.dart';
 
 class ResourceA extends pulumi.CustomResource {
@@ -14,11 +15,14 @@ class ResourceA extends pulumi.CustomResource {
     ResourceAArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'replaceonchanges:index:ResourceA',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '25.0.0', replaceOnChanges: ['replaceProp']).merge(options),
-        ) {
+         'replaceonchanges:index:ResourceA',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '25.0.0',
+           replaceOnChanges: ['replaceProp'],
+         ).merge(options),
+       ) {
     replaceProp = registerOutput<bool?>('replaceProp');
     value = registerOutput<bool>('value');
   }

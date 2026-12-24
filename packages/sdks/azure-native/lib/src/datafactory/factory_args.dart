@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'encryption_configuration.dart';
+import 'factory_git_hub_configuration.dart';
 import 'factory_identity.dart';
+import 'factory_vstsconfiguration.dart';
 import 'global_parameter_specification.dart';
 import 'purview_configuration.dart';
 
@@ -126,4 +126,50 @@ class const FactoryArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class FactoryArgsRepoConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FactoryGitHubConfiguration' =>
+      FactoryArgsRepoConfigurationUnionAsFactoryGitHubConfiguration(
+        FactoryGitHubConfiguration.fromMap(map),
+      ),
+    'FactoryVSTSConfiguration' =>
+      FactoryArgsRepoConfigurationUnionAsFactoryVSTSConfiguration(
+        FactoryVSTSConfiguration.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FactoryArgsRepoConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const FactoryArgsRepoConfigurationUnionAsFactoryGitHubConfiguration(
+  final FactoryGitHubConfiguration value,
+) extends FactoryArgsRepoConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FactoryGitHubConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const FactoryArgsRepoConfigurationUnionAsFactoryVSTSConfiguration(
+  final FactoryVSTSConfiguration value,
+) extends FactoryArgsRepoConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FactoryVSTSConfiguration',
+    ...value.toMap(),
+  };
 }

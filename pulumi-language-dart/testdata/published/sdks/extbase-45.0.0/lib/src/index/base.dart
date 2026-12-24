@@ -12,11 +12,11 @@ class Base extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'extbase:index:Base',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          pulumi.CustomResourceOptions(version: '45.0.0').merge(options),
-        ) {
+         'extbase:index:Base',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         pulumi.CustomResourceOptions(version: '45.0.0').merge(options),
+       ) {
     baseValue = registerOutput<String>('baseValue');
   }
 

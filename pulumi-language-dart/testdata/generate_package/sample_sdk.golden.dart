@@ -1,6 +1,4 @@
 // FILE: config/config.dart
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'dart:convert';
 import 'package:pulumi/pulumi.dart' as pulumi;
 import '../index/widget_metadata.dart';
@@ -36,7 +34,7 @@ class SampleConfig {
 
   WidgetMode? get mode {
     final raw = _raw('mode');
-    return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue as String) };
+    return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue) };
   }
 
   WidgetMode requireMode() {
@@ -116,8 +114,6 @@ pulumi.Output<GetWidgetDetailsResult> getWidgetDetailsOutput(
 }
 
 // FILE: index/get_widget_details_args.dart
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_index_get_widget_details_args_doc}
@@ -141,8 +137,6 @@ class const GetWidgetDetailsArgs({
 }
 
 // FILE: index/get_widget_details_result.dart
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'widget_metadata.dart';
 import 'widget_mode.dart';
@@ -209,8 +203,6 @@ class Widget extends pulumi.CustomResource {
 }
 
 // FILE: index/widget_args.dart
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'widget_metadata.dart';
 import 'widget_mode.dart';
@@ -239,8 +231,6 @@ class const WidgetArgs({
 }
 
 // FILE: index/widget_metadata.dart
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'widget_mode.dart';
 

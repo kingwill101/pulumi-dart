@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'fixed_input_data.dart';
+import 'rolling_input_data.dart';
+import 'static_input_data.dart';
 
 class const PredictionDriftMonitoringSignal({
   /// A dictionary that maps feature names to their respective data types.
@@ -62,4 +64,112 @@ class const PredictionDriftMonitoringSignal({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class PredictionDriftMonitoringSignalProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+        FixedInputData.fromMap(map),
+      ),
+    'Rolling' =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+        RollingInputData.fromMap(map),
+      ),
+    'Static' =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+        StaticInputData.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PredictionDriftMonitoringSignalProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalProductionDataUnionAsFixedInputData(
+  final FixedInputData value,
+) extends PredictionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const PredictionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+  final RollingInputData value,
+) extends PredictionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalProductionDataUnionAsStaticInputData(
+  final StaticInputData value,
+) extends PredictionDriftMonitoringSignalProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class PredictionDriftMonitoringSignalReferenceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsFixedInputData(
+        FixedInputData.fromMap(map),
+      ),
+    'Rolling' =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsRollingInputData(
+        RollingInputData.fromMap(map),
+      ),
+    'Static' =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsStaticInputData(
+        StaticInputData.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PredictionDriftMonitoringSignalReferenceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalReferenceDataUnionAsFixedInputData(
+  final FixedInputData value,
+) extends PredictionDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const PredictionDriftMonitoringSignalReferenceDataUnionAsRollingInputData(
+  final RollingInputData value,
+) extends PredictionDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalReferenceDataUnionAsStaticInputData(
+  final StaticInputData value,
+) extends PredictionDriftMonitoringSignalReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }

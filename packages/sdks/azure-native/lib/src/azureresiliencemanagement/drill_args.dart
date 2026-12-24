@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_service_identity.dart';
+import 'regional_drill_properties.dart';
+import 'zonal_drill_properties.dart';
 
 /// {@template pulumi_azureresiliencemanagement_drill_args_doc}
 /// The set of arguments for Drill.
@@ -54,4 +54,42 @@ class const DrillArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'drillType' wire property.
+sealed class DrillArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['drillType']) {
+    'Regional' => DrillArgsPropertiesUnionAsRegionalDrillProperties(
+      RegionalDrillProperties.fromMap(map),
+    ),
+    'Zonal' => DrillArgsPropertiesUnionAsZonalDrillProperties(
+      ZonalDrillProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DrillArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DrillArgsPropertiesUnionAsRegionalDrillProperties(
+  final RegionalDrillProperties value,
+) extends DrillArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'drillType': 'Regional', ...value.toMap()};
+}
+
+final class const DrillArgsPropertiesUnionAsZonalDrillProperties(
+  final ZonalDrillProperties value,
+) extends DrillArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'drillType': 'Zonal', ...value.toMap()};
 }

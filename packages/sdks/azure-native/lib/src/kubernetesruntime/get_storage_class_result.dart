@@ -1,7 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'blob_storage_class_type_properties_response.dart';
+import 'native_storage_class_type_properties_response.dart';
+import 'nfs_storage_class_type_properties_response.dart';
+import 'rwx_storage_class_type_properties_response.dart';
+import 'smb_storage_class_type_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getStorageClass.
@@ -139,4 +142,77 @@ class const GetStorageClassResult({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetStorageClassResultTypePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Blob' =>
+      GetStorageClassResultTypePropertiesUnionAsBlobStorageClassTypePropertiesResponse(
+        BlobStorageClassTypePropertiesResponse.fromMap(map),
+      ),
+    'NFS' =>
+      GetStorageClassResultTypePropertiesUnionAsNfsStorageClassTypePropertiesResponse(
+        NfsStorageClassTypePropertiesResponse.fromMap(map),
+      ),
+    'Native' =>
+      GetStorageClassResultTypePropertiesUnionAsNativeStorageClassTypePropertiesResponse(
+        NativeStorageClassTypePropertiesResponse.fromMap(map),
+      ),
+    'RWX' =>
+      GetStorageClassResultTypePropertiesUnionAsRwxStorageClassTypePropertiesResponse(
+        RwxStorageClassTypePropertiesResponse.fromMap(map),
+      ),
+    'SMB' =>
+      GetStorageClassResultTypePropertiesUnionAsSmbStorageClassTypePropertiesResponse(
+        SmbStorageClassTypePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetStorageClassResultTypePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetStorageClassResultTypePropertiesUnionAsBlobStorageClassTypePropertiesResponse(
+  final BlobStorageClassTypePropertiesResponse value,
+) extends GetStorageClassResultTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Blob', ...value.toMap()};
+}
+
+final class const GetStorageClassResultTypePropertiesUnionAsNfsStorageClassTypePropertiesResponse(
+  final NfsStorageClassTypePropertiesResponse value,
+) extends GetStorageClassResultTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'NFS', ...value.toMap()};
+}
+
+final class const GetStorageClassResultTypePropertiesUnionAsNativeStorageClassTypePropertiesResponse(
+  final NativeStorageClassTypePropertiesResponse value,
+) extends GetStorageClassResultTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Native', ...value.toMap()};
+}
+
+final class const GetStorageClassResultTypePropertiesUnionAsRwxStorageClassTypePropertiesResponse(
+  final RwxStorageClassTypePropertiesResponse value,
+) extends GetStorageClassResultTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'RWX', ...value.toMap()};
+}
+
+final class const GetStorageClassResultTypePropertiesUnionAsSmbStorageClassTypePropertiesResponse(
+  final SmbStorageClassTypePropertiesResponse value,
+) extends GetStorageClassResultTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SMB', ...value.toMap()};
 }

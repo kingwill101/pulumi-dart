@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'feature_attribution_metric_threshold_response.dart';
 import 'feature_importance_settings_response.dart';
+import 'fixed_input_data_response.dart';
+import 'rolling_input_data_response.dart';
+import 'static_input_data_response.dart';
 
 class const FeatureAttributionDriftMonitoringSignalResponse({
   /// A dictionary that maps feature names to their respective data types.
@@ -83,4 +84,58 @@ class const FeatureAttributionDriftMonitoringSignalResponse({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }

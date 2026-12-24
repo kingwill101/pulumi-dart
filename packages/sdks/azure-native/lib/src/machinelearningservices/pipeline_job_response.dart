@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
 import 'job_service_response.dart';
+import 'managed_identity_response.dart';
 import 'notification_setting_response.dart';
+import 'user_identity_response.dart';
 
 /// Pipeline Job definition: defines generic to MFE attributes.
 class PipelineJobResponse {
@@ -207,4 +208,58 @@ class PipelineJobResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class PipelineJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => PipelineJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => PipelineJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => PipelineJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PipelineJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const PipelineJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends PipelineJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const PipelineJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends PipelineJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const PipelineJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends PipelineJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

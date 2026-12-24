@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'complex_resource_args.dart';
 import 'data.dart';
 
@@ -17,14 +18,29 @@ class ComplexResource extends pulumi.CustomResource {
     ComplexResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'output:index:ComplexResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '23.0.0').merge(options),
-        ) {
-    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
-    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)));
-    outputObject = registerOutput<Data>('outputObject', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+         'output:index:ComplexResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '23.0.0').merge(options),
+       ) {
+    outputArray = registerOutput<List<String>>(
+      'outputArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    outputMap = registerOutput<Map<String, String>>(
+      'outputMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    outputObject = registerOutput<Data>(
+      'outputObject',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
     value = registerOutput<double>('value');
   }
 
@@ -37,9 +53,24 @@ class ComplexResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    outputArray = registerOutput<List<String>>('outputArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
-    outputMap = registerOutput<Map<String, String>>('outputMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)));
-    outputObject = registerOutput<Data>('outputObject', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    outputArray = registerOutput<List<String>>(
+      'outputArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    outputMap = registerOutput<Map<String, String>>(
+      'outputMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    outputObject = registerOutput<Data>(
+      'outputObject',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
     value = registerOutput<double>('value');
   }
 }

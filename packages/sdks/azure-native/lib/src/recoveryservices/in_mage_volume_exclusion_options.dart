@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Guest disk signature based disk exclusion option when doing enable protection of virtual machine in InMage provider.

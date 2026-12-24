@@ -1,11 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'code_configuration.dart';
 import 'data_collector.dart';
+import 'default_scale_settings.dart';
 import 'online_request_settings.dart';
 import 'probe_settings.dart';
+import 'target_utilization_scale_settings.dart';
 
 /// Properties specific to a ManagedOnlineDeployment.
 class ManagedOnlineDeployment {
@@ -220,4 +220,47 @@ class ManagedOnlineDeployment {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'scaleType' wire property.
+sealed class ManagedOnlineDeploymentScaleSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['scaleType']) {
+    'Default' =>
+      ManagedOnlineDeploymentScaleSettingsUnionAsDefaultScaleSettings(
+        DefaultScaleSettings.fromMap(map),
+      ),
+    'TargetUtilization' =>
+      ManagedOnlineDeploymentScaleSettingsUnionAsTargetUtilizationScaleSettings(
+        TargetUtilizationScaleSettings.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ManagedOnlineDeploymentScaleSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const ManagedOnlineDeploymentScaleSettingsUnionAsDefaultScaleSettings(
+  final DefaultScaleSettings value,
+) extends ManagedOnlineDeploymentScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'scaleType': 'Default', ...value.toMap()};
+}
+
+final class const ManagedOnlineDeploymentScaleSettingsUnionAsTargetUtilizationScaleSettings(
+  final TargetUtilizationScaleSettings value,
+) extends ManagedOnlineDeploymentScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'scaleType': 'TargetUtilization',
+    ...value.toMap(),
+  };
 }

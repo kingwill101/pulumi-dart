@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'bucket_v2_replication_configuration_rule_source_selection_criteria_sse_kms_encrypted_object.dart';

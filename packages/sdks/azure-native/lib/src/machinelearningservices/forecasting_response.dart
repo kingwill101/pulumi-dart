@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'auto_ncross_validations_response.dart';
+import 'custom_ncross_validations_response.dart';
 import 'forecasting_settings_response.dart';
 import 'forecasting_training_settings_response.dart';
 import 'mltable_job_input_response.dart';
@@ -219,4 +219,44 @@ class ForecastingResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class ForecastingResponseNCrossValidationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' =>
+      ForecastingResponseNCrossValidationsUnionAsAutoNCrossValidationsResponse(
+        AutoNCrossValidationsResponse.fromMap(map),
+      ),
+    'Custom' =>
+      ForecastingResponseNCrossValidationsUnionAsCustomNCrossValidationsResponse(
+        CustomNCrossValidationsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ForecastingResponseNCrossValidationsUnion discriminator',
+    ),
+  };
+}
+
+final class const ForecastingResponseNCrossValidationsUnionAsAutoNCrossValidationsResponse(
+  final AutoNCrossValidationsResponse value,
+) extends ForecastingResponseNCrossValidationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const ForecastingResponseNCrossValidationsUnionAsCustomNCrossValidationsResponse(
+  final CustomNCrossValidationsResponse value,
+) extends ForecastingResponseNCrossValidationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
 }

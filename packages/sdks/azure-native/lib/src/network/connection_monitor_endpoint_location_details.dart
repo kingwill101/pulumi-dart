@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection monitor endpoint location details only being used for 'AzureArcNetwork' type endpoints, which contains the region details.

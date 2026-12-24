@@ -1,10 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_reference_properties_response.dart';
 import 'application_traffic_routing_policy_response.dart';
 import 'assigned_identity_response.dart';
+import 'channels_built_in_authorization_policy_response.dart';
+import 'organization_shared_built_in_authorization_policy_response.dart';
+import 'role_based_built_in_authorization_policy_response.dart';
 
 /// Resource type representing an agentic application as a management construct.
 class const AgenticApplicationPropertiesResponse({
@@ -126,4 +127,58 @@ class const AgenticApplicationPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AgenticApplicationPropertiesResponseAuthorizationPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Channels' =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicyResponse(
+        ChannelsBuiltInAuthorizationPolicyResponse.fromMap(map),
+      ),
+    'Default' =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicyResponse(
+        RoleBasedBuiltInAuthorizationPolicyResponse.fromMap(map),
+      ),
+    'OrganizationScope' =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicyResponse(
+        OrganizationSharedBuiltInAuthorizationPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AgenticApplicationPropertiesResponseAuthorizationPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicyResponse(
+  final ChannelsBuiltInAuthorizationPolicyResponse value,
+) extends AgenticApplicationPropertiesResponseAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Channels', ...value.toMap()};
+}
+
+final class const AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicyResponse(
+  final RoleBasedBuiltInAuthorizationPolicyResponse value,
+) extends AgenticApplicationPropertiesResponseAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Default', ...value.toMap()};
+}
+
+final class const AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicyResponse(
+  final OrganizationSharedBuiltInAuthorizationPolicyResponse value,
+) extends AgenticApplicationPropertiesResponseAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OrganizationScope',
+    ...value.toMap(),
+  };
 }

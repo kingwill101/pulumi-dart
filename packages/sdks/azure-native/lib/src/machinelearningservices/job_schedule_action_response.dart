@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'auto_mljob_response.dart';
+import 'command_job_response.dart';
+import 'pipeline_job_response.dart';
+import 'spark_job_response.dart';
+import 'sweep_job_response.dart';
 
 class const JobScheduleActionResponse({
   /// Expected value is 'CreateJob'.
@@ -22,4 +26,74 @@ class const JobScheduleActionResponse({
       jobDefinition: pulumi.decodeInput(map['jobDefinition'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class JobScheduleActionResponseJobDefinitionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'AutoML' => JobScheduleActionResponseJobDefinitionUnionAsAutoMLJobResponse(
+      AutoMLJobResponse.fromMap(map),
+    ),
+    'Command' =>
+      JobScheduleActionResponseJobDefinitionUnionAsCommandJobResponse(
+        CommandJobResponse.fromMap(map),
+      ),
+    'Pipeline' =>
+      JobScheduleActionResponseJobDefinitionUnionAsPipelineJobResponse(
+        PipelineJobResponse.fromMap(map),
+      ),
+    'Spark' => JobScheduleActionResponseJobDefinitionUnionAsSparkJobResponse(
+      SparkJobResponse.fromMap(map),
+    ),
+    'Sweep' => JobScheduleActionResponseJobDefinitionUnionAsSweepJobResponse(
+      SweepJobResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown JobScheduleActionResponseJobDefinitionUnion discriminator',
+    ),
+  };
+}
+
+final class const JobScheduleActionResponseJobDefinitionUnionAsAutoMLJobResponse(
+  final AutoMLJobResponse value,
+) extends JobScheduleActionResponseJobDefinitionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'AutoML', ...value.toMap()};
+}
+
+final class const JobScheduleActionResponseJobDefinitionUnionAsCommandJobResponse(
+  final CommandJobResponse value,
+) extends JobScheduleActionResponseJobDefinitionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Command', ...value.toMap()};
+}
+
+final class const JobScheduleActionResponseJobDefinitionUnionAsPipelineJobResponse(
+  final PipelineJobResponse value,
+) extends JobScheduleActionResponseJobDefinitionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Pipeline', ...value.toMap()};
+}
+
+final class const JobScheduleActionResponseJobDefinitionUnionAsSparkJobResponse(
+  final SparkJobResponse value,
+) extends JobScheduleActionResponseJobDefinitionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Spark', ...value.toMap()};
+}
+
+final class const JobScheduleActionResponseJobDefinitionUnionAsSweepJobResponse(
+  final SweepJobResponse value,
+) extends JobScheduleActionResponseJobDefinitionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Sweep', ...value.toMap()};
 }

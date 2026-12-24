@@ -2,6 +2,7 @@ package lower
 
 import (
 	"strings"
+	"unicode"
 
 	"github.com/kingwill101/pulumi-dart/pulumi-language-dart/codegen/dartir"
 	"github.com/kingwill101/pulumi-dart/pulumi-language-dart/codegen/darttext"
@@ -9,10 +10,23 @@ import (
 )
 
 func ObjectClass(spec schemair.ObjectClass, imports []dartir.Import, docsMacro string) dartir.ObjectClass {
+	var unions []dartir.TaggedUnion
 	properties := make([]dartir.ObjectProperty, len(spec.Properties))
 	for index, property := range spec.Properties {
 		if spec.AllowMissingProperties {
 			property.Required = false
+		}
+		if tagged := property.TypeSpec.TaggedUnion; tagged != nil {
+			field := []rune(property.FieldName)
+			if len(field) > 0 {
+				field[0] = unicode.ToUpper(field[0])
+			}
+			name := spec.ClassName + string(field) + "Union"
+			union := dartir.TaggedUnion{Name: name, KeyLiteral: darttext.StringLiteral(tagged.Key)}
+			for _, v := range tagged.Variants {
+				union.Variants = append(union.Variants, dartir.TaggedVariant{TagLiteral: darttext.StringLiteral(v.Tag), TypeName: v.TypeName})
+			}
+			unions = append(unions, union)
 		}
 		properties[index] = dartir.ObjectProperty{
 			NameLiteral:       darttext.StringLiteral(property.Name),
@@ -27,6 +41,7 @@ func ObjectClass(spec schemair.ObjectClass, imports []dartir.Import, docsMacro s
 		}
 	}
 	return dartir.ObjectClass{
+		Unions:     unions,
 		Name:       spec.ClassName,
 		Docs:       spec.Comment,
 		DocsMacro:  docsMacro,

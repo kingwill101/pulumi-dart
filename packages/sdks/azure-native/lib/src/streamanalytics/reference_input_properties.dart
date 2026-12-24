@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_serialization.dart';
+import 'azure_sql_reference_input_data_source.dart';
+import 'blob_reference_input_data_source.dart';
 import 'compression.dart';
+import 'csv_serialization.dart';
+import 'file_reference_input_data_source.dart';
+import 'json_serialization.dart';
+import 'parquet_serialization.dart';
 
 /// The properties that are associated with an input containing reference data.
 class const ReferenceInputProperties({
@@ -57,4 +62,120 @@ class const ReferenceInputProperties({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ReferenceInputPropertiesDatasourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'File' =>
+      ReferenceInputPropertiesDatasourceUnionAsFileReferenceInputDataSource(
+        FileReferenceInputDataSource.fromMap(map),
+      ),
+    'Microsoft.Sql/Server/Database' =>
+      ReferenceInputPropertiesDatasourceUnionAsAzureSqlReferenceInputDataSource(
+        AzureSqlReferenceInputDataSource.fromMap(map),
+      ),
+    'Microsoft.Storage/Blob' =>
+      ReferenceInputPropertiesDatasourceUnionAsBlobReferenceInputDataSource(
+        BlobReferenceInputDataSource.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ReferenceInputPropertiesDatasourceUnion discriminator',
+    ),
+  };
+}
+
+final class const ReferenceInputPropertiesDatasourceUnionAsFileReferenceInputDataSource(
+  final FileReferenceInputDataSource value,
+) extends ReferenceInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'File', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesDatasourceUnionAsAzureSqlReferenceInputDataSource(
+  final AzureSqlReferenceInputDataSource value,
+) extends ReferenceInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Sql/Server/Database',
+    ...value.toMap(),
+  };
+}
+
+final class const ReferenceInputPropertiesDatasourceUnionAsBlobReferenceInputDataSource(
+  final BlobReferenceInputDataSource value,
+) extends ReferenceInputPropertiesDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/Blob',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ReferenceInputPropertiesSerializationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Avro' => ReferenceInputPropertiesSerializationUnionAsAvroSerialization(
+      AvroSerialization.fromMap(map),
+    ),
+    'Csv' => ReferenceInputPropertiesSerializationUnionAsCsvSerialization(
+      CsvSerialization.fromMap(map),
+    ),
+    'Json' => ReferenceInputPropertiesSerializationUnionAsJsonSerialization(
+      JsonSerialization.fromMap(map),
+    ),
+    'Parquet' =>
+      ReferenceInputPropertiesSerializationUnionAsParquetSerialization(
+        ParquetSerialization.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ReferenceInputPropertiesSerializationUnion discriminator',
+    ),
+  };
+}
+
+final class const ReferenceInputPropertiesSerializationUnionAsAvroSerialization(
+  final AvroSerialization value,
+) extends ReferenceInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Avro', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesSerializationUnionAsCsvSerialization(
+  final CsvSerialization value,
+) extends ReferenceInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Csv', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesSerializationUnionAsJsonSerialization(
+  final JsonSerialization value,
+) extends ReferenceInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Json', ...value.toMap()};
+}
+
+final class const ReferenceInputPropertiesSerializationUnionAsParquetSerialization(
+  final ParquetSerialization value,
+) extends ReferenceInputPropertiesSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Parquet', ...value.toMap()};
 }

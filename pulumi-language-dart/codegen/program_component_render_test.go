@@ -39,7 +39,7 @@ func TestRenderComponentOmitsOnlyCyclicRegistrationInputs(t *testing.T) {
 		Inputs:                 []dartProgramResourceInput{{Name: "input", Expression: "deferred"}},
 		OmitRegistrationInputs: true,
 	})
-	assert.Contains(t, rendered, "args: FirstArgs(input: pulumi.Input.asInput(deferred), )")
+	assert.Contains(t, rendered, "args: FirstArgs(input: .input(deferred), )")
 	assert.Contains(t, rendered, "registerInputs: false")
 }
 

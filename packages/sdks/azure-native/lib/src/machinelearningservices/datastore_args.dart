@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_blob_datastore.dart';
+import 'azure_data_lake_gen1_datastore.dart';
+import 'azure_data_lake_gen2_datastore.dart';
+import 'azure_file_datastore.dart';
+import 'one_lake_datastore.dart';
 
 /// {@template pulumi_machinelearningservices_datastore_args_doc}
 /// The set of arguments for Datastore.
@@ -50,4 +54,89 @@ class const DatastoreArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'datastoreType' wire property.
+sealed class DatastoreArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['datastoreType']) {
+    'AzureBlob' => DatastoreArgsPropertiesUnionAsAzureBlobDatastore(
+      AzureBlobDatastore.fromMap(map),
+    ),
+    'AzureDataLakeGen1' =>
+      DatastoreArgsPropertiesUnionAsAzureDataLakeGen1Datastore(
+        AzureDataLakeGen1Datastore.fromMap(map),
+      ),
+    'AzureDataLakeGen2' =>
+      DatastoreArgsPropertiesUnionAsAzureDataLakeGen2Datastore(
+        AzureDataLakeGen2Datastore.fromMap(map),
+      ),
+    'AzureFile' => DatastoreArgsPropertiesUnionAsAzureFileDatastore(
+      AzureFileDatastore.fromMap(map),
+    ),
+    'OneLake' => DatastoreArgsPropertiesUnionAsOneLakeDatastore(
+      OneLakeDatastore.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DatastoreArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DatastoreArgsPropertiesUnionAsAzureBlobDatastore(
+  final AzureBlobDatastore value,
+) extends DatastoreArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureBlob',
+    ...value.toMap(),
+  };
+}
+
+final class const DatastoreArgsPropertiesUnionAsAzureDataLakeGen1Datastore(
+  final AzureDataLakeGen1Datastore value,
+) extends DatastoreArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureDataLakeGen1',
+    ...value.toMap(),
+  };
+}
+
+final class const DatastoreArgsPropertiesUnionAsAzureDataLakeGen2Datastore(
+  final AzureDataLakeGen2Datastore value,
+) extends DatastoreArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureDataLakeGen2',
+    ...value.toMap(),
+  };
+}
+
+final class const DatastoreArgsPropertiesUnionAsAzureFileDatastore(
+  final AzureFileDatastore value,
+) extends DatastoreArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureFile',
+    ...value.toMap(),
+  };
+}
+
+final class const DatastoreArgsPropertiesUnionAsOneLakeDatastore(
+  final OneLakeDatastore value,
+) extends DatastoreArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'OneLake',
+    ...value.toMap(),
+  };
 }

@@ -36,12 +36,12 @@ func renderDartProgramResourceValue(resource dartProgramResource, logicalName st
 		}
 		var inputs strings.Builder
 		for _, input := range resource.Inputs {
-			fmt.Fprintf(&inputs, "%s: pulumi.Input.asInput(%s), ", input.Name, input.Expression)
+			fmt.Fprintf(&inputs, "%s: .input(%s), ", input.Name, input.Expression)
 		}
 		return fmt.Sprintf(
-			"%s.%s(%s, args: %s.%s(%s)%s)",
+			"%s.%s(%s, args: .new(%s)%s)",
 			qualifier, resource.Class, logicalName,
-			qualifier, resource.ArgsClass, inputs.String(), options,
+			inputs.String(), options,
 		)
 	case "stackReference":
 		return fmt.Sprintf(

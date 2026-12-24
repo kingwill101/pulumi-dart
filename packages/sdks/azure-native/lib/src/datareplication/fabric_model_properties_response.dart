@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'az_stack_hcifabric_model_custom_properties_response.dart';
 import 'health_error_model_response.dart';
+import 'hyper_vmigrate_fabric_model_custom_properties_response.dart';
+import 'vmware_migrate_fabric_model_custom_properties_response.dart';
 
 /// Fabric model properties.
 class const FabricModelPropertiesResponse({
@@ -72,4 +73,64 @@ class const FabricModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class FabricModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'AzStackHCI' =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsAzStackHCIFabricModelCustomPropertiesResponse(
+        AzStackHCIFabricModelCustomPropertiesResponse.fromMap(map),
+      ),
+    'HyperVMigrate' =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsHyperVMigrateFabricModelCustomPropertiesResponse(
+        HyperVMigrateFabricModelCustomPropertiesResponse.fromMap(map),
+      ),
+    'VMwareMigrate' =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsVMwareMigrateFabricModelCustomPropertiesResponse(
+        VMwareMigrateFabricModelCustomPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FabricModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const FabricModelPropertiesResponseCustomPropertiesUnionAsAzStackHCIFabricModelCustomPropertiesResponse(
+  final AzStackHCIFabricModelCustomPropertiesResponse value,
+) extends FabricModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'AzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricModelPropertiesResponseCustomPropertiesUnionAsHyperVMigrateFabricModelCustomPropertiesResponse(
+  final HyperVMigrateFabricModelCustomPropertiesResponse value,
+) extends FabricModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVMigrate',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricModelPropertiesResponseCustomPropertiesUnionAsVMwareMigrateFabricModelCustomPropertiesResponse(
+  final VMwareMigrateFabricModelCustomPropertiesResponse value,
+) extends FabricModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareMigrate',
+    ...value.toMap(),
+  };
 }

@@ -1,19 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configurer.dart';
 
 /// {@template pulumi_index_plain_provider_args_doc}
 /// Arguments for plainProvider.
 /// {@endtemplate}
 /// {@macro pulumi_index_plain_provider_args_doc}
-class const PlainProviderArgs({
-  required final pulumi.Input<Configurer> self,
-}) {
+class const PlainProviderArgs({required final pulumi.Input<Configurer> self}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      '__self__': self,
-    };
+    return <String, dynamic>{'__self__': self};
   }
 
   factory fromMap(Map<String, dynamic> map) {

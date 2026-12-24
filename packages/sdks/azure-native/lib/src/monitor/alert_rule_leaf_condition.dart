@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An Activity Log Alert rule condition that is met by comparing the field and value of an Activity Log event.

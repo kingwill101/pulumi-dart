@@ -8,7 +8,7 @@ class AwsStack extends pulumi.Stack {
   AwsStack() {
     final bucket = pulumi_aws_s3.Bucket(
       'bucket',
-      args: pulumi_aws_s3.BucketArgs(forceDestroy: pulumi.Input.asInput(true)),
+      args: .new(forceDestroy: .input(true)),
     );
 
     _outputProperties = [

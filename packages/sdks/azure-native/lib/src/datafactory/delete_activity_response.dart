@@ -1,12 +1,24 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'activity_dependency_response.dart';
 import 'activity_policy_response.dart';
+import 'amazon_s3_compatible_read_settings_response.dart';
+import 'amazon_s3_read_settings_response.dart';
+import 'azure_blob_fsread_settings_response.dart';
+import 'azure_blob_storage_read_settings_response.dart';
+import 'azure_data_lake_store_read_settings_response.dart';
+import 'azure_file_storage_read_settings_response.dart';
 import 'dataset_reference_response.dart';
+import 'file_server_read_settings_response.dart';
+import 'ftp_read_settings_response.dart';
+import 'google_cloud_storage_read_settings_response.dart';
+import 'hdfs_read_settings_response.dart';
+import 'http_read_settings_response.dart';
+import 'lake_house_read_settings_response.dart';
 import 'linked_service_reference_response.dart';
 import 'log_storage_settings_response.dart';
+import 'oracle_cloud_storage_read_settings_response.dart';
+import 'sftp_read_settings_response.dart';
 import 'user_property_response.dart';
 
 /// Delete activity.
@@ -168,4 +180,215 @@ class const DeleteActivityResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DeleteActivityResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        AmazonS3CompatibleReadSettingsResponse.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+        AmazonS3ReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        AzureBlobFSReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        AzureBlobStorageReadSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        AzureDataLakeStoreReadSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        AzureFileStorageReadSettingsResponse.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+        FileServerReadSettingsResponse.fromMap(map),
+      ),
+    'FtpReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+        FtpReadSettingsResponse.fromMap(map),
+      ),
+    'GoogleCloudStorageReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        GoogleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'HdfsReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+        HdfsReadSettingsResponse.fromMap(map),
+      ),
+    'HttpReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+        HttpReadSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+        LakeHouseReadSettingsResponse.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        OracleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'SftpReadSettings' =>
+      DeleteActivityResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+        SftpReadSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DeleteActivityResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+  final AmazonS3CompatibleReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+  final AmazonS3ReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+  final AzureBlobFSReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+  final AzureBlobStorageReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+  final AzureDataLakeStoreReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+  final AzureFileStorageReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+  final FileServerReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+  final FtpReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+  final GoogleCloudStorageReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+  final HdfsReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+  final HttpReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+  final LakeHouseReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+  final OracleCloudStorageReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+  final SftpReadSettingsResponse value,
+) extends DeleteActivityResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

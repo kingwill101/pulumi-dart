@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'system_data_response.dart';
+import 'vm_host_placement_policy_properties_response.dart';
+import 'vm_vm_placement_policy_properties_response.dart';
 
 /// Result data returned by getPlacementPolicy.
 class const GetPlacementPolicyResult({
@@ -51,4 +51,44 @@ class const GetPlacementPolicyResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetPlacementPolicyResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'VmHost' =>
+      GetPlacementPolicyResultPropertiesUnionAsVmHostPlacementPolicyPropertiesResponse(
+        VmHostPlacementPolicyPropertiesResponse.fromMap(map),
+      ),
+    'VmVm' =>
+      GetPlacementPolicyResultPropertiesUnionAsVmVmPlacementPolicyPropertiesResponse(
+        VmVmPlacementPolicyPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetPlacementPolicyResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetPlacementPolicyResultPropertiesUnionAsVmHostPlacementPolicyPropertiesResponse(
+  final VmHostPlacementPolicyPropertiesResponse value,
+) extends GetPlacementPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'VmHost', ...value.toMap()};
+}
+
+final class const GetPlacementPolicyResultPropertiesUnionAsVmVmPlacementPolicyPropertiesResponse(
+  final VmVmPlacementPolicyPropertiesResponse value,
+) extends GetPlacementPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'VmVm', ...value.toMap()};
 }

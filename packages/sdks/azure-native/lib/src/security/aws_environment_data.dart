@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aws_organizational_data_master.dart';
+import 'aws_organizational_data_member.dart';
 
 /// The AWS connector environment data
 class const AwsEnvironmentData({
@@ -46,4 +47,52 @@ class const AwsEnvironmentData({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'organizationMembershipType' wire property.
+sealed class AwsEnvironmentDataOrganizationalDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['organizationMembershipType']) {
+    'Member' =>
+      AwsEnvironmentDataOrganizationalDataUnionAsAwsOrganizationalDataMember(
+        AwsOrganizationalDataMember.fromMap(map),
+      ),
+    'Organization' =>
+      AwsEnvironmentDataOrganizationalDataUnionAsAwsOrganizationalDataMaster(
+        AwsOrganizationalDataMaster.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AwsEnvironmentDataOrganizationalDataUnion discriminator',
+    ),
+  };
+}
+
+final class const AwsEnvironmentDataOrganizationalDataUnionAsAwsOrganizationalDataMember(
+  final AwsOrganizationalDataMember value,
+) extends AwsEnvironmentDataOrganizationalDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'organizationMembershipType': 'Member',
+    ...value.toMap(),
+  };
+}
+
+final class const AwsEnvironmentDataOrganizationalDataUnionAsAwsOrganizationalDataMaster(
+  final AwsOrganizationalDataMaster value,
+) extends AwsEnvironmentDataOrganizationalDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'organizationMembershipType': 'Organization',
+    ...value.toMap(),
+  };
 }

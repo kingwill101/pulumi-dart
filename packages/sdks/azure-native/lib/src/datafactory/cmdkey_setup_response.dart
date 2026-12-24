@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_key_vault_secret_reference_response.dart';
+import 'secure_string_response.dart';
 
 /// The custom setup of running cmdkey commands.
 class const CmdkeySetupResponse({
@@ -34,4 +35,46 @@ class const CmdkeySetupResponse({
       userName: pulumi.decodeInput(map['userName'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class CmdkeySetupResponsePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      CmdkeySetupResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' => CmdkeySetupResponsePasswordUnionAsSecureStringResponse(
+      SecureStringResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown CmdkeySetupResponsePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const CmdkeySetupResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends CmdkeySetupResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const CmdkeySetupResponsePasswordUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends CmdkeySetupResponsePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

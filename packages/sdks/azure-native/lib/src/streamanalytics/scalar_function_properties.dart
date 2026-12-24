@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_machine_learning_web_service_function_binding.dart';
 import 'function_input.dart';
 import 'function_output.dart';
+import 'java_script_function_binding.dart';
 
 /// The properties that are associated with a scalar function.
 class const ScalarFunctionProperties({
@@ -56,4 +56,50 @@ class const ScalarFunctionProperties({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ScalarFunctionPropertiesBindingUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Microsoft.MachineLearning/WebService' =>
+      ScalarFunctionPropertiesBindingUnionAsAzureMachineLearningWebServiceFunctionBinding(
+        AzureMachineLearningWebServiceFunctionBinding.fromMap(map),
+      ),
+    'Microsoft.StreamAnalytics/JavascriptUdf' =>
+      ScalarFunctionPropertiesBindingUnionAsJavaScriptFunctionBinding(
+        JavaScriptFunctionBinding.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ScalarFunctionPropertiesBindingUnion discriminator',
+    ),
+  };
+}
+
+final class const ScalarFunctionPropertiesBindingUnionAsAzureMachineLearningWebServiceFunctionBinding(
+  final AzureMachineLearningWebServiceFunctionBinding value,
+) extends ScalarFunctionPropertiesBindingUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.MachineLearning/WebService',
+    ...value.toMap(),
+  };
+}
+
+final class const ScalarFunctionPropertiesBindingUnionAsJavaScriptFunctionBinding(
+  final JavaScriptFunctionBinding value,
+) extends ScalarFunctionPropertiesBindingUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.StreamAnalytics/JavascriptUdf',
+    ...value.toMap(),
+  };
 }

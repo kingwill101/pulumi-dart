@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 class const Variant3({
@@ -18,7 +16,10 @@ class const Variant3({
   factory fromMap(Map<String, dynamic> map) {
     return .new(
       count: pulumi.decodeOptionalInput(map['count'], pulumi.decodeInt),
-      discriminantKind: pulumi.decodeInput(map['discriminantKind'], pulumi.decodeString),
+      discriminantKind: pulumi.decodeInput(
+        map['discriminantKind'],
+        pulumi.decodeString,
+      ),
       payload: pulumi.decodeOptionalInput(map['payload'], pulumi.decodeString),
     );
   }

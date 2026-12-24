@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'my_enum.dart';
 import 'resource_args.dart';
 
@@ -15,12 +16,15 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'config-enum:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
-        ) {
-    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
+         'config-enum:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
+       ) {
+    theEnum = registerOutput<MyEnum>(
+      'theEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue),
+    );
     theString = registerOutput<String>('theString');
   }
 
@@ -33,7 +37,10 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
+    theEnum = registerOutput<MyEnum>(
+      'theEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue),
+    );
     theString = registerOutput<String>('theString');
   }
 }

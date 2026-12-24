@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'to_secret_args.dart';
 import 'to_secret_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<ToSecretResult> toSecretOutput(
   ToSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'config-grpc:index:toSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ToSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'config-grpc:index:toSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ToSecretResult.fromMap);
 }

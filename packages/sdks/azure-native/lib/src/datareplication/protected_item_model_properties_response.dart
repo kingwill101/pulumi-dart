@@ -1,12 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'health_error_model_response.dart';
+import 'hyper_vto_az_stack_hciprotected_item_model_custom_properties_response.dart';
 import 'protected_item_model_properties_response_current_job.dart';
 import 'protected_item_model_properties_response_last_failed_enable_protection_job.dart';
 import 'protected_item_model_properties_response_last_failed_planned_failover_job.dart';
 import 'protected_item_model_properties_response_last_test_failover_job.dart';
+import 'vmware_to_az_stack_hciprotected_item_model_custom_properties_response.dart';
 
 /// Protected item model properties.
 class const ProtectedItemModelPropertiesResponse({
@@ -272,4 +272,54 @@ class const ProtectedItemModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class ProtectedItemModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'HyperVToAzStackHCI' =>
+      ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+        HyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse.fromMap(
+          map,
+        ),
+      ),
+    'VMwareToAzStackHCI' =>
+      ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+        VMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse.fromMap(
+          map,
+        ),
+      ),
+    _ => throw FormatException(
+      'Unknown ProtectedItemModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+  final HyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse value,
+) extends ProtectedItemModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVToAzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+  final VMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse value,
+) extends ProtectedItemModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareToAzStackHCI',
+    ...value.toMap(),
+  };
 }

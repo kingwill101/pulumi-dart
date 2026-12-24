@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'application_insights_topology_discovery_rule_properties_response.dart';
+import 'resource_graph_query_discovery_rule_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getDiscoveryRule.
@@ -51,4 +51,52 @@ class const GetDiscoveryRuleResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'discoveryRuleKind' wire property.
+sealed class GetDiscoveryRuleResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['discoveryRuleKind']) {
+    'ApplicationInsightsTopology' =>
+      GetDiscoveryRuleResultPropertiesUnionAsApplicationInsightsTopologyDiscoveryRulePropertiesResponse(
+        ApplicationInsightsTopologyDiscoveryRulePropertiesResponse.fromMap(map),
+      ),
+    'ResourceGraphQuery' =>
+      GetDiscoveryRuleResultPropertiesUnionAsResourceGraphQueryDiscoveryRulePropertiesResponse(
+        ResourceGraphQueryDiscoveryRulePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetDiscoveryRuleResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetDiscoveryRuleResultPropertiesUnionAsApplicationInsightsTopologyDiscoveryRulePropertiesResponse(
+  final ApplicationInsightsTopologyDiscoveryRulePropertiesResponse value,
+) extends GetDiscoveryRuleResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discoveryRuleKind': 'ApplicationInsightsTopology',
+    ...value.toMap(),
+  };
+}
+
+final class const GetDiscoveryRuleResultPropertiesUnionAsResourceGraphQueryDiscoveryRulePropertiesResponse(
+  final ResourceGraphQueryDiscoveryRulePropertiesResponse value,
+) extends GetDiscoveryRuleResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discoveryRuleKind': 'ResourceGraphQuery',
+    ...value.toMap(),
+  };
 }

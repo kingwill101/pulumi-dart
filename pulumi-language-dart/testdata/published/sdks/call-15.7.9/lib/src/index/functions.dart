@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_value_args.dart';
 import 'provider_value_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<ProviderValueResult> providerValueOutput(
   ProviderValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'call:index:Custom/providerValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ProviderValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'call:index:Custom/providerValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ProviderValueResult.fromMap);
 }

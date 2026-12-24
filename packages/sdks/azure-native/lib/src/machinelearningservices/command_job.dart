@@ -1,12 +1,16 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token.dart';
 import 'command_job_limits.dart';
 import 'job_resource_configuration.dart';
 import 'job_service.dart';
+import 'managed_identity.dart';
+import 'mpi.dart';
 import 'notification_setting.dart';
+import 'py_torch.dart';
 import 'queue_settings.dart';
+import 'tensor_flow.dart';
+import 'user_identity.dart';
 
 /// Command job definition.
 class CommandJob {
@@ -262,4 +266,102 @@ class CommandJob {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'distributionType' wire property.
+sealed class CommandJobDistributionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['distributionType']) {
+        'Mpi' => CommandJobDistributionUnionAsMpi(Mpi.fromMap(map)),
+        'PyTorch' => CommandJobDistributionUnionAsPyTorch(PyTorch.fromMap(map)),
+        'TensorFlow' => CommandJobDistributionUnionAsTensorFlow(
+          TensorFlow.fromMap(map),
+        ),
+        _ => throw FormatException(
+          'Unknown CommandJobDistributionUnion discriminator',
+        ),
+      };
+}
+
+final class const CommandJobDistributionUnionAsMpi(final Mpi value)
+    extends CommandJobDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'distributionType': 'Mpi', ...value.toMap()};
+}
+
+final class const CommandJobDistributionUnionAsPyTorch(final PyTorch value)
+    extends CommandJobDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'PyTorch',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobDistributionUnionAsTensorFlow(
+  final TensorFlow value,
+) extends CommandJobDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'TensorFlow',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class CommandJobIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => CommandJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),
+    'Managed' => CommandJobIdentityUnionAsManagedIdentity(
+      ManagedIdentity.fromMap(map),
+    ),
+    'UserIdentity' => CommandJobIdentityUnionAsUserIdentity(
+      UserIdentity.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown CommandJobIdentityUnion discriminator'),
+  };
+}
+
+final class const CommandJobIdentityUnionAsAmlToken(final AmlToken value)
+    extends CommandJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobIdentityUnionAsManagedIdentity(
+  final ManagedIdentity value,
+) extends CommandJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const CommandJobIdentityUnionAsUserIdentity(
+  final UserIdentity value,
+) extends CommandJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

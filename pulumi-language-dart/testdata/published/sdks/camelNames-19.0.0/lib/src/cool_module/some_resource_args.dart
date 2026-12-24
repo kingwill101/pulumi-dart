@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_cool_module_some_resource_args_doc}
@@ -19,7 +17,10 @@ class const SomeResourceArgs({
 
   factory fromMap(Map<String, dynamic> map) {
     return .new(
-      resourceName: pulumi.decodeOptionalInput(map['resourceName'], pulumi.decodeString),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
       theInput: pulumi.decodeInput(map['theInput'], pulumi.decodeBool),
     );
   }

@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'discount_custom_price.dart';
+import 'discount_custom_price_multi_currency.dart';
+import 'discount_product.dart';
+import 'discount_product_family.dart';
+import 'discount_type_product_sku.dart';
 
 /// Entity type for primary discounts
 class const EntityTypePrimaryDiscount({
@@ -66,4 +70,86 @@ class const EntityTypePrimaryDiscount({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'discountType' wire property.
+sealed class EntityTypePrimaryDiscountDiscountTypePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['discountType']) {
+    'CustomPrice' =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPrice(
+        DiscountCustomPrice.fromMap(map),
+      ),
+    'CustomPriceMultiCurrency' =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPriceMultiCurrency(
+        DiscountCustomPriceMultiCurrency.fromMap(map),
+      ),
+    'Product' =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProduct(
+        DiscountProduct.fromMap(map),
+      ),
+    'ProductFamily' =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProductFamily(
+        DiscountProductFamily.fromMap(map),
+      ),
+    'Sku' =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountTypeProductSku(
+        DiscountTypeProductSku.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown EntityTypePrimaryDiscountDiscountTypePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPrice(
+  final DiscountCustomPrice value,
+) extends EntityTypePrimaryDiscountDiscountTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discountType': 'CustomPrice',
+    ...value.toMap(),
+  };
+}
+
+final class const EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPriceMultiCurrency(
+  final DiscountCustomPriceMultiCurrency value,
+) extends EntityTypePrimaryDiscountDiscountTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discountType': 'CustomPriceMultiCurrency',
+    ...value.toMap(),
+  };
+}
+
+final class const EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProduct(
+  final DiscountProduct value,
+) extends EntityTypePrimaryDiscountDiscountTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'discountType': 'Product', ...value.toMap()};
+}
+
+final class const EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProductFamily(
+  final DiscountProductFamily value,
+) extends EntityTypePrimaryDiscountDiscountTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'discountType': 'ProductFamily',
+    ...value.toMap(),
+  };
+}
+
+final class const EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountTypeProductSku(
+  final DiscountTypeProductSku value,
+) extends EntityTypePrimaryDiscountDiscountTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'discountType': 'Sku', ...value.toMap()};
 }

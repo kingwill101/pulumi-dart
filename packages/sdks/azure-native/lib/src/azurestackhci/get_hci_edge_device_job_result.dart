@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'hci_collect_log_job_properties_response.dart';
+import 'hci_remote_support_job_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getHciEdgeDeviceJob.
@@ -57,4 +57,47 @@ class const GetHciEdgeDeviceJobResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class GetHciEdgeDeviceJobResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'CollectLog' =>
+      GetHciEdgeDeviceJobResultPropertiesUnionAsHciCollectLogJobPropertiesResponse(
+        HciCollectLogJobPropertiesResponse.fromMap(map),
+      ),
+    'RemoteSupport' =>
+      GetHciEdgeDeviceJobResultPropertiesUnionAsHciRemoteSupportJobPropertiesResponse(
+        HciRemoteSupportJobPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetHciEdgeDeviceJobResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetHciEdgeDeviceJobResultPropertiesUnionAsHciCollectLogJobPropertiesResponse(
+  final HciCollectLogJobPropertiesResponse value,
+) extends GetHciEdgeDeviceJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'CollectLog', ...value.toMap()};
+}
+
+final class const GetHciEdgeDeviceJobResultPropertiesUnionAsHciRemoteSupportJobPropertiesResponse(
+  final HciRemoteSupportJobPropertiesResponse value,
+) extends GetHciEdgeDeviceJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobType': 'RemoteSupport',
+    ...value.toMap(),
+  };
 }

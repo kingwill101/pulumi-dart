@@ -1,12 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'linked_service_reference.dart';
 import 'parameter_specification.dart';
 import 'script_action.dart';
+import 'secure_string.dart';
 
 /// HDInsight ondemand linked service.
 class const HDInsightOnDemandLinkedService({
@@ -377,4 +377,133 @@ class const HDInsightOnDemandLinkedService({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HDInsightOnDemandLinkedServiceClusterPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HDInsightOnDemandLinkedServiceClusterPasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      HDInsightOnDemandLinkedServiceClusterPasswordUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HDInsightOnDemandLinkedServiceClusterPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceClusterPasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HDInsightOnDemandLinkedServiceClusterPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceClusterPasswordUnionAsSecureString(
+  final SecureString value,
+) extends HDInsightOnDemandLinkedServiceClusterPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HDInsightOnDemandLinkedServiceClusterSshPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HDInsightOnDemandLinkedServiceClusterSshPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HDInsightOnDemandLinkedServiceClusterSshPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsSecureString(
+  final SecureString value,
+) extends HDInsightOnDemandLinkedServiceClusterSshPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsSecureString(
+  final SecureString value,
+) extends HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource model definition for an Azure Resource Manager tracked top level resource which has 'tags' and a 'location'

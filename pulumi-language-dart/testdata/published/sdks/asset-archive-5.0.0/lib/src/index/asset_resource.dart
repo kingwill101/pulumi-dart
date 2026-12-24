@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'asset_resource_args.dart';
 
 class AssetResource extends pulumi.CustomResource {
@@ -13,11 +14,11 @@ class AssetResource extends pulumi.CustomResource {
     AssetResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'asset-archive:index:AssetResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '5.0.0').merge(options),
-        ) {
+         'asset-archive:index:AssetResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '5.0.0').merge(options),
+       ) {
     value = registerOutput<dynamic>('value');
   }
 

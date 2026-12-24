@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sink_args.dart';
+
 import 'package:pulumi_enum/index.dart' as pulumi_enum_index;
 
 class Sink extends pulumi.CustomResource {
@@ -9,17 +11,20 @@ class Sink extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Sink]. {@macro pulumi_index_sink_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Sink(
-    String name, {
-    SinkArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'extenumref:index:Sink',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '32.0.0').merge(options),
-        ) {
-    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
+  Sink(String name, {SinkArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'extenumref:index:Sink',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '32.0.0').merge(options),
+      ) {
+    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>(
+      'stringEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(
+        raw,
+        pulumi_enum_index.StringEnum.fromValue,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Sink] resource.
@@ -31,6 +36,12 @@ class Sink extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>('stringEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
+    stringEnum = registerOutput<pulumi_enum_index.StringEnum?>(
+      'stringEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(
+        raw,
+        pulumi_enum_index.StringEnum.fromValue,
+      ),
+    );
   }
 }

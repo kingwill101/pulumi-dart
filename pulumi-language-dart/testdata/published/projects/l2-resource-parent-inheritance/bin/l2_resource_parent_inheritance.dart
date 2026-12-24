@@ -8,13 +8,13 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     final provider = pulumi_simple_providers.ProviderProvider('provider');
-    final parent1 = pulumi_simple_index.ResourceType('parent1', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(provider: provider, ));
-    final child1 = pulumi_simple_index.ResourceType('child1', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent1, ));
-    final orphan1 = pulumi_simple_index.ResourceType('orphan1', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final parent2 = pulumi_simple_index.ResourceType('parent2', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(protect: true, retainOnDelete: true, ));
-    final child2 = pulumi_simple_index.ResourceType('child2', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent2, ));
-    final child3 = pulumi_simple_index.ResourceType('child3', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent2, protect: false, retainOnDelete: false, ));
-    final orphan2 = pulumi_simple_index.ResourceType('orphan2', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
+    final parent1 = pulumi_simple_index.ResourceType('parent1', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(provider: provider, ));
+    final child1 = pulumi_simple_index.ResourceType('child1', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent1, ));
+    final orphan1 = pulumi_simple_index.ResourceType('orphan1', args: .new(value: .input(true), ));
+    final parent2 = pulumi_simple_index.ResourceType('parent2', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(protect: true, retainOnDelete: true, ));
+    final child2 = pulumi_simple_index.ResourceType('child2', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent2, ));
+    final child3 = pulumi_simple_index.ResourceType('child3', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent2, protect: false, retainOnDelete: false, ));
+    final orphan2 = pulumi_simple_index.ResourceType('orphan2', args: .new(value: .input(true), ));
 
     _outputProperties = [
     ];

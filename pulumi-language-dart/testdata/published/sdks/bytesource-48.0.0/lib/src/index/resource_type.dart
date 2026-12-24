@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 
 class ResourceType extends pulumi.CustomResource {
@@ -14,11 +15,11 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'bytesource:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '48.0.0').merge(options),
-        ) {
+         'bytesource:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '48.0.0').merge(options),
+       ) {
     base64 = registerOutput<String>('base64');
     bytes = registerOutput<String>('bytes');
   }

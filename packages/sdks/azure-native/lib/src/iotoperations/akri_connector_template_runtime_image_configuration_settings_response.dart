@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'akri_connectors_container_registry_response.dart';
+import 'akri_connectors_digest_response.dart';
+import 'akri_connectors_registry_endpoint_ref_response.dart';
+import 'akri_connectors_tag_response.dart';
 
 /// AkriConnectorTemplateRuntimeImageConfiguration properties.
 class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponse({
@@ -47,4 +50,96 @@ class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'registrySettingsType' wire property.
+sealed class AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['registrySettingsType']) {
+    'ContainerRegistry' =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsContainerRegistryResponse(
+        AkriConnectorsContainerRegistryResponse.fromMap(map),
+      ),
+    'RegistryEndpointRef' =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsRegistryEndpointRefResponse(
+        AkriConnectorsRegistryEndpointRefResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsContainerRegistryResponse(
+  final AkriConnectorsContainerRegistryResponse value,
+) extends
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'ContainerRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsRegistryEndpointRefResponse(
+  final AkriConnectorsRegistryEndpointRefResponse value,
+) extends
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'RegistryEndpointRef',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'tagDigestType' wire property.
+sealed class AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['tagDigestType']) {
+    'Digest' =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsDigestResponse(
+        AkriConnectorsDigestResponse.fromMap(map),
+      ),
+    'Tag' =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsTagResponse(
+        AkriConnectorsTagResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsDigestResponse(
+  final AkriConnectorsDigestResponse value,
+) extends
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'tagDigestType': 'Digest', ...value.toMap()};
+}
+
+final class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsTagResponse(
+  final AkriConnectorsTagResponse value,
+) extends
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'tagDigestType': 'Tag', ...value.toMap()};
 }

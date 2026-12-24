@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'assessment_status.dart';
+import 'azure_resource_details.dart';
+import 'on_premise_resource_details.dart';
+import 'on_premise_sql_resource_details.dart';
 import 'security_assessment_metadata_properties.dart';
 import 'security_assessment_partner_data.dart';
 
@@ -82,4 +83,53 @@ class const AssessmentArgs({
       status: pulumi.decodeObjectInput(map['status'], AssessmentStatus.fromMap),
     );
   }
+}
+
+/// Typed variants selected by the 'source' wire property.
+sealed class AssessmentArgsResourceDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['source']) {
+    'Azure' => AssessmentArgsResourceDetailsUnionAsAzureResourceDetails(
+      AzureResourceDetails.fromMap(map),
+    ),
+    'OnPremise' => AssessmentArgsResourceDetailsUnionAsOnPremiseResourceDetails(
+      OnPremiseResourceDetails.fromMap(map),
+    ),
+    'OnPremiseSql' =>
+      AssessmentArgsResourceDetailsUnionAsOnPremiseSqlResourceDetails(
+        OnPremiseSqlResourceDetails.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AssessmentArgsResourceDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const AssessmentArgsResourceDetailsUnionAsAzureResourceDetails(
+  final AzureResourceDetails value,
+) extends AssessmentArgsResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'Azure', ...value.toMap()};
+}
+
+final class const AssessmentArgsResourceDetailsUnionAsOnPremiseResourceDetails(
+  final OnPremiseResourceDetails value,
+) extends AssessmentArgsResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'OnPremise', ...value.toMap()};
+}
+
+final class const AssessmentArgsResourceDetailsUnionAsOnPremiseSqlResourceDetails(
+  final OnPremiseSqlResourceDetails value,
+) extends AssessmentArgsResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'OnPremiseSql', ...value.toMap()};
 }

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'long_term_retention_policy.dart';
+import 'simple_retention_policy.dart';
 
 /// Azure SQL workload-specific backup policy.
 class const AzureSqlProtectionPolicy({
@@ -46,4 +47,51 @@ class const AzureSqlProtectionPolicy({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class AzureSqlProtectionPolicyRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['retentionPolicyType']) {
+        'LongTermRetentionPolicy' =>
+          AzureSqlProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+            LongTermRetentionPolicy.fromMap(map),
+          ),
+        'SimpleRetentionPolicy' =>
+          AzureSqlProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+            SimpleRetentionPolicy.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown AzureSqlProtectionPolicyRetentionPolicyUnion discriminator',
+        ),
+      };
+}
+
+final class const AzureSqlProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+  final LongTermRetentionPolicy value,
+) extends AzureSqlProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureSqlProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+  final SimpleRetentionPolicy value,
+) extends AzureSqlProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
 }

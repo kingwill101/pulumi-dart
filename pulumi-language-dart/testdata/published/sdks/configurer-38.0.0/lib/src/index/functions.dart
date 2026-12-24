@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nested_plain_provider_args.dart';
 import 'nested_plain_provider_result.dart';
 import 'plain_provider_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<NestedPlainProviderResult> nestedPlainProviderOutput(
   NestedPlainProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'configurer:index:Configurer/nestedPlainProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(NestedPlainProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'configurer:index:Configurer/nestedPlainProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(NestedPlainProviderResult.fromMap);
 }
 
 /// Returns the provider constructed by the component as a single-value plain return.
@@ -51,11 +54,15 @@ pulumi.Output<pulumi.ProviderResource> plainProviderOutput(
   PlainProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'configurer:index:Configurer/plainProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<pulumi.ProviderResource>((value) => value as pulumi.ProviderResource);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'configurer:index:Configurer/plainProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<pulumi.ProviderResource>(
+        (value) => value as pulumi.ProviderResource,
+      );
 }
 
 /// Returns a plain integer (42) as a single-value plain return.
@@ -78,9 +85,11 @@ pulumi.Output<int> plainValueOutput(
   PlainValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'configurer:index:Configurer/plainValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<int>((value) => pulumi.decodeInt(value));
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'configurer:index:Configurer/plainValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<int>((value) => pulumi.decodeInt(value));
 }

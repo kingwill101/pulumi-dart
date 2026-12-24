@@ -1,12 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'code_configuration_response.dart';
 import 'container_resource_requirements_response.dart';
 import 'data_collector_response.dart';
+import 'default_scale_settings_response.dart';
 import 'online_request_settings_response.dart';
 import 'probe_settings_response.dart';
+import 'target_utilization_scale_settings_response.dart';
 
 /// Properties specific to a KubernetesOnlineDeployment.
 class KubernetesOnlineDeploymentResponse {
@@ -246,4 +246,47 @@ class KubernetesOnlineDeploymentResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'scaleType' wire property.
+sealed class KubernetesOnlineDeploymentResponseScaleSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['scaleType']) {
+    'Default' =>
+      KubernetesOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+        DefaultScaleSettingsResponse.fromMap(map),
+      ),
+    'TargetUtilization' =>
+      KubernetesOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+        TargetUtilizationScaleSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown KubernetesOnlineDeploymentResponseScaleSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const KubernetesOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+  final DefaultScaleSettingsResponse value,
+) extends KubernetesOnlineDeploymentResponseScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'scaleType': 'Default', ...value.toMap()};
+}
+
+final class const KubernetesOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+  final TargetUtilizationScaleSettingsResponse value,
+) extends KubernetesOnlineDeploymentResponseScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'scaleType': 'TargetUtilization',
+    ...value.toMap(),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'concat_world_args.dart';
 import 'concat_world_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<ConcatWorldResult> concatWorldOutput(
   ConcatWorldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'module-format:index_concatWorld:concatWorld',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ConcatWorldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'module-format:index_concatWorld:concatWorld',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ConcatWorldResult.fromMap);
 }

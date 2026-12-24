@@ -1,10 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Azure Databricks linked service.
 class const AzureDatabricksLinkedService({
@@ -234,4 +234,47 @@ class const AzureDatabricksLinkedService({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureDatabricksLinkedServiceAccessTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzureDatabricksLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzureDatabricksLinkedServiceAccessTokenUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureDatabricksLinkedServiceAccessTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureDatabricksLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AzureDatabricksLinkedServiceAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureDatabricksLinkedServiceAccessTokenUnionAsSecureString(
+  final SecureString value,
+) extends AzureDatabricksLinkedServiceAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

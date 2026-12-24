@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 
 class ResourceType extends pulumi.CustomResource {
@@ -16,11 +17,11 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'constant:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '43.0.0').merge(options),
-        ) {
+         'constant:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '43.0.0').merge(options),
+       ) {
     count = registerOutput<int?>('count');
     flag = registerOutput<bool?>('flag');
     kind = registerOutput<String?>('kind');

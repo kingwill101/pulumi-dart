@@ -1,11 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 import 'sql_always_encrypted_properties.dart';
 
 /// Microsoft Azure SQL Database linked service.
@@ -328,4 +327,90 @@ class const AzureSqlDatabaseLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+  final SecureString value,
+) extends AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsSecureString(
+  final SecureString value,
+) extends AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

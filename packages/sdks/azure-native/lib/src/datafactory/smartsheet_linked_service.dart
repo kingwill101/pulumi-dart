@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Linked service for Smartsheet.
 class const SmartsheetLinkedService({
@@ -88,4 +88,46 @@ class const SmartsheetLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SmartsheetLinkedServiceApiTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SmartsheetLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => SmartsheetLinkedServiceApiTokenUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SmartsheetLinkedServiceApiTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const SmartsheetLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SmartsheetLinkedServiceApiTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SmartsheetLinkedServiceApiTokenUnionAsSecureString(
+  final SecureString value,
+) extends SmartsheetLinkedServiceApiTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

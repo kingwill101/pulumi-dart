@@ -7,9 +7,9 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     pulumi.ResourceReferenceRegistry.register('component:index:Custom', (urn) => pulumi_component_index.Custom.reference(urn));
-    final component1 = pulumi_component_index.ComponentCustomRefOutput('component1', args: pulumi_component_index.ComponentCustomRefOutputArgs(value: pulumi.Input.asInput('foo-bar-baz'), ));
-    final custom1 = pulumi_component_index.Custom('custom1', args: pulumi_component_index.CustomArgs(value: pulumi.Input.asInput(pulumi.output(component1.value).apply<String>((value) => (value).toString())), ));
-    final custom2 = pulumi_component_index.Custom('custom2', args: pulumi_component_index.CustomArgs(value: pulumi.Input.asInput(pulumi.output(component1.ref.apply<dynamic>((value) => value?.value)).apply<String>((value) => (value).toString())), ));
+    final component1 = pulumi_component_index.ComponentCustomRefOutput('component1', args: .new(value: .input('foo-bar-baz'), ));
+    final custom1 = pulumi_component_index.Custom('custom1', args: .new(value: .input(pulumi.output(component1.value).apply<String>((value) => (value).toString())), ));
+    final custom2 = pulumi_component_index.Custom('custom2', args: .new(value: .input(pulumi.output(component1.ref.apply<dynamic>((value) => value?.value)).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [
     ];

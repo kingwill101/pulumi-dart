@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'hyper_vto_az_stack_hcipolicy_model_custom_properties.dart';
+import 'vmware_to_az_stack_hcipolicy_model_custom_properties.dart';
 
 /// Policy model properties.
 class const PolicyModelProperties({
@@ -19,4 +20,50 @@ class const PolicyModelProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class PolicyModelPropertiesCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'HyperVToAzStackHCI' =>
+      PolicyModelPropertiesCustomPropertiesUnionAsHyperVToAzStackHCIPolicyModelCustomProperties(
+        HyperVToAzStackHCIPolicyModelCustomProperties.fromMap(map),
+      ),
+    'VMwareToAzStackHCI' =>
+      PolicyModelPropertiesCustomPropertiesUnionAsVMwareToAzStackHCIPolicyModelCustomProperties(
+        VMwareToAzStackHCIPolicyModelCustomProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PolicyModelPropertiesCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const PolicyModelPropertiesCustomPropertiesUnionAsHyperVToAzStackHCIPolicyModelCustomProperties(
+  final HyperVToAzStackHCIPolicyModelCustomProperties value,
+) extends PolicyModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVToAzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const PolicyModelPropertiesCustomPropertiesUnionAsVMwareToAzStackHCIPolicyModelCustomProperties(
+  final VMwareToAzStackHCIPolicyModelCustomProperties value,
+) extends PolicyModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareToAzStackHCI',
+    ...value.toMap(),
+  };
 }

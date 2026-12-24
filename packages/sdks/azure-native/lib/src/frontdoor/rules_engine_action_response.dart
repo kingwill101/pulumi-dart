@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'forwarding_configuration_response.dart';
 import 'header_action_response.dart';
+import 'redirect_configuration_response.dart';
 
 /// One or more actions that will execute, modifying the request and/or response.
 class const RulesEngineActionResponse({
@@ -61,4 +61,52 @@ class const RulesEngineActionResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'odataType' wire property.
+sealed class RulesEngineActionResponseRouteConfigurationOverrideUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration' =>
+      RulesEngineActionResponseRouteConfigurationOverrideUnionAsForwardingConfigurationResponse(
+        ForwardingConfigurationResponse.fromMap(map),
+      ),
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration' =>
+      RulesEngineActionResponseRouteConfigurationOverrideUnionAsRedirectConfigurationResponse(
+        RedirectConfigurationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RulesEngineActionResponseRouteConfigurationOverrideUnion discriminator',
+    ),
+  };
+}
+
+final class const RulesEngineActionResponseRouteConfigurationOverrideUnionAsForwardingConfigurationResponse(
+  final ForwardingConfigurationResponse value,
+) extends RulesEngineActionResponseRouteConfigurationOverrideUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const RulesEngineActionResponseRouteConfigurationOverrideUnionAsRedirectConfigurationResponse(
+  final RedirectConfigurationResponse value,
+) extends RulesEngineActionResponseRouteConfigurationOverrideUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration',
+    ...value.toMap(),
+  };
 }

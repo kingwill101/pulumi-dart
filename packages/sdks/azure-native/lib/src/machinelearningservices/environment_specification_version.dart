@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'docker_build.dart';
+import 'docker_image.dart';
 import 'inference_container_properties.dart';
 
 /// Environment specification version details.
@@ -75,4 +75,49 @@ class const EnvironmentSpecificationVersion({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'dockerSpecificationType' wire property.
+sealed class EnvironmentSpecificationVersionDockerUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['dockerSpecificationType']) {
+        'Build' => EnvironmentSpecificationVersionDockerUnionAsDockerBuild(
+          DockerBuild.fromMap(map),
+        ),
+        'Image' => EnvironmentSpecificationVersionDockerUnionAsDockerImage(
+          DockerImage.fromMap(map),
+        ),
+        _ => throw FormatException(
+          'Unknown EnvironmentSpecificationVersionDockerUnion discriminator',
+        ),
+      };
+}
+
+final class const EnvironmentSpecificationVersionDockerUnionAsDockerBuild(
+  final DockerBuild value,
+) extends EnvironmentSpecificationVersionDockerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'dockerSpecificationType': 'Build',
+    ...value.toMap(),
+  };
+}
+
+final class const EnvironmentSpecificationVersionDockerUnionAsDockerImage(
+  final DockerImage value,
+) extends EnvironmentSpecificationVersionDockerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'dockerSpecificationType': 'Image',
+    ...value.toMap(),
+  };
 }

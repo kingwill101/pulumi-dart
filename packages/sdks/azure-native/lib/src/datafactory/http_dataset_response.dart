@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format_response.dart';
 import 'dataset_compression_response.dart';
 import 'dataset_folder_response.dart';
+import 'json_format_response.dart';
 import 'linked_service_reference_response.dart';
+import 'orc_format_response.dart';
 import 'parameter_specification_response.dart';
+import 'parquet_format_response.dart';
+import 'text_format_response.dart';
 
 /// A file in an HTTP web server.
 class const HttpDatasetResponse({
@@ -147,4 +150,72 @@ class const HttpDatasetResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HttpDatasetResponseFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => HttpDatasetResponseFormatUnionAsAvroFormatResponse(
+      AvroFormatResponse.fromMap(map),
+    ),
+    'JsonFormat' => HttpDatasetResponseFormatUnionAsJsonFormatResponse(
+      JsonFormatResponse.fromMap(map),
+    ),
+    'OrcFormat' => HttpDatasetResponseFormatUnionAsOrcFormatResponse(
+      OrcFormatResponse.fromMap(map),
+    ),
+    'ParquetFormat' => HttpDatasetResponseFormatUnionAsParquetFormatResponse(
+      ParquetFormatResponse.fromMap(map),
+    ),
+    'TextFormat' => HttpDatasetResponseFormatUnionAsTextFormatResponse(
+      TextFormatResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown HttpDatasetResponseFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const HttpDatasetResponseFormatUnionAsAvroFormatResponse(
+  final AvroFormatResponse value,
+) extends HttpDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetResponseFormatUnionAsJsonFormatResponse(
+  final JsonFormatResponse value,
+) extends HttpDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetResponseFormatUnionAsOrcFormatResponse(
+  final OrcFormatResponse value,
+) extends HttpDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetResponseFormatUnionAsParquetFormatResponse(
+  final ParquetFormatResponse value,
+) extends HttpDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetResponseFormatUnionAsTextFormatResponse(
+  final TextFormatResponse value,
+) extends HttpDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

@@ -1,9 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_fabric_specific_details_response.dart';
 import 'encryption_details_response.dart';
 import 'health_error_response.dart';
+import 'hyper_vsite_details_response.dart';
+import 'in_mage_rcm_fabric_specific_details_response.dart';
+import 'vmm_details_response.dart';
+import 'vmware_details_response.dart';
+import 'vmware_v2_fabric_specific_details_response.dart';
 
 /// Fabric properties.
 class const FabricPropertiesResponse({
@@ -96,4 +100,96 @@ class const FabricPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class FabricPropertiesResponseCustomDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'Azure' =>
+      FabricPropertiesResponseCustomDetailsUnionAsAzureFabricSpecificDetailsResponse(
+        AzureFabricSpecificDetailsResponse.fromMap(map),
+      ),
+    'HyperVSite' =>
+      FabricPropertiesResponseCustomDetailsUnionAsHyperVSiteDetailsResponse(
+        HyperVSiteDetailsResponse.fromMap(map),
+      ),
+    'InMageRcm' =>
+      FabricPropertiesResponseCustomDetailsUnionAsInMageRcmFabricSpecificDetailsResponse(
+        InMageRcmFabricSpecificDetailsResponse.fromMap(map),
+      ),
+    'VMM' => FabricPropertiesResponseCustomDetailsUnionAsVmmDetailsResponse(
+      VmmDetailsResponse.fromMap(map),
+    ),
+    'VMware' =>
+      FabricPropertiesResponseCustomDetailsUnionAsVMwareDetailsResponse(
+        VMwareDetailsResponse.fromMap(map),
+      ),
+    'VMwareV2' =>
+      FabricPropertiesResponseCustomDetailsUnionAsVMwareV2FabricSpecificDetailsResponse(
+        VMwareV2FabricSpecificDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FabricPropertiesResponseCustomDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsAzureFabricSpecificDetailsResponse(
+  final AzureFabricSpecificDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'Azure', ...value.toMap()};
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsHyperVSiteDetailsResponse(
+  final HyperVSiteDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVSite',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsInMageRcmFabricSpecificDetailsResponse(
+  final InMageRcmFabricSpecificDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageRcm',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsVmmDetailsResponse(
+  final VmmDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'VMM', ...value.toMap()};
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsVMwareDetailsResponse(
+  final VMwareDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'VMware', ...value.toMap()};
+}
+
+final class const FabricPropertiesResponseCustomDetailsUnionAsVMwareV2FabricSpecificDetailsResponse(
+  final VMwareV2FabricSpecificDetailsResponse value,
+) extends FabricPropertiesResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareV2',
+    ...value.toMap(),
+  };
 }

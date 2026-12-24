@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_resource_group_configuration.dart';
+import 'open_deployment_resource_reference.dart';
 import 'referenced_resource.dart';
+import 'secret_deployment_resource_reference.dart';
 
 /// Site network service properties.
 class const SiteNetworkServicePropertiesFormat({
@@ -70,4 +70,46 @@ class const SiteNetworkServicePropertiesFormat({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+        OpenDeploymentResourceReference.fromMap(map),
+      ),
+    'Secret' =>
+      SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+        SecretDeploymentResourceReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+  final OpenDeploymentResourceReference value,
+) extends
+    SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+  final SecretDeploymentResourceReference value,
+) extends
+    SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

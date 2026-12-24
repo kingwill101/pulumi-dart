@@ -1,6 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'db2_provider_instance_properties.dart';
+import 'hana_db_provider_instance_properties.dart';
+import 'ms_sql_server_provider_instance_properties.dart';
+import 'oracle_provider_instance_properties.dart';
+import 'prometheus_ha_cluster_provider_instance_properties.dart';
+import 'prometheus_os_provider_instance_properties.dart';
+import 'sap_net_weaver_provider_instance_properties.dart';
 
 /// {@template pulumi_workloads_provider_instance_args_doc}
 /// The set of arguments for ProviderInstance.
@@ -45,4 +51,111 @@ class const ProviderInstanceArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'providerType' wire property.
+sealed class ProviderInstanceArgsProviderSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['providerType']) {
+    'Db2' =>
+      ProviderInstanceArgsProviderSettingsUnionAsDb2ProviderInstanceProperties(
+        Db2ProviderInstanceProperties.fromMap(map),
+      ),
+    'MsSqlServer' =>
+      ProviderInstanceArgsProviderSettingsUnionAsMsSqlServerProviderInstanceProperties(
+        MsSqlServerProviderInstanceProperties.fromMap(map),
+      ),
+    'Oracle' =>
+      ProviderInstanceArgsProviderSettingsUnionAsOracleProviderInstanceProperties(
+        OracleProviderInstanceProperties.fromMap(map),
+      ),
+    'PrometheusHaCluster' =>
+      ProviderInstanceArgsProviderSettingsUnionAsPrometheusHaClusterProviderInstanceProperties(
+        PrometheusHaClusterProviderInstanceProperties.fromMap(map),
+      ),
+    'PrometheusOS' =>
+      ProviderInstanceArgsProviderSettingsUnionAsPrometheusOsProviderInstanceProperties(
+        PrometheusOsProviderInstanceProperties.fromMap(map),
+      ),
+    'SapHana' =>
+      ProviderInstanceArgsProviderSettingsUnionAsHanaDbProviderInstanceProperties(
+        HanaDbProviderInstanceProperties.fromMap(map),
+      ),
+    'SapNetWeaver' =>
+      ProviderInstanceArgsProviderSettingsUnionAsSapNetWeaverProviderInstanceProperties(
+        SapNetWeaverProviderInstanceProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ProviderInstanceArgsProviderSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsDb2ProviderInstanceProperties(
+  final Db2ProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'Db2', ...value.toMap()};
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsMsSqlServerProviderInstanceProperties(
+  final MsSqlServerProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'MsSqlServer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsOracleProviderInstanceProperties(
+  final OracleProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'Oracle', ...value.toMap()};
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsPrometheusHaClusterProviderInstanceProperties(
+  final PrometheusHaClusterProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'PrometheusHaCluster',
+    ...value.toMap(),
+  };
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsPrometheusOsProviderInstanceProperties(
+  final PrometheusOsProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'PrometheusOS',
+    ...value.toMap(),
+  };
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsHanaDbProviderInstanceProperties(
+  final HanaDbProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'SapHana', ...value.toMap()};
+}
+
+final class const ProviderInstanceArgsProviderSettingsUnionAsSapNetWeaverProviderInstanceProperties(
+  final SapNetWeaverProviderInstanceProperties value,
+) extends ProviderInstanceArgsProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'SapNetWeaver',
+    ...value.toMap(),
+  };
 }

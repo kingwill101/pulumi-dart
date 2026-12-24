@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'gcp_organizational_data_member_response.dart';
+import 'gcp_organizational_data_organization_response.dart';
 import 'gcp_project_details_response.dart';
 
 /// The GCP project connector environment data
@@ -52,4 +52,52 @@ class const GcpProjectEnvironmentDataResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'organizationMembershipType' wire property.
+sealed class GcpProjectEnvironmentDataResponseOrganizationalDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['organizationMembershipType']) {
+    'Member' =>
+      GcpProjectEnvironmentDataResponseOrganizationalDataUnionAsGcpOrganizationalDataMemberResponse(
+        GcpOrganizationalDataMemberResponse.fromMap(map),
+      ),
+    'Organization' =>
+      GcpProjectEnvironmentDataResponseOrganizationalDataUnionAsGcpOrganizationalDataOrganizationResponse(
+        GcpOrganizationalDataOrganizationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GcpProjectEnvironmentDataResponseOrganizationalDataUnion discriminator',
+    ),
+  };
+}
+
+final class const GcpProjectEnvironmentDataResponseOrganizationalDataUnionAsGcpOrganizationalDataMemberResponse(
+  final GcpOrganizationalDataMemberResponse value,
+) extends GcpProjectEnvironmentDataResponseOrganizationalDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'organizationMembershipType': 'Member',
+    ...value.toMap(),
+  };
+}
+
+final class const GcpProjectEnvironmentDataResponseOrganizationalDataUnionAsGcpOrganizationalDataOrganizationResponse(
+  final GcpOrganizationalDataOrganizationResponse value,
+) extends GcpProjectEnvironmentDataResponseOrganizationalDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'organizationMembershipType': 'Organization',
+    ...value.toMap(),
+  };
 }

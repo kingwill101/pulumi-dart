@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_kinesis_get_firehose_delivery_stream_get_firehose_delivery_stream_args_doc}

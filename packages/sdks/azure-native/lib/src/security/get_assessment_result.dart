@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'assessment_links_response.dart';
 import 'assessment_status_response_response.dart';
+import 'azure_resource_details_response.dart';
+import 'on_premise_resource_details_response.dart';
+import 'on_premise_sql_resource_details_response.dart';
 import 'security_assessment_metadata_properties_response.dart';
 import 'security_assessment_partner_data_response.dart';
 
@@ -97,4 +98,55 @@ class const GetAssessmentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'source' wire property.
+sealed class GetAssessmentResultResourceDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['source']) {
+    'Azure' =>
+      GetAssessmentResultResourceDetailsUnionAsAzureResourceDetailsResponse(
+        AzureResourceDetailsResponse.fromMap(map),
+      ),
+    'OnPremise' =>
+      GetAssessmentResultResourceDetailsUnionAsOnPremiseResourceDetailsResponse(
+        OnPremiseResourceDetailsResponse.fromMap(map),
+      ),
+    'OnPremiseSql' =>
+      GetAssessmentResultResourceDetailsUnionAsOnPremiseSqlResourceDetailsResponse(
+        OnPremiseSqlResourceDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetAssessmentResultResourceDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetAssessmentResultResourceDetailsUnionAsAzureResourceDetailsResponse(
+  final AzureResourceDetailsResponse value,
+) extends GetAssessmentResultResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'Azure', ...value.toMap()};
+}
+
+final class const GetAssessmentResultResourceDetailsUnionAsOnPremiseResourceDetailsResponse(
+  final OnPremiseResourceDetailsResponse value,
+) extends GetAssessmentResultResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'OnPremise', ...value.toMap()};
+}
+
+final class const GetAssessmentResultResourceDetailsUnionAsOnPremiseSqlResourceDetailsResponse(
+  final OnPremiseSqlResourceDetailsResponse value,
+) extends GetAssessmentResultResourceDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'source': 'OnPremiseSql', ...value.toMap()};
 }

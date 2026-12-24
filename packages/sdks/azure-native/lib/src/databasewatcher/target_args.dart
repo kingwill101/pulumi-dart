@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'sql_db_elastic_pool_target_properties.dart';
+import 'sql_db_single_database_target_properties.dart';
+import 'sql_mi_target_properties.dart';
+import 'sql_vm_target_properties.dart';
 
 /// {@template pulumi_databasewatcher_target_args_doc}
 /// The set of arguments for Target.
@@ -45,4 +48,62 @@ class const TargetArgs({
       watcherName: pulumi.decodeInput(map['watcherName'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'targetType' wire property.
+sealed class TargetArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['targetType']) {
+    'SqlDb' => TargetArgsPropertiesUnionAsSqlDbSingleDatabaseTargetProperties(
+      SqlDbSingleDatabaseTargetProperties.fromMap(map),
+    ),
+    'SqlEp' => TargetArgsPropertiesUnionAsSqlDbElasticPoolTargetProperties(
+      SqlDbElasticPoolTargetProperties.fromMap(map),
+    ),
+    'SqlMi' => TargetArgsPropertiesUnionAsSqlMiTargetProperties(
+      SqlMiTargetProperties.fromMap(map),
+    ),
+    'SqlVm' => TargetArgsPropertiesUnionAsSqlVmTargetProperties(
+      SqlVmTargetProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown TargetArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const TargetArgsPropertiesUnionAsSqlDbSingleDatabaseTargetProperties(
+  final SqlDbSingleDatabaseTargetProperties value,
+) extends TargetArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'targetType': 'SqlDb', ...value.toMap()};
+}
+
+final class const TargetArgsPropertiesUnionAsSqlDbElasticPoolTargetProperties(
+  final SqlDbElasticPoolTargetProperties value,
+) extends TargetArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'targetType': 'SqlEp', ...value.toMap()};
+}
+
+final class const TargetArgsPropertiesUnionAsSqlMiTargetProperties(
+  final SqlMiTargetProperties value,
+) extends TargetArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'targetType': 'SqlMi', ...value.toMap()};
+}
+
+final class const TargetArgsPropertiesUnionAsSqlVmTargetProperties(
+  final SqlVmTargetProperties value,
+) extends TargetArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'targetType': 'SqlVm', ...value.toMap()};
 }

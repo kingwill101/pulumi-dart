@@ -1,7 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'nacos_component_response.dart';
+import 'spring_boot_admin_component_response.dart';
+import 'spring_cloud_config_component_response.dart';
+import 'spring_cloud_eureka_component_response.dart';
+import 'spring_cloud_gateway_component_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getJavaComponent.
@@ -51,4 +54,88 @@ class const GetJavaComponentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'componentType' wire property.
+sealed class GetJavaComponentResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['componentType']) {
+    'Nacos' => GetJavaComponentResultPropertiesUnionAsNacosComponentResponse(
+      NacosComponentResponse.fromMap(map),
+    ),
+    'SpringBootAdmin' =>
+      GetJavaComponentResultPropertiesUnionAsSpringBootAdminComponentResponse(
+        SpringBootAdminComponentResponse.fromMap(map),
+      ),
+    'SpringCloudConfig' =>
+      GetJavaComponentResultPropertiesUnionAsSpringCloudConfigComponentResponse(
+        SpringCloudConfigComponentResponse.fromMap(map),
+      ),
+    'SpringCloudEureka' =>
+      GetJavaComponentResultPropertiesUnionAsSpringCloudEurekaComponentResponse(
+        SpringCloudEurekaComponentResponse.fromMap(map),
+      ),
+    'SpringCloudGateway' =>
+      GetJavaComponentResultPropertiesUnionAsSpringCloudGatewayComponentResponse(
+        SpringCloudGatewayComponentResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetJavaComponentResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetJavaComponentResultPropertiesUnionAsNacosComponentResponse(
+  final NacosComponentResponse value,
+) extends GetJavaComponentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'componentType': 'Nacos', ...value.toMap()};
+}
+
+final class const GetJavaComponentResultPropertiesUnionAsSpringBootAdminComponentResponse(
+  final SpringBootAdminComponentResponse value,
+) extends GetJavaComponentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'componentType': 'SpringBootAdmin',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJavaComponentResultPropertiesUnionAsSpringCloudConfigComponentResponse(
+  final SpringCloudConfigComponentResponse value,
+) extends GetJavaComponentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'componentType': 'SpringCloudConfig',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJavaComponentResultPropertiesUnionAsSpringCloudEurekaComponentResponse(
+  final SpringCloudEurekaComponentResponse value,
+) extends GetJavaComponentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'componentType': 'SpringCloudEureka',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJavaComponentResultPropertiesUnionAsSpringCloudGatewayComponentResponse(
+  final SpringCloudGatewayComponentResponse value,
+) extends GetJavaComponentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'componentType': 'SpringCloudGateway',
+    ...value.toMap(),
+  };
 }

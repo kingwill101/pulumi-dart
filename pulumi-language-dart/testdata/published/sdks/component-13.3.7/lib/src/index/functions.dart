@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'echo_map_args.dart';
 import 'echo_map_result.dart';
 import 'identity_args.dart';
@@ -27,11 +28,13 @@ pulumi.Output<EchoMapResult> echoMapOutput(
   EchoMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'component:index:ComponentCallable/echoMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(EchoMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'component:index:ComponentCallable/echoMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(EchoMapResult.fromMap);
 }
 
 /// The `identity` method of the `ComponentCallable` component resource. Returns the component's `value` unaltered.
@@ -54,11 +57,13 @@ pulumi.Output<IdentityResult> identityOutput(
   IdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'component:index:ComponentCallable/identity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(IdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'component:index:ComponentCallable/identity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(IdentityResult.fromMap);
 }
 
 /// The `prefixed` method of the `ComponentCallable` component resource. Accepts a string and returns the component's `value` prefixed with that string.
@@ -81,11 +86,13 @@ pulumi.Output<PrefixedResult> prefixedOutput(
   PrefixedArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'component:index:ComponentCallable/prefixed',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(PrefixedResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'component:index:ComponentCallable/prefixed',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(PrefixedResult.fromMap);
 }
 
 /// Returns its input unchanged.
@@ -108,9 +115,11 @@ pulumi.Output<IdentityInvokeResult> identity2Output(
   IdentityInvokeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'component:index:identity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(IdentityInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'component:index:identity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(IdentityInvokeResult.fromMap);
 }

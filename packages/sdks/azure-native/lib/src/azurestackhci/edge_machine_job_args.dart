@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'download_os_job_properties.dart';
+import 'edge_machine_collect_log_job_properties.dart';
+import 'edge_machine_remote_support_job_properties.dart';
+import 'provision_os_job_properties.dart';
 
 /// {@template pulumi_azurestackhci_edge_machine_job_args_doc}
 /// The set of arguments for EdgeMachineJob.
@@ -48,4 +51,68 @@ class const EdgeMachineJobArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class EdgeMachineJobArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'CollectLog' =>
+      EdgeMachineJobArgsPropertiesUnionAsEdgeMachineCollectLogJobProperties(
+        EdgeMachineCollectLogJobProperties.fromMap(map),
+      ),
+    'DownloadOs' => EdgeMachineJobArgsPropertiesUnionAsDownloadOsJobProperties(
+      DownloadOsJobProperties.fromMap(map),
+    ),
+    'ProvisionOs' =>
+      EdgeMachineJobArgsPropertiesUnionAsProvisionOsJobProperties(
+        ProvisionOsJobProperties.fromMap(map),
+      ),
+    'RemoteSupport' =>
+      EdgeMachineJobArgsPropertiesUnionAsEdgeMachineRemoteSupportJobProperties(
+        EdgeMachineRemoteSupportJobProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown EdgeMachineJobArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const EdgeMachineJobArgsPropertiesUnionAsEdgeMachineCollectLogJobProperties(
+  final EdgeMachineCollectLogJobProperties value,
+) extends EdgeMachineJobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'CollectLog', ...value.toMap()};
+}
+
+final class const EdgeMachineJobArgsPropertiesUnionAsDownloadOsJobProperties(
+  final DownloadOsJobProperties value,
+) extends EdgeMachineJobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'DownloadOs', ...value.toMap()};
+}
+
+final class const EdgeMachineJobArgsPropertiesUnionAsProvisionOsJobProperties(
+  final ProvisionOsJobProperties value,
+) extends EdgeMachineJobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'ProvisionOs', ...value.toMap()};
+}
+
+final class const EdgeMachineJobArgsPropertiesUnionAsEdgeMachineRemoteSupportJobProperties(
+  final EdgeMachineRemoteSupportJobProperties value,
+) extends EdgeMachineJobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobType': 'RemoteSupport',
+    ...value.toMap(),
+  };
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_arczonalshift_autoshift_observer_notification_status_autoshift_observer_notification_status_args_doc}

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aml_token_compute_identity_response.dart';
+import 'managed_compute_identity_response.dart';
 
 /// Monitor serverless spark compute definition.
 class const MonitorServerlessSparkComputeResponse({
@@ -43,4 +44,52 @@ class const MonitorServerlessSparkComputeResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'computeIdentityType' wire property.
+sealed class MonitorServerlessSparkComputeResponseComputeIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['computeIdentityType']) {
+    'AmlToken' =>
+      MonitorServerlessSparkComputeResponseComputeIdentityUnionAsAmlTokenComputeIdentityResponse(
+        AmlTokenComputeIdentityResponse.fromMap(map),
+      ),
+    'ManagedIdentity' =>
+      MonitorServerlessSparkComputeResponseComputeIdentityUnionAsManagedComputeIdentityResponse(
+        ManagedComputeIdentityResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MonitorServerlessSparkComputeResponseComputeIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const MonitorServerlessSparkComputeResponseComputeIdentityUnionAsAmlTokenComputeIdentityResponse(
+  final AmlTokenComputeIdentityResponse value,
+) extends MonitorServerlessSparkComputeResponseComputeIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeIdentityType': 'AmlToken',
+    ...value.toMap(),
+  };
+}
+
+final class const MonitorServerlessSparkComputeResponseComputeIdentityUnionAsManagedComputeIdentityResponse(
+  final ManagedComputeIdentityResponse value,
+) extends MonitorServerlessSparkComputeResponseComputeIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeIdentityType': 'ManagedIdentity',
+    ...value.toMap(),
+  };
 }

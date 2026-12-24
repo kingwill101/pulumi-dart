@@ -1,7 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'log_analytics_query_signal_definition_properties_response.dart';
+import 'prometheus_metrics_signal_definition_properties_response.dart';
+import 'resource_metric_signal_definition_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getSignalDefinition.
@@ -51,4 +52,64 @@ class const GetSignalDefinitionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'signalKind' wire property.
+sealed class GetSignalDefinitionResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['signalKind']) {
+    'AzureResourceMetric' =>
+      GetSignalDefinitionResultPropertiesUnionAsResourceMetricSignalDefinitionPropertiesResponse(
+        ResourceMetricSignalDefinitionPropertiesResponse.fromMap(map),
+      ),
+    'LogAnalyticsQuery' =>
+      GetSignalDefinitionResultPropertiesUnionAsLogAnalyticsQuerySignalDefinitionPropertiesResponse(
+        LogAnalyticsQuerySignalDefinitionPropertiesResponse.fromMap(map),
+      ),
+    'PrometheusMetricsQuery' =>
+      GetSignalDefinitionResultPropertiesUnionAsPrometheusMetricsSignalDefinitionPropertiesResponse(
+        PrometheusMetricsSignalDefinitionPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetSignalDefinitionResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetSignalDefinitionResultPropertiesUnionAsResourceMetricSignalDefinitionPropertiesResponse(
+  final ResourceMetricSignalDefinitionPropertiesResponse value,
+) extends GetSignalDefinitionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'AzureResourceMetric',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSignalDefinitionResultPropertiesUnionAsLogAnalyticsQuerySignalDefinitionPropertiesResponse(
+  final LogAnalyticsQuerySignalDefinitionPropertiesResponse value,
+) extends GetSignalDefinitionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'LogAnalyticsQuery',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSignalDefinitionResultPropertiesUnionAsPrometheusMetricsSignalDefinitionPropertiesResponse(
+  final PrometheusMetricsSignalDefinitionPropertiesResponse value,
+) extends GetSignalDefinitionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'PrometheusMetricsQuery',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'addon_arc_properties.dart';
+import 'addon_hcx_properties.dart';
+import 'addon_srm_properties.dart';
+import 'addon_vr_properties.dart';
 
 /// {@template pulumi_avs_addon_args_doc}
 /// The set of arguments for Addon.
@@ -48,4 +51,62 @@ class const AddonArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'addonType' wire property.
+sealed class AddonArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['addonType']) {
+    'Arc' => AddonArgsPropertiesUnionAsAddonArcProperties(
+      AddonArcProperties.fromMap(map),
+    ),
+    'HCX' => AddonArgsPropertiesUnionAsAddonHcxProperties(
+      AddonHcxProperties.fromMap(map),
+    ),
+    'SRM' => AddonArgsPropertiesUnionAsAddonSrmProperties(
+      AddonSrmProperties.fromMap(map),
+    ),
+    'VR' => AddonArgsPropertiesUnionAsAddonVrProperties(
+      AddonVrProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AddonArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const AddonArgsPropertiesUnionAsAddonArcProperties(
+  final AddonArcProperties value,
+) extends AddonArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'Arc', ...value.toMap()};
+}
+
+final class const AddonArgsPropertiesUnionAsAddonHcxProperties(
+  final AddonHcxProperties value,
+) extends AddonArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'HCX', ...value.toMap()};
+}
+
+final class const AddonArgsPropertiesUnionAsAddonSrmProperties(
+  final AddonSrmProperties value,
+) extends AddonArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'SRM', ...value.toMap()};
+}
+
+final class const AddonArgsPropertiesUnionAsAddonVrProperties(
+  final AddonVrProperties value,
+) extends AddonArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'VR', ...value.toMap()};
 }

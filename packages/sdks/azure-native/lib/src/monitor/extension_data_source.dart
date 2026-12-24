@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of which data will be collected from a separate VM extension that integrates with the Azure Monitor Agent.

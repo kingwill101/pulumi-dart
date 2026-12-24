@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'managed_identity_credential_response.dart';
+import 'service_principal_credential_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getCredentialOperation.
@@ -56,4 +56,47 @@ class const GetCredentialOperationResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetCredentialOperationResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ManagedIdentity' =>
+      GetCredentialOperationResultPropertiesUnionAsManagedIdentityCredentialResponse(
+        ManagedIdentityCredentialResponse.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      GetCredentialOperationResultPropertiesUnionAsServicePrincipalCredentialResponse(
+        ServicePrincipalCredentialResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetCredentialOperationResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetCredentialOperationResultPropertiesUnionAsManagedIdentityCredentialResponse(
+  final ManagedIdentityCredentialResponse value,
+) extends GetCredentialOperationResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ManagedIdentity', ...value.toMap()};
+}
+
+final class const GetCredentialOperationResultPropertiesUnionAsServicePrincipalCredentialResponse(
+  final ServicePrincipalCredentialResponse value,
+) extends GetCredentialOperationResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
 import 'job_service_response.dart';
+import 'managed_identity_response.dart';
 import 'notification_setting_response.dart';
 import 'queue_settings_response.dart';
+import 'spark_job_python_entry_response.dart';
+import 'spark_job_scala_entry_response.dart';
 import 'spark_resource_configuration_response.dart';
+import 'user_identity_response.dart';
 
 /// Spark job definition.
 class SparkJobResponse {
@@ -301,4 +304,105 @@ class SparkJobResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'sparkJobEntryType' wire property.
+sealed class SparkJobResponseEntryUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['sparkJobEntryType']) {
+        'SparkJobPythonEntry' =>
+          SparkJobResponseEntryUnionAsSparkJobPythonEntryResponse(
+            SparkJobPythonEntryResponse.fromMap(map),
+          ),
+        'SparkJobScalaEntry' =>
+          SparkJobResponseEntryUnionAsSparkJobScalaEntryResponse(
+            SparkJobScalaEntryResponse.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown SparkJobResponseEntryUnion discriminator',
+        ),
+      };
+}
+
+final class const SparkJobResponseEntryUnionAsSparkJobPythonEntryResponse(
+  final SparkJobPythonEntryResponse value,
+) extends SparkJobResponseEntryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'sparkJobEntryType': 'SparkJobPythonEntry',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseEntryUnionAsSparkJobScalaEntryResponse(
+  final SparkJobScalaEntryResponse value,
+) extends SparkJobResponseEntryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'sparkJobEntryType': 'SparkJobScalaEntry',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class SparkJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => SparkJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => SparkJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => SparkJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SparkJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const SparkJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends SparkJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends SparkJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const SparkJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends SparkJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

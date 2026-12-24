@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// These properties are used to create the Azure AD for customers tenant. These properties are not part of the Azure resource.

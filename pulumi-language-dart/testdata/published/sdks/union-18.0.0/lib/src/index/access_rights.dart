@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AccessRights(@override final String wireValue) implements pulumi.PulumiEnum<String> {
+enum AccessRights(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueListen("Listen"),
   valueManage("Manage"),
   valueSend("Send");

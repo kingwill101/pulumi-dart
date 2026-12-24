@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'automatic_resource_predictions_profile.dart';
+import 'manual_resource_predictions_profile.dart';
 
 /// Stateless profile meaning that the machines will be cleaned up after running a job.
 class const StatelessAgentProfile({
@@ -35,4 +36,44 @@ class const StatelessAgentProfile({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'kind' wire property.
+sealed class StatelessAgentProfileResourcePredictionsProfileUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
+    'Automatic' =>
+      StatelessAgentProfileResourcePredictionsProfileUnionAsAutomaticResourcePredictionsProfile(
+        AutomaticResourcePredictionsProfile.fromMap(map),
+      ),
+    'Manual' =>
+      StatelessAgentProfileResourcePredictionsProfileUnionAsManualResourcePredictionsProfile(
+        ManualResourcePredictionsProfile.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown StatelessAgentProfileResourcePredictionsProfileUnion discriminator',
+    ),
+  };
+}
+
+final class const StatelessAgentProfileResourcePredictionsProfileUnionAsAutomaticResourcePredictionsProfile(
+  final AutomaticResourcePredictionsProfile value,
+) extends StatelessAgentProfileResourcePredictionsProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Automatic', ...value.toMap()};
+}
+
+final class const StatelessAgentProfileResourcePredictionsProfileUnionAsManualResourcePredictionsProfile(
+  final ManualResourcePredictionsProfile value,
+) extends StatelessAgentProfileResourcePredictionsProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Manual', ...value.toMap()};
 }

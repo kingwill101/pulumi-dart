@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'akri_connector_template_helm_advanced_configuration.dart';
+import 'akri_connector_template_helm_container_registry.dart';
+import 'akri_connector_template_helm_registry_endpoint_ref.dart';
 
 /// AkriConnectorTemplateHelmConfiguration properties.
 class const AkriConnectorTemplateHelmConfigurationSettings({
@@ -63,4 +63,52 @@ class const AkriConnectorTemplateHelmConfigurationSettings({
       version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'registrySettingsType' wire property.
+sealed class AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['registrySettingsType']) {
+    'ContainerRegistry' =>
+      AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistry(
+        AkriConnectorTemplateHelmContainerRegistry.fromMap(map),
+      ),
+    'RegistryEndpointRef' =>
+      AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRef(
+        AkriConnectorTemplateHelmRegistryEndpointRef.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistry(
+  final AkriConnectorTemplateHelmContainerRegistry value,
+) extends AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'ContainerRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRef(
+  final AkriConnectorTemplateHelmRegistryEndpointRef value,
+) extends AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'RegistryEndpointRef',
+    ...value.toMap(),
+  };
 }

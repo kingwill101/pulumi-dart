@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../index/my_enum.dart';
 import 'provider_args.dart';
 
@@ -15,12 +16,15 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'config-enum',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
-        ) {
-    aEnum = registerOutput<MyEnum>('aEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
+         'config-enum',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
+       ) {
+    aEnum = registerOutput<MyEnum>(
+      'aEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue),
+    );
     aString = registerOutput<String>('aString');
   }
 }

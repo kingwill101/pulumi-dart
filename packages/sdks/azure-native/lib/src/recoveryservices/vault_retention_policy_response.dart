@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'long_term_retention_policy_response.dart';
+import 'simple_retention_policy_response.dart';
 
 /// Vault retention policy for AzureFileShare
 class const VaultRetentionPolicyResponse({
@@ -28,4 +29,52 @@ class const VaultRetentionPolicyResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class VaultRetentionPolicyResponseVaultRetentionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      VaultRetentionPolicyResponseVaultRetentionUnionAsLongTermRetentionPolicyResponse(
+        LongTermRetentionPolicyResponse.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      VaultRetentionPolicyResponseVaultRetentionUnionAsSimpleRetentionPolicyResponse(
+        SimpleRetentionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown VaultRetentionPolicyResponseVaultRetentionUnion discriminator',
+    ),
+  };
+}
+
+final class const VaultRetentionPolicyResponseVaultRetentionUnionAsLongTermRetentionPolicyResponse(
+  final LongTermRetentionPolicyResponse value,
+) extends VaultRetentionPolicyResponseVaultRetentionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const VaultRetentionPolicyResponseVaultRetentionUnionAsSimpleRetentionPolicyResponse(
+  final SimpleRetentionPolicyResponse value,
+) extends VaultRetentionPolicyResponseVaultRetentionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
 }

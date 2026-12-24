@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The unique key on that enforces uniqueness constraint on documents in the collection in the Azure Cosmos DB service.

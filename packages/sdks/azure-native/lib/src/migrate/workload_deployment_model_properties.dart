@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'apache_tomcat_aksworkload_deployment_model_custom_properties.dart';
+import 'iisaksworkload_deployment_model_custom_properties.dart';
 import 'workload_instance_model_properties.dart';
 
 /// Workload deployment model properties.
@@ -52,4 +52,50 @@ class const WorkloadDeploymentModelProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class WorkloadDeploymentModelPropertiesCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties' =>
+      WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomProperties(
+        ApacheTomcatAKSWorkloadDeploymentModelCustomProperties.fromMap(map),
+      ),
+    'IISAKSWorkloadDeploymentModelCustomProperties' =>
+      WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomProperties(
+        IISAKSWorkloadDeploymentModelCustomProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WorkloadDeploymentModelPropertiesCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomProperties(
+  final ApacheTomcatAKSWorkloadDeploymentModelCustomProperties value,
+) extends WorkloadDeploymentModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomProperties(
+  final IISAKSWorkloadDeploymentModelCustomProperties value,
+) extends WorkloadDeploymentModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'IISAKSWorkloadDeploymentModelCustomProperties',
+    ...value.toMap(),
+  };
 }

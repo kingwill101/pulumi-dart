@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_args.dart';
 import 'detail.dart';
 
@@ -15,13 +16,25 @@ class Container extends pulumi.CustomResource {
     ContainerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'nestedobject:index:Container',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.42.0').merge(options),
-        ) {
-    details = registerOutput<List<Detail>>('details', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Detail.fromMap)));
-    inputs = registerOutput<List<String>>('inputs', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
+         'nestedobject:index:Container',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.42.0').merge(options),
+       ) {
+    details = registerOutput<List<Detail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Detail.fromMap),
+      ),
+    );
+    inputs = registerOutput<List<String>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Container] resource.
@@ -33,7 +46,19 @@ class Container extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    details = registerOutput<List<Detail>>('details', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Detail.fromMap)));
-    inputs = registerOutput<List<String>>('inputs', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)));
+    details = registerOutput<List<Detail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Detail.fromMap),
+      ),
+    );
+    inputs = registerOutput<List<String>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

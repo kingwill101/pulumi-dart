@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Caching settings for a caching-type route. To disable caching, do not provide a cacheConfiguration object.

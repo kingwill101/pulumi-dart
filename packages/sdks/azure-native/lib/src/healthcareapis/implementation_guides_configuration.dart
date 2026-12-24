@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The settings for Implementation Guides - defining capabilities for national standards, vendor consortiums, clinical societies, etc.

@@ -1,11 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'code_configuration_response.dart';
 import 'data_collector_response.dart';
+import 'default_scale_settings_response.dart';
 import 'online_request_settings_response.dart';
 import 'probe_settings_response.dart';
+import 'target_utilization_scale_settings_response.dart';
 
 /// Properties specific to a ManagedOnlineDeployment.
 class ManagedOnlineDeploymentResponse {
@@ -230,4 +230,47 @@ class ManagedOnlineDeploymentResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'scaleType' wire property.
+sealed class ManagedOnlineDeploymentResponseScaleSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['scaleType']) {
+    'Default' =>
+      ManagedOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+        DefaultScaleSettingsResponse.fromMap(map),
+      ),
+    'TargetUtilization' =>
+      ManagedOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+        TargetUtilizationScaleSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ManagedOnlineDeploymentResponseScaleSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const ManagedOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+  final DefaultScaleSettingsResponse value,
+) extends ManagedOnlineDeploymentResponseScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'scaleType': 'Default', ...value.toMap()};
+}
+
+final class const ManagedOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+  final TargetUtilizationScaleSettingsResponse value,
+) extends ManagedOnlineDeploymentResponseScaleSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'scaleType': 'TargetUtilization',
+    ...value.toMap(),
+  };
 }

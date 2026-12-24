@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The ExpressRoute circuit ID and the Auth Key are required for you to successfully deploy NFC service.

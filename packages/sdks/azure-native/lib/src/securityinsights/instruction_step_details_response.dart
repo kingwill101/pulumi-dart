@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Instruction step details, to be displayed in the Instructions steps section in the connector's page in Sentinel Portal.

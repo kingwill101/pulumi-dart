@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'key_vault_secret_reference_secret_info_response.dart';
+import 'key_vault_secret_uri_secret_info_response.dart';
+import 'value_secret_info_response.dart';
 
 /// The authentication info when authType is secret
 class const SecretAuthInfoResponse({
@@ -40,4 +42,61 @@ class const SecretAuthInfoResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'secretType' wire property.
+sealed class SecretAuthInfoResponseSecretInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['secretType']) {
+    'keyVaultSecretReference' =>
+      SecretAuthInfoResponseSecretInfoUnionAsKeyVaultSecretReferenceSecretInfoResponse(
+        KeyVaultSecretReferenceSecretInfoResponse.fromMap(map),
+      ),
+    'keyVaultSecretUri' =>
+      SecretAuthInfoResponseSecretInfoUnionAsKeyVaultSecretUriSecretInfoResponse(
+        KeyVaultSecretUriSecretInfoResponse.fromMap(map),
+      ),
+    'rawValue' =>
+      SecretAuthInfoResponseSecretInfoUnionAsValueSecretInfoResponse(
+        ValueSecretInfoResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SecretAuthInfoResponseSecretInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const SecretAuthInfoResponseSecretInfoUnionAsKeyVaultSecretReferenceSecretInfoResponse(
+  final KeyVaultSecretReferenceSecretInfoResponse value,
+) extends SecretAuthInfoResponseSecretInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'secretType': 'keyVaultSecretReference',
+    ...value.toMap(),
+  };
+}
+
+final class const SecretAuthInfoResponseSecretInfoUnionAsKeyVaultSecretUriSecretInfoResponse(
+  final KeyVaultSecretUriSecretInfoResponse value,
+) extends SecretAuthInfoResponseSecretInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'secretType': 'keyVaultSecretUri',
+    ...value.toMap(),
+  };
+}
+
+final class const SecretAuthInfoResponseSecretInfoUnionAsValueSecretInfoResponse(
+  final ValueSecretInfoResponse value,
+) extends SecretAuthInfoResponseSecretInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'secretType': 'rawValue', ...value.toMap()};
 }

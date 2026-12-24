@@ -47,15 +47,13 @@ func (lowerer programLowerer) providerResource(
 		return dartProgramResource{}, fmt.Errorf("invalid resource token %q", token)
 	}
 	className := sanitizeTypeName(toDartClassName(member))
-	argsClass := sanitizeTypeName(toDartClassName(member) + "Args")
 	if strings.HasPrefix(token, "pulumi:providers:") {
 		pkg = strings.TrimPrefix(token, "pulumi:providers:")
 		module = "providers"
 		className = "ProviderProvider"
-		argsClass = "ProviderArgs"
 	} else if resource.Schema != nil && resource.Schema.PackageReference != nil {
 		pkg = dartPackageNameForReference(pkg, resource.Schema.PackageReference)
-		module, className, argsClass = programProviderResourceName(resource.Schema)
+		module, className, _ = programProviderResourceName(resource.Schema)
 		if module == "" {
 			module = "index"
 		}
@@ -93,7 +91,7 @@ func (lowerer programLowerer) providerResource(
 		Name: name, LogicalName: resource.LogicalName(), Type: "provider",
 		PrefixLogicalName: lowerer.componentMode,
 		Package:           pkg, Module: module, Class: className,
-		ArgsClass: argsClass, Inputs: inputs, OptionsClass: optionsClass, Options: options,
+		Inputs: inputs, OptionsClass: optionsClass, Options: options,
 		Range: rangeSpec,
 	}, nil
 }

@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// QuickBooks server linked service. This linked service has supported version property. The Version 1.0 is scheduled for deprecation while your pipeline will continue to run after EOL but without any bug fix or new features.
 class const QuickBooksLinkedServiceResponse({
@@ -151,4 +151,176 @@ class const QuickBooksLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class QuickBooksLinkedServiceResponseAccessTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      QuickBooksLinkedServiceResponseAccessTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      QuickBooksLinkedServiceResponseAccessTokenUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown QuickBooksLinkedServiceResponseAccessTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseAccessTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends QuickBooksLinkedServiceResponseAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseAccessTokenUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends QuickBooksLinkedServiceResponseAccessTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class QuickBooksLinkedServiceResponseAccessTokenSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      QuickBooksLinkedServiceResponseAccessTokenSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      QuickBooksLinkedServiceResponseAccessTokenSecretUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown QuickBooksLinkedServiceResponseAccessTokenSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseAccessTokenSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends QuickBooksLinkedServiceResponseAccessTokenSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseAccessTokenSecretUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends QuickBooksLinkedServiceResponseAccessTokenSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class QuickBooksLinkedServiceResponseConsumerSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      QuickBooksLinkedServiceResponseConsumerSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      QuickBooksLinkedServiceResponseConsumerSecretUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown QuickBooksLinkedServiceResponseConsumerSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseConsumerSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends QuickBooksLinkedServiceResponseConsumerSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseConsumerSecretUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends QuickBooksLinkedServiceResponseConsumerSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class QuickBooksLinkedServiceResponseRefreshTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      QuickBooksLinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      QuickBooksLinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown QuickBooksLinkedServiceResponseRefreshTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends QuickBooksLinkedServiceResponseRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const QuickBooksLinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends QuickBooksLinkedServiceResponseRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

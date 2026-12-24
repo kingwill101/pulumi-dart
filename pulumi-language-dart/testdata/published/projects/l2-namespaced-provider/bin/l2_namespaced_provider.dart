@@ -8,8 +8,8 @@ class GeneratedStack extends pulumi.Stack {
 
   GeneratedStack() {
     pulumi.ResourceReferenceRegistry.register('component:index:Custom', (urn) => pulumi_component_index.Custom.reference(urn));
-    final componentRes = pulumi_component_index.ComponentCustomRefOutput('componentRes', args: pulumi_component_index.ComponentCustomRefOutputArgs(value: pulumi.Input.asInput('foo-bar-baz'), ));
-    final res = pulumi_a_namespace_namespaced_index.ResourceType('res', args: pulumi_a_namespace_namespaced_index.ResourceArgs(value: pulumi.Input.asInput(true), resourceRef: pulumi.Input.asInput(componentRes.ref), ));
+    final componentRes = pulumi_component_index.ComponentCustomRefOutput('componentRes', args: .new(value: .input('foo-bar-baz'), ));
+    final res = pulumi_a_namespace_namespaced_index.ResourceType('res', args: .new(value: .input(true), resourceRef: .input(componentRes.ref), ));
 
     _outputProperties = [
     ];

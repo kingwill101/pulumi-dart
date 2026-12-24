@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This data object type contains the properties of a SCSI controller device attached to a virtual machine that is reported by the controller.

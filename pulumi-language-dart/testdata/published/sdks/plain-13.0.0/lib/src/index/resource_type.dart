@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data.dart';
 import 'inner_data.dart';
 import 'resource_args.dart';
@@ -6,6 +7,7 @@ import 'resource_args.dart';
 class ResourceType extends pulumi.CustomResource {
   late final pulumi.Output<Data> data;
   late final pulumi.Output<List<InnerData>?> dataList;
+
   /// A non plain input to compare against the plain inputs, as well as testing plain/non-plain nesting.
   late final pulumi.Output<Data?> nonPlainData;
 
@@ -18,14 +20,26 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'plain:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '13.0.0').merge(options),
-        ) {
-    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
-    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, InnerData.fromMap)));
-    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+         'plain:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '13.0.0').merge(options),
+       ) {
+    data = registerOutput<Data>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
+    dataList = registerOutput<List<InnerData>?>(
+      'dataList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InnerData.fromMap),
+      ),
+    );
+    nonPlainData = registerOutput<Data?>(
+      'nonPlainData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -37,8 +51,20 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<Data>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
-    dataList = registerOutput<List<InnerData>?>('dataList', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, InnerData.fromMap)));
-    nonPlainData = registerOutput<Data?>('nonPlainData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    data = registerOutput<Data>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
+    dataList = registerOutput<List<InnerData>?>(
+      'dataList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, InnerData.fromMap),
+      ),
+    );
+    nonPlainData = registerOutput<Data?>(
+      'nonPlainData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 }

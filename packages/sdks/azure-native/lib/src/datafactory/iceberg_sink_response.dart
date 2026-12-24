@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_blob_fswrite_settings_response.dart';
+import 'azure_blob_storage_write_settings_response.dart';
+import 'azure_data_lake_store_write_settings_response.dart';
+import 'azure_file_storage_write_settings_response.dart';
+import 'file_server_write_settings_response.dart';
 import 'iceberg_write_settings_response.dart';
+import 'lake_house_write_settings_response.dart';
+import 'sftp_write_settings_response.dart';
 
 /// A copy activity Iceberg sink.
 class const IcebergSinkResponse({
@@ -89,4 +94,120 @@ class const IcebergSinkResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class IcebergSinkResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        AzureBlobFSWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        AzureBlobStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        AzureDataLakeStoreWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        AzureFileStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+        FileServerWriteSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+        LakeHouseWriteSettingsResponse.fromMap(map),
+      ),
+    'SftpWriteSettings' =>
+      IcebergSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+        SftpWriteSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown IcebergSinkResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+  final AzureBlobFSWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+  final AzureBlobStorageWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+  final AzureDataLakeStoreWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+  final AzureFileStorageWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+  final FileServerWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+  final LakeHouseWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const IcebergSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+  final SftpWriteSettingsResponse value,
+) extends IcebergSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

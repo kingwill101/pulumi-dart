@@ -1,11 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Azure PostgreSQL linked service.
 class const AzurePostgreSqlLinkedService({
@@ -235,4 +234,135 @@ class const AzurePostgreSqlLinkedService({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion discriminator',
+    ),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(
+  final SecureString value,
+) extends AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends
+    AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+  final SecureString value,
+) extends
+    AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsSecureString(
+  final SecureString value,
+) extends AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

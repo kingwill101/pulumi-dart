@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_opensearch_serverless_lifecycle_policy_serverless_lifecycle_policy_args_doc}

@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format_response.dart';
 import 'dataset_compression_response.dart';
 import 'dataset_folder_response.dart';
+import 'json_format_response.dart';
 import 'linked_service_reference_response.dart';
+import 'orc_format_response.dart';
 import 'parameter_specification_response.dart';
+import 'parquet_format_response.dart';
+import 'text_format_response.dart';
 
 /// The Azure Blob storage.
 class const AzureBlobDatasetResponse({
@@ -150,4 +153,73 @@ class const AzureBlobDatasetResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureBlobDatasetResponseFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => AzureBlobDatasetResponseFormatUnionAsAvroFormatResponse(
+      AvroFormatResponse.fromMap(map),
+    ),
+    'JsonFormat' => AzureBlobDatasetResponseFormatUnionAsJsonFormatResponse(
+      JsonFormatResponse.fromMap(map),
+    ),
+    'OrcFormat' => AzureBlobDatasetResponseFormatUnionAsOrcFormatResponse(
+      OrcFormatResponse.fromMap(map),
+    ),
+    'ParquetFormat' =>
+      AzureBlobDatasetResponseFormatUnionAsParquetFormatResponse(
+        ParquetFormatResponse.fromMap(map),
+      ),
+    'TextFormat' => AzureBlobDatasetResponseFormatUnionAsTextFormatResponse(
+      TextFormatResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AzureBlobDatasetResponseFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureBlobDatasetResponseFormatUnionAsAvroFormatResponse(
+  final AvroFormatResponse value,
+) extends AzureBlobDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const AzureBlobDatasetResponseFormatUnionAsJsonFormatResponse(
+  final JsonFormatResponse value,
+) extends AzureBlobDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const AzureBlobDatasetResponseFormatUnionAsOrcFormatResponse(
+  final OrcFormatResponse value,
+) extends AzureBlobDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const AzureBlobDatasetResponseFormatUnionAsParquetFormatResponse(
+  final ParquetFormatResponse value,
+) extends AzureBlobDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const AzureBlobDatasetResponseFormatUnionAsTextFormatResponse(
+  final TextFormatResponse value,
+) extends AzureBlobDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

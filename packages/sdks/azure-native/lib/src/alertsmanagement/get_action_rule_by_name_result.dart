@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'action_group_response.dart';
+import 'diagnostics_response.dart';
+import 'suppression_response.dart';
 
 /// Result data returned by getActionRuleByName.
 class const GetActionRuleByNameResult({
@@ -54,4 +56,55 @@ class const GetActionRuleByNameResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetActionRuleByNameResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ActionGroup' =>
+      GetActionRuleByNameResultPropertiesUnionAsActionGroupResponse(
+        ActionGroupResponse.fromMap(map),
+      ),
+    'Diagnostics' =>
+      GetActionRuleByNameResultPropertiesUnionAsDiagnosticsResponse(
+        DiagnosticsResponse.fromMap(map),
+      ),
+    'Suppression' =>
+      GetActionRuleByNameResultPropertiesUnionAsSuppressionResponse(
+        SuppressionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetActionRuleByNameResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetActionRuleByNameResultPropertiesUnionAsActionGroupResponse(
+  final ActionGroupResponse value,
+) extends GetActionRuleByNameResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ActionGroup', ...value.toMap()};
+}
+
+final class const GetActionRuleByNameResultPropertiesUnionAsDiagnosticsResponse(
+  final DiagnosticsResponse value,
+) extends GetActionRuleByNameResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Diagnostics', ...value.toMap()};
+}
+
+final class const GetActionRuleByNameResultPropertiesUnionAsSuppressionResponse(
+  final SuppressionResponse value,
+) extends GetActionRuleByNameResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Suppression', ...value.toMap()};
 }

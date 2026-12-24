@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings to use an existing storage account. Valid storage account kinds are: Storage, StorageV2 and FileStorage

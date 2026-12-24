@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'hosted_agent_deployment_response.dart';
+import 'managed_agent_deployment_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getAgentDeployment.
@@ -51,4 +51,50 @@ class const GetAgentDeploymentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'deploymentType' wire property.
+sealed class GetAgentDeploymentResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['deploymentType']) {
+    'Hosted' =>
+      GetAgentDeploymentResultPropertiesUnionAsHostedAgentDeploymentResponse(
+        HostedAgentDeploymentResponse.fromMap(map),
+      ),
+    'Managed' =>
+      GetAgentDeploymentResultPropertiesUnionAsManagedAgentDeploymentResponse(
+        ManagedAgentDeploymentResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetAgentDeploymentResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetAgentDeploymentResultPropertiesUnionAsHostedAgentDeploymentResponse(
+  final HostedAgentDeploymentResponse value,
+) extends GetAgentDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'deploymentType': 'Hosted',
+    ...value.toMap(),
+  };
+}
+
+final class const GetAgentDeploymentResultPropertiesUnionAsManagedAgentDeploymentResponse(
+  final ManagedAgentDeploymentResponse value,
+) extends GetAgentDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'deploymentType': 'Managed',
+    ...value.toMap(),
+  };
 }

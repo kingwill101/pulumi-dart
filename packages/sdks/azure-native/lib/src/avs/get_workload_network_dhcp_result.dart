@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'system_data_response.dart';
+import 'workload_network_dhcp_relay_response.dart';
+import 'workload_network_dhcp_server_response.dart';
 
 /// Result data returned by getWorkloadNetworkDhcp.
 class const GetWorkloadNetworkDhcpResult({
@@ -51,4 +51,44 @@ class const GetWorkloadNetworkDhcpResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'dhcpType' wire property.
+sealed class GetWorkloadNetworkDhcpResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dhcpType']) {
+    'RELAY' =>
+      GetWorkloadNetworkDhcpResultPropertiesUnionAsWorkloadNetworkDhcpRelayResponse(
+        WorkloadNetworkDhcpRelayResponse.fromMap(map),
+      ),
+    'SERVER' =>
+      GetWorkloadNetworkDhcpResultPropertiesUnionAsWorkloadNetworkDhcpServerResponse(
+        WorkloadNetworkDhcpServerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetWorkloadNetworkDhcpResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetWorkloadNetworkDhcpResultPropertiesUnionAsWorkloadNetworkDhcpRelayResponse(
+  final WorkloadNetworkDhcpRelayResponse value,
+) extends GetWorkloadNetworkDhcpResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dhcpType': 'RELAY', ...value.toMap()};
+}
+
+final class const GetWorkloadNetworkDhcpResultPropertiesUnionAsWorkloadNetworkDhcpServerResponse(
+  final WorkloadNetworkDhcpServerResponse value,
+) extends GetWorkloadNetworkDhcpResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dhcpType': 'SERVER', ...value.toMap()};
 }

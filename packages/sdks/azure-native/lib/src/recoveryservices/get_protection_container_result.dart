@@ -1,6 +1,17 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_backup_server_container_response.dart';
+import 'azure_iaa_sclassic_compute_vmcontainer_response.dart';
+import 'azure_iaa_scompute_vmcontainer_response.dart';
+import 'azure_sql_container_response.dart';
+import 'azure_sqlagworkload_container_protection_container_response.dart';
+import 'azure_storage_container_response.dart';
+import 'azure_vmapp_container_protection_container_response.dart';
+import 'azure_workload_container_response.dart';
+import 'dpm_container_response.dart';
+import 'generic_container_response.dart';
+import 'iaa_svmcontainer_response.dart';
+import 'mab_container_response.dart';
 
 /// Result data returned by getProtectionContainer.
 class const GetProtectionContainerResult({
@@ -59,4 +70,190 @@ class const GetProtectionContainerResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'containerType' wire property.
+sealed class GetProtectionContainerResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['containerType']) {
+    'AzureBackupServerContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureBackupServerContainerResponse(
+        AzureBackupServerContainerResponse.fromMap(map),
+      ),
+    'AzureSqlContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureSqlContainerResponse(
+        AzureSqlContainerResponse.fromMap(map),
+      ),
+    'AzureWorkloadContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureWorkloadContainerResponse(
+        AzureWorkloadContainerResponse.fromMap(map),
+      ),
+    'DPMContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsDpmContainerResponse(
+        DpmContainerResponse.fromMap(map),
+      ),
+    'GenericContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsGenericContainerResponse(
+        GenericContainerResponse.fromMap(map),
+      ),
+    'IaasVMContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsIaaSVMContainerResponse(
+        IaaSVMContainerResponse.fromMap(map),
+      ),
+    'Microsoft.ClassicCompute/virtualMachines' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureIaaSClassicComputeVMContainerResponse(
+        AzureIaaSClassicComputeVMContainerResponse.fromMap(map),
+      ),
+    'Microsoft.Compute/virtualMachines' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureIaaSComputeVMContainerResponse(
+        AzureIaaSComputeVMContainerResponse.fromMap(map),
+      ),
+    'SQLAGWorkLoadContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainerResponse(
+        AzureSQLAGWorkloadContainerProtectionContainerResponse.fromMap(map),
+      ),
+    'StorageContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureStorageContainerResponse(
+        AzureStorageContainerResponse.fromMap(map),
+      ),
+    'VMAppContainer' =>
+      GetProtectionContainerResultPropertiesUnionAsAzureVMAppContainerProtectionContainerResponse(
+        AzureVMAppContainerProtectionContainerResponse.fromMap(map),
+      ),
+    'Windows' =>
+      GetProtectionContainerResultPropertiesUnionAsMabContainerResponse(
+        MabContainerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProtectionContainerResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureBackupServerContainerResponse(
+  final AzureBackupServerContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureBackupServerContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureSqlContainerResponse(
+  final AzureSqlContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureSqlContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureWorkloadContainerResponse(
+  final AzureWorkloadContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureWorkloadContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsDpmContainerResponse(
+  final DpmContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'DPMContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsGenericContainerResponse(
+  final GenericContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'GenericContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsIaaSVMContainerResponse(
+  final IaaSVMContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'IaasVMContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureIaaSClassicComputeVMContainerResponse(
+  final AzureIaaSClassicComputeVMContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Microsoft.ClassicCompute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureIaaSComputeVMContainerResponse(
+  final AzureIaaSComputeVMContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Microsoft.Compute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainerResponse(
+  final AzureSQLAGWorkloadContainerProtectionContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'SQLAGWorkLoadContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureStorageContainerResponse(
+  final AzureStorageContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'StorageContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsAzureVMAppContainerProtectionContainerResponse(
+  final AzureVMAppContainerProtectionContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'VMAppContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionContainerResultPropertiesUnionAsMabContainerResponse(
+  final MabContainerResponse value,
+) extends GetProtectionContainerResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Windows',
+    ...value.toMap(),
+  };
 }

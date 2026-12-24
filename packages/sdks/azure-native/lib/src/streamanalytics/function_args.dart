@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aggregate_function_properties.dart';
+import 'scalar_function_properties.dart';
 
 /// {@template pulumi_streamanalytics_function_args_doc}
 /// The set of arguments for Function.
@@ -50,4 +51,42 @@ class const FunctionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class FunctionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Aggregate' => FunctionArgsPropertiesUnionAsAggregateFunctionProperties(
+      AggregateFunctionProperties.fromMap(map),
+    ),
+    'Scalar' => FunctionArgsPropertiesUnionAsScalarFunctionProperties(
+      ScalarFunctionProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown FunctionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const FunctionArgsPropertiesUnionAsAggregateFunctionProperties(
+  final AggregateFunctionProperties value,
+) extends FunctionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Aggregate', ...value.toMap()};
+}
+
+final class const FunctionArgsPropertiesUnionAsScalarFunctionProperties(
+  final ScalarFunctionProperties value,
+) extends FunctionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Scalar', ...value.toMap()};
 }

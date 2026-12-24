@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'stateful_service_properties.dart';
+import 'stateless_service_properties.dart';
 
 /// {@template pulumi_servicefabric_managed_cluster_service_args_doc}
 /// The set of arguments for ManagedClusterService.
@@ -69,4 +70,47 @@ class const ManagedClusterServiceArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'serviceKind' wire property.
+sealed class ManagedClusterServiceArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['serviceKind']) {
+    'Stateful' =>
+      ManagedClusterServiceArgsPropertiesUnionAsStatefulServiceProperties(
+        StatefulServiceProperties.fromMap(map),
+      ),
+    'Stateless' =>
+      ManagedClusterServiceArgsPropertiesUnionAsStatelessServiceProperties(
+        StatelessServiceProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ManagedClusterServiceArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ManagedClusterServiceArgsPropertiesUnionAsStatefulServiceProperties(
+  final StatefulServiceProperties value,
+) extends ManagedClusterServiceArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'serviceKind': 'Stateful', ...value.toMap()};
+}
+
+final class const ManagedClusterServiceArgsPropertiesUnionAsStatelessServiceProperties(
+  final StatelessServiceProperties value,
+) extends ManagedClusterServiceArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'serviceKind': 'Stateless',
+    ...value.toMap(),
+  };
 }

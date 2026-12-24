@@ -1,11 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'contact_details_response.dart';
 import 'data_box_customer_disk_copy_progress_response.dart';
 import 'data_export_details_response.dart';
 import 'data_import_details_response.dart';
+import 'datacenter_address_instruction_response_response.dart';
+import 'datacenter_address_location_response_response.dart';
 import 'device_erasure_details_response.dart';
 import 'export_disk_details_response.dart';
 import 'import_disk_details_response.dart';
@@ -418,4 +418,52 @@ class DataBoxCustomerDiskJobDetailsResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'datacenterAddressType' wire property.
+sealed class DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['datacenterAddressType']) {
+    'DatacenterAddressInstruction' =>
+      DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+        DatacenterAddressInstructionResponseResponse.fromMap(map),
+      ),
+    'DatacenterAddressLocation' =>
+      DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+        DatacenterAddressLocationResponseResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion discriminator',
+    ),
+  };
+}
+
+final class const DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+  final DatacenterAddressInstructionResponseResponse value,
+) extends DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datacenterAddressType': 'DatacenterAddressInstruction',
+    ...value.toMap(),
+  };
+}
+
+final class const DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+  final DatacenterAddressLocationResponseResponse value,
+) extends DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datacenterAddressType': 'DatacenterAddressLocation',
+    ...value.toMap(),
+  };
 }

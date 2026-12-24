@@ -1,8 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_read_settings_response.dart';
+import 'amazon_s3_read_settings_response.dart';
+import 'azure_blob_fsread_settings_response.dart';
+import 'azure_blob_storage_read_settings_response.dart';
+import 'azure_data_lake_store_read_settings_response.dart';
+import 'azure_file_storage_read_settings_response.dart';
 import 'delimited_text_read_settings_response.dart';
+import 'file_server_read_settings_response.dart';
+import 'ftp_read_settings_response.dart';
+import 'google_cloud_storage_read_settings_response.dart';
+import 'hdfs_read_settings_response.dart';
+import 'http_read_settings_response.dart';
+import 'lake_house_read_settings_response.dart';
+import 'oracle_cloud_storage_read_settings_response.dart';
+import 'sftp_read_settings_response.dart';
 
 /// A copy activity DelimitedText source.
 class const DelimitedTextSourceResponse({
@@ -81,4 +93,215 @@ class const DelimitedTextSourceResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DelimitedTextSourceResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        AmazonS3CompatibleReadSettingsResponse.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+        AmazonS3ReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        AzureBlobFSReadSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        AzureBlobStorageReadSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        AzureDataLakeStoreReadSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        AzureFileStorageReadSettingsResponse.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+        FileServerReadSettingsResponse.fromMap(map),
+      ),
+    'FtpReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+        FtpReadSettingsResponse.fromMap(map),
+      ),
+    'GoogleCloudStorageReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        GoogleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'HdfsReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+        HdfsReadSettingsResponse.fromMap(map),
+      ),
+    'HttpReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+        HttpReadSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+        LakeHouseReadSettingsResponse.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        OracleCloudStorageReadSettingsResponse.fromMap(map),
+      ),
+    'SftpReadSettings' =>
+      DelimitedTextSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+        SftpReadSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DelimitedTextSourceResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+  final AmazonS3CompatibleReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+  final AmazonS3ReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+  final AzureBlobFSReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+  final AzureBlobStorageReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+  final AzureDataLakeStoreReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+  final AzureFileStorageReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+  final FileServerReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(
+  final FtpReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+  final GoogleCloudStorageReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(
+  final HdfsReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(
+  final HttpReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+  final LakeHouseReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+  final OracleCloudStorageReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(
+  final SftpReadSettingsResponse value,
+) extends DelimitedTextSourceResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

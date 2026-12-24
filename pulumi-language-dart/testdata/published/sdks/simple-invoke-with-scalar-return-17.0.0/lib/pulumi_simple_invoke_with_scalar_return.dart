@@ -1,7 +1,9 @@
 // ignore_for_file: non_constant_identifier_names
 
-import 'package:pulumi_simple_invoke_with_scalar_return/index.dart' as module_index;
-import 'package:pulumi_simple_invoke_with_scalar_return/providers.dart' as module_providers;
+import 'package:pulumi_simple_invoke_with_scalar_return/index.dart'
+    as module_index;
+import 'package:pulumi_simple_invoke_with_scalar_return/providers.dart'
+    as module_providers;
 
 final index = _IndexModuleNamespace();
 final providers = _ProvidersModuleNamespace();

@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'encryption_configuration_response.dart';
+import 'factory_git_hub_configuration_response.dart';
 import 'factory_identity_response.dart';
+import 'factory_vstsconfiguration_response.dart';
 import 'global_parameter_specification_response.dart';
 import 'purview_configuration_response.dart';
 import 'system_data_response.dart';
@@ -144,4 +144,50 @@ class const GetFactoryResult({
       version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetFactoryResultRepoConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FactoryGitHubConfiguration' =>
+      GetFactoryResultRepoConfigurationUnionAsFactoryGitHubConfigurationResponse(
+        FactoryGitHubConfigurationResponse.fromMap(map),
+      ),
+    'FactoryVSTSConfiguration' =>
+      GetFactoryResultRepoConfigurationUnionAsFactoryVSTSConfigurationResponse(
+        FactoryVSTSConfigurationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetFactoryResultRepoConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const GetFactoryResultRepoConfigurationUnionAsFactoryGitHubConfigurationResponse(
+  final FactoryGitHubConfigurationResponse value,
+) extends GetFactoryResultRepoConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FactoryGitHubConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const GetFactoryResultRepoConfigurationUnionAsFactoryVSTSConfigurationResponse(
+  final FactoryVSTSConfigurationResponse value,
+) extends GetFactoryResultRepoConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FactoryVSTSConfiguration',
+    ...value.toMap(),
+  };
 }

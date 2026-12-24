@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'kubernetes_online_deployment_response.dart';
+import 'managed_online_deployment_response.dart';
 import 'managed_service_identity_response.dart';
 import 'sku_response.dart';
 import 'system_data_response.dart';
@@ -84,4 +84,52 @@ class const GetOnlineDeploymentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointComputeType' wire property.
+sealed class GetOnlineDeploymentResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['endpointComputeType']) {
+    'Kubernetes' =>
+      GetOnlineDeploymentResultPropertiesUnionAsKubernetesOnlineDeploymentResponse(
+        KubernetesOnlineDeploymentResponse.fromMap(map),
+      ),
+    'Managed' =>
+      GetOnlineDeploymentResultPropertiesUnionAsManagedOnlineDeploymentResponse(
+        ManagedOnlineDeploymentResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetOnlineDeploymentResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetOnlineDeploymentResultPropertiesUnionAsKubernetesOnlineDeploymentResponse(
+  final KubernetesOnlineDeploymentResponse value,
+) extends GetOnlineDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointComputeType': 'Kubernetes',
+    ...value.toMap(),
+  };
+}
+
+final class const GetOnlineDeploymentResultPropertiesUnionAsManagedOnlineDeploymentResponse(
+  final ManagedOnlineDeploymentResponse value,
+) extends GetOnlineDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointComputeType': 'Managed',
+    ...value.toMap(),
+  };
 }

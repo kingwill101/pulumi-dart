@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'flowlet.dart';
+import 'mapping_data_flow.dart';
+import 'wrangling_data_flow.dart';
 
 /// {@template pulumi_datafactory_data_flow_args_doc}
 /// The set of arguments for DataFlow.
@@ -42,4 +44,52 @@ class const DataFlowArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DataFlowArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Flowlet' => DataFlowArgsPropertiesUnionAsFlowlet(Flowlet.fromMap(map)),
+    'MappingDataFlow' => DataFlowArgsPropertiesUnionAsMappingDataFlow(
+      MappingDataFlow.fromMap(map),
+    ),
+    'WranglingDataFlow' => DataFlowArgsPropertiesUnionAsWranglingDataFlow(
+      WranglingDataFlow.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DataFlowArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DataFlowArgsPropertiesUnionAsFlowlet(final Flowlet value)
+    extends DataFlowArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Flowlet', ...value.toMap()};
+}
+
+final class const DataFlowArgsPropertiesUnionAsMappingDataFlow(
+  final MappingDataFlow value,
+) extends DataFlowArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'MappingDataFlow', ...value.toMap()};
+}
+
+final class const DataFlowArgsPropertiesUnionAsWranglingDataFlow(
+  final WranglingDataFlow value,
+) extends DataFlowArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'WranglingDataFlow',
+    ...value.toMap(),
+  };
 }

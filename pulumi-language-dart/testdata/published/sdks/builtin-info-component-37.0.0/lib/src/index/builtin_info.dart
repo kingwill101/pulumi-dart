@@ -8,16 +8,14 @@ class BuiltinInfo extends pulumi.ComponentResource {
   /// Creates a new [BuiltinInfo].
   /// [name] The Pulumi resource name.
   /// [options] Resource options controlling this resource's behavior.
-  BuiltinInfo(
-    String name, {
-    pulumi.ComponentResourceOptions? options,
-  }) : super(
-          'builtin-info-component:index:BuiltinInfo',
-          name,
-          null,
-          pulumi.ComponentResourceOptions(version: '37.0.0').merge(options),
-          remote: true,
-        ) {
+  BuiltinInfo(String name, {pulumi.ComponentResourceOptions? options})
+    : super(
+        'builtin-info-component:index:BuiltinInfo',
+        name,
+        null,
+        pulumi.ComponentResourceOptions(version: '37.0.0').merge(options),
+        remote: true,
+      ) {
     organization = registerOutput<String?>('organization');
     project = registerOutput<String?>('project');
     stack = registerOutput<String?>('stack');

@@ -1,6 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'log_schedule_policy_response.dart';
+import 'long_term_retention_policy_response.dart';
+import 'long_term_schedule_policy_response.dart';
+import 'simple_retention_policy_response.dart';
+import 'simple_schedule_policy_response.dart';
+import 'simple_schedule_policy_v2_response.dart';
 
 /// Mab container-specific backup policy.
 class const MabProtectionPolicyResponse({
@@ -54,4 +59,128 @@ class const MabProtectionPolicyResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class MabProtectionPolicyResponseRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      MabProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        LongTermRetentionPolicyResponse.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      MabProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        SimpleRetentionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MabProtectionPolicyResponseRetentionPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const MabProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+  final LongTermRetentionPolicyResponse value,
+) extends MabProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const MabProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+  final SimpleRetentionPolicyResponse value,
+) extends MabProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class MabProtectionPolicyResponseSchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['schedulePolicyType']) {
+    'LogSchedulePolicy' =>
+      MabProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+        LogSchedulePolicyResponse.fromMap(map),
+      ),
+    'LongTermSchedulePolicy' =>
+      MabProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+        LongTermSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicy' =>
+      MabProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+        SimpleSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicyV2' =>
+      MabProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+        SimpleSchedulePolicyV2Response.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MabProtectionPolicyResponseSchedulePolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const MabProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+  final LogSchedulePolicyResponse value,
+) extends MabProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const MabProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+  final LongTermSchedulePolicyResponse value,
+) extends MabProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const MabProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+  final SimpleSchedulePolicyResponse value,
+) extends MabProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const MabProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+  final SimpleSchedulePolicyV2Response value,
+) extends MabProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

@@ -1,7 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'content_safety_endpoint_deployment_resource_properties_response.dart';
+import 'managed_online_endpoint_deployment_resource_properties_response.dart';
+import 'open_aiendpoint_deployment_resource_properties_response.dart';
+import 'speech_endpoint_deployment_resource_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getConnectionDeployment.
@@ -49,4 +51,72 @@ class const GetConnectionDeploymentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetConnectionDeploymentResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Azure.ContentSafety' =>
+      GetConnectionDeploymentResultPropertiesUnionAsContentSafetyEndpointDeploymentResourcePropertiesResponse(
+        ContentSafetyEndpointDeploymentResourcePropertiesResponse.fromMap(map),
+      ),
+    'Azure.OpenAI' =>
+      GetConnectionDeploymentResultPropertiesUnionAsOpenAIEndpointDeploymentResourcePropertiesResponse(
+        OpenAIEndpointDeploymentResourcePropertiesResponse.fromMap(map),
+      ),
+    'Azure.Speech' =>
+      GetConnectionDeploymentResultPropertiesUnionAsSpeechEndpointDeploymentResourcePropertiesResponse(
+        SpeechEndpointDeploymentResourcePropertiesResponse.fromMap(map),
+      ),
+    'managedOnlineEndpoint' =>
+      GetConnectionDeploymentResultPropertiesUnionAsManagedOnlineEndpointDeploymentResourcePropertiesResponse(
+        ManagedOnlineEndpointDeploymentResourcePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetConnectionDeploymentResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetConnectionDeploymentResultPropertiesUnionAsContentSafetyEndpointDeploymentResourcePropertiesResponse(
+  final ContentSafetyEndpointDeploymentResourcePropertiesResponse value,
+) extends GetConnectionDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Azure.ContentSafety',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectionDeploymentResultPropertiesUnionAsOpenAIEndpointDeploymentResourcePropertiesResponse(
+  final OpenAIEndpointDeploymentResourcePropertiesResponse value,
+) extends GetConnectionDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Azure.OpenAI', ...value.toMap()};
+}
+
+final class const GetConnectionDeploymentResultPropertiesUnionAsSpeechEndpointDeploymentResourcePropertiesResponse(
+  final SpeechEndpointDeploymentResourcePropertiesResponse value,
+) extends GetConnectionDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Azure.Speech', ...value.toMap()};
+}
+
+final class const GetConnectionDeploymentResultPropertiesUnionAsManagedOnlineEndpointDeploymentResourcePropertiesResponse(
+  final ManagedOnlineEndpointDeploymentResourcePropertiesResponse value,
+) extends GetConnectionDeploymentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'managedOnlineEndpoint',
+    ...value.toMap(),
+  };
 }

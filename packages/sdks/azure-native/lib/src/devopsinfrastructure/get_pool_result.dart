@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_dev_ops_organization_profile_response.dart';
+import 'git_hub_organization_profile_response.dart';
 import 'managed_service_identity_response.dart';
+import 'stateful_response.dart';
+import 'stateless_agent_profile_response.dart';
 import 'system_data_response.dart';
 import 'vmss_fabric_profile_response.dart';
 
@@ -117,4 +119,83 @@ class const GetPoolResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'kind' wire property.
+sealed class GetPoolResultAgentProfileUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
+    'Stateful' => GetPoolResultAgentProfileUnionAsStatefulResponse(
+      StatefulResponse.fromMap(map),
+    ),
+    'Stateless' =>
+      GetPoolResultAgentProfileUnionAsStatelessAgentProfileResponse(
+        StatelessAgentProfileResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetPoolResultAgentProfileUnion discriminator',
+    ),
+  };
+}
+
+final class const GetPoolResultAgentProfileUnionAsStatefulResponse(
+  final StatefulResponse value,
+) extends GetPoolResultAgentProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Stateful', ...value.toMap()};
+}
+
+final class const GetPoolResultAgentProfileUnionAsStatelessAgentProfileResponse(
+  final StatelessAgentProfileResponse value,
+) extends GetPoolResultAgentProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Stateless', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'kind' wire property.
+sealed class GetPoolResultOrganizationProfileUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
+    'AzureDevOps' =>
+      GetPoolResultOrganizationProfileUnionAsAzureDevOpsOrganizationProfileResponse(
+        AzureDevOpsOrganizationProfileResponse.fromMap(map),
+      ),
+    'GitHub' =>
+      GetPoolResultOrganizationProfileUnionAsGitHubOrganizationProfileResponse(
+        GitHubOrganizationProfileResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetPoolResultOrganizationProfileUnion discriminator',
+    ),
+  };
+}
+
+final class const GetPoolResultOrganizationProfileUnionAsAzureDevOpsOrganizationProfileResponse(
+  final AzureDevOpsOrganizationProfileResponse value,
+) extends GetPoolResultOrganizationProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'AzureDevOps', ...value.toMap()};
+}
+
+final class const GetPoolResultOrganizationProfileUnionAsGitHubOrganizationProfileResponse(
+  final GitHubOrganizationProfileResponse value,
+) extends GetPoolResultOrganizationProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'GitHub', ...value.toMap()};
 }

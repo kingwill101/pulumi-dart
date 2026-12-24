@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'akri_connector_template_helm_advanced_configuration_response.dart';
+import 'akri_connector_template_helm_container_registry_response.dart';
+import 'akri_connector_template_helm_registry_endpoint_ref_response.dart';
 
 /// AkriConnectorTemplateHelmConfiguration properties.
 class const AkriConnectorTemplateHelmConfigurationSettingsResponse({
@@ -63,4 +63,54 @@ class const AkriConnectorTemplateHelmConfigurationSettingsResponse({
       version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'registrySettingsType' wire property.
+sealed class AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['registrySettingsType']) {
+    'ContainerRegistry' =>
+      AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistryResponse(
+        AkriConnectorTemplateHelmContainerRegistryResponse.fromMap(map),
+      ),
+    'RegistryEndpointRef' =>
+      AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRefResponse(
+        AkriConnectorTemplateHelmRegistryEndpointRefResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistryResponse(
+  final AkriConnectorTemplateHelmContainerRegistryResponse value,
+) extends
+    AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'ContainerRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRefResponse(
+  final AkriConnectorTemplateHelmRegistryEndpointRefResponse value,
+) extends
+    AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'registrySettingsType': 'RegistryEndpointRef',
+    ...value.toMap(),
+  };
 }

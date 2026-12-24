@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'example_args.dart';
 
 class Example extends pulumi.CustomResource {
@@ -14,12 +15,18 @@ class Example extends pulumi.CustomResource {
     ExampleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'discriminated-union:index:Example',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '31.0.0').merge(options),
-        ) {
-    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
+         'discriminated-union:index:Example',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '31.0.0').merge(options),
+       ) {
+    arrayOfUnionOf = registerOutput<List<dynamic>?>(
+      'arrayOfUnionOf',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     unionOf = registerOutput<dynamic>('unionOf');
   }
 
@@ -32,7 +39,13 @@ class Example extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
+    arrayOfUnionOf = registerOutput<List<dynamic>?>(
+      'arrayOfUnionOf',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     unionOf = registerOutput<dynamic>('unionOf');
   }
 }

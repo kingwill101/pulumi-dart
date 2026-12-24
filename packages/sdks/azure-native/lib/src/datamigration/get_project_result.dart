@@ -1,9 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'azure_active_directory_app_response.dart';
 import 'database_info_response.dart';
+import 'mi_sql_connection_info_response.dart';
+import 'mongo_db_connection_info_response.dart';
+import 'my_sql_connection_info_response.dart';
+import 'oracle_connection_info_response.dart';
+import 'postgre_sql_connection_info_response.dart';
+import 'sql_connection_info_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getProject.
@@ -125,4 +129,208 @@ class const GetProjectResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetProjectResultSourceConnectionInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'MiSqlConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+        MiSqlConnectionInfoResponse.fromMap(map),
+      ),
+    'MongoDbConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+        MongoDbConnectionInfoResponse.fromMap(map),
+      ),
+    'MySqlConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsMySqlConnectionInfoResponse(
+        MySqlConnectionInfoResponse.fromMap(map),
+      ),
+    'OracleConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsOracleConnectionInfoResponse(
+        OracleConnectionInfoResponse.fromMap(map),
+      ),
+    'PostgreSqlConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+        PostgreSqlConnectionInfoResponse.fromMap(map),
+      ),
+    'SqlConnectionInfo' =>
+      GetProjectResultSourceConnectionInfoUnionAsSqlConnectionInfoResponse(
+        SqlConnectionInfoResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProjectResultSourceConnectionInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+  final MiSqlConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MiSqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+  final MongoDbConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MongoDbConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsMySqlConnectionInfoResponse(
+  final MySqlConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MySqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsOracleConnectionInfoResponse(
+  final OracleConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+  final PostgreSqlConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'PostgreSqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultSourceConnectionInfoUnionAsSqlConnectionInfoResponse(
+  final SqlConnectionInfoResponse value,
+) extends GetProjectResultSourceConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetProjectResultTargetConnectionInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'MiSqlConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+        MiSqlConnectionInfoResponse.fromMap(map),
+      ),
+    'MongoDbConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+        MongoDbConnectionInfoResponse.fromMap(map),
+      ),
+    'MySqlConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsMySqlConnectionInfoResponse(
+        MySqlConnectionInfoResponse.fromMap(map),
+      ),
+    'OracleConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsOracleConnectionInfoResponse(
+        OracleConnectionInfoResponse.fromMap(map),
+      ),
+    'PostgreSqlConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+        PostgreSqlConnectionInfoResponse.fromMap(map),
+      ),
+    'SqlConnectionInfo' =>
+      GetProjectResultTargetConnectionInfoUnionAsSqlConnectionInfoResponse(
+        SqlConnectionInfoResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProjectResultTargetConnectionInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+  final MiSqlConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MiSqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+  final MongoDbConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MongoDbConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsMySqlConnectionInfoResponse(
+  final MySqlConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'MySqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsOracleConnectionInfoResponse(
+  final OracleConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+  final PostgreSqlConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'PostgreSqlConnectionInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProjectResultTargetConnectionInfoUnionAsSqlConnectionInfoResponse(
+  final SqlConnectionInfoResponse value,
+) extends GetProjectResultTargetConnectionInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SqlConnectionInfo',
+    ...value.toMap(),
+  };
 }

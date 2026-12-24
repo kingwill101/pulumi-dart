@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_ec2transitgateway_peering_attachment_accepter_peering_attachment_accepter_args_doc}

@@ -1,11 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'batch_pipeline_component_deployment_configuration.dart';
 import 'batch_retry_settings.dart';
 import 'code_configuration.dart';
+import 'data_path_asset_reference.dart';
 import 'deployment_resource_configuration.dart';
+import 'id_asset_reference.dart';
+import 'output_path_asset_reference.dart';
 
 /// Batch inference settings per deployment.
 class BatchDeploymentProperties {
@@ -210,4 +211,59 @@ class BatchDeploymentProperties {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'referenceType' wire property.
+sealed class BatchDeploymentPropertiesModelUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['referenceType']) {
+    'DataPath' => BatchDeploymentPropertiesModelUnionAsDataPathAssetReference(
+      DataPathAssetReference.fromMap(map),
+    ),
+    'Id' => BatchDeploymentPropertiesModelUnionAsIdAssetReference(
+      IdAssetReference.fromMap(map),
+    ),
+    'OutputPath' =>
+      BatchDeploymentPropertiesModelUnionAsOutputPathAssetReference(
+        OutputPathAssetReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown BatchDeploymentPropertiesModelUnion discriminator',
+    ),
+  };
+}
+
+final class const BatchDeploymentPropertiesModelUnionAsDataPathAssetReference(
+  final DataPathAssetReference value,
+) extends BatchDeploymentPropertiesModelUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'referenceType': 'DataPath',
+    ...value.toMap(),
+  };
+}
+
+final class const BatchDeploymentPropertiesModelUnionAsIdAssetReference(
+  final IdAssetReference value,
+) extends BatchDeploymentPropertiesModelUnion {
+  @override
+  Map<String, dynamic> toMap() => {'referenceType': 'Id', ...value.toMap()};
+}
+
+final class const BatchDeploymentPropertiesModelUnionAsOutputPathAssetReference(
+  final OutputPathAssetReference value,
+) extends BatchDeploymentPropertiesModelUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'referenceType': 'OutputPath',
+    ...value.toMap(),
+  };
 }

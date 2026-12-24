@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_bedrockfoundation_get_model_agreement_offers_get_model_agreement_offers_args_doc}

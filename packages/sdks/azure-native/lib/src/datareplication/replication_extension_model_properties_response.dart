@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'hyper_vto_az_stack_hcireplication_extension_model_custom_properties_response.dart';
+import 'vmware_to_az_stack_hcireplication_extension_model_custom_properties_response.dart';
 
 /// Replication extension model properties.
 class const ReplicationExtensionModelPropertiesResponse({
@@ -29,4 +30,56 @@ class const ReplicationExtensionModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'HyperVToAzStackHCI' =>
+      ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+        HyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse.fromMap(
+          map,
+        ),
+      ),
+    'VMwareToAzStackHCI' =>
+      ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+        VMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse.fromMap(
+          map,
+        ),
+      ),
+    _ => throw FormatException(
+      'Unknown ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+  final HyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse
+  value,
+) extends ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVToAzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+  final VMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse
+  value,
+) extends ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareToAzStackHCI',
+    ...value.toMap(),
+  };
 }

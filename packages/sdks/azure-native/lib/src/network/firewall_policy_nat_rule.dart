@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'application_rule_condition.dart';
 import 'firewall_policy_nat_rule_action.dart';
+import 'nat_rule_condition.dart';
+import 'network_rule_condition.dart';
 
 /// Firewall Policy NAT Rule.
 class const FirewallPolicyNatRule({
@@ -67,4 +68,65 @@ class const FirewallPolicyNatRule({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'ruleConditionType' wire property.
+sealed class FirewallPolicyNatRuleRuleConditionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['ruleConditionType']) {
+        'ApplicationRuleCondition' =>
+          FirewallPolicyNatRuleRuleConditionUnionAsApplicationRuleCondition(
+            ApplicationRuleCondition.fromMap(map),
+          ),
+        'NatRuleCondition' =>
+          FirewallPolicyNatRuleRuleConditionUnionAsNatRuleCondition(
+            NatRuleCondition.fromMap(map),
+          ),
+        'NetworkRuleCondition' =>
+          FirewallPolicyNatRuleRuleConditionUnionAsNetworkRuleCondition(
+            NetworkRuleCondition.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown FirewallPolicyNatRuleRuleConditionUnion discriminator',
+        ),
+      };
+}
+
+final class const FirewallPolicyNatRuleRuleConditionUnionAsApplicationRuleCondition(
+  final ApplicationRuleCondition value,
+) extends FirewallPolicyNatRuleRuleConditionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleConditionType': 'ApplicationRuleCondition',
+    ...value.toMap(),
+  };
+}
+
+final class const FirewallPolicyNatRuleRuleConditionUnionAsNatRuleCondition(
+  final NatRuleCondition value,
+) extends FirewallPolicyNatRuleRuleConditionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleConditionType': 'NatRuleCondition',
+    ...value.toMap(),
+  };
+}
+
+final class const FirewallPolicyNatRuleRuleConditionUnionAsNetworkRuleCondition(
+  final NetworkRuleCondition value,
+) extends FirewallPolicyNatRuleRuleConditionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'ruleConditionType': 'NetworkRuleCondition',
+    ...value.toMap(),
+  };
 }

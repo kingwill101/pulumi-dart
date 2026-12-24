@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'content_certificate_properties.dart';
+import 'key_vault_certificate_properties.dart';
 
 /// {@template pulumi_appplatform_certificate_args_doc}
 /// The set of arguments for Certificate.
@@ -45,4 +46,50 @@ class const CertificateArgs({
       serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class CertificateArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ContentCertificate' =>
+      CertificateArgsPropertiesUnionAsContentCertificateProperties(
+        ContentCertificateProperties.fromMap(map),
+      ),
+    'KeyVaultCertificate' =>
+      CertificateArgsPropertiesUnionAsKeyVaultCertificateProperties(
+        KeyVaultCertificateProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CertificateArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const CertificateArgsPropertiesUnionAsContentCertificateProperties(
+  final ContentCertificateProperties value,
+) extends CertificateArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ContentCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const CertificateArgsPropertiesUnionAsKeyVaultCertificateProperties(
+  final KeyVaultCertificateProperties value,
+) extends CertificateArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'KeyVaultCertificate',
+    ...value.toMap(),
+  };
 }

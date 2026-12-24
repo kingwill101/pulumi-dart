@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 
 class ResourceType extends pulumi.CustomResource {
@@ -18,16 +19,28 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'optionalprimitive:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '34.0.0').merge(options),
-        ) {
+         'optionalprimitive:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '34.0.0').merge(options),
+       ) {
     boolean = registerOutput<bool?>('boolean');
-    booleanMap = registerOutput<Map<String, bool>?>('booleanMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeBool)));
+    booleanMap = registerOutput<Map<String, bool>?>(
+      'booleanMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     float = registerOutput<double?>('float');
     integer = registerOutput<int?>('integer');
-    numberArray = registerOutput<List<double>?>('numberArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeNumber)));
+    numberArray = registerOutput<List<double>?>(
+      'numberArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+    );
     string_ = registerOutput<String?>('string');
   }
 
@@ -41,10 +54,22 @@ class ResourceType extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     boolean = registerOutput<bool?>('boolean');
-    booleanMap = registerOutput<Map<String, bool>?>('booleanMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeBool)));
+    booleanMap = registerOutput<Map<String, bool>?>(
+      'booleanMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
+    );
     float = registerOutput<double?>('float');
     integer = registerOutput<int?>('integer');
-    numberArray = registerOutput<List<double>?>('numberArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeNumber)));
+    numberArray = registerOutput<List<double>?>(
+      'numberArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
+    );
     string_ = registerOutput<String?>('string');
   }
 }

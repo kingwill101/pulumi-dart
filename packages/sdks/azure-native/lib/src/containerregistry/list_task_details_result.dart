@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_properties_response.dart';
 import 'credentials_response.dart';
+import 'docker_build_step_response.dart';
+import 'encoded_task_step_response.dart';
+import 'file_task_step_response.dart';
 import 'identity_properties_response.dart';
 import 'platform_properties_response.dart';
 import 'system_data_response.dart';
@@ -194,4 +195,52 @@ class ListTaskDetailsResult {
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ListTaskDetailsResultStepUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Docker' => ListTaskDetailsResultStepUnionAsDockerBuildStepResponse(
+      DockerBuildStepResponse.fromMap(map),
+    ),
+    'EncodedTask' => ListTaskDetailsResultStepUnionAsEncodedTaskStepResponse(
+      EncodedTaskStepResponse.fromMap(map),
+    ),
+    'FileTask' => ListTaskDetailsResultStepUnionAsFileTaskStepResponse(
+      FileTaskStepResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ListTaskDetailsResultStepUnion discriminator',
+    ),
+  };
+}
+
+final class const ListTaskDetailsResultStepUnionAsDockerBuildStepResponse(
+  final DockerBuildStepResponse value,
+) extends ListTaskDetailsResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Docker', ...value.toMap()};
+}
+
+final class const ListTaskDetailsResultStepUnionAsEncodedTaskStepResponse(
+  final EncodedTaskStepResponse value,
+) extends ListTaskDetailsResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'EncodedTask', ...value.toMap()};
+}
+
+final class const ListTaskDetailsResultStepUnionAsFileTaskStepResponse(
+  final FileTaskStepResponse value,
+) extends ListTaskDetailsResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FileTask', ...value.toMap()};
 }

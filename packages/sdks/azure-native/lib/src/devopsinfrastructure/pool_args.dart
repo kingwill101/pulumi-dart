@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_dev_ops_organization_profile.dart';
+import 'git_hub_organization_profile.dart';
 import 'managed_service_identity.dart';
+import 'stateful.dart';
+import 'stateless_agent_profile.dart';
 import 'vmss_fabric_profile.dart';
 
 /// {@template pulumi_devopsinfrastructure_pool_args_doc}
@@ -112,4 +114,78 @@ class const PoolArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'kind' wire property.
+sealed class PoolArgsAgentProfileUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
+    'Stateful' => PoolArgsAgentProfileUnionAsStateful(Stateful.fromMap(map)),
+    'Stateless' => PoolArgsAgentProfileUnionAsStatelessAgentProfile(
+      StatelessAgentProfile.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PoolArgsAgentProfileUnion discriminator',
+    ),
+  };
+}
+
+final class const PoolArgsAgentProfileUnionAsStateful(final Stateful value)
+    extends PoolArgsAgentProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Stateful', ...value.toMap()};
+}
+
+final class const PoolArgsAgentProfileUnionAsStatelessAgentProfile(
+  final StatelessAgentProfile value,
+) extends PoolArgsAgentProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'Stateless', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'kind' wire property.
+sealed class PoolArgsOrganizationProfileUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
+    'AzureDevOps' =>
+      PoolArgsOrganizationProfileUnionAsAzureDevOpsOrganizationProfile(
+        AzureDevOpsOrganizationProfile.fromMap(map),
+      ),
+    'GitHub' => PoolArgsOrganizationProfileUnionAsGitHubOrganizationProfile(
+      GitHubOrganizationProfile.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PoolArgsOrganizationProfileUnion discriminator',
+    ),
+  };
+}
+
+final class const PoolArgsOrganizationProfileUnionAsAzureDevOpsOrganizationProfile(
+  final AzureDevOpsOrganizationProfile value,
+) extends PoolArgsOrganizationProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'AzureDevOps', ...value.toMap()};
+}
+
+final class const PoolArgsOrganizationProfileUnionAsGitHubOrganizationProfile(
+  final GitHubOrganizationProfile value,
+) extends PoolArgsOrganizationProfileUnion {
+  @override
+  Map<String, dynamic> toMap() => {'kind': 'GitHub', ...value.toMap()};
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configurer_args.dart';
 import 'configurer_nested_plain_provider_result.dart';
 
@@ -15,12 +16,12 @@ class Configurer extends pulumi.ComponentResource {
     ConfigurerArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'configurer:index:Configurer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '38.0.0').merge(options),
-          remote: true,
-        ) {
+         'configurer:index:Configurer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '38.0.0').merge(options),
+         remote: true,
+       ) {
     providerConfig = registerOutput<String?>('providerConfig');
   }
 

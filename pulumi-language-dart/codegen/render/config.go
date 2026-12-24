@@ -9,7 +9,6 @@ import (
 
 func Config(declaration dartir.Config) []byte {
 	var b strings.Builder
-	b.WriteString("// ignore_for_file: unused_element, unnecessary_cast\n\n")
 	for _, imported := range declaration.Imports {
 		fmt.Fprintf(&b, "import '%s'", imported.URI)
 		if imported.Prefix != "" {

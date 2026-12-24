@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'tar_gzip_read_settings.dart';
+import 'tar_read_settings.dart';
+import 'zip_deflate_read_settings.dart';
 
 /// Delimited text read settings.
 class const DelimitedTextReadSettings({
@@ -35,4 +37,61 @@ class const DelimitedTextReadSettings({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DelimitedTextReadSettingsCompressionPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'TarGZipReadSettings' =>
+      DelimitedTextReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(
+        TarGZipReadSettings.fromMap(map),
+      ),
+    'TarReadSettings' =>
+      DelimitedTextReadSettingsCompressionPropertiesUnionAsTarReadSettings(
+        TarReadSettings.fromMap(map),
+      ),
+    'ZipDeflateReadSettings' =>
+      DelimitedTextReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+        ZipDeflateReadSettings.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DelimitedTextReadSettingsCompressionPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DelimitedTextReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(
+  final TarGZipReadSettings value,
+) extends DelimitedTextReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TarGZipReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextReadSettingsCompressionPropertiesUnionAsTarReadSettings(
+  final TarReadSettings value,
+) extends DelimitedTextReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TarReadSettings', ...value.toMap()};
+}
+
+final class const DelimitedTextReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+  final ZipDeflateReadSettings value,
+) extends DelimitedTextReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ZipDeflateReadSettings',
+    ...value.toMap(),
+  };
 }

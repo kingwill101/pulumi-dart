@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// Google BigQuery service linked service.
 class const GoogleBigQueryLinkedServiceResponse({
@@ -164,4 +164,90 @@ class const GoogleBigQueryLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GoogleBigQueryLinkedServiceResponseClientSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      GoogleBigQueryLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      GoogleBigQueryLinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GoogleBigQueryLinkedServiceResponseClientSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const GoogleBigQueryLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends GoogleBigQueryLinkedServiceResponseClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const GoogleBigQueryLinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends GoogleBigQueryLinkedServiceResponseClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GoogleBigQueryLinkedServiceResponseRefreshTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      GoogleBigQueryLinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      GoogleBigQueryLinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GoogleBigQueryLinkedServiceResponseRefreshTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const GoogleBigQueryLinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends GoogleBigQueryLinkedServiceResponseRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const GoogleBigQueryLinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends GoogleBigQueryLinkedServiceResponseRefreshTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'my_enum.dart';
 
 /// {@template pulumi_index_resource_args_doc}
@@ -13,7 +12,10 @@ class const ResourceArgs({
 }) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'theEnum': pulumi.Input.mapInputValue<MyEnum, String>(theEnum, (value) => value.wireValue),
+      'theEnum': pulumi.Input.mapInputValue<MyEnum, String>(
+        theEnum,
+        (value) => value.wireValue,
+      ),
       'theString': theString,
     };
   }

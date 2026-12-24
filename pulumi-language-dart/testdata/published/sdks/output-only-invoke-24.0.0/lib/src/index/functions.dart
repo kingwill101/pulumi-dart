@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'my_invoke_args.dart';
 import 'my_invoke_result.dart';
 import 'secret_invoke_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<MyInvokeResult> myInvokeOutput(
   MyInvokeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'output-only-invoke:index:myInvoke',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(MyInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'output-only-invoke:index:myInvoke',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(MyInvokeResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_secret_invoke_args_doc}
@@ -50,18 +53,17 @@ pulumi.Output<SecretInvokeResult> secretInvokeOutput(
   SecretInvokeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'output-only-invoke:index:secretInvoke',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(SecretInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'output-only-invoke:index:secretInvoke',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(SecretInvokeResult.fromMap);
 }
 
 /// [options] Invoke options controlling this call.
-Future<UnitResult> unit(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<UnitResult> unit({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'output-only-invoke:index:unit',
@@ -71,13 +73,12 @@ Future<UnitResult> unit(
   return UnitResult.fromMap(result);
 }
 
-pulumi.Output<UnitResult> unitOutput(
-  {
-  pulumi.InvokeOutputOptions? options,
-}) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'output-only-invoke:index:unit',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(UnitResult.fromMap);
+pulumi.Output<UnitResult> unitOutput({pulumi.InvokeOutputOptions? options}) {
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'output-only-invoke:index:unit',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(UnitResult.fromMap);
 }

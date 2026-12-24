@@ -1,7 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'log_schedule_policy_response.dart';
+import 'long_term_retention_policy_response.dart';
+import 'long_term_schedule_policy_response.dart';
+import 'simple_retention_policy_response.dart';
+import 'simple_schedule_policy_response.dart';
+import 'simple_schedule_policy_v2_response.dart';
 import 'vault_retention_policy_response.dart';
 
 /// AzureStorage backup policy.
@@ -84,4 +88,128 @@ class const AzureFileShareProtectionPolicyResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class AzureFileShareProtectionPolicyResponseRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        LongTermRetentionPolicyResponse.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        SimpleRetentionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureFileShareProtectionPolicyResponseRetentionPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+  final LongTermRetentionPolicyResponse value,
+) extends AzureFileShareProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+  final SimpleRetentionPolicyResponse value,
+) extends AzureFileShareProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class AzureFileShareProtectionPolicyResponseSchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['schedulePolicyType']) {
+    'LogSchedulePolicy' =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+        LogSchedulePolicyResponse.fromMap(map),
+      ),
+    'LongTermSchedulePolicy' =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+        LongTermSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicy' =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+        SimpleSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicyV2' =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+        SimpleSchedulePolicyV2Response.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureFileShareProtectionPolicyResponseSchedulePolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+  final LogSchedulePolicyResponse value,
+) extends AzureFileShareProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+  final LongTermSchedulePolicyResponse value,
+) extends AzureFileShareProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+  final SimpleSchedulePolicyResponse value,
+) extends AzureFileShareProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+  final SimpleSchedulePolicyV2Response value,
+) extends AzureFileShareProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

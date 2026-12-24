@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This type describes the resource limits for a given container. It describes the most amount of resources a container is allowed to use before being restarted.

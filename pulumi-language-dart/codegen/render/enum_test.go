@@ -14,3 +14,10 @@ func TestEnum(t *testing.T) {
 	}})
 	assert.Equal(t, "import 'package:pulumi/pulumi.dart' as pulumi;\n\n/// A wire color.\nenum Color(@override final String wireValue) implements pulumi.PulumiEnum<String> {\n  /// The red value.\n  red('red'),\n  blue('blue');\n\n  static Color fromValue(String value) => switch (value) {\n    'red' => .red,\n    'blue' => .blue,\n    _ => throw ArgumentError('Unknown Color value: $value'),\n  };\n}\n", string(actual))
 }
+
+func TestEnumWithOverrideMember(t *testing.T) {
+	source := string(Enum(dartir.Enum{Name: "Mode", UnderlyingType: "String", Values: []dartir.EnumValue{{Name: "override", Literal: "'override'"}}}))
+	assert.Contains(t, source, "import 'dart:core' as core show override;")
+	assert.Contains(t, source, "enum Mode(@core.override final String wireValue)")
+	assert.Contains(t, source, "'override' => .override")
+}

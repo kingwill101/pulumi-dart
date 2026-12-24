@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'web_anonymous_authentication_response.dart';
+import 'web_basic_authentication_response.dart';
+import 'web_client_certificate_authentication_response.dart';
 
 /// Web linked service.
 class const WebLinkedServiceResponse({
@@ -85,4 +86,66 @@ class const WebLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'authenticationType' wire property.
+sealed class WebLinkedServiceResponseTypePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['authenticationType']) {
+    'Anonymous' =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebAnonymousAuthenticationResponse(
+        WebAnonymousAuthenticationResponse.fromMap(map),
+      ),
+    'Basic' =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebBasicAuthenticationResponse(
+        WebBasicAuthenticationResponse.fromMap(map),
+      ),
+    'ClientCertificate' =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebClientCertificateAuthenticationResponse(
+        WebClientCertificateAuthenticationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WebLinkedServiceResponseTypePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WebLinkedServiceResponseTypePropertiesUnionAsWebAnonymousAuthenticationResponse(
+  final WebAnonymousAuthenticationResponse value,
+) extends WebLinkedServiceResponseTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'Anonymous',
+    ...value.toMap(),
+  };
+}
+
+final class const WebLinkedServiceResponseTypePropertiesUnionAsWebBasicAuthenticationResponse(
+  final WebBasicAuthenticationResponse value,
+) extends WebLinkedServiceResponseTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'Basic',
+    ...value.toMap(),
+  };
+}
+
+final class const WebLinkedServiceResponseTypePropertiesUnionAsWebClientCertificateAuthenticationResponse(
+  final WebClientCertificateAuthenticationResponse value,
+) extends WebLinkedServiceResponseTypePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authenticationType': 'ClientCertificate',
+    ...value.toMap(),
+  };
 }

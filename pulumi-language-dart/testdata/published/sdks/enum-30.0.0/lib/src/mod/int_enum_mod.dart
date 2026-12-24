@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum IntEnumMod(@override final int wireValue) implements pulumi.PulumiEnum<int> {
+enum IntEnumMod(@override final int wireValue)
+    implements pulumi.PulumiEnum<int> {
   intOne(1),
   intTwo(2);
 

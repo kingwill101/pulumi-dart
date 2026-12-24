@@ -76,6 +76,7 @@ type Property struct {
 }
 
 type Type struct {
+	TaggedUnion       *TaggedUnion
 	Kind              string
 	DartType          string
 	ReferenceType     string

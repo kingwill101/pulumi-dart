@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_to_azure_network_mapping_settings_response.dart';
+import 'vmm_to_azure_network_mapping_settings_response.dart';
+import 'vmm_to_vmm_network_mapping_settings_response.dart';
 
 /// Network Mapping Properties.
 class const NetworkMappingPropertiesResponse({
@@ -82,4 +84,64 @@ class const NetworkMappingPropertiesResponse({
       state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class NetworkMappingPropertiesResponseFabricSpecificSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'AzureToAzure' =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsAzureToAzureNetworkMappingSettingsResponse(
+        AzureToAzureNetworkMappingSettingsResponse.fromMap(map),
+      ),
+    'VmmToAzure' =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToAzureNetworkMappingSettingsResponse(
+        VmmToAzureNetworkMappingSettingsResponse.fromMap(map),
+      ),
+    'VmmToVmm' =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToVmmNetworkMappingSettingsResponse(
+        VmmToVmmNetworkMappingSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkMappingPropertiesResponseFabricSpecificSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsAzureToAzureNetworkMappingSettingsResponse(
+  final AzureToAzureNetworkMappingSettingsResponse value,
+) extends NetworkMappingPropertiesResponseFabricSpecificSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'AzureToAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToAzureNetworkMappingSettingsResponse(
+  final VmmToAzureNetworkMappingSettingsResponse value,
+) extends NetworkMappingPropertiesResponseFabricSpecificSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VmmToAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToVmmNetworkMappingSettingsResponse(
+  final VmmToVmmNetworkMappingSettingsResponse value,
+) extends NetworkMappingPropertiesResponseFabricSpecificSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VmmToVmm',
+    ...value.toMap(),
+  };
 }

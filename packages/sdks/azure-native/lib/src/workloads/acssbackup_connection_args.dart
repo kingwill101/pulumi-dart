@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'hana_backup_data.dart';
+import 'sql_backup_data.dart';
+import 'vmbackup_data.dart';
 
 /// {@template pulumi_workloads_acssbackup_connection_args_doc}
 /// The set of arguments for ACSSBackupConnection.
@@ -64,4 +66,52 @@ class const ACSSBackupConnectionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'backupType' wire property.
+sealed class ACSSBackupConnectionArgsBackupDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['backupType']) {
+    'HANA' => ACSSBackupConnectionArgsBackupDataUnionAsHanaBackupData(
+      HanaBackupData.fromMap(map),
+    ),
+    'SQL' => ACSSBackupConnectionArgsBackupDataUnionAsSqlBackupData(
+      SqlBackupData.fromMap(map),
+    ),
+    'VM' => ACSSBackupConnectionArgsBackupDataUnionAsVMBackupData(
+      VMBackupData.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ACSSBackupConnectionArgsBackupDataUnion discriminator',
+    ),
+  };
+}
+
+final class const ACSSBackupConnectionArgsBackupDataUnionAsHanaBackupData(
+  final HanaBackupData value,
+) extends ACSSBackupConnectionArgsBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'HANA', ...value.toMap()};
+}
+
+final class const ACSSBackupConnectionArgsBackupDataUnionAsSqlBackupData(
+  final SqlBackupData value,
+) extends ACSSBackupConnectionArgsBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'SQL', ...value.toMap()};
+}
+
+final class const ACSSBackupConnectionArgsBackupDataUnionAsVMBackupData(
+  final VMBackupData value,
+) extends ACSSBackupConnectionArgsBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'VM', ...value.toMap()};
 }

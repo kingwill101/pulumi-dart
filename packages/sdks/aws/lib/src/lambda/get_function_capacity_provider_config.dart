@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_function_capacity_provider_config_lambda_managed_instances_capacity_provider_config.dart';

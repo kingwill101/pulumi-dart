@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_args.dart';
 import 'identity_result.dart';
 import 'prefixed_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<IdentityResult> identityOutput(
   IdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumi:providers:call/identity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(IdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumi:providers:call/identity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(IdentityResult.fromMap);
 }
 
 /// The `prefixed` method of the `call` package's provider. Accepts a string and returns the provider's `value` configuration prefixed with that string.
@@ -51,9 +54,11 @@ pulumi.Output<PrefixedResult> prefixedOutput(
   PrefixedArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumi:providers:call/prefixed',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(PrefixedResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumi:providers:call/prefixed',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(PrefixedResult.fromMap);
 }

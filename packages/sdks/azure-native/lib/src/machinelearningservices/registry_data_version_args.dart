@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'mltable_data.dart';
+import 'uri_file_data_version.dart';
+import 'uri_folder_data_version.dart';
 
 /// {@template pulumi_machinelearningservices_registry_data_version_args_doc}
 /// The set of arguments for RegistryDataVersion.
@@ -47,4 +49,53 @@ class const RegistryDataVersionArgs({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class RegistryDataVersionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'mltable' => RegistryDataVersionArgsPropertiesUnionAsMLTableData(
+      MLTableData.fromMap(map),
+    ),
+    'uri_file' => RegistryDataVersionArgsPropertiesUnionAsUriFileDataVersion(
+      UriFileDataVersion.fromMap(map),
+    ),
+    'uri_folder' =>
+      RegistryDataVersionArgsPropertiesUnionAsUriFolderDataVersion(
+        UriFolderDataVersion.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RegistryDataVersionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const RegistryDataVersionArgsPropertiesUnionAsMLTableData(
+  final MLTableData value,
+) extends RegistryDataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'mltable', ...value.toMap()};
+}
+
+final class const RegistryDataVersionArgsPropertiesUnionAsUriFileDataVersion(
+  final UriFileDataVersion value,
+) extends RegistryDataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_file', ...value.toMap()};
+}
+
+final class const RegistryDataVersionArgsPropertiesUnionAsUriFolderDataVersion(
+  final UriFolderDataVersion value,
+) extends RegistryDataVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_folder', ...value.toMap()};
 }

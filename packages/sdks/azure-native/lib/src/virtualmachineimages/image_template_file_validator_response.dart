@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Uploads files required for validation to VMs (Linux, Windows). Corresponds to Packer file provisioner

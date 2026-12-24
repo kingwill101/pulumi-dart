@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_registry_discovery_configuration_authorizer_configuration_custom_jwt_authorizer_custom_claim.dart';

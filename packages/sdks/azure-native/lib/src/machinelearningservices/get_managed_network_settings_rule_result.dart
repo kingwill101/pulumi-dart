@@ -1,7 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'fqdn_outbound_rule_response.dart';
+import 'private_endpoint_outbound_rule_response.dart';
+import 'service_tag_outbound_rule_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getManagedNetworkSettingsRule.
@@ -51,4 +52,55 @@ class const GetManagedNetworkSettingsRuleResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetManagedNetworkSettingsRuleResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FQDN' =>
+      GetManagedNetworkSettingsRuleResultPropertiesUnionAsFqdnOutboundRuleResponse(
+        FqdnOutboundRuleResponse.fromMap(map),
+      ),
+    'PrivateEndpoint' =>
+      GetManagedNetworkSettingsRuleResultPropertiesUnionAsPrivateEndpointOutboundRuleResponse(
+        PrivateEndpointOutboundRuleResponse.fromMap(map),
+      ),
+    'ServiceTag' =>
+      GetManagedNetworkSettingsRuleResultPropertiesUnionAsServiceTagOutboundRuleResponse(
+        ServiceTagOutboundRuleResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetManagedNetworkSettingsRuleResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetManagedNetworkSettingsRuleResultPropertiesUnionAsFqdnOutboundRuleResponse(
+  final FqdnOutboundRuleResponse value,
+) extends GetManagedNetworkSettingsRuleResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FQDN', ...value.toMap()};
+}
+
+final class const GetManagedNetworkSettingsRuleResultPropertiesUnionAsPrivateEndpointOutboundRuleResponse(
+  final PrivateEndpointOutboundRuleResponse value,
+) extends GetManagedNetworkSettingsRuleResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PrivateEndpoint', ...value.toMap()};
+}
+
+final class const GetManagedNetworkSettingsRuleResultPropertiesUnionAsServiceTagOutboundRuleResponse(
+  final ServiceTagOutboundRuleResponse value,
+) extends GetManagedNetworkSettingsRuleResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ServiceTag', ...value.toMap()};
 }

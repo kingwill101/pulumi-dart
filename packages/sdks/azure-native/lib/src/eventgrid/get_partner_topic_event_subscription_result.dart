@@ -1,13 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_function_event_subscription_destination_response.dart';
 import 'dead_letter_with_resource_identity_response.dart';
 import 'delivery_with_resource_identity_response.dart';
+import 'event_hub_event_subscription_destination_response.dart';
 import 'event_subscription_filter_response.dart';
+import 'hybrid_connection_event_subscription_destination_response.dart';
+import 'monitor_alert_event_subscription_destination_response.dart';
+import 'namespace_topic_event_subscription_destination_response.dart';
 import 'retry_policy_response.dart';
+import 'service_bus_queue_event_subscription_destination_response.dart';
+import 'service_bus_topic_event_subscription_destination_response.dart';
 import 'storage_blob_dead_letter_destination_response.dart';
+import 'storage_queue_event_subscription_destination_response.dart';
 import 'system_data_response.dart';
+import 'web_hook_event_subscription_destination_response.dart';
 
 /// Result data returned by getPartnerTopicEventSubscription.
 class GetPartnerTopicEventSubscriptionResult {
@@ -174,4 +181,145 @@ class GetPartnerTopicEventSubscriptionResult {
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointType' wire property.
+sealed class GetPartnerTopicEventSubscriptionResultDestinationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
+    'AzureFunction' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsAzureFunctionEventSubscriptionDestinationResponse(
+        AzureFunctionEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'EventHub' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsEventHubEventSubscriptionDestinationResponse(
+        EventHubEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'HybridConnection' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsHybridConnectionEventSubscriptionDestinationResponse(
+        HybridConnectionEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'MonitorAlert' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsMonitorAlertEventSubscriptionDestinationResponse(
+        MonitorAlertEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'NamespaceTopic' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsNamespaceTopicEventSubscriptionDestinationResponse(
+        NamespaceTopicEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'ServiceBusQueue' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsServiceBusQueueEventSubscriptionDestinationResponse(
+        ServiceBusQueueEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'ServiceBusTopic' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsServiceBusTopicEventSubscriptionDestinationResponse(
+        ServiceBusTopicEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'StorageQueue' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsStorageQueueEventSubscriptionDestinationResponse(
+        StorageQueueEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    'WebHook' =>
+      GetPartnerTopicEventSubscriptionResultDestinationUnionAsWebHookEventSubscriptionDestinationResponse(
+        WebHookEventSubscriptionDestinationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetPartnerTopicEventSubscriptionResultDestinationUnion discriminator',
+    ),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsAzureFunctionEventSubscriptionDestinationResponse(
+  final AzureFunctionEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'AzureFunction',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsEventHubEventSubscriptionDestinationResponse(
+  final EventHubEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsHybridConnectionEventSubscriptionDestinationResponse(
+  final HybridConnectionEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'HybridConnection',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsMonitorAlertEventSubscriptionDestinationResponse(
+  final MonitorAlertEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'MonitorAlert',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsNamespaceTopicEventSubscriptionDestinationResponse(
+  final NamespaceTopicEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'NamespaceTopic',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsServiceBusQueueEventSubscriptionDestinationResponse(
+  final ServiceBusQueueEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'ServiceBusQueue',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsServiceBusTopicEventSubscriptionDestinationResponse(
+  final ServiceBusTopicEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'ServiceBusTopic',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsStorageQueueEventSubscriptionDestinationResponse(
+  final StorageQueueEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'StorageQueue',
+    ...value.toMap(),
+  };
+}
+
+final class const GetPartnerTopicEventSubscriptionResultDestinationUnionAsWebHookEventSubscriptionDestinationResponse(
+  final WebHookEventSubscriptionDestinationResponse value,
+) extends GetPartnerTopicEventSubscriptionResultDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'endpointType': 'WebHook', ...value.toMap()};
 }

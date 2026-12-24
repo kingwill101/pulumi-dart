@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'continuous_deployment_policy_traffic_config_single_weight_config_session_stickiness_config.dart';

@@ -8,10 +8,10 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final firstResource = pulumi_keywords_index.SomeResource('firstResource', args: pulumi_keywords_index.SomeResourceArgs(builtins: pulumi.Input.asInput('builtins'), lambda: pulumi.Input.asInput('lambda'), property: pulumi.Input.asInput('property'), ));
-    final secondResource = pulumi_keywords_index.SomeResource('secondResource', args: pulumi_keywords_index.SomeResourceArgs(builtins: pulumi.Input.asInput(pulumi.output(firstResource.builtins).apply<String>((value) => (value).toString())), lambda: pulumi.Input.asInput(pulumi.output(firstResource.lambda).apply<String>((value) => (value).toString())), property: pulumi.Input.asInput(pulumi.output(firstResource.property).apply<String>((value) => (value).toString())), ));
-    final lambdaModuleResource = pulumi_keywords_lambda.SomeResource('lambdaModuleResource', args: pulumi_keywords_lambda.SomeResourceArgs(builtins: pulumi.Input.asInput('builtins'), lambda: pulumi.Input.asInput('lambda'), property: pulumi.Input.asInput('property'), ));
-    final lambdaResource = pulumi_keywords_module.Lambda('lambdaResource', args: pulumi_keywords_module.LambdaArgs(builtins: pulumi.Input.asInput('builtins'), lambda: pulumi.Input.asInput('lambda'), property: pulumi.Input.asInput('property'), ));
+    final firstResource = pulumi_keywords_index.SomeResource('firstResource', args: .new(builtins: .input('builtins'), lambda: .input('lambda'), property: .input('property'), ));
+    final secondResource = pulumi_keywords_index.SomeResource('secondResource', args: .new(builtins: .input(pulumi.output(firstResource.builtins).apply<String>((value) => (value).toString())), lambda: .input(pulumi.output(firstResource.lambda).apply<String>((value) => (value).toString())), property: .input(pulumi.output(firstResource.property).apply<String>((value) => (value).toString())), ));
+    final lambdaModuleResource = pulumi_keywords_lambda.SomeResource('lambdaModuleResource', args: .new(builtins: .input('builtins'), lambda: .input('lambda'), property: .input('property'), ));
+    final lambdaResource = pulumi_keywords_module.Lambda('lambdaResource', args: .new(builtins: .input('builtins'), lambda: .input('lambda'), property: .input('property'), ));
 
     _outputProperties = [
     ];

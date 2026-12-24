@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
+import 'secure_string_response.dart';
 
 /// Amazon Marketplace Web Service linked service.
 class const AmazonMWSLinkedServiceResponse({
@@ -142,4 +142,90 @@ class const AmazonMWSLinkedServiceResponse({
       version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AmazonMWSLinkedServiceResponseMwsAuthTokenUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AmazonMWSLinkedServiceResponseMwsAuthTokenUnion discriminator',
+    ),
+  };
+}
+
+final class const AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends AmazonMWSLinkedServiceResponseMwsAuthTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends AmazonMWSLinkedServiceResponseMwsAuthTokenUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AmazonMWSLinkedServiceResponseSecretKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      AmazonMWSLinkedServiceResponseSecretKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      AmazonMWSLinkedServiceResponseSecretKeyUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AmazonMWSLinkedServiceResponseSecretKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const AmazonMWSLinkedServiceResponseSecretKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends AmazonMWSLinkedServiceResponseSecretKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const AmazonMWSLinkedServiceResponseSecretKeyUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends AmazonMWSLinkedServiceResponseSecretKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

@@ -1,15 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
 import 'job_service_response.dart';
 import 'label_category_response.dart';
 import 'labeling_data_configuration_response.dart';
+import 'labeling_job_image_properties_response.dart';
 import 'labeling_job_instructions_response.dart';
+import 'labeling_job_text_properties_response.dart';
+import 'managed_identity_response.dart';
+import 'mlassist_configuration_disabled_response.dart';
+import 'mlassist_configuration_enabled_response.dart';
 import 'notification_setting_response.dart';
 import 'progress_metrics_response.dart';
 import 'secret_configuration_response.dart';
 import 'status_message_response.dart';
+import 'user_identity_response.dart';
 
 /// Labeling job definition
 class LabelingJobResponse {
@@ -321,4 +326,138 @@ class LabelingJobResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class LabelingJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => LabelingJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => LabelingJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => LabelingJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown LabelingJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const LabelingJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends LabelingJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const LabelingJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends LabelingJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const LabelingJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends LabelingJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'mediaType' wire property.
+sealed class LabelingJobResponseLabelingJobMediaPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mediaType']) {
+    'Image' =>
+      LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobImagePropertiesResponse(
+        LabelingJobImagePropertiesResponse.fromMap(map),
+      ),
+    'Text' =>
+      LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobTextPropertiesResponse(
+        LabelingJobTextPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown LabelingJobResponseLabelingJobMediaPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobImagePropertiesResponse(
+  final LabelingJobImagePropertiesResponse value,
+) extends LabelingJobResponseLabelingJobMediaPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mediaType': 'Image', ...value.toMap()};
+}
+
+final class const LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobTextPropertiesResponse(
+  final LabelingJobTextPropertiesResponse value,
+) extends LabelingJobResponseLabelingJobMediaPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mediaType': 'Text', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'mlAssist' wire property.
+sealed class LabelingJobResponseMlAssistConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mlAssist']) {
+    'Disabled' =>
+      LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationDisabledResponse(
+        MLAssistConfigurationDisabledResponse.fromMap(map),
+      ),
+    'Enabled' =>
+      LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationEnabledResponse(
+        MLAssistConfigurationEnabledResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown LabelingJobResponseMlAssistConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationDisabledResponse(
+  final MLAssistConfigurationDisabledResponse value,
+) extends LabelingJobResponseMlAssistConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mlAssist': 'Disabled', ...value.toMap()};
+}
+
+final class const LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationEnabledResponse(
+  final MLAssistConfigurationEnabledResponse value,
+) extends LabelingJobResponseMlAssistConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mlAssist': 'Enabled', ...value.toMap()};
 }

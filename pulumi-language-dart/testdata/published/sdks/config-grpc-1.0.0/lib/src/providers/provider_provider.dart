@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 
 class ProviderProvider extends pulumi.ProviderResource {
@@ -18,12 +19,16 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'config-grpc',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.0.0').merge(options),
-          additionalSecretOutputs: const ['secretString1', 'secretString2', 'secretString3'],
-        ) {
+         'config-grpc',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.0.0').merge(options),
+         additionalSecretOutputs: const [
+           'secretString1',
+           'secretString2',
+           'secretString3',
+         ],
+       ) {
     secretString1 = registerOutput<String?>('secretString1', isSecret: true);
     secretString2 = registerOutput<String?>('secretString2', isSecret: true);
     secretString3 = registerOutput<String?>('secretString3', isSecret: true);

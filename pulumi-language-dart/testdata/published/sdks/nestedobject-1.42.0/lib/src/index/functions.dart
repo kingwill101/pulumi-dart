@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_values_args.dart';
 import 'get_values_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<GetValuesResult> getValuesOutput(
   GetValuesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'nestedobject:index:getValues',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetValuesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'nestedobject:index:getValues',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetValuesResult.fromMap);
 }

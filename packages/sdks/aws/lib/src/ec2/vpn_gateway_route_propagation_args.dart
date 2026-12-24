@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_ec2_vpn_gateway_route_propagation_vpn_gateway_route_propagation_args_doc}

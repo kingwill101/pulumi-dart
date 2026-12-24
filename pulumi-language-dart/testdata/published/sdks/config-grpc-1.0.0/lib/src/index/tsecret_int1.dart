@@ -1,14 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class const TsecretInt1({
-  final pulumi.Input<int?>? secretX,
-}) {
+class const TsecretInt1({final pulumi.Input<int?>? secretX}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretX': ?secretX,
-    };
+    return <String, dynamic>{'secretX': ?secretX};
   }
 
   factory fromMap(Map<String, dynamic> map) {

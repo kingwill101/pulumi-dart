@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'do_hello_world_args.dart';
 import 'do_hello_world_result.dart';
 import '../internal/package_registration.dart' as package_registration;
@@ -23,10 +24,12 @@ pulumi.Output<DoHelloWorldResult> doHelloWorldOutput(
   DoHelloWorldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hipackage:index:doHelloWorld',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(DoHelloWorldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hipackage:index:doHelloWorld',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(DoHelloWorldResult.fromMap);
 }

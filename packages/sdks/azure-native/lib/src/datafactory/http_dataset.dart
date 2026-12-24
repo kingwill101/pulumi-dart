@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'json_format.dart';
 import 'linked_service_reference.dart';
+import 'orc_format.dart';
 import 'parameter_specification.dart';
+import 'parquet_format.dart';
+import 'text_format.dart';
 
 /// A file in an HTTP web server.
 class const HttpDataset({
@@ -145,4 +148,58 @@ class const HttpDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HttpDatasetFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => HttpDatasetFormatUnionAsAvroFormat(AvroFormat.fromMap(map)),
+    'JsonFormat' => HttpDatasetFormatUnionAsJsonFormat(JsonFormat.fromMap(map)),
+    'OrcFormat' => HttpDatasetFormatUnionAsOrcFormat(OrcFormat.fromMap(map)),
+    'ParquetFormat' => HttpDatasetFormatUnionAsParquetFormat(
+      ParquetFormat.fromMap(map),
+    ),
+    'TextFormat' => HttpDatasetFormatUnionAsTextFormat(TextFormat.fromMap(map)),
+    _ => throw FormatException('Unknown HttpDatasetFormatUnion discriminator'),
+  };
+}
+
+final class const HttpDatasetFormatUnionAsAvroFormat(final AvroFormat value)
+    extends HttpDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetFormatUnionAsJsonFormat(final JsonFormat value)
+    extends HttpDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetFormatUnionAsOrcFormat(final OrcFormat value)
+    extends HttpDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetFormatUnionAsParquetFormat(
+  final ParquetFormat value,
+) extends HttpDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const HttpDatasetFormatUnionAsTextFormat(final TextFormat value)
+    extends HttpDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

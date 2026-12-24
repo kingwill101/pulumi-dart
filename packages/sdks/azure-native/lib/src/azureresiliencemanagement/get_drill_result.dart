@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_service_identity_response.dart';
+import 'regional_drill_properties_response.dart';
 import 'system_data_response.dart';
+import 'zonal_drill_properties_response.dart';
 
 /// Result data returned by getDrill.
 class const GetDrillResult({
@@ -60,4 +60,43 @@ class const GetDrillResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'drillType' wire property.
+sealed class GetDrillResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['drillType']) {
+    'Regional' =>
+      GetDrillResultPropertiesUnionAsRegionalDrillPropertiesResponse(
+        RegionalDrillPropertiesResponse.fromMap(map),
+      ),
+    'Zonal' => GetDrillResultPropertiesUnionAsZonalDrillPropertiesResponse(
+      ZonalDrillPropertiesResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetDrillResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetDrillResultPropertiesUnionAsRegionalDrillPropertiesResponse(
+  final RegionalDrillPropertiesResponse value,
+) extends GetDrillResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'drillType': 'Regional', ...value.toMap()};
+}
+
+final class const GetDrillResultPropertiesUnionAsZonalDrillPropertiesResponse(
+  final ZonalDrillPropertiesResponse value,
+) extends GetDrillResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'drillType': 'Zonal', ...value.toMap()};
 }

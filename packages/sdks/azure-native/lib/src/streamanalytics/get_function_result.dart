@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aggregate_function_properties_response.dart';
+import 'scalar_function_properties_response.dart';
 
 /// Result data returned by getFunction.
 class const GetFunctionResult({
@@ -41,4 +42,44 @@ class const GetFunctionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetFunctionResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Aggregate' =>
+      GetFunctionResultPropertiesUnionAsAggregateFunctionPropertiesResponse(
+        AggregateFunctionPropertiesResponse.fromMap(map),
+      ),
+    'Scalar' =>
+      GetFunctionResultPropertiesUnionAsScalarFunctionPropertiesResponse(
+        ScalarFunctionPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetFunctionResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetFunctionResultPropertiesUnionAsAggregateFunctionPropertiesResponse(
+  final AggregateFunctionPropertiesResponse value,
+) extends GetFunctionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Aggregate', ...value.toMap()};
+}
+
+final class const GetFunctionResultPropertiesUnionAsScalarFunctionPropertiesResponse(
+  final ScalarFunctionPropertiesResponse value,
+) extends GetFunctionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Scalar', ...value.toMap()};
 }

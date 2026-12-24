@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_args.dart';
 
 class Component extends pulumi.ComponentResource {
@@ -13,12 +14,12 @@ class Component extends pulumi.ComponentResource {
     ComponentArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'plaincomponent:index:Component',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '36.0.0').merge(options),
-          remote: true,
-        ) {
+         'plaincomponent:index:Component',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '36.0.0').merge(options),
+         remote: true,
+       ) {
     label = registerOutput<String?>('label');
   }
 }

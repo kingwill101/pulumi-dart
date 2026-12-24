@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'avro_write_settings.dart';
+import 'azure_blob_fswrite_settings.dart';
+import 'azure_blob_storage_write_settings.dart';
+import 'azure_data_lake_store_write_settings.dart';
+import 'azure_file_storage_write_settings.dart';
+import 'file_server_write_settings.dart';
+import 'lake_house_write_settings.dart';
+import 'sftp_write_settings.dart';
 
 /// A copy activity Avro sink.
 class const AvroSink({
@@ -89,4 +94,119 @@ class const AvroSink({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AvroSinkStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+        AzureBlobFSWriteSettings.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+        AzureBlobStorageWriteSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+        AzureDataLakeStoreWriteSettings.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+        AzureFileStorageWriteSettings.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsFileServerWriteSettings(
+        FileServerWriteSettings.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      AvroSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+        LakeHouseWriteSettings.fromMap(map),
+      ),
+    'SftpWriteSettings' => AvroSinkStoreSettingsUnionAsSftpWriteSettings(
+      SftpWriteSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AvroSinkStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+  final AzureBlobFSWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+  final AzureBlobStorageWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+  final AzureDataLakeStoreWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+  final AzureFileStorageWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsFileServerWriteSettings(
+  final FileServerWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+  final LakeHouseWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroSinkStoreSettingsUnionAsSftpWriteSettings(
+  final SftpWriteSettings value,
+) extends AvroSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

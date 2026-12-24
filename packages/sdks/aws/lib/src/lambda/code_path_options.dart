@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Options to control which paths/packages should be included or excluded in the zip file containing the code for the AWS lambda.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A custom alert rule that checks if the number of activities (depends on the custom alert type) in a time window is within the given range.

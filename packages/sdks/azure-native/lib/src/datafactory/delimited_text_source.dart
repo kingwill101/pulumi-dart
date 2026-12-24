@@ -1,8 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_read_settings.dart';
+import 'amazon_s3_read_settings.dart';
+import 'azure_blob_fsread_settings.dart';
+import 'azure_blob_storage_read_settings.dart';
+import 'azure_data_lake_store_read_settings.dart';
+import 'azure_file_storage_read_settings.dart';
 import 'delimited_text_read_settings.dart';
+import 'file_server_read_settings.dart';
+import 'ftp_read_settings.dart';
+import 'google_cloud_storage_read_settings.dart';
+import 'hdfs_read_settings.dart';
+import 'http_read_settings.dart';
+import 'lake_house_read_settings.dart';
+import 'oracle_cloud_storage_read_settings.dart';
+import 'sftp_read_settings.dart';
 
 /// A copy activity DelimitedText source.
 class const DelimitedTextSource({
@@ -81,4 +93,214 @@ class const DelimitedTextSource({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DelimitedTextSourceStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        AmazonS3CompatibleReadSettings.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+        AmazonS3ReadSettings.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+        AzureBlobFSReadSettings.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+        AzureBlobStorageReadSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        AzureDataLakeStoreReadSettings.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+        AzureFileStorageReadSettings.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsFileServerReadSettings(
+        FileServerReadSettings.fromMap(map),
+      ),
+    'FtpReadSettings' => DelimitedTextSourceStoreSettingsUnionAsFtpReadSettings(
+      FtpReadSettings.fromMap(map),
+    ),
+    'GoogleCloudStorageReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        GoogleCloudStorageReadSettings.fromMap(map),
+      ),
+    'HdfsReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsHdfsReadSettings(
+        HdfsReadSettings.fromMap(map),
+      ),
+    'HttpReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsHttpReadSettings(
+        HttpReadSettings.fromMap(map),
+      ),
+    'LakeHouseReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsLakeHouseReadSettings(
+        LakeHouseReadSettings.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        OracleCloudStorageReadSettings.fromMap(map),
+      ),
+    'SftpReadSettings' =>
+      DelimitedTextSourceStoreSettingsUnionAsSftpReadSettings(
+        SftpReadSettings.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DelimitedTextSourceStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+  final AmazonS3CompatibleReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+  final AmazonS3ReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+  final AzureBlobFSReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+  final AzureBlobStorageReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+  final AzureDataLakeStoreReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+  final AzureFileStorageReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsFileServerReadSettings(
+  final FileServerReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsFtpReadSettings(
+  final FtpReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+  final GoogleCloudStorageReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsHdfsReadSettings(
+  final HdfsReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsHttpReadSettings(
+  final HttpReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsLakeHouseReadSettings(
+  final LakeHouseReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+  final OracleCloudStorageReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSourceStoreSettingsUnionAsSftpReadSettings(
+  final SftpReadSettings value,
+) extends DelimitedTextSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

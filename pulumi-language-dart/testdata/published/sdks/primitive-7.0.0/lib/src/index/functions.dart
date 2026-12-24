@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invoke_args.dart';
 import 'invoke_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<InvokeResult> invokeOutput(
   InvokeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'primitive:index:invoke',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(InvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'primitive:index:invoke',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(InvokeResult.fromMap);
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the service artifact reference id used to set same image version for all virtual machines in the scale set when using 'latest' image version.

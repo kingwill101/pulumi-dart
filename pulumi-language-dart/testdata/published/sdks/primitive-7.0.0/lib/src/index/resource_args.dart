@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_index_resource_args_doc}
@@ -28,10 +26,16 @@ class const ResourceArgs({
   factory fromMap(Map<String, dynamic> map) {
     return .new(
       boolean: pulumi.decodeInput(map['boolean'], pulumi.decodeBool),
-      booleanMap: pulumi.decodeInput(map['booleanMap'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      booleanMap: pulumi.decodeInput(
+        map['booleanMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeBool),
+      ),
       float: pulumi.decodeInput(map['float'], pulumi.decodeNumber),
       integer: pulumi.decodeInput(map['integer'], pulumi.decodeInt),
-      numberArray: pulumi.decodeInput(map['numberArray'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      numberArray: pulumi.decodeInput(
+        map['numberArray'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
       string_: pulumi.decodeInput(map['string'], pulumi.decodeString),
     );
   }

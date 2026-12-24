@@ -1,16 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 import 'resource_data.dart';
+
 import 'package:pulumi_enum/index.dart' as pulumi_enum_index;
 
 /// ResourceType is a basic resource configured by Docs using someConfig. See also the external Enum. Use fun to set in_ using out. Pass in_ to multiWord to read out.
 class ResourceType extends pulumi.CustomResource {
   /// state will have internal data about this resource.
   late final pulumi.Output<ResourceData> data;
+
   /// The StringEnum value passed to externalEnum.
   late final pulumi.Output<pulumi_enum_index.StringEnum> externalEnum;
+
   /// Will be set to the same as in_.
   late final pulumi.Output<bool?> in_;
+
   /// Will be set to the opposite of in_.
   late final pulumi.Output<bool> out;
 
@@ -23,13 +28,22 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docs:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '28.0.0').merge(options),
-        ) {
-    data = registerOutput<ResourceData>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap));
-    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
+         'docs:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '28.0.0').merge(options),
+       ) {
+    data = registerOutput<ResourceData>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap),
+    );
+    externalEnum = registerOutput<pulumi_enum_index.StringEnum>(
+      'externalEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(
+        raw,
+        pulumi_enum_index.StringEnum.fromValue,
+      ),
+    );
     in_ = registerOutput<bool?>('in');
     out = registerOutput<bool>('out');
   }
@@ -43,8 +57,17 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<ResourceData>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap));
-    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
+    data = registerOutput<ResourceData>(
+      'data',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap),
+    );
+    externalEnum = registerOutput<pulumi_enum_index.StringEnum>(
+      'externalEnum',
+      decoder: (raw) => pulumi.decodeEnumOptional(
+        raw,
+        pulumi_enum_index.StringEnum.fromValue,
+      ),
+    );
     in_ = registerOutput<bool?>('in');
     out = registerOutput<bool>('out');
   }

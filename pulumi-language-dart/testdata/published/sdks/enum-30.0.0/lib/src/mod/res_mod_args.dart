@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'int_enum_mod.dart';
 import 'string_enum_mod.dart';
 
@@ -14,15 +13,27 @@ class const ResModArgs({
 }) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'intEnum': ?pulumi.Input.mapOptionalInputValue<IntEnumMod, int>(intEnum, (value) => value.wireValue),
-      'stringEnum': ?pulumi.Input.mapOptionalInputValue<StringEnumMod, String>(stringEnum, (value) => value.wireValue),
+      'intEnum': ?pulumi.Input.mapOptionalInputValue<IntEnumMod, int>(
+        intEnum,
+        (value) => value.wireValue,
+      ),
+      'stringEnum': ?pulumi.Input.mapOptionalInputValue<StringEnumMod, String>(
+        stringEnum,
+        (value) => value.wireValue,
+      ),
     };
   }
 
   factory fromMap(Map<String, dynamic> map) {
     return .new(
-      intEnum: pulumi.decodeEnumOptionalInput(map['intEnum'], IntEnumMod.fromValue),
-      stringEnum: pulumi.decodeEnumOptionalInput(map['stringEnum'], StringEnumMod.fromValue),
+      intEnum: pulumi.decodeEnumOptionalInput(
+        map['intEnum'],
+        IntEnumMod.fromValue,
+      ),
+      stringEnum: pulumi.decodeEnumOptionalInput(
+        map['stringEnum'],
+        StringEnumMod.fromValue,
+      ),
     );
   }
 }

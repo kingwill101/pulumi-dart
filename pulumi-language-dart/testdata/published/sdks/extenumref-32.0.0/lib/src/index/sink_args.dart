@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'package:pulumi_enum/index.dart' as pulumi_enum_index;
 
@@ -12,13 +10,20 @@ class const SinkArgs({
 }) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'stringEnum': ?pulumi.Input.mapOptionalInputValue<pulumi_enum_index.StringEnum, String>(stringEnum, (value) => value.wireValue),
+      'stringEnum':
+          ?pulumi.Input.mapOptionalInputValue<
+            pulumi_enum_index.StringEnum,
+            String
+          >(stringEnum, (value) => value.wireValue),
     };
   }
 
   factory fromMap(Map<String, dynamic> map) {
     return .new(
-      stringEnum: pulumi.decodeEnumOptionalInput(map['stringEnum'], pulumi_enum_index.StringEnum.fromValue),
+      stringEnum: pulumi.decodeEnumOptionalInput(
+        map['stringEnum'],
+        pulumi_enum_index.StringEnum.fromValue,
+      ),
     );
   }
 }

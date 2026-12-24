@@ -119,7 +119,13 @@ abstract class Deployment {
   EngineLogger get logger;
 
   /// Registers a requirement on the Pulumi CLI version used for this run.
-  void requirePulumiVersion(String versionRange);
+  ///
+  /// Custom deployments that support version checks should override this.
+  void requirePulumiVersion(String versionRange) {
+    throw UnsupportedError(
+      'This deployment cannot check the Pulumi CLI version.',
+    );
+  }
 
   /// Active root stack resource.
   Stack get stack;
@@ -225,16 +231,13 @@ class DeploymentImpl extends Deployment
       'PULUMI_ERROR_ON_DEPENDENCY_CYCLES';
 
   DeploymentImpl._({
-    required String organizationName,
-    required String projectName,
-    required String stackName,
-    required bool isDryRun,
+    required this._organizationName,
+    required this._projectName,
+    required this._stackName,
+    required this._isDryRun,
     required this.monitor,
     required this.engine,
-  }) : _organizationName = organizationName,
-       _projectName = projectName,
-       _stackName = stackName,
-       _isDryRun = isDryRun {
+  }) {
     _logger = EngineLogger(this, engine);
     initializeConfig();
   }

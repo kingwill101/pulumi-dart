@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'fqdn_outbound_rule.dart';
+import 'private_endpoint_outbound_rule.dart';
+import 'service_tag_outbound_rule.dart';
 
 /// {@template pulumi_cognitiveservices_outbound_rule_args_doc}
 /// The set of arguments for OutboundRule.
@@ -50,4 +52,53 @@ class const OutboundRuleArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OutboundRuleArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FQDN' => OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(
+      FqdnOutboundRule.fromMap(map),
+    ),
+    'PrivateEndpoint' =>
+      OutboundRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(
+        PrivateEndpointOutboundRule.fromMap(map),
+      ),
+    'ServiceTag' => OutboundRuleArgsPropertiesUnionAsServiceTagOutboundRule(
+      ServiceTagOutboundRule.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OutboundRuleArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(
+  final FqdnOutboundRule value,
+) extends OutboundRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FQDN', ...value.toMap()};
+}
+
+final class const OutboundRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(
+  final PrivateEndpointOutboundRule value,
+) extends OutboundRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PrivateEndpoint', ...value.toMap()};
+}
+
+final class const OutboundRuleArgsPropertiesUnionAsServiceTagOutboundRule(
+  final ServiceTagOutboundRule value,
+) extends OutboundRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ServiceTag', ...value.toMap()};
 }

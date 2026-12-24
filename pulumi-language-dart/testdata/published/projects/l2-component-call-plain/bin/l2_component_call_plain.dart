@@ -8,9 +8,9 @@ class GeneratedStack extends pulumi.Stack {
   GeneratedStack();
 
   Future<void> initialize() async {
-    final configurer = pulumi_configurer_index.Configurer('configurer', args: pulumi_configurer_index.ConfigurerArgs(providerConfig: pulumi.Input.asInput('propagated'), ));
-    final customFromPlainProvider = pulumi_configurer_index.Custom('customFromPlainProvider', args: pulumi_configurer_index.CustomArgs(value: pulumi.Input.asInput('from-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.plainProvider()), ));
-    final customFromNestedPlainProvider = pulumi_configurer_index.Custom('customFromNestedPlainProvider', args: pulumi_configurer_index.CustomArgs(value: pulumi.Input.asInput('from-nested-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.nestedPlainProvider()).provider, ));
+    final configurer = pulumi_configurer_index.Configurer('configurer', args: .new(providerConfig: .input('propagated'), ));
+    final customFromPlainProvider = pulumi_configurer_index.Custom('customFromPlainProvider', args: .new(value: .input('from-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.plainProvider()), ));
+    final customFromNestedPlainProvider = pulumi_configurer_index.Custom('customFromNestedPlainProvider', args: .new(value: .input('from-nested-plain-provider'), ), options: pulumi.CustomResourceOptions(provider: (await configurer.nestedPlainProvider()).provider, ));
 
     _outputProperties = [
       pulumi.OutputProperty('plainValue', pulumi.output((await configurer.plainValue())).apply<Object?>((value) => value)),

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'catalog_table_optimizer_configuration_orphan_file_deletion_configuration_iceberg_configuration.dart';

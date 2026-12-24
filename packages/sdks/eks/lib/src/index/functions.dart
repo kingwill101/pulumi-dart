@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_kubeconfig_args.dart';
 import 'get_kubeconfig_result.dart';
 
@@ -29,9 +30,11 @@ pulumi.Output<GetKubeconfigResult> getKubeconfigOutput(
   GetKubeconfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'eks:index:Cluster/getKubeconfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubeconfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'eks:index:Cluster/getKubeconfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubeconfigResult.fromMap);
 }

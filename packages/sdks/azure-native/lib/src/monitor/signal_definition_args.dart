@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'log_analytics_query_signal_definition_properties.dart';
+import 'prometheus_metrics_signal_definition_properties.dart';
+import 'resource_metric_signal_definition_properties.dart';
 
 /// {@template pulumi_monitor_signal_definition_args_doc}
 /// The set of arguments for SignalDefinition.
@@ -56,4 +58,64 @@ class const SignalDefinitionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'signalKind' wire property.
+sealed class SignalDefinitionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['signalKind']) {
+    'AzureResourceMetric' =>
+      SignalDefinitionArgsPropertiesUnionAsResourceMetricSignalDefinitionProperties(
+        ResourceMetricSignalDefinitionProperties.fromMap(map),
+      ),
+    'LogAnalyticsQuery' =>
+      SignalDefinitionArgsPropertiesUnionAsLogAnalyticsQuerySignalDefinitionProperties(
+        LogAnalyticsQuerySignalDefinitionProperties.fromMap(map),
+      ),
+    'PrometheusMetricsQuery' =>
+      SignalDefinitionArgsPropertiesUnionAsPrometheusMetricsSignalDefinitionProperties(
+        PrometheusMetricsSignalDefinitionProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SignalDefinitionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const SignalDefinitionArgsPropertiesUnionAsResourceMetricSignalDefinitionProperties(
+  final ResourceMetricSignalDefinitionProperties value,
+) extends SignalDefinitionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'AzureResourceMetric',
+    ...value.toMap(),
+  };
+}
+
+final class const SignalDefinitionArgsPropertiesUnionAsLogAnalyticsQuerySignalDefinitionProperties(
+  final LogAnalyticsQuerySignalDefinitionProperties value,
+) extends SignalDefinitionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'LogAnalyticsQuery',
+    ...value.toMap(),
+  };
+}
+
+final class const SignalDefinitionArgsPropertiesUnionAsPrometheusMetricsSignalDefinitionProperties(
+  final PrometheusMetricsSignalDefinitionProperties value,
+) extends SignalDefinitionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'signalKind': 'PrometheusMetricsQuery',
+    ...value.toMap(),
+  };
 }

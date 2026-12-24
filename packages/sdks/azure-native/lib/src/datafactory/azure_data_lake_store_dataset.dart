@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'json_format.dart';
 import 'linked_service_reference.dart';
+import 'orc_format.dart';
 import 'parameter_specification.dart';
+import 'parquet_format.dart';
+import 'text_format.dart';
 
 /// Azure Data Lake Store dataset.
 class const AzureDataLakeStoreDataset({
@@ -124,4 +127,72 @@ class const AzureDataLakeStoreDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AzureDataLakeStoreDatasetFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => AzureDataLakeStoreDatasetFormatUnionAsAvroFormat(
+      AvroFormat.fromMap(map),
+    ),
+    'JsonFormat' => AzureDataLakeStoreDatasetFormatUnionAsJsonFormat(
+      JsonFormat.fromMap(map),
+    ),
+    'OrcFormat' => AzureDataLakeStoreDatasetFormatUnionAsOrcFormat(
+      OrcFormat.fromMap(map),
+    ),
+    'ParquetFormat' => AzureDataLakeStoreDatasetFormatUnionAsParquetFormat(
+      ParquetFormat.fromMap(map),
+    ),
+    'TextFormat' => AzureDataLakeStoreDatasetFormatUnionAsTextFormat(
+      TextFormat.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AzureDataLakeStoreDatasetFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureDataLakeStoreDatasetFormatUnionAsAvroFormat(
+  final AvroFormat value,
+) extends AzureDataLakeStoreDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const AzureDataLakeStoreDatasetFormatUnionAsJsonFormat(
+  final JsonFormat value,
+) extends AzureDataLakeStoreDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const AzureDataLakeStoreDatasetFormatUnionAsOrcFormat(
+  final OrcFormat value,
+) extends AzureDataLakeStoreDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const AzureDataLakeStoreDatasetFormatUnionAsParquetFormat(
+  final ParquetFormat value,
+) extends AzureDataLakeStoreDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const AzureDataLakeStoreDatasetFormatUnionAsTextFormat(
+  final TextFormat value,
+) extends AzureDataLakeStoreDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

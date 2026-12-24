@@ -1,10 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_location.dart';
+import 'amazon_s3_location.dart';
+import 'azure_blob_fslocation.dart';
+import 'azure_blob_storage_location.dart';
+import 'azure_data_lake_store_location.dart';
+import 'azure_file_storage_location.dart';
 import 'dataset_folder.dart';
+import 'file_server_location.dart';
+import 'ftp_server_location.dart';
+import 'google_cloud_storage_location.dart';
+import 'hdfs_location.dart';
+import 'http_server_location.dart';
+import 'lake_house_location.dart';
 import 'linked_service_reference.dart';
+import 'oracle_cloud_storage_location.dart';
 import 'parameter_specification.dart';
+import 'sftp_location.dart';
 
 /// Parquet dataset.
 class const ParquetDataset({
@@ -106,4 +118,204 @@ class const ParquetDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ParquetDatasetLocationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleLocation' =>
+      ParquetDatasetLocationUnionAsAmazonS3CompatibleLocation(
+        AmazonS3CompatibleLocation.fromMap(map),
+      ),
+    'AmazonS3Location' => ParquetDatasetLocationUnionAsAmazonS3Location(
+      AmazonS3Location.fromMap(map),
+    ),
+    'AzureBlobFSLocation' => ParquetDatasetLocationUnionAsAzureBlobFSLocation(
+      AzureBlobFSLocation.fromMap(map),
+    ),
+    'AzureBlobStorageLocation' =>
+      ParquetDatasetLocationUnionAsAzureBlobStorageLocation(
+        AzureBlobStorageLocation.fromMap(map),
+      ),
+    'AzureDataLakeStoreLocation' =>
+      ParquetDatasetLocationUnionAsAzureDataLakeStoreLocation(
+        AzureDataLakeStoreLocation.fromMap(map),
+      ),
+    'AzureFileStorageLocation' =>
+      ParquetDatasetLocationUnionAsAzureFileStorageLocation(
+        AzureFileStorageLocation.fromMap(map),
+      ),
+    'FileServerLocation' => ParquetDatasetLocationUnionAsFileServerLocation(
+      FileServerLocation.fromMap(map),
+    ),
+    'FtpServerLocation' => ParquetDatasetLocationUnionAsFtpServerLocation(
+      FtpServerLocation.fromMap(map),
+    ),
+    'GoogleCloudStorageLocation' =>
+      ParquetDatasetLocationUnionAsGoogleCloudStorageLocation(
+        GoogleCloudStorageLocation.fromMap(map),
+      ),
+    'HdfsLocation' => ParquetDatasetLocationUnionAsHdfsLocation(
+      HdfsLocation.fromMap(map),
+    ),
+    'HttpServerLocation' => ParquetDatasetLocationUnionAsHttpServerLocation(
+      HttpServerLocation.fromMap(map),
+    ),
+    'LakeHouseLocation' => ParquetDatasetLocationUnionAsLakeHouseLocation(
+      LakeHouseLocation.fromMap(map),
+    ),
+    'OracleCloudStorageLocation' =>
+      ParquetDatasetLocationUnionAsOracleCloudStorageLocation(
+        OracleCloudStorageLocation.fromMap(map),
+      ),
+    'SftpLocation' => ParquetDatasetLocationUnionAsSftpLocation(
+      SftpLocation.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ParquetDatasetLocationUnion discriminator',
+    ),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAmazonS3CompatibleLocation(
+  final AmazonS3CompatibleLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAmazonS3Location(
+  final AmazonS3Location value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3Location',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAzureBlobFSLocation(
+  final AzureBlobFSLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAzureBlobStorageLocation(
+  final AzureBlobStorageLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAzureDataLakeStoreLocation(
+  final AzureDataLakeStoreLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsAzureFileStorageLocation(
+  final AzureFileStorageLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsFileServerLocation(
+  final FileServerLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsFtpServerLocation(
+  final FtpServerLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FtpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsGoogleCloudStorageLocation(
+  final GoogleCloudStorageLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsHdfsLocation(
+  final HdfsLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HdfsLocation', ...value.toMap()};
+}
+
+final class const ParquetDatasetLocationUnionAsHttpServerLocation(
+  final HttpServerLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsLakeHouseLocation(
+  final LakeHouseLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsOracleCloudStorageLocation(
+  final OracleCloudStorageLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetDatasetLocationUnionAsSftpLocation(
+  final SftpLocation value,
+) extends ParquetDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SftpLocation', ...value.toMap()};
 }

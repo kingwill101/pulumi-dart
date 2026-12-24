@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_recovery_service_vault_protection_intent.dart';
+import 'azure_resource_protection_intent.dart';
+import 'azure_workload_auto_protection_intent.dart';
+import 'azure_workload_container_auto_protection_intent.dart';
+import 'azure_workload_sqlauto_protection_intent.dart';
 
 /// {@template pulumi_recoveryservices_protection_intent_args_doc}
 /// The set of arguments for ProtectionIntent.
@@ -71,4 +75,94 @@ class const ProtectionIntentArgs({
       vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'protectionIntentItemType' wire property.
+sealed class ProtectionIntentArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['protectionIntentItemType']) {
+    'AzureResourceItem' =>
+      ProtectionIntentArgsPropertiesUnionAsAzureResourceProtectionIntent(
+        AzureResourceProtectionIntent.fromMap(map),
+      ),
+    'AzureWorkloadAutoProtectionIntent' =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadAutoProtectionIntent(
+        AzureWorkloadAutoProtectionIntent.fromMap(map),
+      ),
+    'AzureWorkloadContainerAutoProtectionIntent' =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntent(
+        AzureWorkloadContainerAutoProtectionIntent.fromMap(map),
+      ),
+    'AzureWorkloadSQLAutoProtectionIntent' =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntent(
+        AzureWorkloadSQLAutoProtectionIntent.fromMap(map),
+      ),
+    'RecoveryServiceVaultItem' =>
+      ProtectionIntentArgsPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntent(
+        AzureRecoveryServiceVaultProtectionIntent.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ProtectionIntentArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ProtectionIntentArgsPropertiesUnionAsAzureResourceProtectionIntent(
+  final AzureResourceProtectionIntent value,
+) extends ProtectionIntentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureResourceItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionIntentArgsPropertiesUnionAsAzureWorkloadAutoProtectionIntent(
+  final AzureWorkloadAutoProtectionIntent value,
+) extends ProtectionIntentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionIntentArgsPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntent(
+  final AzureWorkloadContainerAutoProtectionIntent value,
+) extends ProtectionIntentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadContainerAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionIntentArgsPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntent(
+  final AzureWorkloadSQLAutoProtectionIntent value,
+) extends ProtectionIntentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadSQLAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionIntentArgsPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntent(
+  final AzureRecoveryServiceVaultProtectionIntent value,
+) extends ProtectionIntentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'RecoveryServiceVaultItem',
+    ...value.toMap(),
+  };
 }

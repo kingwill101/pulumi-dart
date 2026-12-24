@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'job_resource_configuration_response.dart';
+import 'mpi_response.dart';
+import 'py_torch_response.dart';
+import 'tensor_flow_response.dart';
 
 /// Trial component definition.
 class const TrialComponentResponse({
@@ -61,4 +62,60 @@ class const TrialComponentResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'distributionType' wire property.
+sealed class TrialComponentResponseDistributionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['distributionType']) {
+        'Mpi' => TrialComponentResponseDistributionUnionAsMpiResponse(
+          MpiResponse.fromMap(map),
+        ),
+        'PyTorch' => TrialComponentResponseDistributionUnionAsPyTorchResponse(
+          PyTorchResponse.fromMap(map),
+        ),
+        'TensorFlow' =>
+          TrialComponentResponseDistributionUnionAsTensorFlowResponse(
+            TensorFlowResponse.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown TrialComponentResponseDistributionUnion discriminator',
+        ),
+      };
+}
+
+final class const TrialComponentResponseDistributionUnionAsMpiResponse(
+  final MpiResponse value,
+) extends TrialComponentResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'distributionType': 'Mpi', ...value.toMap()};
+}
+
+final class const TrialComponentResponseDistributionUnionAsPyTorchResponse(
+  final PyTorchResponse value,
+) extends TrialComponentResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'PyTorch',
+    ...value.toMap(),
+  };
+}
+
+final class const TrialComponentResponseDistributionUnionAsTensorFlowResponse(
+  final TensorFlowResponse value,
+) extends TrialComponentResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'TensorFlow',
+    ...value.toMap(),
+  };
 }

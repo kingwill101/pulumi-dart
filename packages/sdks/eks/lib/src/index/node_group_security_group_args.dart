@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'package:pulumi_aws/ec2.dart' as pulumi_aws_ec2;
 import 'package:pulumi_aws/eks.dart' as pulumi_aws_eks;
@@ -8,28 +6,20 @@ import 'package:pulumi_aws/eks.dart' as pulumi_aws_eks;
 /// The set of arguments for NodeGroupSecurityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_index_node_group_security_group_args_doc}
-class NodeGroupSecurityGroupArgs {
+class const NodeGroupSecurityGroupArgs({
   /// The security group associated with the EKS cluster.
-  final pulumi.Input<pulumi_aws_ec2.SecurityGroup> clusterSecurityGroup;
+  required final pulumi.Input<pulumi_aws_ec2.SecurityGroup>
+  clusterSecurityGroup,
+
   /// The EKS cluster associated with the worker node group
-  final pulumi.Input<pulumi_aws_eks.Cluster> eksCluster;
+  required final pulumi.Input<pulumi_aws_eks.Cluster> eksCluster,
+
   /// Key-value mapping of tags to apply to this security group.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The VPC in which to create the worker node group.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [NodeGroupSecurityGroupArgs].
-  /// [clusterSecurityGroup] The security group associated with the EKS cluster.
-  /// [eksCluster] The EKS cluster associated with the worker node group
-  /// [tags] Key-value mapping of tags to apply to this security group.
-  /// [vpcId] The VPC in which to create the worker node group.
-  const NodeGroupSecurityGroupArgs({
-    required this.clusterSecurityGroup,
-    required this.eksCluster,
-    this.tags,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterSecurityGroup': clusterSecurityGroup,
@@ -39,12 +29,21 @@ class NodeGroupSecurityGroupArgs {
     };
   }
 
-  factory NodeGroupSecurityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return NodeGroupSecurityGroupArgs(
-      clusterSecurityGroup: pulumi.Input.fromValue(map['clusterSecurityGroup'] as pulumi_aws_ec2.SecurityGroup),
-      eksCluster: pulumi.Input.fromValue(map['eksCluster'] as pulumi_aws_eks.Cluster),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterSecurityGroup: pulumi.decodeInput(
+        map['clusterSecurityGroup'],
+        (value) => value as pulumi_aws_ec2.SecurityGroup,
+      ),
+      eksCluster: pulumi.decodeInput(
+        map['eksCluster'],
+        (value) => value as pulumi_aws_eks.Cluster,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

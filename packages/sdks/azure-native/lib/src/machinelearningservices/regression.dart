@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'auto_ncross_validations.dart';
+import 'custom_ncross_validations.dart';
 import 'mltable_job_input.dart';
 import 'regression_training_settings.dart';
 import 'table_vertical_featurization_settings.dart';
@@ -204,4 +204,42 @@ class Regression {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'mode' wire property.
+sealed class RegressionNCrossValidationsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
+    'Auto' => RegressionNCrossValidationsUnionAsAutoNCrossValidations(
+      AutoNCrossValidations.fromMap(map),
+    ),
+    'Custom' => RegressionNCrossValidationsUnionAsCustomNCrossValidations(
+      CustomNCrossValidations.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown RegressionNCrossValidationsUnion discriminator',
+    ),
+  };
+}
+
+final class const RegressionNCrossValidationsUnionAsAutoNCrossValidations(
+  final AutoNCrossValidations value,
+) extends RegressionNCrossValidationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Auto', ...value.toMap()};
+}
+
+final class const RegressionNCrossValidationsUnionAsCustomNCrossValidations(
+  final CustomNCrossValidations value,
+) extends RegressionNCrossValidationsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'mode': 'Custom', ...value.toMap()};
 }

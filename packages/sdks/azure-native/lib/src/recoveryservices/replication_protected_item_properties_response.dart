@@ -1,9 +1,17 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'a2_across_cluster_migration_replication_details_response.dart';
+import 'a2_areplication_details_response.dart';
 import 'current_scenario_details_response.dart';
 import 'health_error_response.dart';
+import 'hyper_vreplica_azure_replication_details_response.dart';
+import 'hyper_vreplica_base_replication_details_response.dart';
+import 'hyper_vreplica_blue_replication_details_response.dart';
+import 'hyper_vreplica_replication_details_response.dart';
+import 'in_mage_azure_v2_replication_details_response.dart';
+import 'in_mage_rcm_failback_replication_details_response.dart';
+import 'in_mage_rcm_replication_details_response.dart';
+import 'in_mage_replication_details_response.dart';
 
 /// Replication protected item custom data details.
 class const ReplicationProtectedItemPropertiesResponse({
@@ -273,4 +281,166 @@ class const ReplicationProtectedItemPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'A2A' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2AReplicationDetailsResponse(
+        A2AReplicationDetailsResponse.fromMap(map),
+      ),
+    'A2ACrossClusterMigration' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2ACrossClusterMigrationReplicationDetailsResponse(
+        A2ACrossClusterMigrationReplicationDetailsResponse.fromMap(map),
+      ),
+    'HyperVReplica2012' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaReplicationDetailsResponse(
+        HyperVReplicaReplicationDetailsResponse.fromMap(map),
+      ),
+    'HyperVReplica2012R2' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBlueReplicationDetailsResponse(
+        HyperVReplicaBlueReplicationDetailsResponse.fromMap(map),
+      ),
+    'HyperVReplicaAzure' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaAzureReplicationDetailsResponse(
+        HyperVReplicaAzureReplicationDetailsResponse.fromMap(map),
+      ),
+    'HyperVReplicaBaseReplicationDetails' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBaseReplicationDetailsResponse(
+        HyperVReplicaBaseReplicationDetailsResponse.fromMap(map),
+      ),
+    'InMage' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageReplicationDetailsResponse(
+        InMageReplicationDetailsResponse.fromMap(map),
+      ),
+    'InMageAzureV2' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageAzureV2ReplicationDetailsResponse(
+        InMageAzureV2ReplicationDetailsResponse.fromMap(map),
+      ),
+    'InMageRcm' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmReplicationDetailsResponse(
+        InMageRcmReplicationDetailsResponse.fromMap(map),
+      ),
+    'InMageRcmFailback' =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmFailbackReplicationDetailsResponse(
+        InMageRcmFailbackReplicationDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2AReplicationDetailsResponse(
+  final A2AReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'A2A', ...value.toMap()};
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2ACrossClusterMigrationReplicationDetailsResponse(
+  final A2ACrossClusterMigrationReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'A2ACrossClusterMigration',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaReplicationDetailsResponse(
+  final HyperVReplicaReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVReplica2012',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBlueReplicationDetailsResponse(
+  final HyperVReplicaBlueReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVReplica2012R2',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaAzureReplicationDetailsResponse(
+  final HyperVReplicaAzureReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVReplicaAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBaseReplicationDetailsResponse(
+  final HyperVReplicaBaseReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVReplicaBaseReplicationDetails',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageReplicationDetailsResponse(
+  final InMageReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'InMage', ...value.toMap()};
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageAzureV2ReplicationDetailsResponse(
+  final InMageAzureV2ReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageAzureV2',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmReplicationDetailsResponse(
+  final InMageRcmReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageRcm',
+    ...value.toMap(),
+  };
+}
+
+final class const ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmFailbackReplicationDetailsResponse(
+  final InMageRcmFailbackReplicationDetailsResponse value,
+) extends
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageRcmFailback',
+    ...value.toMap(),
+  };
 }

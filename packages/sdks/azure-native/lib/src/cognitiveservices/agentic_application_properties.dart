@@ -1,10 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_reference_properties.dart';
 import 'application_traffic_routing_policy.dart';
 import 'assigned_identity.dart';
+import 'channels_built_in_authorization_policy.dart';
+import 'organization_shared_built_in_authorization_policy.dart';
+import 'role_based_built_in_authorization_policy.dart';
 
 /// Resource type representing an agentic application as a management construct.
 class const AgenticApplicationProperties({
@@ -110,4 +111,58 @@ class const AgenticApplicationProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AgenticApplicationPropertiesAuthorizationPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Channels' =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicy(
+        ChannelsBuiltInAuthorizationPolicy.fromMap(map),
+      ),
+    'Default' =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicy(
+        RoleBasedBuiltInAuthorizationPolicy.fromMap(map),
+      ),
+    'OrganizationScope' =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicy(
+        OrganizationSharedBuiltInAuthorizationPolicy.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AgenticApplicationPropertiesAuthorizationPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AgenticApplicationPropertiesAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicy(
+  final ChannelsBuiltInAuthorizationPolicy value,
+) extends AgenticApplicationPropertiesAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Channels', ...value.toMap()};
+}
+
+final class const AgenticApplicationPropertiesAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicy(
+  final RoleBasedBuiltInAuthorizationPolicy value,
+) extends AgenticApplicationPropertiesAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Default', ...value.toMap()};
+}
+
+final class const AgenticApplicationPropertiesAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicy(
+  final OrganizationSharedBuiltInAuthorizationPolicy value,
+) extends AgenticApplicationPropertiesAuthorizationPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OrganizationScope',
+    ...value.toMap(),
+  };
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'monitoring_subscription_monitoring_subscription_realtime_metrics_subscription_config.dart';

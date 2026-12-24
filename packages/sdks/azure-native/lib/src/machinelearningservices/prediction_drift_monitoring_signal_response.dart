@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'fixed_input_data_response.dart';
+import 'rolling_input_data_response.dart';
+import 'static_input_data_response.dart';
 
 class const PredictionDriftMonitoringSignalResponse({
   /// A dictionary that maps feature names to their respective data types.
@@ -62,4 +64,112 @@ class const PredictionDriftMonitoringSignalResponse({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class PredictionDriftMonitoringSignalResponseProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      PredictionDriftMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      PredictionDriftMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      PredictionDriftMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PredictionDriftMonitoringSignalResponseProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const PredictionDriftMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class PredictionDriftMonitoringSignalResponseReferenceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      PredictionDriftMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      PredictionDriftMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      PredictionDriftMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown PredictionDriftMonitoringSignalResponseReferenceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const PredictionDriftMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const PredictionDriftMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends PredictionDriftMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }

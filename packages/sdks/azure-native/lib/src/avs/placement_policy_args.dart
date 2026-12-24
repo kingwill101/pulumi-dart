@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'vm_host_placement_policy_properties.dart';
+import 'vm_vm_placement_policy_properties.dart';
 
 /// {@template pulumi_avs_placement_policy_args_doc}
 /// The set of arguments for PlacementPolicy.
@@ -53,4 +54,43 @@ class const PlacementPolicyArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class PlacementPolicyArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'VmHost' =>
+      PlacementPolicyArgsPropertiesUnionAsVmHostPlacementPolicyProperties(
+        VmHostPlacementPolicyProperties.fromMap(map),
+      ),
+    'VmVm' => PlacementPolicyArgsPropertiesUnionAsVmVmPlacementPolicyProperties(
+      VmVmPlacementPolicyProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PlacementPolicyArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const PlacementPolicyArgsPropertiesUnionAsVmHostPlacementPolicyProperties(
+  final VmHostPlacementPolicyProperties value,
+) extends PlacementPolicyArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'VmHost', ...value.toMap()};
+}
+
+final class const PlacementPolicyArgsPropertiesUnionAsVmVmPlacementPolicyProperties(
+  final VmVmPlacementPolicyProperties value,
+) extends PlacementPolicyArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'VmVm', ...value.toMap()};
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_notifications_managed_notification_account_contact_association_managed_notification_account_contact_association_args_doc}

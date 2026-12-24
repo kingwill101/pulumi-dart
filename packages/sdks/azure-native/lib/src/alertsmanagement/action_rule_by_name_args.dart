@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'action_group.dart';
+import 'diagnostics.dart';
+import 'suppression.dart';
 
 /// {@template pulumi_alertsmanagement_action_rule_by_name_args_doc}
 /// The set of arguments for ActionRuleByName.
@@ -56,4 +58,52 @@ class const ActionRuleByNameArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ActionRuleByNameArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ActionGroup' => ActionRuleByNameArgsPropertiesUnionAsActionGroup(
+      ActionGroup.fromMap(map),
+    ),
+    'Diagnostics' => ActionRuleByNameArgsPropertiesUnionAsDiagnostics(
+      Diagnostics.fromMap(map),
+    ),
+    'Suppression' => ActionRuleByNameArgsPropertiesUnionAsSuppression(
+      Suppression.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ActionRuleByNameArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ActionRuleByNameArgsPropertiesUnionAsActionGroup(
+  final ActionGroup value,
+) extends ActionRuleByNameArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ActionGroup', ...value.toMap()};
+}
+
+final class const ActionRuleByNameArgsPropertiesUnionAsDiagnostics(
+  final Diagnostics value,
+) extends ActionRuleByNameArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Diagnostics', ...value.toMap()};
+}
+
+final class const ActionRuleByNameArgsPropertiesUnionAsSuppression(
+  final Suppression value,
+) extends ActionRuleByNameArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Suppression', ...value.toMap()};
 }

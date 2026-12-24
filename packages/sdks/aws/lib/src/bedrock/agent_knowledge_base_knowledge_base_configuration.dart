@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_knowledge_base_knowledge_base_configuration_kendra_knowledge_base_configuration.dart';

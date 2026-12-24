@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the user assigned identity that is contained within the UserAssignedIdentities dictionary on ResourceIdentity

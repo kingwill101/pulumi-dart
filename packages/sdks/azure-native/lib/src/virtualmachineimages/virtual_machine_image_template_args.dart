@@ -1,12 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'image_template_auto_run.dart';
 import 'image_template_identity.dart';
+import 'image_template_managed_image_source.dart';
+import 'image_template_platform_image_source.dart';
 import 'image_template_properties_error_handling.dart';
 import 'image_template_properties_optimize.dart';
 import 'image_template_properties_validate.dart';
+import 'image_template_shared_image_version_source.dart';
 import 'image_template_vm_profile.dart';
 
 /// {@template pulumi_virtualmachineimages_virtual_machine_image_template_args_doc}
@@ -209,4 +210,58 @@ class VirtualMachineImageTemplateArgs {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class VirtualMachineImageTemplateArgsSourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ManagedImage' =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateManagedImageSource(
+        ImageTemplateManagedImageSource.fromMap(map),
+      ),
+    'PlatformImage' =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplatePlatformImageSource(
+        ImageTemplatePlatformImageSource.fromMap(map),
+      ),
+    'SharedImageVersion' =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateSharedImageVersionSource(
+        ImageTemplateSharedImageVersionSource.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown VirtualMachineImageTemplateArgsSourceUnion discriminator',
+    ),
+  };
+}
+
+final class const VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateManagedImageSource(
+  final ImageTemplateManagedImageSource value,
+) extends VirtualMachineImageTemplateArgsSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ManagedImage', ...value.toMap()};
+}
+
+final class const VirtualMachineImageTemplateArgsSourceUnionAsImageTemplatePlatformImageSource(
+  final ImageTemplatePlatformImageSource value,
+) extends VirtualMachineImageTemplateArgsSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PlatformImage', ...value.toMap()};
+}
+
+final class const VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateSharedImageVersionSource(
+  final ImageTemplateSharedImageVersionSource value,
+) extends VirtualMachineImageTemplateArgsSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SharedImageVersion',
+    ...value.toMap(),
+  };
 }

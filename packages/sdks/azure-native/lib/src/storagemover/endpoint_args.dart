@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_storage_blob_container_endpoint_properties.dart';
+import 'azure_storage_smb_file_share_endpoint_properties.dart';
+import 'nfs_mount_endpoint_properties.dart';
+import 'smb_mount_endpoint_properties.dart';
 
 /// {@template pulumi_storagemover_endpoint_args_doc}
 /// The set of arguments for Endpoint.
@@ -45,4 +48,76 @@ class const EndpointArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointType' wire property.
+sealed class EndpointArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
+    'AzureStorageBlobContainer' =>
+      EndpointArgsPropertiesUnionAsAzureStorageBlobContainerEndpointProperties(
+        AzureStorageBlobContainerEndpointProperties.fromMap(map),
+      ),
+    'AzureStorageSmbFileShare' =>
+      EndpointArgsPropertiesUnionAsAzureStorageSmbFileShareEndpointProperties(
+        AzureStorageSmbFileShareEndpointProperties.fromMap(map),
+      ),
+    'NfsMount' => EndpointArgsPropertiesUnionAsNfsMountEndpointProperties(
+      NfsMountEndpointProperties.fromMap(map),
+    ),
+    'SmbMount' => EndpointArgsPropertiesUnionAsSmbMountEndpointProperties(
+      SmbMountEndpointProperties.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown EndpointArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const EndpointArgsPropertiesUnionAsAzureStorageBlobContainerEndpointProperties(
+  final AzureStorageBlobContainerEndpointProperties value,
+) extends EndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'AzureStorageBlobContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const EndpointArgsPropertiesUnionAsAzureStorageSmbFileShareEndpointProperties(
+  final AzureStorageSmbFileShareEndpointProperties value,
+) extends EndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'AzureStorageSmbFileShare',
+    ...value.toMap(),
+  };
+}
+
+final class const EndpointArgsPropertiesUnionAsNfsMountEndpointProperties(
+  final NfsMountEndpointProperties value,
+) extends EndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'NfsMount',
+    ...value.toMap(),
+  };
+}
+
+final class const EndpointArgsPropertiesUnionAsSmbMountEndpointProperties(
+  final SmbMountEndpointProperties value,
+) extends EndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'SmbMount',
+    ...value.toMap(),
+  };
 }

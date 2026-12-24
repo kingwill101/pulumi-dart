@@ -1,6 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'avro_serialization.dart';
+import 'azure_data_lake_store_output_data_source.dart';
+import 'azure_function_output_data_source.dart';
+import 'azure_sql_database_output_data_source.dart';
+import 'azure_synapse_output_data_source.dart';
+import 'azure_table_output_data_source.dart';
+import 'blob_output_data_source.dart';
+import 'csv_serialization.dart';
+import 'document_db_output_data_source.dart';
+import 'event_hub_output_data_source.dart';
+import 'event_hub_v2_output_data_source.dart';
+import 'gateway_message_bus_output_data_source.dart';
+import 'json_serialization.dart';
+import 'parquet_serialization.dart';
+import 'power_bioutput_data_source.dart';
+import 'service_bus_queue_output_data_source.dart';
+import 'service_bus_topic_output_data_source.dart';
 
 /// {@template pulumi_streamanalytics_output_args_doc}
 /// The set of arguments for Output.
@@ -74,4 +90,257 @@ class const OutputArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OutputArgsDatasourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'GatewayMessageBus' =>
+      OutputArgsDatasourceUnionAsGatewayMessageBusOutputDataSource(
+        GatewayMessageBusOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.AzureFunction' =>
+      OutputArgsDatasourceUnionAsAzureFunctionOutputDataSource(
+        AzureFunctionOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.DataLake/Accounts' =>
+      OutputArgsDatasourceUnionAsAzureDataLakeStoreOutputDataSource(
+        AzureDataLakeStoreOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.EventHub/EventHub' =>
+      OutputArgsDatasourceUnionAsEventHubV2OutputDataSource(
+        EventHubV2OutputDataSource.fromMap(map),
+      ),
+    'Microsoft.ServiceBus/EventHub' =>
+      OutputArgsDatasourceUnionAsEventHubOutputDataSource(
+        EventHubOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.ServiceBus/Queue' =>
+      OutputArgsDatasourceUnionAsServiceBusQueueOutputDataSource(
+        ServiceBusQueueOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.ServiceBus/Topic' =>
+      OutputArgsDatasourceUnionAsServiceBusTopicOutputDataSource(
+        ServiceBusTopicOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.Sql/Server/DataWarehouse' =>
+      OutputArgsDatasourceUnionAsAzureSynapseOutputDataSource(
+        AzureSynapseOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.Sql/Server/Database' =>
+      OutputArgsDatasourceUnionAsAzureSqlDatabaseOutputDataSource(
+        AzureSqlDatabaseOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.Storage/Blob' => OutputArgsDatasourceUnionAsBlobOutputDataSource(
+      BlobOutputDataSource.fromMap(map),
+    ),
+    'Microsoft.Storage/DocumentDB' =>
+      OutputArgsDatasourceUnionAsDocumentDbOutputDataSource(
+        DocumentDbOutputDataSource.fromMap(map),
+      ),
+    'Microsoft.Storage/Table' =>
+      OutputArgsDatasourceUnionAsAzureTableOutputDataSource(
+        AzureTableOutputDataSource.fromMap(map),
+      ),
+    'PowerBI' => OutputArgsDatasourceUnionAsPowerBIOutputDataSource(
+      PowerBIOutputDataSource.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OutputArgsDatasourceUnion discriminator',
+    ),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsGatewayMessageBusOutputDataSource(
+  final GatewayMessageBusOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GatewayMessageBus',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsAzureFunctionOutputDataSource(
+  final AzureFunctionOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.AzureFunction',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsAzureDataLakeStoreOutputDataSource(
+  final AzureDataLakeStoreOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.DataLake/Accounts',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsEventHubV2OutputDataSource(
+  final EventHubV2OutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.EventHub/EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsEventHubOutputDataSource(
+  final EventHubOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.ServiceBus/EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsServiceBusQueueOutputDataSource(
+  final ServiceBusQueueOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.ServiceBus/Queue',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsServiceBusTopicOutputDataSource(
+  final ServiceBusTopicOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.ServiceBus/Topic',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsAzureSynapseOutputDataSource(
+  final AzureSynapseOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Sql/Server/DataWarehouse',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsAzureSqlDatabaseOutputDataSource(
+  final AzureSqlDatabaseOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Sql/Server/Database',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsBlobOutputDataSource(
+  final BlobOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/Blob',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsDocumentDbOutputDataSource(
+  final DocumentDbOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/DocumentDB',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsAzureTableOutputDataSource(
+  final AzureTableOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.Storage/Table',
+    ...value.toMap(),
+  };
+}
+
+final class const OutputArgsDatasourceUnionAsPowerBIOutputDataSource(
+  final PowerBIOutputDataSource value,
+) extends OutputArgsDatasourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PowerBI', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OutputArgsSerializationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Avro' => OutputArgsSerializationUnionAsAvroSerialization(
+      AvroSerialization.fromMap(map),
+    ),
+    'Csv' => OutputArgsSerializationUnionAsCsvSerialization(
+      CsvSerialization.fromMap(map),
+    ),
+    'Json' => OutputArgsSerializationUnionAsJsonSerialization(
+      JsonSerialization.fromMap(map),
+    ),
+    'Parquet' => OutputArgsSerializationUnionAsParquetSerialization(
+      ParquetSerialization.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OutputArgsSerializationUnion discriminator',
+    ),
+  };
+}
+
+final class const OutputArgsSerializationUnionAsAvroSerialization(
+  final AvroSerialization value,
+) extends OutputArgsSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Avro', ...value.toMap()};
+}
+
+final class const OutputArgsSerializationUnionAsCsvSerialization(
+  final CsvSerialization value,
+) extends OutputArgsSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Csv', ...value.toMap()};
+}
+
+final class const OutputArgsSerializationUnionAsJsonSerialization(
+  final JsonSerialization value,
+) extends OutputArgsSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Json', ...value.toMap()};
+}
+
+final class const OutputArgsSerializationUnionAsParquetSerialization(
+  final ParquetSerialization value,
+) extends OutputArgsSerializationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Parquet', ...value.toMap()};
 }

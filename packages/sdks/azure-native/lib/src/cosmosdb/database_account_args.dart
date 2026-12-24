@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'analytical_storage_configuration.dart';
@@ -7,12 +5,14 @@ import 'api_properties.dart';
 import 'capability.dart';
 import 'capacity.dart';
 import 'consistency_policy.dart';
+import 'continuous_mode_backup_policy.dart';
 import 'cors_policy.dart';
 import 'database_account_offer_type.dart';
 import 'ip_address_or_range.dart';
 import 'location.dart';
 import 'managed_service_identity.dart';
 import 'network_acl_bypass.dart';
+import 'periodic_mode_backup_policy.dart';
 import 'restore_parameters.dart';
 import 'virtual_network_rule.dart';
 
@@ -518,4 +518,44 @@ class DatabaseAccountArgs {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DatabaseAccountArgsBackupPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Continuous' =>
+      DatabaseAccountArgsBackupPolicyUnionAsContinuousModeBackupPolicy(
+        ContinuousModeBackupPolicy.fromMap(map),
+      ),
+    'Periodic' =>
+      DatabaseAccountArgsBackupPolicyUnionAsPeriodicModeBackupPolicy(
+        PeriodicModeBackupPolicy.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DatabaseAccountArgsBackupPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const DatabaseAccountArgsBackupPolicyUnionAsContinuousModeBackupPolicy(
+  final ContinuousModeBackupPolicy value,
+) extends DatabaseAccountArgsBackupPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Continuous', ...value.toMap()};
+}
+
+final class const DatabaseAccountArgsBackupPolicyUnionAsPeriodicModeBackupPolicy(
+  final PeriodicModeBackupPolicy value,
+) extends DatabaseAccountArgsBackupPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Periodic', ...value.toMap()};
 }

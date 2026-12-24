@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'detail.dart';
 import 'receiver_args.dart';
 
@@ -14,12 +15,18 @@ class Receiver extends pulumi.CustomResource {
     ReceiverArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'nestedobject:index:Receiver',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.42.0').merge(options),
-        ) {
-    details = registerOutput<List<Detail>>('details', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Detail.fromMap)));
+         'nestedobject:index:Receiver',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.42.0').merge(options),
+       ) {
+    details = registerOutput<List<Detail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Detail.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Receiver] resource.
@@ -31,6 +38,12 @@ class Receiver extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    details = registerOutput<List<Detail>>('details', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Detail.fromMap)));
+    details = registerOutput<List<Detail>>(
+      'details',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Detail.fromMap),
+      ),
+    );
   }
 }

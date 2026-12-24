@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component.dart';
 import 'custom.dart';
 
@@ -27,8 +26,14 @@ class const RefsArgs({
     return .new(
       self: pulumi.decodeInput(map['__self__'], (value) => value as Component),
       resource: pulumi.decodeInput(map['resource'], (value) => value as Custom),
-      resourceList: pulumi.decodeInput(map['resourceList'], (value) => pulumi.decodeList(value, (value) => value as Custom)),
-      resourceMap: pulumi.decodeInput(map['resourceMap'], (value) => pulumi.decodeMap(value, (value) => value as Custom)),
+      resourceList: pulumi.decodeInput(
+        map['resourceList'],
+        (value) => pulumi.decodeList(value, (value) => value as Custom),
+      ),
+      resourceMap: pulumi.decodeInput(
+        map['resourceMap'],
+        (value) => pulumi.decodeMap(value, (value) => value as Custom),
+      ),
     );
   }
 }

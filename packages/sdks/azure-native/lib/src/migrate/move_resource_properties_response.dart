@@ -1,11 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'availability_set_resource_settings_response.dart';
+import 'disk_encryption_set_resource_settings_response.dart';
+import 'key_vault_resource_settings_response.dart';
+import 'load_balancer_resource_settings_response.dart';
 import 'move_resource_dependency_override_response.dart';
 import 'move_resource_dependency_response.dart';
 import 'move_resource_properties_response_errors.dart';
 import 'move_resource_properties_response_move_status.dart';
+import 'network_interface_resource_settings_response.dart';
+import 'network_security_group_resource_settings_response.dart';
+import 'public_ipaddress_resource_settings_response.dart';
+import 'resource_group_resource_settings_response.dart';
+import 'sql_database_resource_settings_response.dart';
+import 'sql_elastic_pool_resource_settings_response.dart';
+import 'sql_server_resource_settings_response.dart';
+import 'virtual_machine_resource_settings_response.dart';
+import 'virtual_network_resource_settings_response.dart';
 
 /// Defines the move resource properties.
 class const MoveResourcePropertiesResponse({
@@ -138,4 +149,404 @@ class const MoveResourcePropertiesResponse({
       targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'resourceType' wire property.
+sealed class MoveResourcePropertiesResponseResourceSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['resourceType']) {
+    'Microsoft.Compute/availabilitySets' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+        AvailabilitySetResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Compute/diskEncryptionSets' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+        DiskEncryptionSetResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Compute/virtualMachines' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+        VirtualMachineResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.KeyVault/vaults' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+        KeyVaultResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/loadBalancers' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+        LoadBalancerResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/networkInterfaces' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+        NetworkInterfaceResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/networkSecurityGroups' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+        NetworkSecurityGroupResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/publicIPAddresses' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+        PublicIPAddressResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/virtualNetworks' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+        VirtualNetworkResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+        SqlServerResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers/databases' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+        SqlDatabaseResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers/elasticPools' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+        SqlElasticPoolResourceSettingsResponse.fromMap(map),
+      ),
+    'resourceGroups' =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+        ResourceGroupResourceSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MoveResourcePropertiesResponseResourceSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+  final AvailabilitySetResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/availabilitySets',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+  final DiskEncryptionSetResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/diskEncryptionSets',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+  final VirtualMachineResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+  final KeyVaultResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.KeyVault/vaults',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+  final LoadBalancerResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/loadBalancers',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+  final NetworkInterfaceResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/networkInterfaces',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+  final NetworkSecurityGroupResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/networkSecurityGroups',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+  final PublicIPAddressResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/publicIPAddresses',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+  final VirtualNetworkResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/virtualNetworks',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+  final SqlServerResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+  final SqlDatabaseResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers/databases',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+  final SqlElasticPoolResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers/elasticPools',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+  final ResourceGroupResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'resourceGroups',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'resourceType' wire property.
+sealed class MoveResourcePropertiesResponseSourceResourceSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['resourceType']) {
+    'Microsoft.Compute/availabilitySets' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+        AvailabilitySetResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Compute/diskEncryptionSets' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+        DiskEncryptionSetResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Compute/virtualMachines' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+        VirtualMachineResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.KeyVault/vaults' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+        KeyVaultResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/loadBalancers' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+        LoadBalancerResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/networkInterfaces' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+        NetworkInterfaceResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/networkSecurityGroups' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+        NetworkSecurityGroupResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/publicIPAddresses' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+        PublicIPAddressResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Network/virtualNetworks' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+        VirtualNetworkResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+        SqlServerResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers/databases' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+        SqlDatabaseResourceSettingsResponse.fromMap(map),
+      ),
+    'Microsoft.Sql/servers/elasticPools' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+        SqlElasticPoolResourceSettingsResponse.fromMap(map),
+      ),
+    'resourceGroups' =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+        ResourceGroupResourceSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MoveResourcePropertiesResponseSourceResourceSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+  final AvailabilitySetResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/availabilitySets',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+  final DiskEncryptionSetResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/diskEncryptionSets',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+  final VirtualMachineResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Compute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+  final KeyVaultResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.KeyVault/vaults',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+  final LoadBalancerResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/loadBalancers',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+  final NetworkInterfaceResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/networkInterfaces',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+  final NetworkSecurityGroupResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/networkSecurityGroups',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+  final PublicIPAddressResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/publicIPAddresses',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+  final VirtualNetworkResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Network/virtualNetworks',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+  final SqlServerResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+  final SqlDatabaseResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers/databases',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+  final SqlElasticPoolResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'Microsoft.Sql/servers/elasticPools',
+    ...value.toMap(),
+  };
+}
+
+final class const MoveResourcePropertiesResponseSourceResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+  final ResourceGroupResourceSettingsResponse value,
+) extends MoveResourcePropertiesResponseSourceResourceSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'resourceType': 'resourceGroups',
+    ...value.toMap(),
+  };
 }

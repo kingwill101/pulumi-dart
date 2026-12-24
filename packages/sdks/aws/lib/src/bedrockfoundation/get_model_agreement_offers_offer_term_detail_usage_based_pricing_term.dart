@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_model_agreement_offers_offer_term_detail_usage_based_pricing_term_rate_card.dart';

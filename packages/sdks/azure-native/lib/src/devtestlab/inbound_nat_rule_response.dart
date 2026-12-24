@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A rule for NAT - exposing a VM's port (backendPort) on the public IP address using a load balancer.

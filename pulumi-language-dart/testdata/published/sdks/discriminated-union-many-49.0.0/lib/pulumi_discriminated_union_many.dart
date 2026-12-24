@@ -1,7 +1,8 @@
 // ignore_for_file: non_constant_identifier_names
 
 import 'package:pulumi_discriminated_union_many/index.dart' as module_index;
-import 'package:pulumi_discriminated_union_many/providers.dart' as module_providers;
+import 'package:pulumi_discriminated_union_many/providers.dart'
+    as module_providers;
 
 final index = _IndexModuleNamespace();
 final providers = _ProvidersModuleNamespace();

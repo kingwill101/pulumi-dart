@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VPA (Vertical Pod Autoscaler) settings for the workload auto-scaler profile.

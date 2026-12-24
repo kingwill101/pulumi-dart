@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'contributor_conditional_credit_properties_response.dart';
 import 'managed_service_identity_response.dart';
 import 'plan_response.dart';
+import 'primary_conditional_credit_properties_response.dart';
 import 'sku_response.dart';
 import 'system_data_response.dart';
 
@@ -100,4 +100,47 @@ class const GetConditionalCreditResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'entityType' wire property.
+sealed class GetConditionalCreditResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
+    'Contributor' =>
+      GetConditionalCreditResultPropertiesUnionAsContributorConditionalCreditPropertiesResponse(
+        ContributorConditionalCreditPropertiesResponse.fromMap(map),
+      ),
+    'Primary' =>
+      GetConditionalCreditResultPropertiesUnionAsPrimaryConditionalCreditPropertiesResponse(
+        PrimaryConditionalCreditPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetConditionalCreditResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetConditionalCreditResultPropertiesUnionAsContributorConditionalCreditPropertiesResponse(
+  final ContributorConditionalCreditPropertiesResponse value,
+) extends GetConditionalCreditResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'entityType': 'Contributor',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConditionalCreditResultPropertiesUnionAsPrimaryConditionalCreditPropertiesResponse(
+  final PrimaryConditionalCreditPropertiesResponse value,
+) extends GetConditionalCreditResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'entityType': 'Primary', ...value.toMap()};
 }

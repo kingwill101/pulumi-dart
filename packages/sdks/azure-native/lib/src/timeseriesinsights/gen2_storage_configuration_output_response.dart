@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The storage configuration provides the non-secret connection details about the customer storage account that is used to store the environment's data.

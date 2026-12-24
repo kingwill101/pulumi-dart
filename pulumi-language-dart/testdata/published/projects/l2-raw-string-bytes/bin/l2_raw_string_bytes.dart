@@ -7,8 +7,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final source = pulumi_bytesource_index.ResourceType('source', args: pulumi_bytesource_index.ResourceArgs(base64: pulumi.Input.asInput('AGhlbGxvIID+/yB3b3JsZPAo'), ));
-    final sink = pulumi_bytesink_index.ResourceType('sink', args: pulumi_bytesink_index.ResourceArgs(bytes: pulumi.Input.asInput(pulumi.output(source.bytes).apply<String>((value) => (value).toString())), expectBase64: pulumi.Input.asInput(pulumi.output(source.base64).apply<String>((value) => (value).toString())), ));
+    final source = pulumi_bytesource_index.ResourceType('source', args: .new(base64: .input('AGhlbGxvIID+/yB3b3JsZPAo'), ));
+    final sink = pulumi_bytesink_index.ResourceType('sink', args: .new(bytes: .input(pulumi.output(source.bytes).apply<String>((value) => (value).toString())), expectBase64: .input(pulumi.output(source.base64).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [
     ];

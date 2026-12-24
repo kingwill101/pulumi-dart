@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'labeling_job_human_task_config_public_workforce_task_price_amount_in_usd.dart';

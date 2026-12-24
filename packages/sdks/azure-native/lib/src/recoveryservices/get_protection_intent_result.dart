@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_recovery_service_vault_protection_intent_response.dart';
+import 'azure_resource_protection_intent_response.dart';
+import 'azure_workload_auto_protection_intent_response.dart';
+import 'azure_workload_container_auto_protection_intent_response.dart';
+import 'azure_workload_sqlauto_protection_intent_response.dart';
 
 /// Result data returned by getProtectionIntent.
 class const GetProtectionIntentResult({
@@ -59,4 +63,94 @@ class const GetProtectionIntentResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'protectionIntentItemType' wire property.
+sealed class GetProtectionIntentResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['protectionIntentItemType']) {
+    'AzureResourceItem' =>
+      GetProtectionIntentResultPropertiesUnionAsAzureResourceProtectionIntentResponse(
+        AzureResourceProtectionIntentResponse.fromMap(map),
+      ),
+    'AzureWorkloadAutoProtectionIntent' =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadAutoProtectionIntentResponse(
+        AzureWorkloadAutoProtectionIntentResponse.fromMap(map),
+      ),
+    'AzureWorkloadContainerAutoProtectionIntent' =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntentResponse(
+        AzureWorkloadContainerAutoProtectionIntentResponse.fromMap(map),
+      ),
+    'AzureWorkloadSQLAutoProtectionIntent' =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntentResponse(
+        AzureWorkloadSQLAutoProtectionIntentResponse.fromMap(map),
+      ),
+    'RecoveryServiceVaultItem' =>
+      GetProtectionIntentResultPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntentResponse(
+        AzureRecoveryServiceVaultProtectionIntentResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProtectionIntentResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProtectionIntentResultPropertiesUnionAsAzureResourceProtectionIntentResponse(
+  final AzureResourceProtectionIntentResponse value,
+) extends GetProtectionIntentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureResourceItem',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionIntentResultPropertiesUnionAsAzureWorkloadAutoProtectionIntentResponse(
+  final AzureWorkloadAutoProtectionIntentResponse value,
+) extends GetProtectionIntentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionIntentResultPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntentResponse(
+  final AzureWorkloadContainerAutoProtectionIntentResponse value,
+) extends GetProtectionIntentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadContainerAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionIntentResultPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntentResponse(
+  final AzureWorkloadSQLAutoProtectionIntentResponse value,
+) extends GetProtectionIntentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'AzureWorkloadSQLAutoProtectionIntent',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionIntentResultPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntentResponse(
+  final AzureRecoveryServiceVaultProtectionIntentResponse value,
+) extends GetProtectionIntentResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectionIntentItemType': 'RecoveryServiceVaultItem',
+    ...value.toMap(),
+  };
 }

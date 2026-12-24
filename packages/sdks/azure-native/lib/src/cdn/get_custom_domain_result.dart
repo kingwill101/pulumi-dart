@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'cdn_managed_https_parameters_response.dart';
 import 'system_data_response.dart';
+import 'user_managed_https_parameters_response.dart';
 
 /// Result data returned by getCustomDomain.
 class const GetCustomDomainResult({
@@ -99,4 +99,52 @@ class const GetCustomDomainResult({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'certificateSource' wire property.
+sealed class GetCustomDomainResultCustomHttpsParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['certificateSource']) {
+    'AzureKeyVault' =>
+      GetCustomDomainResultCustomHttpsParametersUnionAsUserManagedHttpsParametersResponse(
+        UserManagedHttpsParametersResponse.fromMap(map),
+      ),
+    'Cdn' =>
+      GetCustomDomainResultCustomHttpsParametersUnionAsCdnManagedHttpsParametersResponse(
+        CdnManagedHttpsParametersResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetCustomDomainResultCustomHttpsParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const GetCustomDomainResultCustomHttpsParametersUnionAsUserManagedHttpsParametersResponse(
+  final UserManagedHttpsParametersResponse value,
+) extends GetCustomDomainResultCustomHttpsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'certificateSource': 'AzureKeyVault',
+    ...value.toMap(),
+  };
+}
+
+final class const GetCustomDomainResultCustomHttpsParametersUnionAsCdnManagedHttpsParametersResponse(
+  final CdnManagedHttpsParametersResponse value,
+) extends GetCustomDomainResultCustomHttpsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'certificateSource': 'Cdn',
+    ...value.toMap(),
+  };
 }

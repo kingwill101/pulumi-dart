@@ -16,7 +16,6 @@ func (host *dartLanguageHost) GeneratePackage(
 	ctx context.Context,
 	req *pulumirpc.GeneratePackageRequest,
 ) (*pulumirpc.GeneratePackageResponse, error) {
-	_ = ctx
 	if err := validateGeneratePackageRequest(req); err != nil {
 		return nil, err
 	}
@@ -38,7 +37,7 @@ func (host *dartLanguageHost) GeneratePackage(
 	if err := writeGeneratedPubspec(req.GetDirectory(), pubspec, recordGenerated); err != nil {
 		return nil, err
 	}
-	if err := writeGeneratedSources(req.GetDirectory(), packageName, schemaResult.spec, recordGenerated); err != nil {
+	if err := host.writeGeneratedSources(ctx, req.GetDirectory(), packageName, schemaResult.spec, recordGenerated); err != nil {
 		return nil, err
 	}
 	if err := writeGeneratedExtraFiles(

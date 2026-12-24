@@ -10,11 +10,11 @@ class FlakyCreate extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'flaky:index:FlakyCreate',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          pulumi.CustomResourceOptions(version: '46.0.0').merge(options),
-        );
+         'flaky:index:FlakyCreate',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         pulumi.CustomResourceOptions(version: '46.0.0').merge(options),
+       );
 
   /// Creates a typed reference to an existing [FlakyCreate] resource.
   FlakyCreate.reference(String urn)

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'migrate_postgre_sql_azure_db_for_postgre_sql_sync_database_table_input_response.dart';

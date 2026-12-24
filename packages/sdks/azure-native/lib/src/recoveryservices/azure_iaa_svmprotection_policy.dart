@@ -1,8 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'instant_rpadditional_details.dart';
+import 'log_schedule_policy.dart';
+import 'long_term_retention_policy.dart';
+import 'long_term_schedule_policy.dart';
+import 'simple_retention_policy.dart';
+import 'simple_schedule_policy.dart';
+import 'simple_schedule_policy_v2.dart';
 import 'tiering_policy.dart';
 
 /// IaaS VM workload-specific backup policy.
@@ -116,4 +120,128 @@ class const AzureIaaSVMProtectionPolicy({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class AzureIaaSVMProtectionPolicyRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+        LongTermRetentionPolicy.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+        SimpleRetentionPolicy.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureIaaSVMProtectionPolicyRetentionPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+  final LongTermRetentionPolicy value,
+) extends AzureIaaSVMProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+  final SimpleRetentionPolicy value,
+) extends AzureIaaSVMProtectionPolicyRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class AzureIaaSVMProtectionPolicySchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['schedulePolicyType']) {
+    'LogSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(
+        LogSchedulePolicy.fromMap(map),
+      ),
+    'LongTermSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(
+        LongTermSchedulePolicy.fromMap(map),
+      ),
+    'SimpleSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(
+        SimpleSchedulePolicy.fromMap(map),
+      ),
+    'SimpleSchedulePolicyV2' =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(
+        SimpleSchedulePolicyV2.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureIaaSVMProtectionPolicySchedulePolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(
+  final LogSchedulePolicy value,
+) extends AzureIaaSVMProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(
+  final LongTermSchedulePolicy value,
+) extends AzureIaaSVMProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(
+  final SimpleSchedulePolicy value,
+) extends AzureIaaSVMProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(
+  final SimpleSchedulePolicyV2 value,
+) extends AzureIaaSVMProtectionPolicySchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

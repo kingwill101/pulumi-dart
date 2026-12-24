@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data.dart';
 import 'resource_args.dart';
 
@@ -21,20 +22,62 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'secret:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '14.0.0').merge(options),
-          additionalSecretOutputs: const ['private', 'privateArray', 'privateData', 'privateDataArray', 'privateDataMap', 'privateMap'],
-        ) {
+         'secret:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '14.0.0').merge(options),
+         additionalSecretOutputs: const [
+           'private',
+           'privateArray',
+           'privateData',
+           'privateDataArray',
+           'privateDataMap',
+           'privateMap',
+         ],
+       ) {
     private = registerOutput<String>('private', isSecret: true);
-    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)), isSecret: true);
-    privateData = registerOutput<Data>('privateData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap), isSecret: true);
-    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)), isSecret: true);
-    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectMap(value, Data.fromMap)), isSecret: true);
-    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)), isSecret: true);
+    privateArray = registerOutput<List<String>>(
+      'privateArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    privateData = registerOutput<Data>(
+      'privateData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+      isSecret: true,
+    );
+    privateDataArray = registerOutput<List<Data>>(
+      'privateDataArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Data.fromMap),
+      ),
+      isSecret: true,
+    );
+    privateDataMap = registerOutput<Map<String, Data>>(
+      'privateDataMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, Data.fromMap),
+      ),
+      isSecret: true,
+    );
+    privateMap = registerOutput<Map<String, String>>(
+      'privateMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     public = registerOutput<String>('public');
-    publicData = registerOutput<Data>('publicData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    publicData = registerOutput<Data>(
+      'publicData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceType] resource.
@@ -44,16 +87,58 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['private', 'privateArray', 'privateData', 'privateDataArray', 'privateDataMap', 'privateMap'],
+        additionalSecretOutputs: const [
+          'private',
+          'privateArray',
+          'privateData',
+          'privateDataArray',
+          'privateDataMap',
+          'privateMap',
+        ],
         isResourceReference: true,
       ) {
     private = registerOutput<String>('private', isSecret: true);
-    privateArray = registerOutput<List<String>>('privateArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, pulumi.decodeString)), isSecret: true);
-    privateData = registerOutput<Data>('privateData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap), isSecret: true);
-    privateDataArray = registerOutput<List<Data>>('privateDataArray', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectList(value, Data.fromMap)), isSecret: true);
-    privateDataMap = registerOutput<Map<String, Data>>('privateDataMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectMap(value, Data.fromMap)), isSecret: true);
-    privateMap = registerOutput<Map<String, String>>('privateMap', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, pulumi.decodeString)), isSecret: true);
+    privateArray = registerOutput<List<String>>(
+      'privateArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    privateData = registerOutput<Data>(
+      'privateData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+      isSecret: true,
+    );
+    privateDataArray = registerOutput<List<Data>>(
+      'privateDataArray',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, Data.fromMap),
+      ),
+      isSecret: true,
+    );
+    privateDataMap = registerOutput<Map<String, Data>>(
+      'privateDataMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, Data.fromMap),
+      ),
+      isSecret: true,
+    );
+    privateMap = registerOutput<Map<String, String>>(
+      'privateMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     public = registerOutput<String>('public');
-    publicData = registerOutput<Data>('publicData', decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap));
+    publicData = registerOutput<Data>(
+      'publicData',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, Data.fromMap),
+    );
   }
 }

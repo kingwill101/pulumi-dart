@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'metric_alert_action_response.dart';
+import 'metric_alert_multiple_resource_multiple_metric_criteria_response.dart';
+import 'metric_alert_single_resource_multiple_metric_criteria_response.dart';
+import 'webtest_location_availability_criteria_response.dart';
 
 /// Result data returned by getMetricAlert.
 class const GetMetricAlertResult({
@@ -148,4 +149,65 @@ class const GetMetricAlertResult({
       windowSize: pulumi.decodeOptional(map['windowSize'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'odataType' wire property.
+sealed class GetMetricAlertResultCriteriaUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
+    'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria' =>
+      GetMetricAlertResultCriteriaUnionAsMetricAlertMultipleResourceMultipleMetricCriteriaResponse(
+        MetricAlertMultipleResourceMultipleMetricCriteriaResponse.fromMap(map),
+      ),
+    'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria' =>
+      GetMetricAlertResultCriteriaUnionAsMetricAlertSingleResourceMultipleMetricCriteriaResponse(
+        MetricAlertSingleResourceMultipleMetricCriteriaResponse.fromMap(map),
+      ),
+    'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria' =>
+      GetMetricAlertResultCriteriaUnionAsWebtestLocationAvailabilityCriteriaResponse(
+        WebtestLocationAvailabilityCriteriaResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetMetricAlertResultCriteriaUnion discriminator',
+    ),
+  };
+}
+
+final class const GetMetricAlertResultCriteriaUnionAsMetricAlertMultipleResourceMultipleMetricCriteriaResponse(
+  final MetricAlertMultipleResourceMultipleMetricCriteriaResponse value,
+) extends GetMetricAlertResultCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria',
+    ...value.toMap(),
+  };
+}
+
+final class const GetMetricAlertResultCriteriaUnionAsMetricAlertSingleResourceMultipleMetricCriteriaResponse(
+  final MetricAlertSingleResourceMultipleMetricCriteriaResponse value,
+) extends GetMetricAlertResultCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType': 'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria',
+    ...value.toMap(),
+  };
+}
+
+final class const GetMetricAlertResultCriteriaUnionAsWebtestLocationAvailabilityCriteriaResponse(
+  final WebtestLocationAvailabilityCriteriaResponse value,
+) extends GetMetricAlertResultCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType': 'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria',
+    ...value.toMap(),
+  };
 }

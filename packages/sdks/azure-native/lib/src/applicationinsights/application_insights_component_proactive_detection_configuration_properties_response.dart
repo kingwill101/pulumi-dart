@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'application_insights_component_proactive_detection_configuration_properties_response_rule_definitions.dart';

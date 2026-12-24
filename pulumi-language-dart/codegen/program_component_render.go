@@ -89,7 +89,7 @@ func renderDartComponentInstance(component dartProgramComponentInstance) string 
 func renderDartComponentInstanceValue(component dartProgramComponentInstance, name string) string {
 	var fields strings.Builder
 	for _, input := range component.Inputs {
-		fmt.Fprintf(&fields, "%s: pulumi.Input.asInput(%s), ", input.Name, input.Expression)
+		fmt.Fprintf(&fields, "%s: .input(%s), ", input.Name, input.Expression)
 	}
 	args := ""
 	if len(component.Inputs) > 0 {

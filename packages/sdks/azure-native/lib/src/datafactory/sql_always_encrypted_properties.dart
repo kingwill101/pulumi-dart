@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
+import 'secure_string.dart';
 
 /// Sql always encrypted properties.
 class const SqlAlwaysEncryptedProperties({
@@ -51,4 +51,47 @@ class const SqlAlwaysEncryptedProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnionAsSecureString(
+  final SecureString value,
+) extends SqlAlwaysEncryptedPropertiesServicePrincipalKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

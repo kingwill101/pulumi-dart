@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration values for the config package.
@@ -37,7 +35,6 @@ class ConfigConfig {
   }
 
   bool get pluginDownloadURLIsSecret => _isSecret('pluginDownloadURL');
-
 }
 
 const config = ConfigConfig();

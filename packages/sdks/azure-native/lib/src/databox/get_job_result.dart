@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'cloud_error_response.dart';
+import 'data_box_customer_disk_job_details_response.dart';
+import 'data_box_disk_job_details_response.dart';
+import 'data_box_heavy_job_details_response.dart';
+import 'data_box_job_details_response.dart';
 import 'job_delivery_info_response.dart';
 import 'resource_identity_response.dart';
 import 'sku_response.dart';
@@ -256,4 +258,75 @@ class GetJobResult {
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'jobDetailsType' wire property.
+sealed class GetJobResultDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobDetailsType']) {
+    'DataBox' => GetJobResultDetailsUnionAsDataBoxJobDetailsResponse(
+      DataBoxJobDetailsResponse.fromMap(map),
+    ),
+    'DataBoxCustomerDisk' =>
+      GetJobResultDetailsUnionAsDataBoxCustomerDiskJobDetailsResponse(
+        DataBoxCustomerDiskJobDetailsResponse.fromMap(map),
+      ),
+    'DataBoxDisk' => GetJobResultDetailsUnionAsDataBoxDiskJobDetailsResponse(
+      DataBoxDiskJobDetailsResponse.fromMap(map),
+    ),
+    'DataBoxHeavy' => GetJobResultDetailsUnionAsDataBoxHeavyJobDetailsResponse(
+      DataBoxHeavyJobDetailsResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetJobResultDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetJobResultDetailsUnionAsDataBoxJobDetailsResponse(
+  final DataBoxJobDetailsResponse value,
+) extends GetJobResultDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBox',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJobResultDetailsUnionAsDataBoxCustomerDiskJobDetailsResponse(
+  final DataBoxCustomerDiskJobDetailsResponse value,
+) extends GetJobResultDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxCustomerDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJobResultDetailsUnionAsDataBoxDiskJobDetailsResponse(
+  final DataBoxDiskJobDetailsResponse value,
+) extends GetJobResultDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const GetJobResultDetailsUnionAsDataBoxHeavyJobDetailsResponse(
+  final DataBoxHeavyJobDetailsResponse value,
+) extends GetJobResultDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxHeavy',
+    ...value.toMap(),
+  };
 }

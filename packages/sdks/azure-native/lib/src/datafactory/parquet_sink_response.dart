@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_blob_fswrite_settings_response.dart';
+import 'azure_blob_storage_write_settings_response.dart';
+import 'azure_data_lake_store_write_settings_response.dart';
+import 'azure_file_storage_write_settings_response.dart';
+import 'file_server_write_settings_response.dart';
+import 'lake_house_write_settings_response.dart';
 import 'parquet_write_settings_response.dart';
+import 'sftp_write_settings_response.dart';
 
 /// A copy activity Parquet sink.
 class const ParquetSinkResponse({
@@ -89,4 +94,120 @@ class const ParquetSinkResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ParquetSinkResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        AzureBlobFSWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        AzureBlobStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        AzureDataLakeStoreWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        AzureFileStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+        FileServerWriteSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+        LakeHouseWriteSettingsResponse.fromMap(map),
+      ),
+    'SftpWriteSettings' =>
+      ParquetSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+        SftpWriteSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ParquetSinkResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+  final AzureBlobFSWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+  final AzureBlobStorageWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+  final AzureDataLakeStoreWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+  final AzureFileStorageWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+  final FileServerWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+  final LakeHouseWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+  final SftpWriteSettingsResponse value,
+) extends ParquetSinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

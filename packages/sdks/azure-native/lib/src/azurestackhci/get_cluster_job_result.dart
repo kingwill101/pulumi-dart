@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'hci_configure_cvm_job_properties_response.dart';
+import 'hci_configure_sdn_integration_job_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getClusterJob.
@@ -51,4 +51,47 @@ class const GetClusterJobResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class GetClusterJobResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'ConfigureCVM' =>
+      GetClusterJobResultPropertiesUnionAsHciConfigureCvmJobPropertiesResponse(
+        HciConfigureCvmJobPropertiesResponse.fromMap(map),
+      ),
+    'ConfigureSdnIntegration' =>
+      GetClusterJobResultPropertiesUnionAsHciConfigureSdnIntegrationJobPropertiesResponse(
+        HciConfigureSdnIntegrationJobPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetClusterJobResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetClusterJobResultPropertiesUnionAsHciConfigureCvmJobPropertiesResponse(
+  final HciConfigureCvmJobPropertiesResponse value,
+) extends GetClusterJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'ConfigureCVM', ...value.toMap()};
+}
+
+final class const GetClusterJobResultPropertiesUnionAsHciConfigureSdnIntegrationJobPropertiesResponse(
+  final HciConfigureSdnIntegrationJobPropertiesResponse value,
+) extends GetClusterJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobType': 'ConfigureSdnIntegration',
+    ...value.toMap(),
+  };
 }

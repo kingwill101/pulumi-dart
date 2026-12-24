@@ -1,8 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'account_key_datastore_credentials_response.dart';
+import 'certificate_datastore_credentials_response.dart';
 import 'lake_house_artifact_response.dart';
+import 'none_datastore_credentials_response.dart';
+import 'sas_datastore_credentials_response.dart';
+import 'service_principal_datastore_credentials_response.dart';
 
 /// OneLake (Trident) datastore configuration.
 class OneLakeDatastoreResponse {
@@ -119,4 +122,86 @@ class OneLakeDatastoreResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'credentialsType' wire property.
+sealed class OneLakeDatastoreResponseCredentialsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
+    'AccountKey' =>
+      OneLakeDatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+        AccountKeyDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'Certificate' =>
+      OneLakeDatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+        CertificateDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'None' =>
+      OneLakeDatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+        NoneDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'Sas' =>
+      OneLakeDatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+        SasDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      OneLakeDatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+        ServicePrincipalDatastoreCredentialsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown OneLakeDatastoreResponseCredentialsUnion discriminator',
+    ),
+  };
+}
+
+final class const OneLakeDatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+  final AccountKeyDatastoreCredentialsResponse value,
+) extends OneLakeDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'AccountKey',
+    ...value.toMap(),
+  };
+}
+
+final class const OneLakeDatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+  final CertificateDatastoreCredentialsResponse value,
+) extends OneLakeDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'Certificate',
+    ...value.toMap(),
+  };
+}
+
+final class const OneLakeDatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+  final NoneDatastoreCredentialsResponse value,
+) extends OneLakeDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'None', ...value.toMap()};
+}
+
+final class const OneLakeDatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+  final SasDatastoreCredentialsResponse value,
+) extends OneLakeDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'Sas', ...value.toMap()};
+}
+
+final class const OneLakeDatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+  final ServicePrincipalDatastoreCredentialsResponse value,
+) extends OneLakeDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

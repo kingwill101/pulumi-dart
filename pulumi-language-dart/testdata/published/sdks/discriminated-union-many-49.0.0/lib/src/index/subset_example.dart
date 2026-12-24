@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subset_example_args.dart';
 
 class SubsetExample extends pulumi.CustomResource {
@@ -13,11 +14,11 @@ class SubsetExample extends pulumi.CustomResource {
     SubsetExampleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'discriminated-union-many:index:SubsetExample',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '49.0.0').merge(options),
-        ) {
+         'discriminated-union-many:index:SubsetExample',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '49.0.0').merge(options),
+       ) {
     unionOf = registerOutput<dynamic>('unionOf');
   }
 

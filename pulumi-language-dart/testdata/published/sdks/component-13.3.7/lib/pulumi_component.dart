@@ -10,18 +10,29 @@ class _IndexModuleNamespace {
   _IndexModuleNamespace();
   final ComponentCallable = module_index.ComponentCallable.new;
   final ComponentCallableArgs = module_index.ComponentCallableArgs.new;
-  final ComponentCallableEchoMapArgs = module_index.ComponentCallableEchoMapArgs.new;
-  final ComponentCallableEchoMapResult = module_index.ComponentCallableEchoMapResult.new;
-  final ComponentCallableEchoMapResultArgs = module_index.ComponentCallableEchoMapResult.new;
-  final ComponentCallableIdentityResult = module_index.ComponentCallableIdentityResult.new;
-  final ComponentCallableIdentityResultArgs = module_index.ComponentCallableIdentityResult.new;
-  final ComponentCallablePrefixedArgs = module_index.ComponentCallablePrefixedArgs.new;
-  final ComponentCallablePrefixedResult = module_index.ComponentCallablePrefixedResult.new;
-  final ComponentCallablePrefixedResultArgs = module_index.ComponentCallablePrefixedResult.new;
-  final ComponentCustomRefInputOutput = module_index.ComponentCustomRefInputOutput.new;
-  final ComponentCustomRefInputOutputArgs = module_index.ComponentCustomRefInputOutputArgs.new;
+  final ComponentCallableEchoMapArgs =
+      module_index.ComponentCallableEchoMapArgs.new;
+  final ComponentCallableEchoMapResult =
+      module_index.ComponentCallableEchoMapResult.new;
+  final ComponentCallableEchoMapResultArgs =
+      module_index.ComponentCallableEchoMapResult.new;
+  final ComponentCallableIdentityResult =
+      module_index.ComponentCallableIdentityResult.new;
+  final ComponentCallableIdentityResultArgs =
+      module_index.ComponentCallableIdentityResult.new;
+  final ComponentCallablePrefixedArgs =
+      module_index.ComponentCallablePrefixedArgs.new;
+  final ComponentCallablePrefixedResult =
+      module_index.ComponentCallablePrefixedResult.new;
+  final ComponentCallablePrefixedResultArgs =
+      module_index.ComponentCallablePrefixedResult.new;
+  final ComponentCustomRefInputOutput =
+      module_index.ComponentCustomRefInputOutput.new;
+  final ComponentCustomRefInputOutputArgs =
+      module_index.ComponentCustomRefInputOutputArgs.new;
   final ComponentCustomRefOutput = module_index.ComponentCustomRefOutput.new;
-  final ComponentCustomRefOutputArgs = module_index.ComponentCustomRefOutputArgs.new;
+  final ComponentCustomRefOutputArgs =
+      module_index.ComponentCustomRefOutputArgs.new;
   final ComponentForeignChild = module_index.ComponentForeignChild.new;
   final ComponentForeignChildArgs = module_index.ComponentForeignChildArgs.new;
   final Custom = module_index.Custom.new;

@@ -1,12 +1,16 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
 import 'command_job_limits_response.dart';
 import 'job_resource_configuration_response.dart';
 import 'job_service_response.dart';
+import 'managed_identity_response.dart';
+import 'mpi_response.dart';
 import 'notification_setting_response.dart';
+import 'py_torch_response.dart';
 import 'queue_settings_response.dart';
+import 'tensor_flow_response.dart';
+import 'user_identity_response.dart';
 
 /// Command job definition.
 class CommandJobResponse {
@@ -276,4 +280,113 @@ class CommandJobResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'distributionType' wire property.
+sealed class CommandJobResponseDistributionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['distributionType']) {
+        'Mpi' => CommandJobResponseDistributionUnionAsMpiResponse(
+          MpiResponse.fromMap(map),
+        ),
+        'PyTorch' => CommandJobResponseDistributionUnionAsPyTorchResponse(
+          PyTorchResponse.fromMap(map),
+        ),
+        'TensorFlow' => CommandJobResponseDistributionUnionAsTensorFlowResponse(
+          TensorFlowResponse.fromMap(map),
+        ),
+        _ => throw FormatException(
+          'Unknown CommandJobResponseDistributionUnion discriminator',
+        ),
+      };
+}
+
+final class const CommandJobResponseDistributionUnionAsMpiResponse(
+  final MpiResponse value,
+) extends CommandJobResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'distributionType': 'Mpi', ...value.toMap()};
+}
+
+final class const CommandJobResponseDistributionUnionAsPyTorchResponse(
+  final PyTorchResponse value,
+) extends CommandJobResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'PyTorch',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseDistributionUnionAsTensorFlowResponse(
+  final TensorFlowResponse value,
+) extends CommandJobResponseDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'TensorFlow',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class CommandJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => CommandJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => CommandJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => CommandJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown CommandJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const CommandJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends CommandJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const CommandJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends CommandJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const CommandJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends CommandJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_properties_response.dart';
 import 'credentials_response.dart';
+import 'docker_build_step_response.dart';
+import 'encoded_task_step_response.dart';
+import 'file_task_step_response.dart';
 import 'identity_properties_response.dart';
 import 'platform_properties_response.dart';
 import 'system_data_response.dart';
@@ -204,4 +205,50 @@ class GetTaskResult {
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetTaskResultStepUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Docker' => GetTaskResultStepUnionAsDockerBuildStepResponse(
+      DockerBuildStepResponse.fromMap(map),
+    ),
+    'EncodedTask' => GetTaskResultStepUnionAsEncodedTaskStepResponse(
+      EncodedTaskStepResponse.fromMap(map),
+    ),
+    'FileTask' => GetTaskResultStepUnionAsFileTaskStepResponse(
+      FileTaskStepResponse.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown GetTaskResultStepUnion discriminator'),
+  };
+}
+
+final class const GetTaskResultStepUnionAsDockerBuildStepResponse(
+  final DockerBuildStepResponse value,
+) extends GetTaskResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Docker', ...value.toMap()};
+}
+
+final class const GetTaskResultStepUnionAsEncodedTaskStepResponse(
+  final EncodedTaskStepResponse value,
+) extends GetTaskResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'EncodedTask', ...value.toMap()};
+}
+
+final class const GetTaskResultStepUnionAsFileTaskStepResponse(
+  final FileTaskStepResponse value,
+) extends GetTaskResultStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FileTask', ...value.toMap()};
 }

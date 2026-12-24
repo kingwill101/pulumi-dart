@@ -6,14 +6,14 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final schemaReplace = pulumi_replaceonchanges_index.ResourceA('schemaReplace', args: pulumi_replaceonchanges_index.ResourceAArgs(value: pulumi.Input.asInput(true), replaceProp: pulumi.Input.asInput(false), ));
-    final optionReplace = pulumi_replaceonchanges_index.ResourceB('optionReplace', args: pulumi_replaceonchanges_index.ResourceBArgs(value: pulumi.Input.asInput(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
-    final bothReplaceValue = pulumi_replaceonchanges_index.ResourceA('bothReplaceValue', args: pulumi_replaceonchanges_index.ResourceAArgs(value: pulumi.Input.asInput(false), replaceProp: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
-    final bothReplaceProp = pulumi_replaceonchanges_index.ResourceA('bothReplaceProp', args: pulumi_replaceonchanges_index.ResourceAArgs(value: pulumi.Input.asInput(true), replaceProp: pulumi.Input.asInput(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
-    final regularUpdate = pulumi_replaceonchanges_index.ResourceB('regularUpdate', args: pulumi_replaceonchanges_index.ResourceBArgs(value: pulumi.Input.asInput(false), ));
-    final noChange = pulumi_replaceonchanges_index.ResourceB('noChange', args: pulumi_replaceonchanges_index.ResourceBArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
-    final wrongPropChange = pulumi_replaceonchanges_index.ResourceA('wrongPropChange', args: pulumi_replaceonchanges_index.ResourceAArgs(value: pulumi.Input.asInput(true), replaceProp: pulumi.Input.asInput(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
-    final multiplePropReplace = pulumi_replaceonchanges_index.ResourceA('multiplePropReplace', args: pulumi_replaceonchanges_index.ResourceAArgs(value: pulumi.Input.asInput(false), replaceProp: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value', 'replaceProp'], ));
+    final schemaReplace = pulumi_replaceonchanges_index.ResourceA('schemaReplace', args: .new(value: .input(true), replaceProp: .input(false), ));
+    final optionReplace = pulumi_replaceonchanges_index.ResourceB('optionReplace', args: .new(value: .input(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
+    final bothReplaceValue = pulumi_replaceonchanges_index.ResourceA('bothReplaceValue', args: .new(value: .input(false), replaceProp: .input(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
+    final bothReplaceProp = pulumi_replaceonchanges_index.ResourceA('bothReplaceProp', args: .new(value: .input(true), replaceProp: .input(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
+    final regularUpdate = pulumi_replaceonchanges_index.ResourceB('regularUpdate', args: .new(value: .input(false), ));
+    final noChange = pulumi_replaceonchanges_index.ResourceB('noChange', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
+    final wrongPropChange = pulumi_replaceonchanges_index.ResourceA('wrongPropChange', args: .new(value: .input(true), replaceProp: .input(false), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value'], ));
+    final multiplePropReplace = pulumi_replaceonchanges_index.ResourceA('multiplePropReplace', args: .new(value: .input(false), replaceProp: .input(true), ), options: pulumi.CustomResourceOptions(replaceOnChanges: ['value', 'replaceProp'], ));
 
     _outputProperties = [
     ];

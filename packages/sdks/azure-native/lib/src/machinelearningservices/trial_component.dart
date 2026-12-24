@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'job_resource_configuration.dart';
+import 'mpi.dart';
+import 'py_torch.dart';
+import 'tensor_flow.dart';
 
 /// Trial component definition.
 class const TrialComponent({
@@ -61,4 +62,55 @@ class const TrialComponent({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'distributionType' wire property.
+sealed class TrialComponentDistributionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['distributionType']) {
+        'Mpi' => TrialComponentDistributionUnionAsMpi(Mpi.fromMap(map)),
+        'PyTorch' => TrialComponentDistributionUnionAsPyTorch(
+          PyTorch.fromMap(map),
+        ),
+        'TensorFlow' => TrialComponentDistributionUnionAsTensorFlow(
+          TensorFlow.fromMap(map),
+        ),
+        _ => throw FormatException(
+          'Unknown TrialComponentDistributionUnion discriminator',
+        ),
+      };
+}
+
+final class const TrialComponentDistributionUnionAsMpi(final Mpi value)
+    extends TrialComponentDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'distributionType': 'Mpi', ...value.toMap()};
+}
+
+final class const TrialComponentDistributionUnionAsPyTorch(final PyTorch value)
+    extends TrialComponentDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'PyTorch',
+    ...value.toMap(),
+  };
+}
+
+final class const TrialComponentDistributionUnionAsTensorFlow(
+  final TensorFlow value,
+) extends TrialComponentDistributionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'distributionType': 'TensorFlow',
+    ...value.toMap(),
+  };
 }

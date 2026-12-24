@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'my_invoke_scalar_args.dart';
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_my_invoke_scalar_args_doc}
@@ -20,9 +21,11 @@ pulumi.Output<bool> myInvokeScalarOutput(
   MyInvokeScalarArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'simple-invoke-with-scalar-return:index:myInvokeScalar',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<bool>((value) => pulumi.decodeBool(value));
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'simple-invoke-with-scalar-return:index:myInvokeScalar',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<bool>((value) => pulumi.decodeBool(value));
 }

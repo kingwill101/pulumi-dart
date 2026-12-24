@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'account_key_datastore_credentials.dart';
+import 'certificate_datastore_credentials.dart';
+import 'none_datastore_credentials.dart';
+import 'sas_datastore_credentials.dart';
+import 'service_principal_datastore_credentials.dart';
 
 /// Azure Data Lake Gen2 datastore configuration.
 class AzureDataLakeGen2Datastore {
@@ -130,4 +134,86 @@ class AzureDataLakeGen2Datastore {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'credentialsType' wire property.
+sealed class AzureDataLakeGen2DatastoreCredentialsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
+    'AccountKey' =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(
+        AccountKeyDatastoreCredentials.fromMap(map),
+      ),
+    'Certificate' =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsCertificateDatastoreCredentials(
+        CertificateDatastoreCredentials.fromMap(map),
+      ),
+    'None' =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsNoneDatastoreCredentials(
+        NoneDatastoreCredentials.fromMap(map),
+      ),
+    'Sas' =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsSasDatastoreCredentials(
+        SasDatastoreCredentials.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+        ServicePrincipalDatastoreCredentials.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureDataLakeGen2DatastoreCredentialsUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureDataLakeGen2DatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(
+  final AccountKeyDatastoreCredentials value,
+) extends AzureDataLakeGen2DatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'AccountKey',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureDataLakeGen2DatastoreCredentialsUnionAsCertificateDatastoreCredentials(
+  final CertificateDatastoreCredentials value,
+) extends AzureDataLakeGen2DatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'Certificate',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureDataLakeGen2DatastoreCredentialsUnionAsNoneDatastoreCredentials(
+  final NoneDatastoreCredentials value,
+) extends AzureDataLakeGen2DatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'None', ...value.toMap()};
+}
+
+final class const AzureDataLakeGen2DatastoreCredentialsUnionAsSasDatastoreCredentials(
+  final SasDatastoreCredentials value,
+) extends AzureDataLakeGen2DatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'Sas', ...value.toMap()};
+}
+
+final class const AzureDataLakeGen2DatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+  final ServicePrincipalDatastoreCredentials value,
+) extends AzureDataLakeGen2DatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

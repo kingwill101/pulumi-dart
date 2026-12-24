@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'nested_input.dart';
 
 /// {@template pulumi_cool_module_some_resource_args_doc}
@@ -13,7 +12,10 @@ class const SomeResourceArgs({
 }) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'nested': pulumi.Input.mapInputValue<NestedInput, Map<String, dynamic>>(nested, (value) => value.toMap()),
+      'nested': pulumi.Input.mapInputValue<NestedInput, Map<String, dynamic>>(
+        nested,
+        (value) => value.toMap(),
+      ),
       'the_input': theInput,
     };
   }

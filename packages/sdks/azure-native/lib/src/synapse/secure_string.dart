@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Synapse secure string definition. The string value will be masked with asterisks '*' during Get or List API calls.

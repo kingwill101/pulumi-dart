@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference.dart';
+import 'secret_deployment_resource_reference.dart';
 
 /// The ConfigurationValue with secrets.
 class const ConfigurationValueWithSecrets({
@@ -39,4 +40,46 @@ class const ConfigurationValueWithSecrets({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReference(
+        OpenDeploymentResourceReference.fromMap(map),
+      ),
+    'Secret' =>
+      ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReference(
+        SecretDeploymentResourceReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReference(
+  final OpenDeploymentResourceReference value,
+) extends
+    ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReference(
+  final SecretDeploymentResourceReference value,
+) extends
+    ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

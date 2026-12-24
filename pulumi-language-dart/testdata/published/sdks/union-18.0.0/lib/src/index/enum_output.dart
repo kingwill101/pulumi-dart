@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enum_output_args.dart';
 
 class EnumOutput extends pulumi.CustomResource {
@@ -14,11 +15,11 @@ class EnumOutput extends pulumi.CustomResource {
     EnumOutputArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'union:index:EnumOutput',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '18.0.0').merge(options),
-        ) {
+         'union:index:EnumOutput',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '18.0.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }

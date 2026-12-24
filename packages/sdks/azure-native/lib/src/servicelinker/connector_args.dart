@@ -1,10 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'access_key_info_base.dart';
+import 'azure_resource.dart';
 import 'configuration_info.dart';
+import 'confluent_bootstrap_server.dart';
+import 'confluent_schema_registry.dart';
+import 'easy_auth_microsoft_entra_idauth_info.dart';
 import 'public_network_solution.dart';
+import 'secret_auth_info.dart';
 import 'secret_store.dart';
+import 'self_hosted_server.dart';
+import 'service_principal_certificate_auth_info.dart';
+import 'service_principal_secret_auth_info.dart';
+import 'system_assigned_identity_auth_info.dart';
+import 'user_account_auth_info.dart';
+import 'user_assigned_identity_auth_info.dart';
 import 'vnet_solution.dart';
 
 /// {@template pulumi_servicelinker_connector_args_doc}
@@ -124,4 +134,191 @@ class const ConnectorArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class ConnectorArgsAuthInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'accessKey' => ConnectorArgsAuthInfoUnionAsAccessKeyInfoBase(
+      AccessKeyInfoBase.fromMap(map),
+    ),
+    'easyAuthMicrosoftEntraID' =>
+      ConnectorArgsAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+        EasyAuthMicrosoftEntraIDAuthInfo.fromMap(map),
+      ),
+    'secret' => ConnectorArgsAuthInfoUnionAsSecretAuthInfo(
+      SecretAuthInfo.fromMap(map),
+    ),
+    'servicePrincipalCertificate' =>
+      ConnectorArgsAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+        ServicePrincipalCertificateAuthInfo.fromMap(map),
+      ),
+    'servicePrincipalSecret' =>
+      ConnectorArgsAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+        ServicePrincipalSecretAuthInfo.fromMap(map),
+      ),
+    'systemAssignedIdentity' =>
+      ConnectorArgsAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+        SystemAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    'userAccount' => ConnectorArgsAuthInfoUnionAsUserAccountAuthInfo(
+      UserAccountAuthInfo.fromMap(map),
+    ),
+    'userAssignedIdentity' =>
+      ConnectorArgsAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+        UserAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConnectorArgsAuthInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const ConnectorArgsAuthInfoUnionAsAccessKeyInfoBase(
+  final AccessKeyInfoBase value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'accessKey', ...value.toMap()};
+}
+
+final class const ConnectorArgsAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+  final EasyAuthMicrosoftEntraIDAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'easyAuthMicrosoftEntraID',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsAuthInfoUnionAsSecretAuthInfo(
+  final SecretAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'secret', ...value.toMap()};
+}
+
+final class const ConnectorArgsAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+  final ServicePrincipalCertificateAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+  final ServicePrincipalSecretAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+  final SystemAssignedIdentityAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'systemAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsAuthInfoUnionAsUserAccountAuthInfo(
+  final UserAccountAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'userAccount', ...value.toMap()};
+}
+
+final class const ConnectorArgsAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+  final UserAssignedIdentityAuthInfo value,
+) extends ConnectorArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'userAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ConnectorArgsTargetServiceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureResource' => ConnectorArgsTargetServiceUnionAsAzureResource(
+      AzureResource.fromMap(map),
+    ),
+    'ConfluentBootstrapServer' =>
+      ConnectorArgsTargetServiceUnionAsConfluentBootstrapServer(
+        ConfluentBootstrapServer.fromMap(map),
+      ),
+    'ConfluentSchemaRegistry' =>
+      ConnectorArgsTargetServiceUnionAsConfluentSchemaRegistry(
+        ConfluentSchemaRegistry.fromMap(map),
+      ),
+    'SelfHostedServer' => ConnectorArgsTargetServiceUnionAsSelfHostedServer(
+      SelfHostedServer.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ConnectorArgsTargetServiceUnion discriminator',
+    ),
+  };
+}
+
+final class const ConnectorArgsTargetServiceUnionAsAzureResource(
+  final AzureResource value,
+) extends ConnectorArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AzureResource', ...value.toMap()};
+}
+
+final class const ConnectorArgsTargetServiceUnionAsConfluentBootstrapServer(
+  final ConfluentBootstrapServer value,
+) extends ConnectorArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentBootstrapServer',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsTargetServiceUnionAsConfluentSchemaRegistry(
+  final ConfluentSchemaRegistry value,
+) extends ConnectorArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentSchemaRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const ConnectorArgsTargetServiceUnionAsSelfHostedServer(
+  final SelfHostedServer value,
+) extends ConnectorArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SelfHostedServer',
+    ...value.toMap(),
+  };
 }

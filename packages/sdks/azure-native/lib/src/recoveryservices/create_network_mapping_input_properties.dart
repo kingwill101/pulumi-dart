@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_to_azure_create_network_mapping_input.dart';
+import 'vmm_to_azure_create_network_mapping_input.dart';
+import 'vmm_to_vmm_create_network_mapping_input.dart';
 
 /// Common input details for network mapping operation.
 class const CreateNetworkMappingInputProperties({
@@ -37,4 +39,64 @@ class const CreateNetworkMappingInputProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'AzureToAzure' =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsAzureToAzureCreateNetworkMappingInput(
+        AzureToAzureCreateNetworkMappingInput.fromMap(map),
+      ),
+    'VmmToAzure' =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToAzureCreateNetworkMappingInput(
+        VmmToAzureCreateNetworkMappingInput.fromMap(map),
+      ),
+    'VmmToVmm' =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToVmmCreateNetworkMappingInput(
+        VmmToVmmCreateNetworkMappingInput.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsAzureToAzureCreateNetworkMappingInput(
+  final AzureToAzureCreateNetworkMappingInput value,
+) extends CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'AzureToAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToAzureCreateNetworkMappingInput(
+  final VmmToAzureCreateNetworkMappingInput value,
+) extends CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VmmToAzure',
+    ...value.toMap(),
+  };
+}
+
+final class const CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToVmmCreateNetworkMappingInput(
+  final VmmToVmmCreateNetworkMappingInput value,
+) extends CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VmmToVmm',
+    ...value.toMap(),
+  };
 }

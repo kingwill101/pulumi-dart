@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'create_monitor_action_response.dart';
+import 'cron_trigger_response.dart';
+import 'endpoint_schedule_action_response.dart';
+import 'job_schedule_action_response.dart';
+import 'recurrence_trigger_response.dart';
 
 /// Base definition of a schedule
 class SchedulePropertiesResponse {
@@ -91,4 +95,103 @@ class SchedulePropertiesResponse {
       trigger: pulumi.decodeInput(map['trigger'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'actionType' wire property.
+sealed class SchedulePropertiesResponseActionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
+    'CreateJob' =>
+      SchedulePropertiesResponseActionUnionAsJobScheduleActionResponse(
+        JobScheduleActionResponse.fromMap(map),
+      ),
+    'CreateMonitor' =>
+      SchedulePropertiesResponseActionUnionAsCreateMonitorActionResponse(
+        CreateMonitorActionResponse.fromMap(map),
+      ),
+    'InvokeBatchEndpoint' =>
+      SchedulePropertiesResponseActionUnionAsEndpointScheduleActionResponse(
+        EndpointScheduleActionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SchedulePropertiesResponseActionUnion discriminator',
+    ),
+  };
+}
+
+final class const SchedulePropertiesResponseActionUnionAsJobScheduleActionResponse(
+  final JobScheduleActionResponse value,
+) extends SchedulePropertiesResponseActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'actionType': 'CreateJob', ...value.toMap()};
+}
+
+final class const SchedulePropertiesResponseActionUnionAsCreateMonitorActionResponse(
+  final CreateMonitorActionResponse value,
+) extends SchedulePropertiesResponseActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'CreateMonitor',
+    ...value.toMap(),
+  };
+}
+
+final class const SchedulePropertiesResponseActionUnionAsEndpointScheduleActionResponse(
+  final EndpointScheduleActionResponse value,
+) extends SchedulePropertiesResponseActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'actionType': 'InvokeBatchEndpoint',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'triggerType' wire property.
+sealed class SchedulePropertiesResponseTriggerUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['triggerType']) {
+    'Cron' => SchedulePropertiesResponseTriggerUnionAsCronTriggerResponse(
+      CronTriggerResponse.fromMap(map),
+    ),
+    'Recurrence' =>
+      SchedulePropertiesResponseTriggerUnionAsRecurrenceTriggerResponse(
+        RecurrenceTriggerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SchedulePropertiesResponseTriggerUnion discriminator',
+    ),
+  };
+}
+
+final class const SchedulePropertiesResponseTriggerUnionAsCronTriggerResponse(
+  final CronTriggerResponse value,
+) extends SchedulePropertiesResponseTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {'triggerType': 'Cron', ...value.toMap()};
+}
+
+final class const SchedulePropertiesResponseTriggerUnionAsRecurrenceTriggerResponse(
+  final RecurrenceTriggerResponse value,
+) extends SchedulePropertiesResponseTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'triggerType': 'Recurrence',
+    ...value.toMap(),
+  };
 }

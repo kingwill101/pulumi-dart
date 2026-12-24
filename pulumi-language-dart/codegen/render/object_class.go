@@ -9,7 +9,6 @@ import (
 
 func ObjectClass(declaration dartir.ObjectClass) []byte {
 	var b strings.Builder
-	b.WriteString("// ignore_for_file: unused_element, unnecessary_cast\n\n")
 	writeImports(&b, declaration.Imports)
 	b.WriteString("\n")
 	writeObjectClassDocs(&b, declaration)
@@ -42,6 +41,9 @@ func ObjectClass(declaration dartir.ObjectClass) []byte {
 	writeObjectToMap(&b, declaration.Properties)
 	writeObjectFromMap(&b, declaration)
 	b.WriteString("}\n")
+	for _, union := range declaration.Unions {
+		writeTaggedUnion(&b, union)
+	}
 	return []byte(b.String())
 }
 
@@ -110,8 +112,7 @@ func writeObjectToMap(b *strings.Builder, properties []dartir.ObjectProperty) {
 }
 
 func writeObjectFromMap(b *strings.Builder, declaration dartir.ObjectClass) {
-	b.WriteString("  factory fromMap(Map<String, dynamic> map) {\n")
-	b.WriteString("    return .new(\n")
+	b.WriteString("  factory fromMap(Map<String, dynamic> map) {\n    return .new(\n")
 	for _, property := range declaration.Properties {
 		fmt.Fprintf(b, "      %s: %s,\n", property.FieldName, property.FromMapExpression)
 	}

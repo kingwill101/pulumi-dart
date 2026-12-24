@@ -6,8 +6,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final targetOnly = pulumi_simple_index.ResourceType('targetOnly', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final unrelated = pulumi_simple_index.ResourceType('unrelated', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
+    final targetOnly = pulumi_simple_index.ResourceType('targetOnly', args: .new(value: .input(true), ));
+    final unrelated = pulumi_simple_index.ResourceType('unrelated', args: .new(value: .input(true), ));
 
     _outputProperties = [
     ];

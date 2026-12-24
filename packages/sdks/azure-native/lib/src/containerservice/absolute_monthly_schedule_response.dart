@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For schedules like: 'recur every month on the 15th' or 'recur every 3 months on the 20th'.

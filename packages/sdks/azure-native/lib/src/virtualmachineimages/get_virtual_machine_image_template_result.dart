@@ -1,13 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'image_template_auto_run_response.dart';
 import 'image_template_identity_response.dart';
 import 'image_template_last_run_status_response.dart';
+import 'image_template_managed_image_source_response.dart';
+import 'image_template_platform_image_source_response.dart';
 import 'image_template_properties_response_error_handling.dart';
 import 'image_template_properties_response_optimize.dart';
 import 'image_template_properties_response_validate.dart';
+import 'image_template_shared_image_version_source_response.dart';
 import 'image_template_vm_profile_response.dart';
 import 'provisioning_error_response.dart';
 import 'system_data_response.dart';
@@ -242,4 +243,58 @@ class GetVirtualMachineImageTemplateResult {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetVirtualMachineImageTemplateResultSourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ManagedImage' =>
+      GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplateManagedImageSourceResponse(
+        ImageTemplateManagedImageSourceResponse.fromMap(map),
+      ),
+    'PlatformImage' =>
+      GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplatePlatformImageSourceResponse(
+        ImageTemplatePlatformImageSourceResponse.fromMap(map),
+      ),
+    'SharedImageVersion' =>
+      GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplateSharedImageVersionSourceResponse(
+        ImageTemplateSharedImageVersionSourceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetVirtualMachineImageTemplateResultSourceUnion discriminator',
+    ),
+  };
+}
+
+final class const GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplateManagedImageSourceResponse(
+  final ImageTemplateManagedImageSourceResponse value,
+) extends GetVirtualMachineImageTemplateResultSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ManagedImage', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplatePlatformImageSourceResponse(
+  final ImageTemplatePlatformImageSourceResponse value,
+) extends GetVirtualMachineImageTemplateResultSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PlatformImage', ...value.toMap()};
+}
+
+final class const GetVirtualMachineImageTemplateResultSourceUnionAsImageTemplateSharedImageVersionSourceResponse(
+  final ImageTemplateSharedImageVersionSourceResponse value,
+) extends GetVirtualMachineImageTemplateResultSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SharedImageVersion',
+    ...value.toMap(),
+  };
 }

@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'metric_alert_action.dart';
+import 'metric_alert_multiple_resource_multiple_metric_criteria.dart';
+import 'metric_alert_single_resource_multiple_metric_criteria.dart';
+import 'webtest_location_availability_criteria.dart';
 
 /// {@template pulumi_monitor_metric_alert_args_doc}
 /// The set of arguments for MetricAlert.
@@ -137,4 +138,65 @@ class const MetricAlertArgs({
       windowSize: pulumi.decodeInput(map['windowSize'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'odataType' wire property.
+sealed class MetricAlertArgsCriteriaUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
+    'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria' =>
+      MetricAlertArgsCriteriaUnionAsMetricAlertMultipleResourceMultipleMetricCriteria(
+        MetricAlertMultipleResourceMultipleMetricCriteria.fromMap(map),
+      ),
+    'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria' =>
+      MetricAlertArgsCriteriaUnionAsMetricAlertSingleResourceMultipleMetricCriteria(
+        MetricAlertSingleResourceMultipleMetricCriteria.fromMap(map),
+      ),
+    'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria' =>
+      MetricAlertArgsCriteriaUnionAsWebtestLocationAvailabilityCriteria(
+        WebtestLocationAvailabilityCriteria.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MetricAlertArgsCriteriaUnion discriminator',
+    ),
+  };
+}
+
+final class const MetricAlertArgsCriteriaUnionAsMetricAlertMultipleResourceMultipleMetricCriteria(
+  final MetricAlertMultipleResourceMultipleMetricCriteria value,
+) extends MetricAlertArgsCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria',
+    ...value.toMap(),
+  };
+}
+
+final class const MetricAlertArgsCriteriaUnionAsMetricAlertSingleResourceMultipleMetricCriteria(
+  final MetricAlertSingleResourceMultipleMetricCriteria value,
+) extends MetricAlertArgsCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType': 'Microsoft.Azure.Monitor.SingleResourceMultipleMetricCriteria',
+    ...value.toMap(),
+  };
+}
+
+final class const MetricAlertArgsCriteriaUnionAsWebtestLocationAvailabilityCriteria(
+  final WebtestLocationAvailabilityCriteria value,
+) extends MetricAlertArgsCriteriaUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType': 'Microsoft.Azure.Monitor.WebtestLocationAvailabilityCriteria',
+    ...value.toMap(),
+  };
 }

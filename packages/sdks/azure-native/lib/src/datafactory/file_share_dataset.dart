@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'json_format.dart';
 import 'linked_service_reference.dart';
+import 'orc_format.dart';
 import 'parameter_specification.dart';
+import 'parquet_format.dart';
+import 'text_format.dart';
 
 /// An on-premises file system dataset.
 class const FileShareDataset({
@@ -148,4 +151,71 @@ class const FileShareDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class FileShareDatasetFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => FileShareDatasetFormatUnionAsAvroFormat(
+      AvroFormat.fromMap(map),
+    ),
+    'JsonFormat' => FileShareDatasetFormatUnionAsJsonFormat(
+      JsonFormat.fromMap(map),
+    ),
+    'OrcFormat' => FileShareDatasetFormatUnionAsOrcFormat(
+      OrcFormat.fromMap(map),
+    ),
+    'ParquetFormat' => FileShareDatasetFormatUnionAsParquetFormat(
+      ParquetFormat.fromMap(map),
+    ),
+    'TextFormat' => FileShareDatasetFormatUnionAsTextFormat(
+      TextFormat.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown FileShareDatasetFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const FileShareDatasetFormatUnionAsAvroFormat(
+  final AvroFormat value,
+) extends FileShareDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetFormatUnionAsJsonFormat(
+  final JsonFormat value,
+) extends FileShareDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetFormatUnionAsOrcFormat(final OrcFormat value)
+    extends FileShareDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetFormatUnionAsParquetFormat(
+  final ParquetFormat value,
+) extends FileShareDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetFormatUnionAsTextFormat(
+  final TextFormat value,
+) extends FileShareDatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

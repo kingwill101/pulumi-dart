@@ -1,10 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_location_response.dart';
+import 'amazon_s3_location_response.dart';
+import 'azure_blob_fslocation_response.dart';
+import 'azure_blob_storage_location_response.dart';
+import 'azure_data_lake_store_location_response.dart';
+import 'azure_file_storage_location_response.dart';
 import 'dataset_folder_response.dart';
+import 'file_server_location_response.dart';
+import 'ftp_server_location_response.dart';
+import 'google_cloud_storage_location_response.dart';
+import 'hdfs_location_response.dart';
+import 'http_server_location_response.dart';
+import 'lake_house_location_response.dart';
 import 'linked_service_reference_response.dart';
+import 'oracle_cloud_storage_location_response.dart';
 import 'parameter_specification_response.dart';
+import 'sftp_location_response.dart';
 
 /// ORC dataset.
 class const OrcDatasetResponse({
@@ -108,4 +120,210 @@ class const OrcDatasetResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OrcDatasetResponseLocationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleLocation' =>
+      OrcDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(
+        AmazonS3CompatibleLocationResponse.fromMap(map),
+      ),
+    'AmazonS3Location' =>
+      OrcDatasetResponseLocationUnionAsAmazonS3LocationResponse(
+        AmazonS3LocationResponse.fromMap(map),
+      ),
+    'AzureBlobFSLocation' =>
+      OrcDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(
+        AzureBlobFSLocationResponse.fromMap(map),
+      ),
+    'AzureBlobStorageLocation' =>
+      OrcDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(
+        AzureBlobStorageLocationResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreLocation' =>
+      OrcDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(
+        AzureDataLakeStoreLocationResponse.fromMap(map),
+      ),
+    'AzureFileStorageLocation' =>
+      OrcDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(
+        AzureFileStorageLocationResponse.fromMap(map),
+      ),
+    'FileServerLocation' =>
+      OrcDatasetResponseLocationUnionAsFileServerLocationResponse(
+        FileServerLocationResponse.fromMap(map),
+      ),
+    'FtpServerLocation' =>
+      OrcDatasetResponseLocationUnionAsFtpServerLocationResponse(
+        FtpServerLocationResponse.fromMap(map),
+      ),
+    'GoogleCloudStorageLocation' =>
+      OrcDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(
+        GoogleCloudStorageLocationResponse.fromMap(map),
+      ),
+    'HdfsLocation' => OrcDatasetResponseLocationUnionAsHdfsLocationResponse(
+      HdfsLocationResponse.fromMap(map),
+    ),
+    'HttpServerLocation' =>
+      OrcDatasetResponseLocationUnionAsHttpServerLocationResponse(
+        HttpServerLocationResponse.fromMap(map),
+      ),
+    'LakeHouseLocation' =>
+      OrcDatasetResponseLocationUnionAsLakeHouseLocationResponse(
+        LakeHouseLocationResponse.fromMap(map),
+      ),
+    'OracleCloudStorageLocation' =>
+      OrcDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(
+        OracleCloudStorageLocationResponse.fromMap(map),
+      ),
+    'SftpLocation' => OrcDatasetResponseLocationUnionAsSftpLocationResponse(
+      SftpLocationResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OrcDatasetResponseLocationUnion discriminator',
+    ),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(
+  final AmazonS3CompatibleLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAmazonS3LocationResponse(
+  final AmazonS3LocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3Location',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(
+  final AzureBlobFSLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(
+  final AzureBlobStorageLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(
+  final AzureDataLakeStoreLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(
+  final AzureFileStorageLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsFileServerLocationResponse(
+  final FileServerLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsFtpServerLocationResponse(
+  final FtpServerLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FtpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(
+  final GoogleCloudStorageLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsHdfsLocationResponse(
+  final HdfsLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HdfsLocation', ...value.toMap()};
+}
+
+final class const OrcDatasetResponseLocationUnionAsHttpServerLocationResponse(
+  final HttpServerLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsLakeHouseLocationResponse(
+  final LakeHouseLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(
+  final OracleCloudStorageLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcDatasetResponseLocationUnionAsSftpLocationResponse(
+  final SftpLocationResponse value,
+) extends OrcDatasetResponseLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SftpLocation', ...value.toMap()};
 }

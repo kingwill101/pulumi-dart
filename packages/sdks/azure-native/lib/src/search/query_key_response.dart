@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes an API key for a given Azure AI Search service that conveys read-only permissions on the docs collection of an index.

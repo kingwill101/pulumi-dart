@@ -29,9 +29,7 @@ func TestObjectClass(t *testing.T) {
 		},
 	})
 
-	require.Equal(t, `// ignore_for_file: unused_element, unnecessary_cast
-
-import 'package:pulumi/pulumi.dart' as pulumi;
+	require.Equal(t, `import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template widget_args}
 /// Arguments for a widget.

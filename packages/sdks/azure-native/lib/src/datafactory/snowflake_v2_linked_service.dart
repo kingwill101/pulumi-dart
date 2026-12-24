@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
+import 'secure_string.dart';
 
 /// Snowflake linked service.
 class SnowflakeV2LinkedService {
@@ -232,4 +232,173 @@ class SnowflakeV2LinkedService {
       warehouse: pulumi.decodeInput(map['warehouse'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SnowflakeV2LinkedServiceClientSecretUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SnowflakeV2LinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => SnowflakeV2LinkedServiceClientSecretUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SnowflakeV2LinkedServiceClientSecretUnion discriminator',
+    ),
+  };
+}
+
+final class const SnowflakeV2LinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SnowflakeV2LinkedServiceClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SnowflakeV2LinkedServiceClientSecretUnionAsSecureString(
+  final SecureString value,
+) extends SnowflakeV2LinkedServiceClientSecretUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SnowflakeV2LinkedServicePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SnowflakeV2LinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => SnowflakeV2LinkedServicePasswordUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SnowflakeV2LinkedServicePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SnowflakeV2LinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePasswordUnionAsSecureString(
+  final SecureString value,
+) extends SnowflakeV2LinkedServicePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SnowflakeV2LinkedServicePrivateKeyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SnowflakeV2LinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => SnowflakeV2LinkedServicePrivateKeyUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SnowflakeV2LinkedServicePrivateKeyUnion discriminator',
+    ),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SnowflakeV2LinkedServicePrivateKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePrivateKeyUnionAsSecureString(
+  final SecureString value,
+) extends SnowflakeV2LinkedServicePrivateKeyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SnowflakeV2LinkedServicePrivateKeyPassphraseUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' =>
+      SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsSecureString(
+        SecureString.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SnowflakeV2LinkedServicePrivateKeyPassphraseUnion discriminator',
+    ),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends SnowflakeV2LinkedServicePrivateKeyPassphraseUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsSecureString(
+  final SecureString value,
+) extends SnowflakeV2LinkedServicePrivateKeyPassphraseUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

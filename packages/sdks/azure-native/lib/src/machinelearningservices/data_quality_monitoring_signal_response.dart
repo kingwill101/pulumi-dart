@@ -1,8 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'all_features_response.dart';
 import 'feature_importance_settings_response.dart';
+import 'feature_subset_response.dart';
+import 'fixed_input_data_response.dart';
+import 'rolling_input_data_response.dart';
+import 'static_input_data_response.dart';
+import 'top_nfeatures_by_attribution_response.dart';
 
 class const DataQualityMonitoringSignalResponse({
   /// A dictionary that maps feature names to their respective data types.
@@ -82,4 +86,172 @@ class const DataQualityMonitoringSignalResponse({
       signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'filterType' wire property.
+sealed class DataQualityMonitoringSignalResponseFeaturesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['filterType']) {
+    'AllFeatures' =>
+      DataQualityMonitoringSignalResponseFeaturesUnionAsAllFeaturesResponse(
+        AllFeaturesResponse.fromMap(map),
+      ),
+    'FeatureSubset' =>
+      DataQualityMonitoringSignalResponseFeaturesUnionAsFeatureSubsetResponse(
+        FeatureSubsetResponse.fromMap(map),
+      ),
+    'TopNByAttribution' =>
+      DataQualityMonitoringSignalResponseFeaturesUnionAsTopNFeaturesByAttributionResponse(
+        TopNFeaturesByAttributionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataQualityMonitoringSignalResponseFeaturesUnion discriminator',
+    ),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseFeaturesUnionAsAllFeaturesResponse(
+  final AllFeaturesResponse value,
+) extends DataQualityMonitoringSignalResponseFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'AllFeatures',
+    ...value.toMap(),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseFeaturesUnionAsFeatureSubsetResponse(
+  final FeatureSubsetResponse value,
+) extends DataQualityMonitoringSignalResponseFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'FeatureSubset',
+    ...value.toMap(),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseFeaturesUnionAsTopNFeaturesByAttributionResponse(
+  final TopNFeaturesByAttributionResponse value,
+) extends DataQualityMonitoringSignalResponseFeaturesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'filterType': 'TopNByAttribution',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class DataQualityMonitoringSignalResponseProductionDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      DataQualityMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      DataQualityMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      DataQualityMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataQualityMonitoringSignalResponseProductionDataUnion discriminator',
+    ),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseProductionDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const DataQualityMonitoringSignalResponseProductionDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseProductionDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseProductionDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'inputDataType' wire property.
+sealed class DataQualityMonitoringSignalResponseReferenceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
+    'Fixed' =>
+      DataQualityMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+        FixedInputDataResponse.fromMap(map),
+      ),
+    'Rolling' =>
+      DataQualityMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+        RollingInputDataResponse.fromMap(map),
+      ),
+    'Static' =>
+      DataQualityMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+        StaticInputDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataQualityMonitoringSignalResponseReferenceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+  final FixedInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Fixed', ...value.toMap()};
+}
+
+final class const DataQualityMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+  final RollingInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'inputDataType': 'Rolling',
+    ...value.toMap(),
+  };
+}
+
+final class const DataQualityMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+  final StaticInputDataResponse value,
+) extends DataQualityMonitoringSignalResponseReferenceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'inputDataType': 'Static', ...value.toMap()};
 }

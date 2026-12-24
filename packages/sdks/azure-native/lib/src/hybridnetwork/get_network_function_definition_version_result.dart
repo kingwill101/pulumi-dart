@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'containerized_network_function_definition_version_response.dart';
 import 'system_data_response.dart';
+import 'virtual_network_function_network_function_definition_version_response.dart';
 
 /// Result data returned by getNetworkFunctionDefinitionVersion.
 class const GetNetworkFunctionDefinitionVersionResult({
@@ -64,4 +64,54 @@ class const GetNetworkFunctionDefinitionVersionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'networkFunctionType' wire property.
+sealed class GetNetworkFunctionDefinitionVersionResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['networkFunctionType']) {
+    'ContainerizedNetworkFunction' =>
+      GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersionResponse(
+        ContainerizedNetworkFunctionDefinitionVersionResponse.fromMap(map),
+      ),
+    'VirtualNetworkFunction' =>
+      GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse(
+        VirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse.fromMap(
+          map,
+        ),
+      ),
+    _ => throw FormatException(
+      'Unknown GetNetworkFunctionDefinitionVersionResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersionResponse(
+  final ContainerizedNetworkFunctionDefinitionVersionResponse value,
+) extends GetNetworkFunctionDefinitionVersionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'networkFunctionType': 'ContainerizedNetworkFunction',
+    ...value.toMap(),
+  };
+}
+
+final class const GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse(
+  final VirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse value,
+) extends GetNetworkFunctionDefinitionVersionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'networkFunctionType': 'VirtualNetworkFunction',
+    ...value.toMap(),
+  };
 }

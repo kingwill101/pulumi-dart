@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference.dart';
 import 'credential_reference.dart';
+import 'secure_string.dart';
 
 /// Web activity authentication properties.
 class const WebActivityAuthentication({
@@ -60,4 +60,88 @@ class const WebActivityAuthentication({
       username: pulumi.decodeOptionalInput(map['username'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class WebActivityAuthenticationPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      WebActivityAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => WebActivityAuthenticationPasswordUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown WebActivityAuthenticationPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const WebActivityAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends WebActivityAuthenticationPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const WebActivityAuthenticationPasswordUnionAsSecureString(
+  final SecureString value,
+) extends WebActivityAuthenticationPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class WebActivityAuthenticationPfxUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      WebActivityAuthenticationPfxUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => WebActivityAuthenticationPfxUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown WebActivityAuthenticationPfxUnion discriminator',
+    ),
+  };
+}
+
+final class const WebActivityAuthenticationPfxUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends WebActivityAuthenticationPfxUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const WebActivityAuthenticationPfxUnionAsSecureString(
+  final SecureString value,
+) extends WebActivityAuthenticationPfxUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

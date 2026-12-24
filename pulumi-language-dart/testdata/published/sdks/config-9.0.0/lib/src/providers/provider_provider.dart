@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 
 class ProviderProvider extends pulumi.ProviderResource {
@@ -15,11 +16,14 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'config',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '9.0.0', pluginDownloadURL: 'http://example.com').merge(options),
-        ) {
+         'config',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '9.0.0',
+           pluginDownloadURL: 'http://example.com',
+         ).merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     pluginDownloadURL = registerOutput<String?>('pluginDownloadURL');
     version = registerOutput<String>('version');

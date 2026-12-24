@@ -7,8 +7,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final res = pulumi_conformance_component_index.Simple('res', args: pulumi_conformance_component_index.SimpleArgs(value: pulumi.Input.asInput(true), ));
-    final simpleResource = pulumi_simple_index.ResourceType('simpleResource', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(false), ));
+    final res = pulumi_conformance_component_index.Simple('res', args: .new(value: .input(true), ));
+    final simpleResource = pulumi_simple_index.ResourceType('simpleResource', args: .new(value: .input(false), ));
 
     _outputProperties = [
     ];

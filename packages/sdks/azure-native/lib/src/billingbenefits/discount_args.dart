@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'entity_type_affiliate_discount.dart';
+import 'entity_type_primary_discount.dart';
 import 'managed_service_identity.dart';
 import 'plan.dart';
 import 'sku.dart';
@@ -101,4 +101,42 @@ class const DiscountArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'entityType' wire property.
+sealed class DiscountArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
+    'Affiliate' => DiscountArgsPropertiesUnionAsEntityTypeAffiliateDiscount(
+      EntityTypeAffiliateDiscount.fromMap(map),
+    ),
+    'Primary' => DiscountArgsPropertiesUnionAsEntityTypePrimaryDiscount(
+      EntityTypePrimaryDiscount.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DiscountArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DiscountArgsPropertiesUnionAsEntityTypeAffiliateDiscount(
+  final EntityTypeAffiliateDiscount value,
+) extends DiscountArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'entityType': 'Affiliate', ...value.toMap()};
+}
+
+final class const DiscountArgsPropertiesUnionAsEntityTypePrimaryDiscount(
+  final EntityTypePrimaryDiscount value,
+) extends DiscountArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'entityType': 'Primary', ...value.toMap()};
 }

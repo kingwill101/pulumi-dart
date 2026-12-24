@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'resource_identity.dart';
+import 'server_properties_for_default_create.dart';
+import 'server_properties_for_geo_restore.dart';
+import 'server_properties_for_replica.dart';
+import 'server_properties_for_restore.dart';
 import 'single_server_sku.dart';
 
 /// {@template pulumi_dbforpostgresql_single_server_args_doc}
@@ -80,4 +82,71 @@ class const SingleServerArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'createMode' wire property.
+sealed class SingleServerArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['createMode']) {
+    'Default' =>
+      SingleServerArgsPropertiesUnionAsServerPropertiesForDefaultCreate(
+        ServerPropertiesForDefaultCreate.fromMap(map),
+      ),
+    'GeoRestore' =>
+      SingleServerArgsPropertiesUnionAsServerPropertiesForGeoRestore(
+        ServerPropertiesForGeoRestore.fromMap(map),
+      ),
+    'PointInTimeRestore' =>
+      SingleServerArgsPropertiesUnionAsServerPropertiesForRestore(
+        ServerPropertiesForRestore.fromMap(map),
+      ),
+    'Replica' => SingleServerArgsPropertiesUnionAsServerPropertiesForReplica(
+      ServerPropertiesForReplica.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SingleServerArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const SingleServerArgsPropertiesUnionAsServerPropertiesForDefaultCreate(
+  final ServerPropertiesForDefaultCreate value,
+) extends SingleServerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'createMode': 'Default', ...value.toMap()};
+}
+
+final class const SingleServerArgsPropertiesUnionAsServerPropertiesForGeoRestore(
+  final ServerPropertiesForGeoRestore value,
+) extends SingleServerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'createMode': 'GeoRestore',
+    ...value.toMap(),
+  };
+}
+
+final class const SingleServerArgsPropertiesUnionAsServerPropertiesForRestore(
+  final ServerPropertiesForRestore value,
+) extends SingleServerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'createMode': 'PointInTimeRestore',
+    ...value.toMap(),
+  };
+}
+
+final class const SingleServerArgsPropertiesUnionAsServerPropertiesForReplica(
+  final ServerPropertiesForReplica value,
+) extends SingleServerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'createMode': 'Replica', ...value.toMap()};
 }

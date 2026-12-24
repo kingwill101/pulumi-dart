@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'rule_group_rule_statement_regex_pattern_set_reference_statement_field_to_match_header_match_pattern.dart';

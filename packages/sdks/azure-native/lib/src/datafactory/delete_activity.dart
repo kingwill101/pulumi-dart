@@ -1,12 +1,24 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'activity_dependency.dart';
 import 'activity_policy.dart';
+import 'amazon_s3_compatible_read_settings.dart';
+import 'amazon_s3_read_settings.dart';
+import 'azure_blob_fsread_settings.dart';
+import 'azure_blob_storage_read_settings.dart';
+import 'azure_data_lake_store_read_settings.dart';
+import 'azure_file_storage_read_settings.dart';
 import 'dataset_reference.dart';
+import 'file_server_read_settings.dart';
+import 'ftp_read_settings.dart';
+import 'google_cloud_storage_read_settings.dart';
+import 'hdfs_read_settings.dart';
+import 'http_read_settings.dart';
+import 'lake_house_read_settings.dart';
 import 'linked_service_reference.dart';
 import 'log_storage_settings.dart';
+import 'oracle_cloud_storage_read_settings.dart';
+import 'sftp_read_settings.dart';
 import 'user_property.dart';
 
 /// Delete activity.
@@ -167,4 +179,211 @@ class const DeleteActivity({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DeleteActivityStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        AmazonS3CompatibleReadSettings.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAmazonS3ReadSettings(
+        AmazonS3ReadSettings.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAzureBlobFSReadSettings(
+        AzureBlobFSReadSettings.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAzureBlobStorageReadSettings(
+        AzureBlobStorageReadSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        AzureDataLakeStoreReadSettings.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsAzureFileStorageReadSettings(
+        AzureFileStorageReadSettings.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsFileServerReadSettings(
+        FileServerReadSettings.fromMap(map),
+      ),
+    'FtpReadSettings' => DeleteActivityStoreSettingsUnionAsFtpReadSettings(
+      FtpReadSettings.fromMap(map),
+    ),
+    'GoogleCloudStorageReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        GoogleCloudStorageReadSettings.fromMap(map),
+      ),
+    'HdfsReadSettings' => DeleteActivityStoreSettingsUnionAsHdfsReadSettings(
+      HdfsReadSettings.fromMap(map),
+    ),
+    'HttpReadSettings' => DeleteActivityStoreSettingsUnionAsHttpReadSettings(
+      HttpReadSettings.fromMap(map),
+    ),
+    'LakeHouseReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsLakeHouseReadSettings(
+        LakeHouseReadSettings.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      DeleteActivityStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        OracleCloudStorageReadSettings.fromMap(map),
+      ),
+    'SftpReadSettings' => DeleteActivityStoreSettingsUnionAsSftpReadSettings(
+      SftpReadSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DeleteActivityStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+  final AmazonS3CompatibleReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAmazonS3ReadSettings(
+  final AmazonS3ReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAzureBlobFSReadSettings(
+  final AzureBlobFSReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAzureBlobStorageReadSettings(
+  final AzureBlobStorageReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+  final AzureDataLakeStoreReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsAzureFileStorageReadSettings(
+  final AzureFileStorageReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsFileServerReadSettings(
+  final FileServerReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsFtpReadSettings(
+  final FtpReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const DeleteActivityStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+  final GoogleCloudStorageReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsHdfsReadSettings(
+  final HdfsReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsHttpReadSettings(
+  final HttpReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsLakeHouseReadSettings(
+  final LakeHouseReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsOracleCloudStorageReadSettings(
+  final OracleCloudStorageReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DeleteActivityStoreSettingsUnionAsSftpReadSettings(
+  final SftpReadSettings value,
+) extends DeleteActivityStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

@@ -1,7 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'data_box_customer_disk_job_details.dart';
+import 'data_box_disk_job_details.dart';
+import 'data_box_heavy_job_details.dart';
+import 'data_box_job_details.dart';
 import 'job_delivery_info.dart';
 import 'resource_identity.dart';
 import 'sku.dart';
@@ -123,4 +125,71 @@ class JobArgs {
       transferType: pulumi.decodeInput(map['transferType'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'jobDetailsType' wire property.
+sealed class JobArgsDetailsUnion implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobDetailsType']) {
+    'DataBox' => JobArgsDetailsUnionAsDataBoxJobDetails(
+      DataBoxJobDetails.fromMap(map),
+    ),
+    'DataBoxCustomerDisk' => JobArgsDetailsUnionAsDataBoxCustomerDiskJobDetails(
+      DataBoxCustomerDiskJobDetails.fromMap(map),
+    ),
+    'DataBoxDisk' => JobArgsDetailsUnionAsDataBoxDiskJobDetails(
+      DataBoxDiskJobDetails.fromMap(map),
+    ),
+    'DataBoxHeavy' => JobArgsDetailsUnionAsDataBoxHeavyJobDetails(
+      DataBoxHeavyJobDetails.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown JobArgsDetailsUnion discriminator'),
+  };
+}
+
+final class const JobArgsDetailsUnionAsDataBoxJobDetails(
+  final DataBoxJobDetails value,
+) extends JobArgsDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBox',
+    ...value.toMap(),
+  };
+}
+
+final class const JobArgsDetailsUnionAsDataBoxCustomerDiskJobDetails(
+  final DataBoxCustomerDiskJobDetails value,
+) extends JobArgsDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxCustomerDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const JobArgsDetailsUnionAsDataBoxDiskJobDetails(
+  final DataBoxDiskJobDetails value,
+) extends JobArgsDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const JobArgsDetailsUnionAsDataBoxHeavyJobDetails(
+  final DataBoxHeavyJobDetails value,
+) extends JobArgsDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'jobDetailsType': 'DataBoxHeavy',
+    ...value.toMap(),
+  };
 }

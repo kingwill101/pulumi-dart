@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'tar_gzip_read_settings.dart';
+import 'tar_read_settings.dart';
+import 'zip_deflate_read_settings.dart';
 
 /// Json read settings.
 class const JsonReadSettings({
@@ -27,4 +29,61 @@ class const JsonReadSettings({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class JsonReadSettingsCompressionPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'TarGZipReadSettings' =>
+      JsonReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(
+        TarGZipReadSettings.fromMap(map),
+      ),
+    'TarReadSettings' =>
+      JsonReadSettingsCompressionPropertiesUnionAsTarReadSettings(
+        TarReadSettings.fromMap(map),
+      ),
+    'ZipDeflateReadSettings' =>
+      JsonReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+        ZipDeflateReadSettings.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown JsonReadSettingsCompressionPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const JsonReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(
+  final TarGZipReadSettings value,
+) extends JsonReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TarGZipReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonReadSettingsCompressionPropertiesUnionAsTarReadSettings(
+  final TarReadSettings value,
+) extends JsonReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TarReadSettings', ...value.toMap()};
+}
+
+final class const JsonReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+  final ZipDeflateReadSettings value,
+) extends JsonReadSettingsCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ZipDeflateReadSettings',
+    ...value.toMap(),
+  };
 }

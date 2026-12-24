@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aml_token_compute_identity.dart';
+import 'managed_compute_identity.dart';
 
 /// Monitor serverless spark compute definition.
 class const MonitorServerlessSparkCompute({
@@ -43,4 +44,52 @@ class const MonitorServerlessSparkCompute({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'computeIdentityType' wire property.
+sealed class MonitorServerlessSparkComputeComputeIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['computeIdentityType']) {
+    'AmlToken' =>
+      MonitorServerlessSparkComputeComputeIdentityUnionAsAmlTokenComputeIdentity(
+        AmlTokenComputeIdentity.fromMap(map),
+      ),
+    'ManagedIdentity' =>
+      MonitorServerlessSparkComputeComputeIdentityUnionAsManagedComputeIdentity(
+        ManagedComputeIdentity.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown MonitorServerlessSparkComputeComputeIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const MonitorServerlessSparkComputeComputeIdentityUnionAsAmlTokenComputeIdentity(
+  final AmlTokenComputeIdentity value,
+) extends MonitorServerlessSparkComputeComputeIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeIdentityType': 'AmlToken',
+    ...value.toMap(),
+  };
+}
+
+final class const MonitorServerlessSparkComputeComputeIdentityUnionAsManagedComputeIdentity(
+  final ManagedComputeIdentity value,
+) extends MonitorServerlessSparkComputeComputeIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'computeIdentityType': 'ManagedIdentity',
+    ...value.toMap(),
+  };
 }

@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'apache_tomcat_workload_instance_model_custom_properties_response.dart';
 import 'health_error_model_response.dart';
+import 'iisworkload_instance_model_custom_properties_response.dart';
 import 'workload_instance_model_properties_response_current_job.dart';
 
 /// Workload instance model properties.
@@ -148,4 +148,50 @@ class const WorkloadInstanceModelPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'ApacheTomcatWorkloadInstanceModelCustomProperties' =>
+      WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatWorkloadInstanceModelCustomPropertiesResponse(
+        ApacheTomcatWorkloadInstanceModelCustomPropertiesResponse.fromMap(map),
+      ),
+    'IISWorkloadInstanceModelCustomProperties' =>
+      WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsIISWorkloadInstanceModelCustomPropertiesResponse(
+        IISWorkloadInstanceModelCustomPropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatWorkloadInstanceModelCustomPropertiesResponse(
+  final ApacheTomcatWorkloadInstanceModelCustomPropertiesResponse value,
+) extends WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ApacheTomcatWorkloadInstanceModelCustomProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsIISWorkloadInstanceModelCustomPropertiesResponse(
+  final IISWorkloadInstanceModelCustomPropertiesResponse value,
+) extends WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'IISWorkloadInstanceModelCustomProperties',
+    ...value.toMap(),
+  };
 }

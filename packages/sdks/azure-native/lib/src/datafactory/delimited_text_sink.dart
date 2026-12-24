@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_blob_fswrite_settings.dart';
+import 'azure_blob_storage_write_settings.dart';
+import 'azure_data_lake_store_write_settings.dart';
+import 'azure_file_storage_write_settings.dart';
 import 'delimited_text_write_settings.dart';
+import 'file_server_write_settings.dart';
+import 'lake_house_write_settings.dart';
+import 'sftp_write_settings.dart';
 
 /// A copy activity DelimitedText sink.
 class const DelimitedTextSink({
@@ -89,4 +94,120 @@ class const DelimitedTextSink({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DelimitedTextSinkStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+        AzureBlobFSWriteSettings.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+        AzureBlobStorageWriteSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+        AzureDataLakeStoreWriteSettings.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+        AzureFileStorageWriteSettings.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsFileServerWriteSettings(
+        FileServerWriteSettings.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+        LakeHouseWriteSettings.fromMap(map),
+      ),
+    'SftpWriteSettings' =>
+      DelimitedTextSinkStoreSettingsUnionAsSftpWriteSettings(
+        SftpWriteSettings.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DelimitedTextSinkStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+  final AzureBlobFSWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+  final AzureBlobStorageWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+  final AzureDataLakeStoreWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+  final AzureFileStorageWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsFileServerWriteSettings(
+  final FileServerWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+  final LakeHouseWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextSinkStoreSettingsUnionAsSftpWriteSettings(
+  final SftpWriteSettings value,
+) extends DelimitedTextSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

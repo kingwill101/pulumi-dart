@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'event_source_mapping_self_managed_kafka_event_source_config_schema_registry_config.dart';

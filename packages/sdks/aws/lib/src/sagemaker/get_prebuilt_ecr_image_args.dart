@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_sagemaker_get_prebuilt_ecr_image_get_prebuilt_ecr_image_args_doc}

@@ -1,10 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'named_partition_scheme.dart';
 import 'scaling_policy.dart';
 import 'service_correlation.dart';
 import 'service_load_metric.dart';
+import 'singleton_partition_scheme.dart';
+import 'uniform_int64_range_partition_scheme.dart';
 
 /// The properties of a stateful service resource.
 class const StatefulServiceProperties({
@@ -194,4 +195,64 @@ class const StatefulServiceProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'partitionScheme' wire property.
+sealed class StatefulServicePropertiesPartitionDescriptionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['partitionScheme']) {
+    'Named' =>
+      StatefulServicePropertiesPartitionDescriptionUnionAsNamedPartitionScheme(
+        NamedPartitionScheme.fromMap(map),
+      ),
+    'Singleton' =>
+      StatefulServicePropertiesPartitionDescriptionUnionAsSingletonPartitionScheme(
+        SingletonPartitionScheme.fromMap(map),
+      ),
+    'UniformInt64Range' =>
+      StatefulServicePropertiesPartitionDescriptionUnionAsUniformInt64RangePartitionScheme(
+        UniformInt64RangePartitionScheme.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown StatefulServicePropertiesPartitionDescriptionUnion discriminator',
+    ),
+  };
+}
+
+final class const StatefulServicePropertiesPartitionDescriptionUnionAsNamedPartitionScheme(
+  final NamedPartitionScheme value,
+) extends StatefulServicePropertiesPartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'Named',
+    ...value.toMap(),
+  };
+}
+
+final class const StatefulServicePropertiesPartitionDescriptionUnionAsSingletonPartitionScheme(
+  final SingletonPartitionScheme value,
+) extends StatefulServicePropertiesPartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'Singleton',
+    ...value.toMap(),
+  };
+}
+
+final class const StatefulServicePropertiesPartitionDescriptionUnionAsUniformInt64RangePartitionScheme(
+  final UniformInt64RangePartitionScheme value,
+) extends StatefulServicePropertiesPartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'UniformInt64Range',
+    ...value.toMap(),
+  };
 }

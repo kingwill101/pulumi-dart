@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'do_goodbye_world_args.dart';
 import 'do_goodbye_world_result.dart';
 import '../internal/package_registration.dart' as package_registration;
@@ -23,10 +24,12 @@ pulumi.Output<DoGoodbyeWorldResult> doGoodbyeWorldOutput(
   DoGoodbyeWorldArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'byepackage:index:doGoodbyeWorld',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(DoGoodbyeWorldResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'byepackage:index:doGoodbyeWorld',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(DoGoodbyeWorldResult.fromMap);
 }

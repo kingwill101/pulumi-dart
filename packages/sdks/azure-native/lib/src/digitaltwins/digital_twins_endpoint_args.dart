@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'event_grid.dart';
+import 'event_hub.dart';
+import 'service_bus.dart';
 
 /// {@template pulumi_digitaltwins_digital_twins_endpoint_args_doc}
 /// The set of arguments for DigitalTwinsEndpoint.
@@ -45,4 +47,61 @@ class const DigitalTwinsEndpointArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointType' wire property.
+sealed class DigitalTwinsEndpointArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
+    'EventGrid' => DigitalTwinsEndpointArgsPropertiesUnionAsEventGrid(
+      EventGrid.fromMap(map),
+    ),
+    'EventHub' => DigitalTwinsEndpointArgsPropertiesUnionAsEventHub(
+      EventHub.fromMap(map),
+    ),
+    'ServiceBus' => DigitalTwinsEndpointArgsPropertiesUnionAsServiceBus(
+      ServiceBus.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DigitalTwinsEndpointArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DigitalTwinsEndpointArgsPropertiesUnionAsEventGrid(
+  final EventGrid value,
+) extends DigitalTwinsEndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'EventGrid',
+    ...value.toMap(),
+  };
+}
+
+final class const DigitalTwinsEndpointArgsPropertiesUnionAsEventHub(
+  final EventHub value,
+) extends DigitalTwinsEndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const DigitalTwinsEndpointArgsPropertiesUnionAsServiceBus(
+  final ServiceBus value,
+) extends DigitalTwinsEndpointArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'ServiceBus',
+    ...value.toMap(),
+  };
 }

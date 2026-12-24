@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'bucket_object_lock_configuration_v2_rule_default_retention_default_event_hold.dart';

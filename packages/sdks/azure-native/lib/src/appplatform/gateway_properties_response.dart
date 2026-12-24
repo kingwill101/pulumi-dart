@@ -1,11 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'apm_reference_response.dart';
 import 'gateway_api_metadata_properties_response.dart';
 import 'gateway_cors_properties_response.dart';
 import 'gateway_instance_response.dart';
+import 'gateway_local_response_cache_per_instance_properties_response.dart';
+import 'gateway_local_response_cache_per_route_properties_response.dart';
 import 'gateway_operator_properties_response.dart';
 import 'gateway_properties_response_client_auth.dart';
 import 'gateway_properties_response_environment_variables.dart';
@@ -235,4 +235,52 @@ class GatewayPropertiesResponse {
       url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'responseCacheType' wire property.
+sealed class GatewayPropertiesResponseResponseCachePropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['responseCacheType']) {
+    'LocalCachePerInstance' =>
+      GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerInstancePropertiesResponse(
+        GatewayLocalResponseCachePerInstancePropertiesResponse.fromMap(map),
+      ),
+    'LocalCachePerRoute' =>
+      GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerRoutePropertiesResponse(
+        GatewayLocalResponseCachePerRoutePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GatewayPropertiesResponseResponseCachePropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerInstancePropertiesResponse(
+  final GatewayLocalResponseCachePerInstancePropertiesResponse value,
+) extends GatewayPropertiesResponseResponseCachePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'responseCacheType': 'LocalCachePerInstance',
+    ...value.toMap(),
+  };
+}
+
+final class const GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerRoutePropertiesResponse(
+  final GatewayLocalResponseCachePerRoutePropertiesResponse value,
+) extends GatewayPropertiesResponseResponseCachePropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'responseCacheType': 'LocalCachePerRoute',
+    ...value.toMap(),
+  };
 }

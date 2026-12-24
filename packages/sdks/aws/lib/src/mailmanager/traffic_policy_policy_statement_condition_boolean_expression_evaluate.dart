@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'traffic_policy_policy_statement_condition_boolean_expression_evaluate_analysis.dart';

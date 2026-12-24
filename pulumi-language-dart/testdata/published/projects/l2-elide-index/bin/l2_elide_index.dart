@@ -7,7 +7,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final res = pulumi_simple_index.ResourceType('res', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
+    final res = pulumi_simple_index.ResourceType('res', args: .new(value: .input(true), ));
 
     _outputProperties = [
       pulumi.OutputProperty('inv', pulumi.output(pulumi_simple_invoke_index.myInvokeOutput(pulumi_simple_invoke_index.MyInvokeArgs(value: ('test').input())).apply<dynamic>((value) => value.result)).apply<Object?>((value) => value)),

@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token.dart';
 import 'job_service.dart';
+import 'managed_identity.dart';
 import 'notification_setting.dart';
 import 'queue_settings.dart';
+import 'spark_job_python_entry.dart';
+import 'spark_job_scala_entry.dart';
 import 'spark_resource_configuration.dart';
+import 'user_identity.dart';
 
 /// Spark job definition.
 class SparkJob {
@@ -294,4 +297,94 @@ class SparkJob {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'sparkJobEntryType' wire property.
+sealed class SparkJobEntryUnion implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['sparkJobEntryType']) {
+        'SparkJobPythonEntry' => SparkJobEntryUnionAsSparkJobPythonEntry(
+          SparkJobPythonEntry.fromMap(map),
+        ),
+        'SparkJobScalaEntry' => SparkJobEntryUnionAsSparkJobScalaEntry(
+          SparkJobScalaEntry.fromMap(map),
+        ),
+        _ => throw FormatException('Unknown SparkJobEntryUnion discriminator'),
+      };
+}
+
+final class const SparkJobEntryUnionAsSparkJobPythonEntry(
+  final SparkJobPythonEntry value,
+) extends SparkJobEntryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'sparkJobEntryType': 'SparkJobPythonEntry',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobEntryUnionAsSparkJobScalaEntry(
+  final SparkJobScalaEntry value,
+) extends SparkJobEntryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'sparkJobEntryType': 'SparkJobScalaEntry',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class SparkJobIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => SparkJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),
+    'Managed' => SparkJobIdentityUnionAsManagedIdentity(
+      ManagedIdentity.fromMap(map),
+    ),
+    'UserIdentity' => SparkJobIdentityUnionAsUserIdentity(
+      UserIdentity.fromMap(map),
+    ),
+    _ => throw FormatException('Unknown SparkJobIdentityUnion discriminator'),
+  };
+}
+
+final class const SparkJobIdentityUnionAsAmlToken(final AmlToken value)
+    extends SparkJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const SparkJobIdentityUnionAsManagedIdentity(
+  final ManagedIdentity value,
+) extends SparkJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const SparkJobIdentityUnionAsUserIdentity(final UserIdentity value)
+    extends SparkJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

@@ -1,10 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'named_partition_scheme_response.dart';
 import 'scaling_policy_response.dart';
 import 'service_correlation_response.dart';
 import 'service_load_metric_response.dart';
+import 'singleton_partition_scheme_response.dart';
+import 'uniform_int64_range_partition_scheme_response.dart';
 
 /// The properties of a stateless service resource.
 class const StatelessServicePropertiesResponse({
@@ -170,4 +171,64 @@ class const StatelessServicePropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'partitionScheme' wire property.
+sealed class StatelessServicePropertiesResponsePartitionDescriptionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['partitionScheme']) {
+    'Named' =>
+      StatelessServicePropertiesResponsePartitionDescriptionUnionAsNamedPartitionSchemeResponse(
+        NamedPartitionSchemeResponse.fromMap(map),
+      ),
+    'Singleton' =>
+      StatelessServicePropertiesResponsePartitionDescriptionUnionAsSingletonPartitionSchemeResponse(
+        SingletonPartitionSchemeResponse.fromMap(map),
+      ),
+    'UniformInt64Range' =>
+      StatelessServicePropertiesResponsePartitionDescriptionUnionAsUniformInt64RangePartitionSchemeResponse(
+        UniformInt64RangePartitionSchemeResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown StatelessServicePropertiesResponsePartitionDescriptionUnion discriminator',
+    ),
+  };
+}
+
+final class const StatelessServicePropertiesResponsePartitionDescriptionUnionAsNamedPartitionSchemeResponse(
+  final NamedPartitionSchemeResponse value,
+) extends StatelessServicePropertiesResponsePartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'Named',
+    ...value.toMap(),
+  };
+}
+
+final class const StatelessServicePropertiesResponsePartitionDescriptionUnionAsSingletonPartitionSchemeResponse(
+  final SingletonPartitionSchemeResponse value,
+) extends StatelessServicePropertiesResponsePartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'Singleton',
+    ...value.toMap(),
+  };
+}
+
+final class const StatelessServicePropertiesResponsePartitionDescriptionUnionAsUniformInt64RangePartitionSchemeResponse(
+  final UniformInt64RangePartitionSchemeResponse value,
+) extends StatelessServicePropertiesResponsePartitionDescriptionUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'partitionScheme': 'UniformInt64Range',
+    ...value.toMap(),
+  };
 }

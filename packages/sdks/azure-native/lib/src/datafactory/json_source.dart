@@ -1,8 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_read_settings.dart';
+import 'amazon_s3_read_settings.dart';
+import 'azure_blob_fsread_settings.dart';
+import 'azure_blob_storage_read_settings.dart';
+import 'azure_data_lake_store_read_settings.dart';
+import 'azure_file_storage_read_settings.dart';
+import 'file_server_read_settings.dart';
+import 'ftp_read_settings.dart';
+import 'google_cloud_storage_read_settings.dart';
+import 'hdfs_read_settings.dart';
+import 'http_read_settings.dart';
 import 'json_read_settings.dart';
+import 'lake_house_read_settings.dart';
+import 'oracle_cloud_storage_read_settings.dart';
+import 'sftp_read_settings.dart';
 
 /// A copy activity Json source.
 class const JsonSource({
@@ -81,4 +93,211 @@ class const JsonSource({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class JsonSourceStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        AmazonS3CompatibleReadSettings.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+        AmazonS3ReadSettings.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+        AzureBlobFSReadSettings.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+        AzureBlobStorageReadSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        AzureDataLakeStoreReadSettings.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      JsonSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+        AzureFileStorageReadSettings.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      JsonSourceStoreSettingsUnionAsFileServerReadSettings(
+        FileServerReadSettings.fromMap(map),
+      ),
+    'FtpReadSettings' => JsonSourceStoreSettingsUnionAsFtpReadSettings(
+      FtpReadSettings.fromMap(map),
+    ),
+    'GoogleCloudStorageReadSettings' =>
+      JsonSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        GoogleCloudStorageReadSettings.fromMap(map),
+      ),
+    'HdfsReadSettings' => JsonSourceStoreSettingsUnionAsHdfsReadSettings(
+      HdfsReadSettings.fromMap(map),
+    ),
+    'HttpReadSettings' => JsonSourceStoreSettingsUnionAsHttpReadSettings(
+      HttpReadSettings.fromMap(map),
+    ),
+    'LakeHouseReadSettings' =>
+      JsonSourceStoreSettingsUnionAsLakeHouseReadSettings(
+        LakeHouseReadSettings.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      JsonSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        OracleCloudStorageReadSettings.fromMap(map),
+      ),
+    'SftpReadSettings' => JsonSourceStoreSettingsUnionAsSftpReadSettings(
+      SftpReadSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown JsonSourceStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+  final AmazonS3CompatibleReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+  final AmazonS3ReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+  final AzureBlobFSReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+  final AzureBlobStorageReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+  final AzureDataLakeStoreReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+  final AzureFileStorageReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsFileServerReadSettings(
+  final FileServerReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsFtpReadSettings(
+  final FtpReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const JsonSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+  final GoogleCloudStorageReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsHdfsReadSettings(
+  final HdfsReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsHttpReadSettings(
+  final HttpReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsLakeHouseReadSettings(
+  final LakeHouseReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+  final OracleCloudStorageReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const JsonSourceStoreSettingsUnionAsSftpReadSettings(
+  final SftpReadSettings value,
+) extends JsonSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

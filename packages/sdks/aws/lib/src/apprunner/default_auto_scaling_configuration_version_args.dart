@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_apprunner_default_auto_scaling_configuration_version_default_auto_scaling_configuration_version_args_doc}

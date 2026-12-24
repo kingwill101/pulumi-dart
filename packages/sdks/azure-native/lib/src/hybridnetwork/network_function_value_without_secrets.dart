@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference.dart';
+import 'secret_deployment_resource_reference.dart';
 
 /// NetworkFunction with no secrets.
 class const NetworkFunctionValueWithoutSecrets({
@@ -108,4 +109,46 @@ class const NetworkFunctionValueWithoutSecrets({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+        OpenDeploymentResourceReference.fromMap(map),
+      ),
+    'Secret' =>
+      NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+        SecretDeploymentResourceReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+  final OpenDeploymentResourceReference value,
+) extends
+    NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+  final SecretDeploymentResourceReference value,
+) extends
+    NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

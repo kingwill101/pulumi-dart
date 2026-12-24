@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'configuration_data_response.dart';
+import 'excel_performance_data_response.dart';
+import 'native_performance_data_response.dart';
 import 'sapmigrate_error_server_instance_response.dart';
 import 'system_data_response.dart';
 
@@ -122,4 +122,44 @@ class const GetServerInstanceResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'dataSource' wire property.
+sealed class GetServerInstanceResultPerformanceDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataSource']) {
+    'Excel' =>
+      GetServerInstanceResultPerformanceDataUnionAsExcelPerformanceDataResponse(
+        ExcelPerformanceDataResponse.fromMap(map),
+      ),
+    'Native' =>
+      GetServerInstanceResultPerformanceDataUnionAsNativePerformanceDataResponse(
+        NativePerformanceDataResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetServerInstanceResultPerformanceDataUnion discriminator',
+    ),
+  };
+}
+
+final class const GetServerInstanceResultPerformanceDataUnionAsExcelPerformanceDataResponse(
+  final ExcelPerformanceDataResponse value,
+) extends GetServerInstanceResultPerformanceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataSource': 'Excel', ...value.toMap()};
+}
+
+final class const GetServerInstanceResultPerformanceDataUnionAsNativePerformanceDataResponse(
+  final NativePerformanceDataResponse value,
+) extends GetServerInstanceResultPerformanceDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataSource': 'Native', ...value.toMap()};
 }

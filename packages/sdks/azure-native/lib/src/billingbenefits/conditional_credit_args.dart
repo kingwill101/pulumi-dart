@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'contributor_conditional_credit_properties.dart';
 import 'managed_service_identity.dart';
 import 'plan.dart';
+import 'primary_conditional_credit_properties.dart';
 import 'sku.dart';
 
 /// {@template pulumi_billingbenefits_conditional_credit_args_doc}
@@ -101,4 +101,47 @@ class const ConditionalCreditArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'entityType' wire property.
+sealed class ConditionalCreditArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
+    'Contributor' =>
+      ConditionalCreditArgsPropertiesUnionAsContributorConditionalCreditProperties(
+        ContributorConditionalCreditProperties.fromMap(map),
+      ),
+    'Primary' =>
+      ConditionalCreditArgsPropertiesUnionAsPrimaryConditionalCreditProperties(
+        PrimaryConditionalCreditProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConditionalCreditArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ConditionalCreditArgsPropertiesUnionAsContributorConditionalCreditProperties(
+  final ContributorConditionalCreditProperties value,
+) extends ConditionalCreditArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'entityType': 'Contributor',
+    ...value.toMap(),
+  };
+}
+
+final class const ConditionalCreditArgsPropertiesUnionAsPrimaryConditionalCreditProperties(
+  final PrimaryConditionalCreditProperties value,
+) extends ConditionalCreditArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'entityType': 'Primary', ...value.toMap()};
 }

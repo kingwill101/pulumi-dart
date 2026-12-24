@@ -6,7 +6,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final res = pulumi_primitive_index.ResourceType('res', args: pulumi_primitive_index.ResourceArgs(boolean: pulumi.Input.asInput(true), float: pulumi.Input.asInput((3.14).toDouble()), integer: pulumi.Input.asInput(42), string_: pulumi.Input.asInput('hello'), numberArray: pulumi.Input.asInput(<double>[(-1).toDouble(), (0).toDouble(), (1).toDouble()]), booleanMap: pulumi.Input.asInput(<String, bool>{'t': true, 'f': false}), ));
+    final res = pulumi_primitive_index.ResourceType('res', args: .new(boolean: .input(true), float: .input((3.14).toDouble()), integer: .input(42), string_: .input('hello'), numberArray: .input(<double>[(-1).toDouble(), (0).toDouble(), (1).toDouble()]), booleanMap: .input(<String, bool>{'t': true, 'f': false}), ));
 
     _outputProperties = [
     ];

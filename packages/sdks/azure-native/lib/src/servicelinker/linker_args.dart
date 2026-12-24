@@ -1,10 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'access_key_info_base.dart';
+import 'azure_resource.dart';
 import 'configuration_info.dart';
+import 'confluent_bootstrap_server.dart';
+import 'confluent_schema_registry.dart';
+import 'easy_auth_microsoft_entra_idauth_info.dart';
 import 'public_network_solution.dart';
+import 'secret_auth_info.dart';
 import 'secret_store.dart';
+import 'self_hosted_server.dart';
+import 'service_principal_certificate_auth_info.dart';
+import 'service_principal_secret_auth_info.dart';
+import 'system_assigned_identity_auth_info.dart';
+import 'user_account_auth_info.dart';
+import 'user_assigned_identity_auth_info.dart';
 import 'vnet_solution.dart';
 
 /// {@template pulumi_servicelinker_linker_args_doc}
@@ -108,4 +118,189 @@ class const LinkerArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class LinkerArgsAuthInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'accessKey' => LinkerArgsAuthInfoUnionAsAccessKeyInfoBase(
+      AccessKeyInfoBase.fromMap(map),
+    ),
+    'easyAuthMicrosoftEntraID' =>
+      LinkerArgsAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+        EasyAuthMicrosoftEntraIDAuthInfo.fromMap(map),
+      ),
+    'secret' => LinkerArgsAuthInfoUnionAsSecretAuthInfo(
+      SecretAuthInfo.fromMap(map),
+    ),
+    'servicePrincipalCertificate' =>
+      LinkerArgsAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+        ServicePrincipalCertificateAuthInfo.fromMap(map),
+      ),
+    'servicePrincipalSecret' =>
+      LinkerArgsAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+        ServicePrincipalSecretAuthInfo.fromMap(map),
+      ),
+    'systemAssignedIdentity' =>
+      LinkerArgsAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+        SystemAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    'userAccount' => LinkerArgsAuthInfoUnionAsUserAccountAuthInfo(
+      UserAccountAuthInfo.fromMap(map),
+    ),
+    'userAssignedIdentity' =>
+      LinkerArgsAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+        UserAssignedIdentityAuthInfo.fromMap(map),
+      ),
+    _ => throw FormatException('Unknown LinkerArgsAuthInfoUnion discriminator'),
+  };
+}
+
+final class const LinkerArgsAuthInfoUnionAsAccessKeyInfoBase(
+  final AccessKeyInfoBase value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'accessKey', ...value.toMap()};
+}
+
+final class const LinkerArgsAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+  final EasyAuthMicrosoftEntraIDAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'easyAuthMicrosoftEntraID',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsAuthInfoUnionAsSecretAuthInfo(
+  final SecretAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'secret', ...value.toMap()};
+}
+
+final class const LinkerArgsAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+  final ServicePrincipalCertificateAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+  final ServicePrincipalSecretAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+  final SystemAssignedIdentityAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'systemAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsAuthInfoUnionAsUserAccountAuthInfo(
+  final UserAccountAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'userAccount', ...value.toMap()};
+}
+
+final class const LinkerArgsAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+  final UserAssignedIdentityAuthInfo value,
+) extends LinkerArgsAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'userAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class LinkerArgsTargetServiceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureResource' => LinkerArgsTargetServiceUnionAsAzureResource(
+      AzureResource.fromMap(map),
+    ),
+    'ConfluentBootstrapServer' =>
+      LinkerArgsTargetServiceUnionAsConfluentBootstrapServer(
+        ConfluentBootstrapServer.fromMap(map),
+      ),
+    'ConfluentSchemaRegistry' =>
+      LinkerArgsTargetServiceUnionAsConfluentSchemaRegistry(
+        ConfluentSchemaRegistry.fromMap(map),
+      ),
+    'SelfHostedServer' => LinkerArgsTargetServiceUnionAsSelfHostedServer(
+      SelfHostedServer.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown LinkerArgsTargetServiceUnion discriminator',
+    ),
+  };
+}
+
+final class const LinkerArgsTargetServiceUnionAsAzureResource(
+  final AzureResource value,
+) extends LinkerArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AzureResource', ...value.toMap()};
+}
+
+final class const LinkerArgsTargetServiceUnionAsConfluentBootstrapServer(
+  final ConfluentBootstrapServer value,
+) extends LinkerArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentBootstrapServer',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsTargetServiceUnionAsConfluentSchemaRegistry(
+  final ConfluentSchemaRegistry value,
+) extends LinkerArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentSchemaRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const LinkerArgsTargetServiceUnionAsSelfHostedServer(
+  final SelfHostedServer value,
+) extends LinkerArgsTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SelfHostedServer',
+    ...value.toMap(),
+  };
 }

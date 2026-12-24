@@ -1,6 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_file_share_protection_policy_response.dart';
+import 'azure_iaa_svmprotection_policy_response.dart';
+import 'azure_sql_protection_policy_response.dart';
+import 'azure_vm_workload_protection_policy_response.dart';
+import 'generic_protection_policy_response.dart';
+import 'mab_protection_policy_response.dart';
 
 /// Result data returned by getProtectionPolicy.
 class const GetProtectionPolicyResult({
@@ -59,4 +64,108 @@ class const GetProtectionPolicyResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'backupManagementType' wire property.
+sealed class GetProtectionPolicyResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['backupManagementType']) {
+    'AzureIaasVM' =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureIaaSVMProtectionPolicyResponse(
+        AzureIaaSVMProtectionPolicyResponse.fromMap(map),
+      ),
+    'AzureSql' =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureSqlProtectionPolicyResponse(
+        AzureSqlProtectionPolicyResponse.fromMap(map),
+      ),
+    'AzureStorage' =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureFileShareProtectionPolicyResponse(
+        AzureFileShareProtectionPolicyResponse.fromMap(map),
+      ),
+    'AzureWorkload' =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureVmWorkloadProtectionPolicyResponse(
+        AzureVmWorkloadProtectionPolicyResponse.fromMap(map),
+      ),
+    'GenericProtectionPolicy' =>
+      GetProtectionPolicyResultPropertiesUnionAsGenericProtectionPolicyResponse(
+        GenericProtectionPolicyResponse.fromMap(map),
+      ),
+    'MAB' =>
+      GetProtectionPolicyResultPropertiesUnionAsMabProtectionPolicyResponse(
+        MabProtectionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProtectionPolicyResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsAzureIaaSVMProtectionPolicyResponse(
+  final AzureIaaSVMProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'AzureIaasVM',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsAzureSqlProtectionPolicyResponse(
+  final AzureSqlProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'AzureSql',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsAzureFileShareProtectionPolicyResponse(
+  final AzureFileShareProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'AzureStorage',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsAzureVmWorkloadProtectionPolicyResponse(
+  final AzureVmWorkloadProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'AzureWorkload',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsGenericProtectionPolicyResponse(
+  final GenericProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'GenericProtectionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProtectionPolicyResultPropertiesUnionAsMabProtectionPolicyResponse(
+  final MabProtectionPolicyResponse value,
+) extends GetProtectionPolicyResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'backupManagementType': 'MAB',
+    ...value.toMap(),
+  };
 }

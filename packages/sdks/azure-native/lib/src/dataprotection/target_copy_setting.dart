@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'copy_on_expiry_option.dart';
+import 'custom_copy_option.dart';
 import 'data_store_info_base.dart';
+import 'immediate_copy_option.dart';
 
 /// Target copy settings
 class const TargetCopySetting({
@@ -32,4 +33,62 @@ class const TargetCopySetting({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'objectType' wire property.
+sealed class TargetCopySettingCopyAfterUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
+    'CopyOnExpiryOption' => TargetCopySettingCopyAfterUnionAsCopyOnExpiryOption(
+      CopyOnExpiryOption.fromMap(map),
+    ),
+    'CustomCopyOption' => TargetCopySettingCopyAfterUnionAsCustomCopyOption(
+      CustomCopyOption.fromMap(map),
+    ),
+    'ImmediateCopyOption' =>
+      TargetCopySettingCopyAfterUnionAsImmediateCopyOption(
+        ImmediateCopyOption.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown TargetCopySettingCopyAfterUnion discriminator',
+    ),
+  };
+}
+
+final class const TargetCopySettingCopyAfterUnionAsCopyOnExpiryOption(
+  final CopyOnExpiryOption value,
+) extends TargetCopySettingCopyAfterUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'CopyOnExpiryOption',
+    ...value.toMap(),
+  };
+}
+
+final class const TargetCopySettingCopyAfterUnionAsCustomCopyOption(
+  final CustomCopyOption value,
+) extends TargetCopySettingCopyAfterUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'CustomCopyOption',
+    ...value.toMap(),
+  };
+}
+
+final class const TargetCopySettingCopyAfterUnionAsImmediateCopyOption(
+  final ImmediateCopyOption value,
+) extends TargetCopySettingCopyAfterUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'ImmediateCopyOption',
+    ...value.toMap(),
+  };
 }

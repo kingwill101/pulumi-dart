@@ -15,12 +15,22 @@ func generatedObjectClassFile(
 	typeFilesByName map[string][]generatedTypeFile,
 ) []byte {
 	imports := []dartir.Import{}
-	if objectClass.UsesInputTypes || objectClassNeedsObjectHelpers(objectClass) {
-		imports = append(imports, dartir.Import{URI: "package:pulumi/pulumi.dart", Prefix: "pulumi"})
-	}
+	hasUnion := false
 
 	internalImports := map[string]struct{}{}
-	for _, ref := range referencedTypesFromProperties(objectClass.Properties) {
+	refs := referencedTypesFromProperties(objectClass.Properties)
+	for _, property := range objectClass.Properties {
+		if union := property.TypeSpec.TaggedUnion; union != nil {
+			hasUnion = true
+			for _, variant := range union.Variants {
+				refs = append(refs, variant.TypeName)
+			}
+		}
+	}
+	if hasUnion || objectClass.UsesInputTypes || objectClassNeedsObjectHelpers(objectClass) {
+		imports = append(imports, dartir.Import{URI: "package:pulumi/pulumi.dart", Prefix: "pulumi"})
+	}
+	for _, ref := range refs {
 		if ref == objectClass.ClassName {
 			continue
 		}

@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token.dart';
 import 'job_service.dart';
+import 'managed_identity.dart';
 import 'notification_setting.dart';
+import 'user_identity.dart';
 
 /// Pipeline Job definition: defines generic to MFE attributes.
 class PipelineJob {
@@ -200,4 +201,55 @@ class PipelineJob {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class PipelineJobIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => PipelineJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),
+    'Managed' => PipelineJobIdentityUnionAsManagedIdentity(
+      ManagedIdentity.fromMap(map),
+    ),
+    'UserIdentity' => PipelineJobIdentityUnionAsUserIdentity(
+      UserIdentity.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PipelineJobIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const PipelineJobIdentityUnionAsAmlToken(final AmlToken value)
+    extends PipelineJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const PipelineJobIdentityUnionAsManagedIdentity(
+  final ManagedIdentity value,
+) extends PipelineJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const PipelineJobIdentityUnionAsUserIdentity(
+  final UserIdentity value,
+) extends PipelineJobIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
 }

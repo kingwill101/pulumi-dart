@@ -32,6 +32,15 @@ func dartTypeSpecFromRawPropertyType(
 		return rawReferenceTypeSpec(typ.Ref, namedTypeRefs, useReferenceTypes, externalRefs)
 	}
 
+	if d := typ.Discriminator; useReferenceTypes && d != nil {
+		tokens := make([]string, len(typ.OneOf))
+		for i, t := range typ.OneOf {
+			tokens[i] = rawRefToken(t.Ref)
+		}
+		if tagged := taggedObjectUnion(d.PropertyName, d.Mapping, tokens, namedTypeRefs); tagged != nil {
+			return packageTypeSpec{Kind: "dynamic", DartType: "dynamic", TaggedUnion: tagged}
+		}
+	}
 	switch typ.Type {
 	case "boolean":
 		return makePackageTypeSpec("scalar", "bool")

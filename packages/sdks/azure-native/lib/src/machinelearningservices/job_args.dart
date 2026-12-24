@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'auto_mljob.dart';
+import 'command_job.dart';
+import 'pipeline_job.dart';
+import 'spark_job.dart';
+import 'sweep_job.dart';
 
 /// {@template pulumi_machinelearningservices_job_args_doc}
 /// The set of arguments for Job.
@@ -42,4 +46,55 @@ class const JobArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class JobArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'AutoML' => JobArgsPropertiesUnionAsAutoMLJob(AutoMLJob.fromMap(map)),
+    'Command' => JobArgsPropertiesUnionAsCommandJob(CommandJob.fromMap(map)),
+    'Pipeline' => JobArgsPropertiesUnionAsPipelineJob(PipelineJob.fromMap(map)),
+    'Spark' => JobArgsPropertiesUnionAsSparkJob(SparkJob.fromMap(map)),
+    'Sweep' => JobArgsPropertiesUnionAsSweepJob(SweepJob.fromMap(map)),
+    _ => throw FormatException('Unknown JobArgsPropertiesUnion discriminator'),
+  };
+}
+
+final class const JobArgsPropertiesUnionAsAutoMLJob(final AutoMLJob value)
+    extends JobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'AutoML', ...value.toMap()};
+}
+
+final class const JobArgsPropertiesUnionAsCommandJob(final CommandJob value)
+    extends JobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Command', ...value.toMap()};
+}
+
+final class const JobArgsPropertiesUnionAsPipelineJob(final PipelineJob value)
+    extends JobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Pipeline', ...value.toMap()};
+}
+
+final class const JobArgsPropertiesUnionAsSparkJob(final SparkJob value)
+    extends JobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Spark', ...value.toMap()};
+}
+
+final class const JobArgsPropertiesUnionAsSweepJob(final SweepJob value)
+    extends JobArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Sweep', ...value.toMap()};
 }

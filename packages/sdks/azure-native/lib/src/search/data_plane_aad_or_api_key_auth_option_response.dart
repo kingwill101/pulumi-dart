@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates that either the API key or an access token from a Microsoft Entra ID tenant can be used for authentication.

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The parameters used to add a new Data Lake Store account while creating a new Data Lake Analytics account.

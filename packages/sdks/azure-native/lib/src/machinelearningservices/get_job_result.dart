@@ -1,7 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'auto_mljob_response.dart';
+import 'command_job_response.dart';
+import 'pipeline_job_response.dart';
+import 'spark_job_response.dart';
+import 'sweep_job_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getJob.
@@ -51,4 +54,72 @@ class const GetJobResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'jobType' wire property.
+sealed class GetJobResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
+    'AutoML' => GetJobResultPropertiesUnionAsAutoMLJobResponse(
+      AutoMLJobResponse.fromMap(map),
+    ),
+    'Command' => GetJobResultPropertiesUnionAsCommandJobResponse(
+      CommandJobResponse.fromMap(map),
+    ),
+    'Pipeline' => GetJobResultPropertiesUnionAsPipelineJobResponse(
+      PipelineJobResponse.fromMap(map),
+    ),
+    'Spark' => GetJobResultPropertiesUnionAsSparkJobResponse(
+      SparkJobResponse.fromMap(map),
+    ),
+    'Sweep' => GetJobResultPropertiesUnionAsSweepJobResponse(
+      SweepJobResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetJobResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetJobResultPropertiesUnionAsAutoMLJobResponse(
+  final AutoMLJobResponse value,
+) extends GetJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'AutoML', ...value.toMap()};
+}
+
+final class const GetJobResultPropertiesUnionAsCommandJobResponse(
+  final CommandJobResponse value,
+) extends GetJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Command', ...value.toMap()};
+}
+
+final class const GetJobResultPropertiesUnionAsPipelineJobResponse(
+  final PipelineJobResponse value,
+) extends GetJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Pipeline', ...value.toMap()};
+}
+
+final class const GetJobResultPropertiesUnionAsSparkJobResponse(
+  final SparkJobResponse value,
+) extends GetJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Spark', ...value.toMap()};
+}
+
+final class const GetJobResultPropertiesUnionAsSweepJobResponse(
+  final SweepJobResponse value,
+) extends GetJobResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'jobType': 'Sweep', ...value.toMap()};
 }

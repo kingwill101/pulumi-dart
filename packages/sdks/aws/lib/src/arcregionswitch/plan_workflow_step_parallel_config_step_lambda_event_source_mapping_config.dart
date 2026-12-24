@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'plan_workflow_step_parallel_config_step_lambda_event_source_mapping_config_region_event_source_mapping.dart';

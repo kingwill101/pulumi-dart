@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'string_resource_args.dart';
 
 class StringResource extends pulumi.CustomResource {
@@ -13,11 +14,11 @@ class StringResource extends pulumi.CustomResource {
     StringResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'multi-argument-invoke:index:StringResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '44.0.0').merge(options),
-        ) {
+         'multi-argument-invoke:index:StringResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '44.0.0').merge(options),
+       ) {
     text = registerOutput<String>('text');
   }
 

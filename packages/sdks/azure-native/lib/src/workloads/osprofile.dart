@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'linux_configuration.dart';
+import 'windows_configuration.dart';
 
 /// Specifies the operating system settings for the virtual machine. Some of the settings cannot be changed once VM is provisioned.
 class const OSProfile({
@@ -37,4 +38,42 @@ class const OSProfile({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'osType' wire property.
+sealed class OSProfileOsConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['osType']) {
+    'Linux' => OSProfileOsConfigurationUnionAsLinuxConfiguration(
+      LinuxConfiguration.fromMap(map),
+    ),
+    'Windows' => OSProfileOsConfigurationUnionAsWindowsConfiguration(
+      WindowsConfiguration.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OSProfileOsConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const OSProfileOsConfigurationUnionAsLinuxConfiguration(
+  final LinuxConfiguration value,
+) extends OSProfileOsConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'osType': 'Linux', ...value.toMap()};
+}
+
+final class const OSProfileOsConfigurationUnionAsWindowsConfiguration(
+  final WindowsConfiguration value,
+) extends OSProfileOsConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'osType': 'Windows', ...value.toMap()};
 }

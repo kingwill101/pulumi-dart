@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'long_term_retention_policy_response.dart';
+import 'simple_retention_policy_response.dart';
 
 /// Azure SQL workload-specific backup policy.
 class const AzureSqlProtectionPolicyResponse({
@@ -46,4 +47,52 @@ class const AzureSqlProtectionPolicyResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class AzureSqlProtectionPolicyResponseRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        LongTermRetentionPolicyResponse.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        SimpleRetentionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureSqlProtectionPolicyResponseRetentionPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+  final LongTermRetentionPolicyResponse value,
+) extends AzureSqlProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+  final SimpleRetentionPolicyResponse value,
+) extends AzureSqlProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
 }

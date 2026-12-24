@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_key_vault_secret_reference_response.dart';
+import 'secure_string_response.dart';
 import 'ssisaccess_credential_response.dart';
 import 'ssischild_package_response.dart';
 
@@ -114,4 +114,47 @@ class const SSISPackageLocationResponse({
       type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SSISPackageLocationResponsePackagePasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      SSISPackageLocationResponsePackagePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        AzureKeyVaultSecretReferenceResponse.fromMap(map),
+      ),
+    'SecureString' =>
+      SSISPackageLocationResponsePackagePasswordUnionAsSecureStringResponse(
+        SecureStringResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SSISPackageLocationResponsePackagePasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const SSISPackageLocationResponsePackagePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+  final AzureKeyVaultSecretReferenceResponse value,
+) extends SSISPackageLocationResponsePackagePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const SSISPackageLocationResponsePackagePasswordUnionAsSecureStringResponse(
+  final SecureStringResponse value,
+) extends SSISPackageLocationResponsePackagePasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

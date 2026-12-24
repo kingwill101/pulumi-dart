@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'managed_identity_credential.dart';
+import 'service_principal_credential.dart';
 
 /// {@template pulumi_datafactory_credential_operation_args_doc}
 /// The set of arguments for CredentialOperation.
@@ -42,4 +43,47 @@ class const CredentialOperationArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class CredentialOperationArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ManagedIdentity' =>
+      CredentialOperationArgsPropertiesUnionAsManagedIdentityCredential(
+        ManagedIdentityCredential.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      CredentialOperationArgsPropertiesUnionAsServicePrincipalCredential(
+        ServicePrincipalCredential.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown CredentialOperationArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const CredentialOperationArgsPropertiesUnionAsManagedIdentityCredential(
+  final ManagedIdentityCredential value,
+) extends CredentialOperationArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ManagedIdentity', ...value.toMap()};
+}
+
+final class const CredentialOperationArgsPropertiesUnionAsServicePrincipalCredential(
+  final ServicePrincipalCredential value,
+) extends CredentialOperationArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

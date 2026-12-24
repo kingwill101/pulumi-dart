@@ -1,6 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'account_key_datastore_credentials_response.dart';
+import 'certificate_datastore_credentials_response.dart';
+import 'none_datastore_credentials_response.dart';
+import 'sas_datastore_credentials_response.dart';
+import 'service_principal_datastore_credentials_response.dart';
 
 /// Azure File datastore configuration.
 class AzureFileDatastoreResponse {
@@ -140,4 +144,86 @@ class AzureFileDatastoreResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'credentialsType' wire property.
+sealed class AzureFileDatastoreResponseCredentialsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
+    'AccountKey' =>
+      AzureFileDatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+        AccountKeyDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'Certificate' =>
+      AzureFileDatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+        CertificateDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'None' =>
+      AzureFileDatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+        NoneDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'Sas' =>
+      AzureFileDatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+        SasDatastoreCredentialsResponse.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      AzureFileDatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+        ServicePrincipalDatastoreCredentialsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureFileDatastoreResponseCredentialsUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureFileDatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+  final AccountKeyDatastoreCredentialsResponse value,
+) extends AzureFileDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'AccountKey',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileDatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+  final CertificateDatastoreCredentialsResponse value,
+) extends AzureFileDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'Certificate',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureFileDatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+  final NoneDatastoreCredentialsResponse value,
+) extends AzureFileDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'None', ...value.toMap()};
+}
+
+final class const AzureFileDatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+  final SasDatastoreCredentialsResponse value,
+) extends AzureFileDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'Sas', ...value.toMap()};
+}
+
+final class const AzureFileDatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+  final ServicePrincipalDatastoreCredentialsResponse value,
+) extends AzureFileDatastoreResponseCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

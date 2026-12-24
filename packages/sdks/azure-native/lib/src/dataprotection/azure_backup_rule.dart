@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'adhoc_based_trigger_context.dart';
 import 'azure_backup_params.dart';
 import 'data_store_info_base.dart';
+import 'schedule_based_trigger_context.dart';
 
 /// Azure backup rule
 class const AzureBackupRule({
@@ -53,4 +53,50 @@ class const AzureBackupRule({
       trigger: pulumi.decodeInput(map['trigger'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'objectType' wire property.
+sealed class AzureBackupRuleTriggerUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
+    'AdhocBasedTriggerContext' =>
+      AzureBackupRuleTriggerUnionAsAdhocBasedTriggerContext(
+        AdhocBasedTriggerContext.fromMap(map),
+      ),
+    'ScheduleBasedTriggerContext' =>
+      AzureBackupRuleTriggerUnionAsScheduleBasedTriggerContext(
+        ScheduleBasedTriggerContext.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureBackupRuleTriggerUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureBackupRuleTriggerUnionAsAdhocBasedTriggerContext(
+  final AdhocBasedTriggerContext value,
+) extends AzureBackupRuleTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'AdhocBasedTriggerContext',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureBackupRuleTriggerUnionAsScheduleBasedTriggerContext(
+  final ScheduleBasedTriggerContext value,
+) extends AzureBackupRuleTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'ScheduleBasedTriggerContext',
+    ...value.toMap(),
+  };
 }

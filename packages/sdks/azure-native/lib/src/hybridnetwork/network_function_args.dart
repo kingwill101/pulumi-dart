@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'managed_service_identity.dart';
+import 'network_function_value_with_secrets.dart';
+import 'network_function_value_without_secrets.dart';
 
 /// {@template pulumi_hybridnetwork_network_function_args_doc}
 /// The set of arguments for NetworkFunction.
@@ -70,4 +70,52 @@ class const NetworkFunctionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class NetworkFunctionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Open' =>
+      NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithoutSecrets(
+        NetworkFunctionValueWithoutSecrets.fromMap(map),
+      ),
+    'Secret' =>
+      NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithSecrets(
+        NetworkFunctionValueWithSecrets.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkFunctionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithoutSecrets(
+  final NetworkFunctionValueWithoutSecrets value,
+) extends NetworkFunctionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Open',
+    ...value.toMap(),
+  };
+}
+
+final class const NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithSecrets(
+  final NetworkFunctionValueWithSecrets value,
+) extends NetworkFunctionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Secret',
+    ...value.toMap(),
+  };
 }

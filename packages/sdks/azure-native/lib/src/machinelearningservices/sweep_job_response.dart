@@ -1,13 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'aml_token_response.dart';
+import 'bandit_policy_response.dart';
+import 'bayesian_sampling_algorithm_response.dart';
+import 'grid_sampling_algorithm_response.dart';
 import 'job_service_response.dart';
+import 'managed_identity_response.dart';
+import 'median_stopping_policy_response.dart';
 import 'notification_setting_response.dart';
 import 'objective_response.dart';
 import 'queue_settings_response.dart';
+import 'random_sampling_algorithm_response.dart';
 import 'sweep_job_limits_response.dart';
 import 'trial_component_response.dart';
+import 'truncation_selection_policy_response.dart';
+import 'user_identity_response.dart';
 
 /// Sweep job definition.
 class SweepJobResponse {
@@ -267,4 +274,176 @@ class SweepJobResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'policyType' wire property.
+sealed class SweepJobResponseEarlyTerminationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['policyType']) {
+    'Bandit' => SweepJobResponseEarlyTerminationUnionAsBanditPolicyResponse(
+      BanditPolicyResponse.fromMap(map),
+    ),
+    'MedianStopping' =>
+      SweepJobResponseEarlyTerminationUnionAsMedianStoppingPolicyResponse(
+        MedianStoppingPolicyResponse.fromMap(map),
+      ),
+    'TruncationSelection' =>
+      SweepJobResponseEarlyTerminationUnionAsTruncationSelectionPolicyResponse(
+        TruncationSelectionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SweepJobResponseEarlyTerminationUnion discriminator',
+    ),
+  };
+}
+
+final class const SweepJobResponseEarlyTerminationUnionAsBanditPolicyResponse(
+  final BanditPolicyResponse value,
+) extends SweepJobResponseEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'policyType': 'Bandit', ...value.toMap()};
+}
+
+final class const SweepJobResponseEarlyTerminationUnionAsMedianStoppingPolicyResponse(
+  final MedianStoppingPolicyResponse value,
+) extends SweepJobResponseEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'policyType': 'MedianStopping',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobResponseEarlyTerminationUnionAsTruncationSelectionPolicyResponse(
+  final TruncationSelectionPolicyResponse value,
+) extends SweepJobResponseEarlyTerminationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'policyType': 'TruncationSelection',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'identityType' wire property.
+sealed class SweepJobResponseIdentityUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
+    'AMLToken' => SweepJobResponseIdentityUnionAsAmlTokenResponse(
+      AmlTokenResponse.fromMap(map),
+    ),
+    'Managed' => SweepJobResponseIdentityUnionAsManagedIdentityResponse(
+      ManagedIdentityResponse.fromMap(map),
+    ),
+    'UserIdentity' => SweepJobResponseIdentityUnionAsUserIdentityResponse(
+      UserIdentityResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SweepJobResponseIdentityUnion discriminator',
+    ),
+  };
+}
+
+final class const SweepJobResponseIdentityUnionAsAmlTokenResponse(
+  final AmlTokenResponse value,
+) extends SweepJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'AMLToken',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobResponseIdentityUnionAsManagedIdentityResponse(
+  final ManagedIdentityResponse value,
+) extends SweepJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {'identityType': 'Managed', ...value.toMap()};
+}
+
+final class const SweepJobResponseIdentityUnionAsUserIdentityResponse(
+  final UserIdentityResponse value,
+) extends SweepJobResponseIdentityUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'identityType': 'UserIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'samplingAlgorithmType' wire property.
+sealed class SweepJobResponseSamplingAlgorithmUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['samplingAlgorithmType']) {
+    'Bayesian' =>
+      SweepJobResponseSamplingAlgorithmUnionAsBayesianSamplingAlgorithmResponse(
+        BayesianSamplingAlgorithmResponse.fromMap(map),
+      ),
+    'Grid' =>
+      SweepJobResponseSamplingAlgorithmUnionAsGridSamplingAlgorithmResponse(
+        GridSamplingAlgorithmResponse.fromMap(map),
+      ),
+    'Random' =>
+      SweepJobResponseSamplingAlgorithmUnionAsRandomSamplingAlgorithmResponse(
+        RandomSamplingAlgorithmResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SweepJobResponseSamplingAlgorithmUnion discriminator',
+    ),
+  };
+}
+
+final class const SweepJobResponseSamplingAlgorithmUnionAsBayesianSamplingAlgorithmResponse(
+  final BayesianSamplingAlgorithmResponse value,
+) extends SweepJobResponseSamplingAlgorithmUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'samplingAlgorithmType': 'Bayesian',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobResponseSamplingAlgorithmUnionAsGridSamplingAlgorithmResponse(
+  final GridSamplingAlgorithmResponse value,
+) extends SweepJobResponseSamplingAlgorithmUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'samplingAlgorithmType': 'Grid',
+    ...value.toMap(),
+  };
+}
+
+final class const SweepJobResponseSamplingAlgorithmUnionAsRandomSamplingAlgorithmResponse(
+  final RandomSamplingAlgorithmResponse value,
+) extends SweepJobResponseSamplingAlgorithmUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'samplingAlgorithmType': 'Random',
+    ...value.toMap(),
+  };
 }

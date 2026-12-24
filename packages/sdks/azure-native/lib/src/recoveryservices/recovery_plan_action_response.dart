@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'recovery_plan_automation_runbook_action_details_response.dart';
+import 'recovery_plan_manual_action_details_response.dart';
+import 'recovery_plan_script_action_details_response.dart';
 
 /// Recovery plan action details.
 class const RecoveryPlanActionResponse({
@@ -39,4 +41,64 @@ class const RecoveryPlanActionResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class RecoveryPlanActionResponseCustomDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'AutomationRunbookActionDetails' =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanAutomationRunbookActionDetailsResponse(
+        RecoveryPlanAutomationRunbookActionDetailsResponse.fromMap(map),
+      ),
+    'ManualActionDetails' =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanManualActionDetailsResponse(
+        RecoveryPlanManualActionDetailsResponse.fromMap(map),
+      ),
+    'ScriptActionDetails' =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanScriptActionDetailsResponse(
+        RecoveryPlanScriptActionDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RecoveryPlanActionResponseCustomDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanAutomationRunbookActionDetailsResponse(
+  final RecoveryPlanAutomationRunbookActionDetailsResponse value,
+) extends RecoveryPlanActionResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'AutomationRunbookActionDetails',
+    ...value.toMap(),
+  };
+}
+
+final class const RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanManualActionDetailsResponse(
+  final RecoveryPlanManualActionDetailsResponse value,
+) extends RecoveryPlanActionResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ManualActionDetails',
+    ...value.toMap(),
+  };
+}
+
+final class const RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanScriptActionDetailsResponse(
+  final RecoveryPlanScriptActionDetailsResponse value,
+) extends RecoveryPlanActionResponseCustomDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ScriptActionDetails',
+    ...value.toMap(),
+  };
 }

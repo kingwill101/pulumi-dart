@@ -1,10 +1,22 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_location.dart';
+import 'amazon_s3_location.dart';
+import 'azure_blob_fslocation.dart';
+import 'azure_blob_storage_location.dart';
+import 'azure_data_lake_store_location.dart';
+import 'azure_file_storage_location.dart';
 import 'dataset_folder.dart';
+import 'file_server_location.dart';
+import 'ftp_server_location.dart';
+import 'google_cloud_storage_location.dart';
+import 'hdfs_location.dart';
+import 'http_server_location.dart';
+import 'lake_house_location.dart';
 import 'linked_service_reference.dart';
+import 'oracle_cloud_storage_location.dart';
 import 'parameter_specification.dart';
+import 'sftp_location.dart';
 
 /// Avro dataset.
 class const AvroDataset({
@@ -112,4 +124,204 @@ class const AvroDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AvroDatasetLocationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleLocation' =>
+      AvroDatasetLocationUnionAsAmazonS3CompatibleLocation(
+        AmazonS3CompatibleLocation.fromMap(map),
+      ),
+    'AmazonS3Location' => AvroDatasetLocationUnionAsAmazonS3Location(
+      AmazonS3Location.fromMap(map),
+    ),
+    'AzureBlobFSLocation' => AvroDatasetLocationUnionAsAzureBlobFSLocation(
+      AzureBlobFSLocation.fromMap(map),
+    ),
+    'AzureBlobStorageLocation' =>
+      AvroDatasetLocationUnionAsAzureBlobStorageLocation(
+        AzureBlobStorageLocation.fromMap(map),
+      ),
+    'AzureDataLakeStoreLocation' =>
+      AvroDatasetLocationUnionAsAzureDataLakeStoreLocation(
+        AzureDataLakeStoreLocation.fromMap(map),
+      ),
+    'AzureFileStorageLocation' =>
+      AvroDatasetLocationUnionAsAzureFileStorageLocation(
+        AzureFileStorageLocation.fromMap(map),
+      ),
+    'FileServerLocation' => AvroDatasetLocationUnionAsFileServerLocation(
+      FileServerLocation.fromMap(map),
+    ),
+    'FtpServerLocation' => AvroDatasetLocationUnionAsFtpServerLocation(
+      FtpServerLocation.fromMap(map),
+    ),
+    'GoogleCloudStorageLocation' =>
+      AvroDatasetLocationUnionAsGoogleCloudStorageLocation(
+        GoogleCloudStorageLocation.fromMap(map),
+      ),
+    'HdfsLocation' => AvroDatasetLocationUnionAsHdfsLocation(
+      HdfsLocation.fromMap(map),
+    ),
+    'HttpServerLocation' => AvroDatasetLocationUnionAsHttpServerLocation(
+      HttpServerLocation.fromMap(map),
+    ),
+    'LakeHouseLocation' => AvroDatasetLocationUnionAsLakeHouseLocation(
+      LakeHouseLocation.fromMap(map),
+    ),
+    'OracleCloudStorageLocation' =>
+      AvroDatasetLocationUnionAsOracleCloudStorageLocation(
+        OracleCloudStorageLocation.fromMap(map),
+      ),
+    'SftpLocation' => AvroDatasetLocationUnionAsSftpLocation(
+      SftpLocation.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AvroDatasetLocationUnion discriminator',
+    ),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAmazonS3CompatibleLocation(
+  final AmazonS3CompatibleLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAmazonS3Location(
+  final AmazonS3Location value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3Location',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAzureBlobFSLocation(
+  final AzureBlobFSLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAzureBlobStorageLocation(
+  final AzureBlobStorageLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAzureDataLakeStoreLocation(
+  final AzureDataLakeStoreLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsAzureFileStorageLocation(
+  final AzureFileStorageLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsFileServerLocation(
+  final FileServerLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsFtpServerLocation(
+  final FtpServerLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FtpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsGoogleCloudStorageLocation(
+  final GoogleCloudStorageLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsHdfsLocation(
+  final HdfsLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HdfsLocation', ...value.toMap()};
+}
+
+final class const AvroDatasetLocationUnionAsHttpServerLocation(
+  final HttpServerLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsLakeHouseLocation(
+  final LakeHouseLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsOracleCloudStorageLocation(
+  final OracleCloudStorageLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const AvroDatasetLocationUnionAsSftpLocation(
+  final SftpLocation value,
+) extends AvroDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SftpLocation', ...value.toMap()};
 }

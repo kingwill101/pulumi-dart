@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'configuration_value_with_secrets_response.dart';
+import 'configuration_value_without_secrets_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getConfigurationGroupValue.
@@ -64,4 +64,52 @@ class const GetConfigurationGroupValueResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class GetConfigurationGroupValueResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Open' =>
+      GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithoutSecretsResponse(
+        ConfigurationValueWithoutSecretsResponse.fromMap(map),
+      ),
+    'Secret' =>
+      GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithSecretsResponse(
+        ConfigurationValueWithSecretsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetConfigurationGroupValueResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithoutSecretsResponse(
+  final ConfigurationValueWithoutSecretsResponse value,
+) extends GetConfigurationGroupValueResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Open',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithSecretsResponse(
+  final ConfigurationValueWithSecretsResponse value,
+) extends GetConfigurationGroupValueResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Secret',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_first_party_managed_certificate_parameters.dart';
+import 'customer_certificate_parameters.dart';
+import 'managed_certificate_parameters.dart';
+import 'url_signing_key_parameters.dart';
 
 /// {@template pulumi_cdn_secret_args_doc}
 /// The set of arguments for Secret.
@@ -45,4 +48,74 @@ class const SecretArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class SecretArgsParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureFirstPartyManagedCertificate' =>
+      SecretArgsParametersUnionAsAzureFirstPartyManagedCertificateParameters(
+        AzureFirstPartyManagedCertificateParameters.fromMap(map),
+      ),
+    'CustomerCertificate' =>
+      SecretArgsParametersUnionAsCustomerCertificateParameters(
+        CustomerCertificateParameters.fromMap(map),
+      ),
+    'ManagedCertificate' =>
+      SecretArgsParametersUnionAsManagedCertificateParameters(
+        ManagedCertificateParameters.fromMap(map),
+      ),
+    'UrlSigningKey' => SecretArgsParametersUnionAsUrlSigningKeyParameters(
+      UrlSigningKeyParameters.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SecretArgsParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const SecretArgsParametersUnionAsAzureFirstPartyManagedCertificateParameters(
+  final AzureFirstPartyManagedCertificateParameters value,
+) extends SecretArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFirstPartyManagedCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const SecretArgsParametersUnionAsCustomerCertificateParameters(
+  final CustomerCertificateParameters value,
+) extends SecretArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'CustomerCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const SecretArgsParametersUnionAsManagedCertificateParameters(
+  final ManagedCertificateParameters value,
+) extends SecretArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ManagedCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const SecretArgsParametersUnionAsUrlSigningKeyParameters(
+  final UrlSigningKeyParameters value,
+) extends SecretArgsParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'UrlSigningKey', ...value.toMap()};
 }

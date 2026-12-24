@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'registry_endpoint_trusted_signing_key_config_map_response.dart';
+import 'registry_endpoint_trusted_signing_key_secret_response.dart';
 
 /// RegistryEndpointTrustedSettings properties
 class const RegistryEndpointTrustedSettingsResponse({
@@ -19,4 +20,44 @@ class const RegistryEndpointTrustedSettingsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ConfigMap' =>
+      RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeyConfigMapResponse(
+        RegistryEndpointTrustedSigningKeyConfigMapResponse.fromMap(map),
+      ),
+    'Secret' =>
+      RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeySecretResponse(
+        RegistryEndpointTrustedSigningKeySecretResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion discriminator',
+    ),
+  };
+}
+
+final class const RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeyConfigMapResponse(
+  final RegistryEndpointTrustedSigningKeyConfigMapResponse value,
+) extends RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ConfigMap', ...value.toMap()};
+}
+
+final class const RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeySecretResponse(
+  final RegistryEndpointTrustedSigningKeySecretResponse value,
+) extends RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Secret', ...value.toMap()};
 }

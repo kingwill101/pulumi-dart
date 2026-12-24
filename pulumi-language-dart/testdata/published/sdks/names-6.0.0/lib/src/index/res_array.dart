@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'res_array_args.dart';
 
 class ResArray extends pulumi.CustomResource {
@@ -13,11 +14,11 @@ class ResArray extends pulumi.CustomResource {
     ResArrayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'names:index:ResArray',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.0.0').merge(options),
-        ) {
+         'names:index:ResArray',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.0.0').merge(options),
+       ) {
     value = registerOutput<bool>('value');
   }
 

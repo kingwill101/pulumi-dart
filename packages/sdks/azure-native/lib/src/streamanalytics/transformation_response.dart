@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A transformation object, containing all information associated with the named transformation. All transformations are contained under a streaming job.

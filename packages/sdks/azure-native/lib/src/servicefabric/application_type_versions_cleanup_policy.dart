@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The policy used to clean up unused versions. When the policy is not specified explicitly, the default unused application versions to keep will be 3.

@@ -1,6 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_blob_fswrite_settings_response.dart';
+import 'azure_blob_storage_write_settings_response.dart';
+import 'azure_data_lake_store_write_settings_response.dart';
+import 'azure_file_storage_write_settings_response.dart';
+import 'file_server_write_settings_response.dart';
+import 'lake_house_write_settings_response.dart';
+import 'sftp_write_settings_response.dart';
 
 /// A copy activity Binary sink.
 class const BinarySinkResponse({
@@ -75,4 +81,120 @@ class const BinarySinkResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class BinarySinkResponseStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        AzureBlobFSWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        AzureBlobStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        AzureDataLakeStoreWriteSettingsResponse.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        AzureFileStorageWriteSettingsResponse.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+        FileServerWriteSettingsResponse.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+        LakeHouseWriteSettingsResponse.fromMap(map),
+      ),
+    'SftpWriteSettings' =>
+      BinarySinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+        SftpWriteSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown BinarySinkResponseStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+  final AzureBlobFSWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+  final AzureBlobStorageWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+  final AzureDataLakeStoreWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+  final AzureFileStorageWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+  final FileServerWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+  final LakeHouseWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(
+  final SftpWriteSettingsResponse value,
+) extends BinarySinkResponseStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

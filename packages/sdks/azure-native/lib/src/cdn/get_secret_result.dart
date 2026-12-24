@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_first_party_managed_certificate_parameters_response.dart';
+import 'customer_certificate_parameters_response.dart';
+import 'managed_certificate_parameters_response.dart';
 import 'system_data_response.dart';
+import 'url_signing_key_parameters_response.dart';
 
 /// Result data returned by getSecret.
 class const GetSecretResult({
@@ -73,4 +75,75 @@ class const GetSecretResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetSecretResultParametersUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureFirstPartyManagedCertificate' =>
+      GetSecretResultParametersUnionAsAzureFirstPartyManagedCertificateParametersResponse(
+        AzureFirstPartyManagedCertificateParametersResponse.fromMap(map),
+      ),
+    'CustomerCertificate' =>
+      GetSecretResultParametersUnionAsCustomerCertificateParametersResponse(
+        CustomerCertificateParametersResponse.fromMap(map),
+      ),
+    'ManagedCertificate' =>
+      GetSecretResultParametersUnionAsManagedCertificateParametersResponse(
+        ManagedCertificateParametersResponse.fromMap(map),
+      ),
+    'UrlSigningKey' =>
+      GetSecretResultParametersUnionAsUrlSigningKeyParametersResponse(
+        UrlSigningKeyParametersResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetSecretResultParametersUnion discriminator',
+    ),
+  };
+}
+
+final class const GetSecretResultParametersUnionAsAzureFirstPartyManagedCertificateParametersResponse(
+  final AzureFirstPartyManagedCertificateParametersResponse value,
+) extends GetSecretResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFirstPartyManagedCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecretResultParametersUnionAsCustomerCertificateParametersResponse(
+  final CustomerCertificateParametersResponse value,
+) extends GetSecretResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'CustomerCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecretResultParametersUnionAsManagedCertificateParametersResponse(
+  final ManagedCertificateParametersResponse value,
+) extends GetSecretResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ManagedCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const GetSecretResultParametersUnionAsUrlSigningKeyParametersResponse(
+  final UrlSigningKeyParametersResponse value,
+) extends GetSecretResultParametersUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'UrlSigningKey', ...value.toMap()};
 }

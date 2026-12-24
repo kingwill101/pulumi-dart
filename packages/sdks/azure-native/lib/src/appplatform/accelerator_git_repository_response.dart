@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'accelerator_basic_auth_setting_response.dart';
+import 'accelerator_public_setting_response.dart';
+import 'accelerator_ssh_setting_response.dart';
 
 class const AcceleratorGitRepositoryResponse({
   /// Properties of the auth setting payload.
@@ -50,4 +52,55 @@ class const AcceleratorGitRepositoryResponse({
       url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class AcceleratorGitRepositoryResponseAuthSettingUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'BasicAuth' =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorBasicAuthSettingResponse(
+        AcceleratorBasicAuthSettingResponse.fromMap(map),
+      ),
+    'Public' =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorPublicSettingResponse(
+        AcceleratorPublicSettingResponse.fromMap(map),
+      ),
+    'SSH' =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorSshSettingResponse(
+        AcceleratorSshSettingResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AcceleratorGitRepositoryResponseAuthSettingUnion discriminator',
+    ),
+  };
+}
+
+final class const AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorBasicAuthSettingResponse(
+  final AcceleratorBasicAuthSettingResponse value,
+) extends AcceleratorGitRepositoryResponseAuthSettingUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'BasicAuth', ...value.toMap()};
+}
+
+final class const AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorPublicSettingResponse(
+  final AcceleratorPublicSettingResponse value,
+) extends AcceleratorGitRepositoryResponseAuthSettingUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'Public', ...value.toMap()};
+}
+
+final class const AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorSshSettingResponse(
+  final AcceleratorSshSettingResponse value,
+) extends AcceleratorGitRepositoryResponseAuthSettingUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'SSH', ...value.toMap()};
 }

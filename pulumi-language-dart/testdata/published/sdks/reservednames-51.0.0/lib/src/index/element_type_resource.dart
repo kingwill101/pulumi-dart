@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'element_type.dart';
 import 'element_type_args.dart';
 
@@ -14,12 +15,15 @@ class ElementTypeResource extends pulumi.CustomResource {
     ElementTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'reservednames:index:ElementType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '51.0.0').merge(options),
-        ) {
-    elementType = registerOutput<ElementType>('elementType', decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap));
+         'reservednames:index:ElementType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '51.0.0').merge(options),
+       ) {
+    elementType = registerOutput<ElementType>(
+      'elementType',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ElementTypeResource] resource.
@@ -31,6 +35,9 @@ class ElementTypeResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    elementType = registerOutput<ElementType>('elementType', decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap));
+    elementType = registerOutput<ElementType>(
+      'elementType',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ElementType.fromMap),
+    );
   }
 }

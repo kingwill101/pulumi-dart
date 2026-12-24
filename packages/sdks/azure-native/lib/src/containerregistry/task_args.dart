@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'agent_properties.dart';
 import 'credentials.dart';
+import 'docker_build_step.dart';
+import 'encoded_task_step.dart';
+import 'file_task_step.dart';
 import 'identity_properties.dart';
 import 'platform_properties.dart';
 import 'trigger_properties.dart';
@@ -198,4 +199,46 @@ class TaskArgs {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class TaskArgsStepUnion implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Docker' => TaskArgsStepUnionAsDockerBuildStep(
+      DockerBuildStep.fromMap(map),
+    ),
+    'EncodedTask' => TaskArgsStepUnionAsEncodedTaskStep(
+      EncodedTaskStep.fromMap(map),
+    ),
+    'FileTask' => TaskArgsStepUnionAsFileTaskStep(FileTaskStep.fromMap(map)),
+    _ => throw FormatException('Unknown TaskArgsStepUnion discriminator'),
+  };
+}
+
+final class const TaskArgsStepUnionAsDockerBuildStep(
+  final DockerBuildStep value,
+) extends TaskArgsStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Docker', ...value.toMap()};
+}
+
+final class const TaskArgsStepUnionAsEncodedTaskStep(
+  final EncodedTaskStep value,
+) extends TaskArgsStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'EncodedTask', ...value.toMap()};
+}
+
+final class const TaskArgsStepUnionAsFileTaskStep(final FileTaskStep value)
+    extends TaskArgsStepUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FileTask', ...value.toMap()};
 }

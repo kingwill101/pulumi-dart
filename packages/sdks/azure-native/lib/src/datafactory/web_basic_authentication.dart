@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_key_vault_secret_reference.dart';
+import 'secure_string.dart';
 
 /// A WebLinkedService that uses basic authentication to communicate with an HTTP endpoint.
 class const WebBasicAuthentication({
@@ -37,4 +38,46 @@ class const WebBasicAuthentication({
       username: pulumi.decodeInput(map['username'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class WebBasicAuthenticationPasswordUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureKeyVaultSecret' =>
+      WebBasicAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
+        AzureKeyVaultSecretReference.fromMap(map),
+      ),
+    'SecureString' => WebBasicAuthenticationPasswordUnionAsSecureString(
+      SecureString.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown WebBasicAuthenticationPasswordUnion discriminator',
+    ),
+  };
+}
+
+final class const WebBasicAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
+  final AzureKeyVaultSecretReference value,
+) extends WebBasicAuthenticationPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureKeyVaultSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const WebBasicAuthenticationPasswordUnionAsSecureString(
+  final SecureString value,
+) extends WebBasicAuthenticationPasswordUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SecureString', ...value.toMap()};
 }

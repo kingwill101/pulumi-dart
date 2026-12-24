@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 import 'provider_identity_result.dart';
 import 'provider_prefixed_args.dart';
@@ -17,11 +18,11 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'call',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '15.7.9').merge(options),
-        ) {
+         'call',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '15.7.9').merge(options),
+       ) {
     value = registerOutput<String>('value');
   }
 
@@ -38,9 +39,7 @@ class ProviderProvider extends pulumi.ProviderResource {
 
   /// The `prefixed` method of the `call` package's provider. Accepts a string and returns the provider's `value` configuration prefixed with that string.
   /// [args] Arguments passed to this method call. {@macro pulumi_providers_provider_prefixed_args_doc}
-  Future<ProviderPrefixedResult> prefixed({
-    ProviderPrefixedArgs? args,
-  }) async {
+  Future<ProviderPrefixedResult> prefixed({ProviderPrefixedArgs? args}) async {
     final deployment = pulumi.DeploymentImpl.instance as pulumi.DeploymentImpl;
     final result = await deployment.callWithResult<Map<String, dynamic>>(
       'pulumi:providers:call/prefixed',

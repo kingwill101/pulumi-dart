@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'docker_build_request.dart';
+import 'encoded_task_run_request.dart';
+import 'file_task_run_request.dart';
 import 'identity_properties.dart';
+import 'task_run_request.dart';
 
 /// {@template pulumi_containerregistry_task_run_args_doc}
 /// The set of arguments for TaskRun.
@@ -78,4 +80,72 @@ class const TaskRunArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class TaskRunArgsRunRequestUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'DockerBuildRequest' => TaskRunArgsRunRequestUnionAsDockerBuildRequest(
+      DockerBuildRequest.fromMap(map),
+    ),
+    'EncodedTaskRunRequest' =>
+      TaskRunArgsRunRequestUnionAsEncodedTaskRunRequest(
+        EncodedTaskRunRequest.fromMap(map),
+      ),
+    'FileTaskRunRequest' => TaskRunArgsRunRequestUnionAsFileTaskRunRequest(
+      FileTaskRunRequest.fromMap(map),
+    ),
+    'TaskRunRequest' => TaskRunArgsRunRequestUnionAsTaskRunRequest(
+      TaskRunRequest.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown TaskRunArgsRunRequestUnion discriminator',
+    ),
+  };
+}
+
+final class const TaskRunArgsRunRequestUnionAsDockerBuildRequest(
+  final DockerBuildRequest value,
+) extends TaskRunArgsRunRequestUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'DockerBuildRequest',
+    ...value.toMap(),
+  };
+}
+
+final class const TaskRunArgsRunRequestUnionAsEncodedTaskRunRequest(
+  final EncodedTaskRunRequest value,
+) extends TaskRunArgsRunRequestUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'EncodedTaskRunRequest',
+    ...value.toMap(),
+  };
+}
+
+final class const TaskRunArgsRunRequestUnionAsFileTaskRunRequest(
+  final FileTaskRunRequest value,
+) extends TaskRunArgsRunRequestUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileTaskRunRequest',
+    ...value.toMap(),
+  };
+}
+
+final class const TaskRunArgsRunRequestUnionAsTaskRunRequest(
+  final TaskRunRequest value,
+) extends TaskRunArgsRunRequestUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TaskRunRequest', ...value.toMap()};
 }

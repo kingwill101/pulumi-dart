@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_args.dart';
 import 'component_refs_args.dart';
 import 'component_refs_result.dart';
@@ -16,20 +17,27 @@ class Component extends pulumi.ComponentResource {
     ComponentArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'component-property-deps:index:Component',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '1.33.7').merge(options),
-          remote: true,
-        ) {
-    propertyDeps = registerOutput<Map<String, List<String>>?>('propertyDeps', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeMap(value, (value) => pulumi.decodeList(value, pulumi.decodeString))));
+         'component-property-deps:index:Component',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '1.33.7').merge(options),
+         remote: true,
+       ) {
+    propertyDeps = registerOutput<Map<String, List<String>>?>(
+      'propertyDeps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
+    );
   }
 
   /// The `refs` method of the `Component` component resource. Returns the call request's property dependencies.
   /// [args] Arguments passed to this method call. {@macro pulumi_index_component_refs_args_doc}
-  Future<ComponentRefsResult> refs({
-    ComponentRefsArgs? args,
-  }) async {
+  Future<ComponentRefsResult> refs({ComponentRefsArgs? args}) async {
     final deployment = pulumi.DeploymentImpl.instance as pulumi.DeploymentImpl;
     final result = await deployment.callWithResult<Map<String, dynamic>>(
       'component-property-deps:index:Component/refs',

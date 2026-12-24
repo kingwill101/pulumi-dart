@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'fqdn_outbound_rule.dart';
+import 'private_endpoint_outbound_rule.dart';
+import 'service_tag_outbound_rule.dart';
 
 /// {@template pulumi_machinelearningservices_managed_network_settings_rule_args_doc}
 /// The set of arguments for ManagedNetworkSettingsRule.
@@ -45,4 +47,54 @@ class const ManagedNetworkSettingsRuleArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ManagedNetworkSettingsRuleArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'FQDN' => ManagedNetworkSettingsRuleArgsPropertiesUnionAsFqdnOutboundRule(
+      FqdnOutboundRule.fromMap(map),
+    ),
+    'PrivateEndpoint' =>
+      ManagedNetworkSettingsRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(
+        PrivateEndpointOutboundRule.fromMap(map),
+      ),
+    'ServiceTag' =>
+      ManagedNetworkSettingsRuleArgsPropertiesUnionAsServiceTagOutboundRule(
+        ServiceTagOutboundRule.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ManagedNetworkSettingsRuleArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ManagedNetworkSettingsRuleArgsPropertiesUnionAsFqdnOutboundRule(
+  final FqdnOutboundRule value,
+) extends ManagedNetworkSettingsRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FQDN', ...value.toMap()};
+}
+
+final class const ManagedNetworkSettingsRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(
+  final PrivateEndpointOutboundRule value,
+) extends ManagedNetworkSettingsRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'PrivateEndpoint', ...value.toMap()};
+}
+
+final class const ManagedNetworkSettingsRuleArgsPropertiesUnionAsServiceTagOutboundRule(
+  final ServiceTagOutboundRule value,
+) extends ManagedNetworkSettingsRuleArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ServiceTag', ...value.toMap()};
 }

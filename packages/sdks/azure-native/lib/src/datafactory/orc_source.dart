@@ -1,6 +1,19 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'amazon_s3_compatible_read_settings.dart';
+import 'amazon_s3_read_settings.dart';
+import 'azure_blob_fsread_settings.dart';
+import 'azure_blob_storage_read_settings.dart';
+import 'azure_data_lake_store_read_settings.dart';
+import 'azure_file_storage_read_settings.dart';
+import 'file_server_read_settings.dart';
+import 'ftp_read_settings.dart';
+import 'google_cloud_storage_read_settings.dart';
+import 'hdfs_read_settings.dart';
+import 'http_read_settings.dart';
+import 'lake_house_read_settings.dart';
+import 'oracle_cloud_storage_read_settings.dart';
+import 'sftp_read_settings.dart';
 
 /// A copy activity ORC source.
 class const OrcSource({
@@ -67,4 +80,210 @@ class const OrcSource({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OrcSourceStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      OrcSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        AmazonS3CompatibleReadSettings.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' => OrcSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+      AmazonS3ReadSettings.fromMap(map),
+    ),
+    'AzureBlobFSReadSettings' =>
+      OrcSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+        AzureBlobFSReadSettings.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      OrcSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+        AzureBlobStorageReadSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      OrcSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        AzureDataLakeStoreReadSettings.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      OrcSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+        AzureFileStorageReadSettings.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      OrcSourceStoreSettingsUnionAsFileServerReadSettings(
+        FileServerReadSettings.fromMap(map),
+      ),
+    'FtpReadSettings' => OrcSourceStoreSettingsUnionAsFtpReadSettings(
+      FtpReadSettings.fromMap(map),
+    ),
+    'GoogleCloudStorageReadSettings' =>
+      OrcSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        GoogleCloudStorageReadSettings.fromMap(map),
+      ),
+    'HdfsReadSettings' => OrcSourceStoreSettingsUnionAsHdfsReadSettings(
+      HdfsReadSettings.fromMap(map),
+    ),
+    'HttpReadSettings' => OrcSourceStoreSettingsUnionAsHttpReadSettings(
+      HttpReadSettings.fromMap(map),
+    ),
+    'LakeHouseReadSettings' =>
+      OrcSourceStoreSettingsUnionAsLakeHouseReadSettings(
+        LakeHouseReadSettings.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      OrcSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        OracleCloudStorageReadSettings.fromMap(map),
+      ),
+    'SftpReadSettings' => OrcSourceStoreSettingsUnionAsSftpReadSettings(
+      SftpReadSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OrcSourceStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+  final AmazonS3CompatibleReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+  final AmazonS3ReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+  final AzureBlobFSReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+  final AzureBlobStorageReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+  final AzureDataLakeStoreReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+  final AzureFileStorageReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsFileServerReadSettings(
+  final FileServerReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsFtpReadSettings(
+  final FtpReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const OrcSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+  final GoogleCloudStorageReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsHdfsReadSettings(
+  final HdfsReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsHttpReadSettings(
+  final HttpReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsLakeHouseReadSettings(
+  final LakeHouseReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+  final OracleCloudStorageReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSourceStoreSettingsUnionAsSftpReadSettings(
+  final SftpReadSettings value,
+) extends OrcSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

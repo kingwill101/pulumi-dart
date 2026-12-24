@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'forwarding_configuration_response.dart';
+import 'redirect_configuration_response.dart';
 import 'routing_rule_update_parameters_web_application_firewall_policy_link_response.dart';
 import 'sub_resource_response.dart';
 
@@ -118,4 +118,52 @@ class const RoutingRuleResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'odataType' wire property.
+sealed class RoutingRuleResponseRouteConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration' =>
+      RoutingRuleResponseRouteConfigurationUnionAsForwardingConfigurationResponse(
+        ForwardingConfigurationResponse.fromMap(map),
+      ),
+    '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration' =>
+      RoutingRuleResponseRouteConfigurationUnionAsRedirectConfigurationResponse(
+        RedirectConfigurationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RoutingRuleResponseRouteConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const RoutingRuleResponseRouteConfigurationUnionAsForwardingConfigurationResponse(
+  final ForwardingConfigurationResponse value,
+) extends RoutingRuleResponseRouteConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const RoutingRuleResponseRouteConfigurationUnionAsRedirectConfigurationResponse(
+  final RedirectConfigurationResponse value,
+) extends RoutingRuleResponseRouteConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'odataType':
+        '#Microsoft.Azure.FrontDoor.Models.FrontdoorRedirectConfiguration',
+    ...value.toMap(),
+  };
 }

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference_response.dart';
+import 'secret_deployment_resource_reference_response.dart';
 
 /// The ConfigurationValue with secrets.
 class const ConfigurationValueWithSecretsResponse({
@@ -72,4 +73,46 @@ class const ConfigurationValueWithSecretsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReferenceResponse(
+        OpenDeploymentResourceReferenceResponse.fromMap(map),
+      ),
+    'Secret' =>
+      ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReferenceResponse(
+        SecretDeploymentResourceReferenceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReferenceResponse(
+  final OpenDeploymentResourceReferenceResponse value,
+) extends
+    ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReferenceResponse(
+  final SecretDeploymentResourceReferenceResponse value,
+) extends
+    ConfigurationValueWithSecretsResponseConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

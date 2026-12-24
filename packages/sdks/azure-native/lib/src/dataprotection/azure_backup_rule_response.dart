@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'adhoc_based_trigger_context_response.dart';
 import 'azure_backup_params_response.dart';
 import 'data_store_info_base_response.dart';
+import 'schedule_based_trigger_context_response.dart';
 
 /// Azure backup rule
 class const AzureBackupRuleResponse({
@@ -53,4 +53,50 @@ class const AzureBackupRuleResponse({
       trigger: pulumi.decodeInput(map['trigger'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'objectType' wire property.
+sealed class AzureBackupRuleResponseTriggerUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
+    'AdhocBasedTriggerContext' =>
+      AzureBackupRuleResponseTriggerUnionAsAdhocBasedTriggerContextResponse(
+        AdhocBasedTriggerContextResponse.fromMap(map),
+      ),
+    'ScheduleBasedTriggerContext' =>
+      AzureBackupRuleResponseTriggerUnionAsScheduleBasedTriggerContextResponse(
+        ScheduleBasedTriggerContextResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureBackupRuleResponseTriggerUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureBackupRuleResponseTriggerUnionAsAdhocBasedTriggerContextResponse(
+  final AdhocBasedTriggerContextResponse value,
+) extends AzureBackupRuleResponseTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'AdhocBasedTriggerContext',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureBackupRuleResponseTriggerUnionAsScheduleBasedTriggerContextResponse(
+  final ScheduleBasedTriggerContextResponse value,
+) extends AzureBackupRuleResponseTriggerUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'objectType': 'ScheduleBasedTriggerContext',
+    ...value.toMap(),
+  };
 }

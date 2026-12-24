@@ -1,6 +1,18 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_fileshare_protected_item.dart';
+import 'azure_iaa_sclassic_compute_vmprotected_item.dart';
+import 'azure_iaa_scompute_vmprotected_item.dart';
+import 'azure_iaa_svmprotected_item.dart';
+import 'azure_sql_protected_item.dart';
+import 'azure_vm_workload_protected_item.dart';
+import 'azure_vm_workload_sapase_database_protected_item.dart';
+import 'azure_vm_workload_saphana_database_protected_item.dart';
+import 'azure_vm_workload_saphana_dbinstance_protected_item.dart';
+import 'azure_vm_workload_sqldatabase_protected_item.dart';
+import 'dpmprotected_item.dart';
+import 'generic_protected_item.dart';
+import 'mab_file_folder_protected_item.dart';
 
 /// {@template pulumi_recoveryservices_protected_item_args_doc}
 /// The set of arguments for ProtectedItem.
@@ -79,4 +91,205 @@ class const ProtectedItemArgs({
       vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'protectedItemType' wire property.
+sealed class ProtectedItemArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['protectedItemType']) {
+    'AzureFileShareProtectedItem' =>
+      ProtectedItemArgsPropertiesUnionAsAzureFileshareProtectedItem(
+        AzureFileshareProtectedItem.fromMap(map),
+      ),
+    'AzureIaaSVMProtectedItem' =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSVMProtectedItem(
+        AzureIaaSVMProtectedItem.fromMap(map),
+      ),
+    'AzureVmWorkloadProtectedItem' =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadProtectedItem(
+        AzureVmWorkloadProtectedItem.fromMap(map),
+      ),
+    'AzureVmWorkloadSAPAseDatabase' =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPAseDatabaseProtectedItem(
+        AzureVmWorkloadSAPAseDatabaseProtectedItem.fromMap(map),
+      ),
+    'AzureVmWorkloadSAPHanaDBInstance' =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDBInstanceProtectedItem(
+        AzureVmWorkloadSAPHanaDBInstanceProtectedItem.fromMap(map),
+      ),
+    'AzureVmWorkloadSAPHanaDatabase' =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDatabaseProtectedItem(
+        AzureVmWorkloadSAPHanaDatabaseProtectedItem.fromMap(map),
+      ),
+    'AzureVmWorkloadSQLDatabase' =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSQLDatabaseProtectedItem(
+        AzureVmWorkloadSQLDatabaseProtectedItem.fromMap(map),
+      ),
+    'DPMProtectedItem' => ProtectedItemArgsPropertiesUnionAsDPMProtectedItem(
+      DPMProtectedItem.fromMap(map),
+    ),
+    'GenericProtectedItem' =>
+      ProtectedItemArgsPropertiesUnionAsGenericProtectedItem(
+        GenericProtectedItem.fromMap(map),
+      ),
+    'MabFileFolderProtectedItem' =>
+      ProtectedItemArgsPropertiesUnionAsMabFileFolderProtectedItem(
+        MabFileFolderProtectedItem.fromMap(map),
+      ),
+    'Microsoft.ClassicCompute/virtualMachines' =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSClassicComputeVMProtectedItem(
+        AzureIaaSClassicComputeVMProtectedItem.fromMap(map),
+      ),
+    'Microsoft.Compute/virtualMachines' =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSComputeVMProtectedItem(
+        AzureIaaSComputeVMProtectedItem.fromMap(map),
+      ),
+    'Microsoft.Sql/servers/databases' =>
+      ProtectedItemArgsPropertiesUnionAsAzureSqlProtectedItem(
+        AzureSqlProtectedItem.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ProtectedItemArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureFileshareProtectedItem(
+  final AzureFileshareProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureFileShareProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureIaaSVMProtectedItem(
+  final AzureIaaSVMProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureIaaSVMProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadProtectedItem(
+  final AzureVmWorkloadProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureVmWorkloadProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPAseDatabaseProtectedItem(
+  final AzureVmWorkloadSAPAseDatabaseProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureVmWorkloadSAPAseDatabase',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDBInstanceProtectedItem(
+  final AzureVmWorkloadSAPHanaDBInstanceProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureVmWorkloadSAPHanaDBInstance',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDatabaseProtectedItem(
+  final AzureVmWorkloadSAPHanaDatabaseProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureVmWorkloadSAPHanaDatabase',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSQLDatabaseProtectedItem(
+  final AzureVmWorkloadSQLDatabaseProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'AzureVmWorkloadSQLDatabase',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsDPMProtectedItem(
+  final DPMProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'DPMProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsGenericProtectedItem(
+  final GenericProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'GenericProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsMabFileFolderProtectedItem(
+  final MabFileFolderProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'MabFileFolderProtectedItem',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureIaaSClassicComputeVMProtectedItem(
+  final AzureIaaSClassicComputeVMProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'Microsoft.ClassicCompute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureIaaSComputeVMProtectedItem(
+  final AzureIaaSComputeVMProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'Microsoft.Compute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectedItemArgsPropertiesUnionAsAzureSqlProtectedItem(
+  final AzureSqlProtectedItem value,
+) extends ProtectedItemArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'protectedItemType': 'Microsoft.Sql/servers/databases',
+    ...value.toMap(),
+  };
 }

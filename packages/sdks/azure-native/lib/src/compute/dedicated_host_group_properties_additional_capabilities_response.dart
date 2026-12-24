@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enables or disables a capability on the dedicated host group. Minimum api-version: 2022-03-01.

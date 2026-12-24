@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'dbbackup_policy_properties.dart';
+import 'existing_recovery_services_vault.dart';
+import 'new_recovery_services_vault.dart';
 
 /// Defines the SQL Backup data for a virtual instance for SAP.
 class const SqlBackupData({
@@ -41,4 +41,43 @@ class const SqlBackupData({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'vaultType' wire property.
+sealed class SqlBackupDataRecoveryServicesVaultUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['vaultType']) {
+    'Existing' =>
+      SqlBackupDataRecoveryServicesVaultUnionAsExistingRecoveryServicesVault(
+        ExistingRecoveryServicesVault.fromMap(map),
+      ),
+    'New' => SqlBackupDataRecoveryServicesVaultUnionAsNewRecoveryServicesVault(
+      NewRecoveryServicesVault.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown SqlBackupDataRecoveryServicesVaultUnion discriminator',
+    ),
+  };
+}
+
+final class const SqlBackupDataRecoveryServicesVaultUnionAsExistingRecoveryServicesVault(
+  final ExistingRecoveryServicesVault value,
+) extends SqlBackupDataRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'Existing', ...value.toMap()};
+}
+
+final class const SqlBackupDataRecoveryServicesVaultUnionAsNewRecoveryServicesVault(
+  final NewRecoveryServicesVault value,
+) extends SqlBackupDataRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'New', ...value.toMap()};
 }

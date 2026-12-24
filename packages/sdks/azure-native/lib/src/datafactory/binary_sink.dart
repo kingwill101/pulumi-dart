@@ -1,6 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_blob_fswrite_settings.dart';
+import 'azure_blob_storage_write_settings.dart';
+import 'azure_data_lake_store_write_settings.dart';
+import 'azure_file_storage_write_settings.dart';
+import 'file_server_write_settings.dart';
+import 'lake_house_write_settings.dart';
+import 'sftp_write_settings.dart';
 
 /// A copy activity Binary sink.
 class const BinarySink({
@@ -75,4 +81,119 @@ class const BinarySink({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class BinarySinkStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+        AzureBlobFSWriteSettings.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+        AzureBlobStorageWriteSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+        AzureDataLakeStoreWriteSettings.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+        AzureFileStorageWriteSettings.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsFileServerWriteSettings(
+        FileServerWriteSettings.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      BinarySinkStoreSettingsUnionAsLakeHouseWriteSettings(
+        LakeHouseWriteSettings.fromMap(map),
+      ),
+    'SftpWriteSettings' => BinarySinkStoreSettingsUnionAsSftpWriteSettings(
+      SftpWriteSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown BinarySinkStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+  final AzureBlobFSWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+  final AzureBlobStorageWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+  final AzureDataLakeStoreWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+  final AzureFileStorageWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsFileServerWriteSettings(
+  final FileServerWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsLakeHouseWriteSettings(
+  final LakeHouseWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const BinarySinkStoreSettingsUnionAsSftpWriteSettings(
+  final SftpWriteSettings value,
+) extends BinarySinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

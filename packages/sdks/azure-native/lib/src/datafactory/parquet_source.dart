@@ -1,8 +1,20 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_read_settings.dart';
+import 'amazon_s3_read_settings.dart';
+import 'azure_blob_fsread_settings.dart';
+import 'azure_blob_storage_read_settings.dart';
+import 'azure_data_lake_store_read_settings.dart';
+import 'azure_file_storage_read_settings.dart';
+import 'file_server_read_settings.dart';
+import 'ftp_read_settings.dart';
+import 'google_cloud_storage_read_settings.dart';
+import 'hdfs_read_settings.dart';
+import 'http_read_settings.dart';
+import 'lake_house_read_settings.dart';
+import 'oracle_cloud_storage_read_settings.dart';
 import 'parquet_read_settings.dart';
+import 'sftp_read_settings.dart';
 
 /// A copy activity Parquet source.
 class const ParquetSource({
@@ -81,4 +93,211 @@ class const ParquetSource({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ParquetSourceStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        AmazonS3CompatibleReadSettings.fromMap(map),
+      ),
+    'AmazonS3ReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+        AmazonS3ReadSettings.fromMap(map),
+      ),
+    'AzureBlobFSReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+        AzureBlobFSReadSettings.fromMap(map),
+      ),
+    'AzureBlobStorageReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+        AzureBlobStorageReadSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        AzureDataLakeStoreReadSettings.fromMap(map),
+      ),
+    'AzureFileStorageReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+        AzureFileStorageReadSettings.fromMap(map),
+      ),
+    'FileServerReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsFileServerReadSettings(
+        FileServerReadSettings.fromMap(map),
+      ),
+    'FtpReadSettings' => ParquetSourceStoreSettingsUnionAsFtpReadSettings(
+      FtpReadSettings.fromMap(map),
+    ),
+    'GoogleCloudStorageReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        GoogleCloudStorageReadSettings.fromMap(map),
+      ),
+    'HdfsReadSettings' => ParquetSourceStoreSettingsUnionAsHdfsReadSettings(
+      HdfsReadSettings.fromMap(map),
+    ),
+    'HttpReadSettings' => ParquetSourceStoreSettingsUnionAsHttpReadSettings(
+      HttpReadSettings.fromMap(map),
+    ),
+    'LakeHouseReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsLakeHouseReadSettings(
+        LakeHouseReadSettings.fromMap(map),
+      ),
+    'OracleCloudStorageReadSettings' =>
+      ParquetSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        OracleCloudStorageReadSettings.fromMap(map),
+      ),
+    'SftpReadSettings' => ParquetSourceStoreSettingsUnionAsSftpReadSettings(
+      SftpReadSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ParquetSourceStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+  final AmazonS3CompatibleReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAmazonS3ReadSettings(
+  final AmazonS3ReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3ReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAzureBlobFSReadSettings(
+  final AzureBlobFSReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(
+  final AzureBlobStorageReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+  final AzureDataLakeStoreReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsAzureFileStorageReadSettings(
+  final AzureFileStorageReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsFileServerReadSettings(
+  final FileServerReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsFtpReadSettings(
+  final FtpReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'FtpReadSettings', ...value.toMap()};
+}
+
+final class const ParquetSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+  final GoogleCloudStorageReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsHdfsReadSettings(
+  final HdfsReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HdfsReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsHttpReadSettings(
+  final HttpReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsLakeHouseReadSettings(
+  final LakeHouseReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+  final OracleCloudStorageReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const ParquetSourceStoreSettingsUnionAsSftpReadSettings(
+  final SftpReadSettings value,
+) extends ParquetSourceStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpReadSettings',
+    ...value.toMap(),
+  };
 }

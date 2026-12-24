@@ -1,6 +1,17 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'azure_backup_server_container.dart';
+import 'azure_iaa_sclassic_compute_vmcontainer.dart';
+import 'azure_iaa_scompute_vmcontainer.dart';
+import 'azure_sql_container.dart';
+import 'azure_sqlagworkload_container_protection_container.dart';
+import 'azure_storage_container.dart';
+import 'azure_vmapp_container_protection_container.dart';
+import 'azure_workload_container.dart';
+import 'dpm_container.dart';
+import 'generic_container.dart';
+import 'iaa_svmcontainer.dart';
+import 'mab_container.dart';
 
 /// {@template pulumi_recoveryservices_protection_container_args_doc}
 /// The set of arguments for ProtectionContainer.
@@ -71,4 +82,188 @@ class const ProtectionContainerArgs({
       vaultName: pulumi.decodeInput(map['vaultName'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'containerType' wire property.
+sealed class ProtectionContainerArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['containerType']) {
+    'AzureBackupServerContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureBackupServerContainer(
+        AzureBackupServerContainer.fromMap(map),
+      ),
+    'AzureSqlContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureSqlContainer(
+        AzureSqlContainer.fromMap(map),
+      ),
+    'AzureWorkloadContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureWorkloadContainer(
+        AzureWorkloadContainer.fromMap(map),
+      ),
+    'DPMContainer' => ProtectionContainerArgsPropertiesUnionAsDpmContainer(
+      DpmContainer.fromMap(map),
+    ),
+    'GenericContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsGenericContainer(
+        GenericContainer.fromMap(map),
+      ),
+    'IaasVMContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsIaaSVMContainer(
+        IaaSVMContainer.fromMap(map),
+      ),
+    'Microsoft.ClassicCompute/virtualMachines' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureIaaSClassicComputeVMContainer(
+        AzureIaaSClassicComputeVMContainer.fromMap(map),
+      ),
+    'Microsoft.Compute/virtualMachines' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureIaaSComputeVMContainer(
+        AzureIaaSComputeVMContainer.fromMap(map),
+      ),
+    'SQLAGWorkLoadContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainer(
+        AzureSQLAGWorkloadContainerProtectionContainer.fromMap(map),
+      ),
+    'StorageContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureStorageContainer(
+        AzureStorageContainer.fromMap(map),
+      ),
+    'VMAppContainer' =>
+      ProtectionContainerArgsPropertiesUnionAsAzureVMAppContainerProtectionContainer(
+        AzureVMAppContainerProtectionContainer.fromMap(map),
+      ),
+    'Windows' => ProtectionContainerArgsPropertiesUnionAsMabContainer(
+      MabContainer.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ProtectionContainerArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureBackupServerContainer(
+  final AzureBackupServerContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureBackupServerContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureSqlContainer(
+  final AzureSqlContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureSqlContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureWorkloadContainer(
+  final AzureWorkloadContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'AzureWorkloadContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsDpmContainer(
+  final DpmContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'DPMContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsGenericContainer(
+  final GenericContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'GenericContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsIaaSVMContainer(
+  final IaaSVMContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'IaasVMContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureIaaSClassicComputeVMContainer(
+  final AzureIaaSClassicComputeVMContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Microsoft.ClassicCompute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureIaaSComputeVMContainer(
+  final AzureIaaSComputeVMContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Microsoft.Compute/virtualMachines',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainer(
+  final AzureSQLAGWorkloadContainerProtectionContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'SQLAGWorkLoadContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureStorageContainer(
+  final AzureStorageContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'StorageContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsAzureVMAppContainerProtectionContainer(
+  final AzureVMAppContainerProtectionContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'VMAppContainer',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerArgsPropertiesUnionAsMabContainer(
+  final MabContainer value,
+) extends ProtectionContainerArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'containerType': 'Windows',
+    ...value.toMap(),
+  };
 }

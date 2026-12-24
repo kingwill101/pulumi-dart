@@ -10,11 +10,13 @@ class Block extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'sync:index:Block',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.0.0-alpha.1.internal+exp.sha.2143768').merge(options),
-        );
+         'sync:index:Block',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '3.0.0-alpha.1.internal+exp.sha.2143768',
+         ).merge(options),
+       );
 
   /// Creates a typed reference to an existing [Block] resource.
   Block.reference(String urn)

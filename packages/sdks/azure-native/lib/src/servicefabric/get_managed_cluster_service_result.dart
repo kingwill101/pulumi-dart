@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'stateful_service_properties_response.dart';
+import 'stateless_service_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getManagedClusterService.
@@ -64,4 +64,47 @@ class const GetManagedClusterServiceResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'serviceKind' wire property.
+sealed class GetManagedClusterServiceResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['serviceKind']) {
+    'Stateful' =>
+      GetManagedClusterServiceResultPropertiesUnionAsStatefulServicePropertiesResponse(
+        StatefulServicePropertiesResponse.fromMap(map),
+      ),
+    'Stateless' =>
+      GetManagedClusterServiceResultPropertiesUnionAsStatelessServicePropertiesResponse(
+        StatelessServicePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetManagedClusterServiceResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetManagedClusterServiceResultPropertiesUnionAsStatefulServicePropertiesResponse(
+  final StatefulServicePropertiesResponse value,
+) extends GetManagedClusterServiceResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'serviceKind': 'Stateful', ...value.toMap()};
+}
+
+final class const GetManagedClusterServiceResultPropertiesUnionAsStatelessServicePropertiesResponse(
+  final StatelessServicePropertiesResponse value,
+) extends GetManagedClusterServiceResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'serviceKind': 'Stateless',
+    ...value.toMap(),
+  };
 }

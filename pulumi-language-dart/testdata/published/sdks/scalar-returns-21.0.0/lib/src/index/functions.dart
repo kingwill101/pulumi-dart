@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'invoke_array_args.dart';
 import 'invoke_map_args.dart';
 import 'invoke_secret_args.dart';
@@ -22,11 +23,15 @@ pulumi.Output<List<bool>> invokeArrayOutput(
   InvokeArrayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'scalar-returns:index:invokeArray',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<List<bool>>((value) => pulumi.decodeList(value, pulumi.decodeBool));
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'scalar-returns:index:invokeArray',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<List<bool>>(
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      );
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_invoke_map_args_doc}
@@ -48,11 +53,15 @@ pulumi.Output<Map<String, String>> invokeMapOutput(
   InvokeMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'scalar-returns:index:invokeMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<Map<String, String>>((value) => pulumi.decodeMap(value, pulumi.decodeString));
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'scalar-returns:index:invokeMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<Map<String, String>>(
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      );
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_index_invoke_secret_args_doc}
@@ -74,9 +83,11 @@ pulumi.Output<double> invokeSecretOutput(
   InvokeSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'scalar-returns:index:invokeSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply<double>((value) => pulumi.decodeNumber(value));
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'scalar-returns:index:invokeSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply<double>((value) => pulumi.decodeNumber(value));
 }

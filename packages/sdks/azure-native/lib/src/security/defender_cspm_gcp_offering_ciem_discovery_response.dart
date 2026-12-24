@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GCP Defenders CSPM Permissions Management OIDC (Open ID connect) connection configurations

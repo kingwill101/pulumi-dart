@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the billing related details of a Azure Spot VM or VMSS. Minimum api-version: 2019-03-01.

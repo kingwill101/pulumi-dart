@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'containerized_network_function_definition_version.dart';
+import 'virtual_network_function_network_function_definition_version.dart';
 
 /// {@template pulumi_hybridnetwork_network_function_definition_version_args_doc}
 /// The set of arguments for NetworkFunctionDefinitionVersion.
@@ -73,4 +74,52 @@ class const NetworkFunctionDefinitionVersionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'networkFunctionType' wire property.
+sealed class NetworkFunctionDefinitionVersionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['networkFunctionType']) {
+    'ContainerizedNetworkFunction' =>
+      NetworkFunctionDefinitionVersionArgsPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersion(
+        ContainerizedNetworkFunctionDefinitionVersion.fromMap(map),
+      ),
+    'VirtualNetworkFunction' =>
+      NetworkFunctionDefinitionVersionArgsPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersion(
+        VirtualNetworkFunctionNetworkFunctionDefinitionVersion.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkFunctionDefinitionVersionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkFunctionDefinitionVersionArgsPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersion(
+  final ContainerizedNetworkFunctionDefinitionVersion value,
+) extends NetworkFunctionDefinitionVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'networkFunctionType': 'ContainerizedNetworkFunction',
+    ...value.toMap(),
+  };
+}
+
+final class const NetworkFunctionDefinitionVersionArgsPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersion(
+  final VirtualNetworkFunctionNetworkFunctionDefinitionVersion value,
+) extends NetworkFunctionDefinitionVersionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'networkFunctionType': 'VirtualNetworkFunction',
+    ...value.toMap(),
+  };
 }

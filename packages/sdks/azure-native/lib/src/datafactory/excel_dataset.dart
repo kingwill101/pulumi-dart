@@ -1,11 +1,23 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'amazon_s3_compatible_location.dart';
+import 'amazon_s3_location.dart';
+import 'azure_blob_fslocation.dart';
+import 'azure_blob_storage_location.dart';
+import 'azure_data_lake_store_location.dart';
+import 'azure_file_storage_location.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'file_server_location.dart';
+import 'ftp_server_location.dart';
+import 'google_cloud_storage_location.dart';
+import 'hdfs_location.dart';
+import 'http_server_location.dart';
+import 'lake_house_location.dart';
 import 'linked_service_reference.dart';
+import 'oracle_cloud_storage_location.dart';
 import 'parameter_specification.dart';
+import 'sftp_location.dart';
 
 /// Excel dataset.
 class const ExcelDataset({
@@ -142,4 +154,204 @@ class const ExcelDataset({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ExcelDatasetLocationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AmazonS3CompatibleLocation' =>
+      ExcelDatasetLocationUnionAsAmazonS3CompatibleLocation(
+        AmazonS3CompatibleLocation.fromMap(map),
+      ),
+    'AmazonS3Location' => ExcelDatasetLocationUnionAsAmazonS3Location(
+      AmazonS3Location.fromMap(map),
+    ),
+    'AzureBlobFSLocation' => ExcelDatasetLocationUnionAsAzureBlobFSLocation(
+      AzureBlobFSLocation.fromMap(map),
+    ),
+    'AzureBlobStorageLocation' =>
+      ExcelDatasetLocationUnionAsAzureBlobStorageLocation(
+        AzureBlobStorageLocation.fromMap(map),
+      ),
+    'AzureDataLakeStoreLocation' =>
+      ExcelDatasetLocationUnionAsAzureDataLakeStoreLocation(
+        AzureDataLakeStoreLocation.fromMap(map),
+      ),
+    'AzureFileStorageLocation' =>
+      ExcelDatasetLocationUnionAsAzureFileStorageLocation(
+        AzureFileStorageLocation.fromMap(map),
+      ),
+    'FileServerLocation' => ExcelDatasetLocationUnionAsFileServerLocation(
+      FileServerLocation.fromMap(map),
+    ),
+    'FtpServerLocation' => ExcelDatasetLocationUnionAsFtpServerLocation(
+      FtpServerLocation.fromMap(map),
+    ),
+    'GoogleCloudStorageLocation' =>
+      ExcelDatasetLocationUnionAsGoogleCloudStorageLocation(
+        GoogleCloudStorageLocation.fromMap(map),
+      ),
+    'HdfsLocation' => ExcelDatasetLocationUnionAsHdfsLocation(
+      HdfsLocation.fromMap(map),
+    ),
+    'HttpServerLocation' => ExcelDatasetLocationUnionAsHttpServerLocation(
+      HttpServerLocation.fromMap(map),
+    ),
+    'LakeHouseLocation' => ExcelDatasetLocationUnionAsLakeHouseLocation(
+      LakeHouseLocation.fromMap(map),
+    ),
+    'OracleCloudStorageLocation' =>
+      ExcelDatasetLocationUnionAsOracleCloudStorageLocation(
+        OracleCloudStorageLocation.fromMap(map),
+      ),
+    'SftpLocation' => ExcelDatasetLocationUnionAsSftpLocation(
+      SftpLocation.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ExcelDatasetLocationUnion discriminator',
+    ),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAmazonS3CompatibleLocation(
+  final AmazonS3CompatibleLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3CompatibleLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAmazonS3Location(
+  final AmazonS3Location value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AmazonS3Location',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAzureBlobFSLocation(
+  final AzureBlobFSLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAzureBlobStorageLocation(
+  final AzureBlobStorageLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAzureDataLakeStoreLocation(
+  final AzureDataLakeStoreLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsAzureFileStorageLocation(
+  final AzureFileStorageLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsFileServerLocation(
+  final FileServerLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsFtpServerLocation(
+  final FtpServerLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FtpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsGoogleCloudStorageLocation(
+  final GoogleCloudStorageLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'GoogleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsHdfsLocation(
+  final HdfsLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HdfsLocation', ...value.toMap()};
+}
+
+final class const ExcelDatasetLocationUnionAsHttpServerLocation(
+  final HttpServerLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'HttpServerLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsLakeHouseLocation(
+  final LakeHouseLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsOracleCloudStorageLocation(
+  final OracleCloudStorageLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'OracleCloudStorageLocation',
+    ...value.toMap(),
+  };
+}
+
+final class const ExcelDatasetLocationUnionAsSftpLocation(
+  final SftpLocation value,
+) extends ExcelDatasetLocationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'SftpLocation', ...value.toMap()};
 }

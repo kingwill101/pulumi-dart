@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_args.dart';
 
 class ResourceType extends pulumi.CustomResource {
@@ -15,12 +16,12 @@ class ResourceType extends pulumi.CustomResource {
     ResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'output:index:Resource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '23.0.0').merge(options),
-          additionalSecretOutputs: const ['secretOutput'],
-        ) {
+         'output:index:Resource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '23.0.0').merge(options),
+         additionalSecretOutputs: const ['secretOutput'],
+       ) {
     output = registerOutput<String>('output');
     secretOutput = registerOutput<String>('secretOutput', isSecret: true);
     value = registerOutput<double>('value');
@@ -33,7 +34,7 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secretOutput'],
+        additionalSecretOutputs: const ['secretOutput'],
         isResourceReference: true,
       ) {
     output = registerOutput<String>('output');

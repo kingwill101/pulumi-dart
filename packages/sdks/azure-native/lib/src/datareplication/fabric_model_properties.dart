@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'az_stack_hcifabric_model_custom_properties.dart';
+import 'hyper_vmigrate_fabric_model_custom_properties.dart';
+import 'vmware_migrate_fabric_model_custom_properties.dart';
 
 /// Fabric model properties.
 class const FabricModelProperties({
@@ -19,4 +21,64 @@ class const FabricModelProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class FabricModelPropertiesCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'AzStackHCI' =>
+      FabricModelPropertiesCustomPropertiesUnionAsAzStackHCIFabricModelCustomProperties(
+        AzStackHCIFabricModelCustomProperties.fromMap(map),
+      ),
+    'HyperVMigrate' =>
+      FabricModelPropertiesCustomPropertiesUnionAsHyperVMigrateFabricModelCustomProperties(
+        HyperVMigrateFabricModelCustomProperties.fromMap(map),
+      ),
+    'VMwareMigrate' =>
+      FabricModelPropertiesCustomPropertiesUnionAsVMwareMigrateFabricModelCustomProperties(
+        VMwareMigrateFabricModelCustomProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown FabricModelPropertiesCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const FabricModelPropertiesCustomPropertiesUnionAsAzStackHCIFabricModelCustomProperties(
+  final AzStackHCIFabricModelCustomProperties value,
+) extends FabricModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'AzStackHCI',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricModelPropertiesCustomPropertiesUnionAsHyperVMigrateFabricModelCustomProperties(
+  final HyperVMigrateFabricModelCustomProperties value,
+) extends FabricModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'HyperVMigrate',
+    ...value.toMap(),
+  };
+}
+
+final class const FabricModelPropertiesCustomPropertiesUnionAsVMwareMigrateFabricModelCustomProperties(
+  final VMwareMigrateFabricModelCustomProperties value,
+) extends FabricModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareMigrate',
+    ...value.toMap(),
+  };
 }

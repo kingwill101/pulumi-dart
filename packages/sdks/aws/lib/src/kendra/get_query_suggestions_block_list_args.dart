@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_kendra_get_query_suggestions_block_list_get_query_suggestions_block_list_args_doc}

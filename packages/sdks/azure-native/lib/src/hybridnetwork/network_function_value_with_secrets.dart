@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference.dart';
+import 'secret_deployment_resource_reference.dart';
 
 /// NetworkFunction with secrets.
 class const NetworkFunctionValueWithSecrets({
@@ -108,4 +109,46 @@ class const NetworkFunctionValueWithSecrets({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+        OpenDeploymentResourceReference.fromMap(map),
+      ),
+    'Secret' =>
+      NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+        SecretDeploymentResourceReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+  final OpenDeploymentResourceReference value,
+) extends
+    NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+  final SecretDeploymentResourceReference value,
+) extends
+    NetworkFunctionValueWithSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

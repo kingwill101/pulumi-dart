@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'some_data_args.dart';
 import 'some_data_result.dart';
 
@@ -21,9 +22,11 @@ pulumi.Output<SomeDataResult> someDataOutput(
   SomeDataArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'snake_names:cool_module:some_data',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(SomeDataResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'snake_names:cool_module:some_data',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(SomeDataResult.fromMap);
 }

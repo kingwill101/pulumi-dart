@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Trigger that schedules pipeline reruns for all fixed time interval windows from a requested start time to requested end time.

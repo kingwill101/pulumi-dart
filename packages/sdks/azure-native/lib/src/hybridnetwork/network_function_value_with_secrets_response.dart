@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference_response.dart';
+import 'secret_deployment_resource_reference_response.dart';
 
 /// NetworkFunction with secrets.
 class const NetworkFunctionValueWithSecretsResponse({
@@ -111,4 +112,46 @@ class const NetworkFunctionValueWithSecretsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReferenceResponse(
+        OpenDeploymentResourceReferenceResponse.fromMap(map),
+      ),
+    'Secret' =>
+      NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReferenceResponse(
+        SecretDeploymentResourceReferenceResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReferenceResponse(
+  final OpenDeploymentResourceReferenceResponse value,
+) extends
+    NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReferenceResponse(
+  final SecretDeploymentResourceReferenceResponse value,
+) extends
+    NetworkFunctionValueWithSecretsResponseNetworkFunctionDefinitionVersionResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

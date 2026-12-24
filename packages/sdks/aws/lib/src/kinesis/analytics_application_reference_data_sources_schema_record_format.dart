@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'analytics_application_reference_data_sources_schema_record_format_mapping_parameters.dart';

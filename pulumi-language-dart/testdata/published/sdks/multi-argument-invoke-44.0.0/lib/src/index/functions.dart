@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_argument_invoke_args.dart';
 import 'multi_argument_invoke_result.dart';
 
@@ -8,14 +9,13 @@ import 'multi_argument_invoke_result.dart';
 /// [options] Invoke options controlling this call.
 Future<MultiArgumentInvokeResult> multiArgumentInvoke(
   pulumi.Input<String> first,
-  pulumi.Input<String?>? second,
-  {
+  pulumi.Input<String?>? second, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'multi-argument-invoke:index:multiArgumentInvoke',
-    MultiArgumentInvokeArgs(first: first, second: second, ).toMap(),
+    MultiArgumentInvokeArgs(first: first, second: second).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
   return MultiArgumentInvokeResult.fromMap(result);
@@ -23,13 +23,16 @@ Future<MultiArgumentInvokeResult> multiArgumentInvoke(
 
 pulumi.Output<MultiArgumentInvokeResult> multiArgumentInvokeOutput(
   pulumi.Input<String> first,
-  pulumi.Input<String?>? second,
-  {
+  pulumi.Input<String?>? second, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'multi-argument-invoke:index:multiArgumentInvoke',
-    pulumi.Input.mapToInputs(MultiArgumentInvokeArgs(first: first, second: second, ).toMap()),
-    options: options,
-  ).apply(MultiArgumentInvokeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'multi-argument-invoke:index:multiArgumentInvoke',
+        pulumi.Input.mapToInputs(
+          MultiArgumentInvokeArgs(first: first, second: second).toMap(),
+        ),
+        options: options,
+      )
+      .apply(MultiArgumentInvokeResult.fromMap);
 }

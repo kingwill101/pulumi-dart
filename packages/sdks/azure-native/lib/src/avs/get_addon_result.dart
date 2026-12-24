@@ -1,7 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'addon_arc_properties_response.dart';
+import 'addon_hcx_properties_response.dart';
+import 'addon_srm_properties_response.dart';
+import 'addon_vr_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getAddon.
@@ -51,4 +53,62 @@ class const GetAddonResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'addonType' wire property.
+sealed class GetAddonResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['addonType']) {
+    'Arc' => GetAddonResultPropertiesUnionAsAddonArcPropertiesResponse(
+      AddonArcPropertiesResponse.fromMap(map),
+    ),
+    'HCX' => GetAddonResultPropertiesUnionAsAddonHcxPropertiesResponse(
+      AddonHcxPropertiesResponse.fromMap(map),
+    ),
+    'SRM' => GetAddonResultPropertiesUnionAsAddonSrmPropertiesResponse(
+      AddonSrmPropertiesResponse.fromMap(map),
+    ),
+    'VR' => GetAddonResultPropertiesUnionAsAddonVrPropertiesResponse(
+      AddonVrPropertiesResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetAddonResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetAddonResultPropertiesUnionAsAddonArcPropertiesResponse(
+  final AddonArcPropertiesResponse value,
+) extends GetAddonResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'Arc', ...value.toMap()};
+}
+
+final class const GetAddonResultPropertiesUnionAsAddonHcxPropertiesResponse(
+  final AddonHcxPropertiesResponse value,
+) extends GetAddonResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'HCX', ...value.toMap()};
+}
+
+final class const GetAddonResultPropertiesUnionAsAddonSrmPropertiesResponse(
+  final AddonSrmPropertiesResponse value,
+) extends GetAddonResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'SRM', ...value.toMap()};
+}
+
+final class const GetAddonResultPropertiesUnionAsAddonVrPropertiesResponse(
+  final AddonVrPropertiesResponse value,
+) extends GetAddonResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'addonType': 'VR', ...value.toMap()};
 }

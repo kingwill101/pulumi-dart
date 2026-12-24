@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'domain_default_space_settings_jupyter_lab_app_settings_app_lifecycle_management_idle_settings.dart';

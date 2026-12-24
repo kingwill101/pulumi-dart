@@ -6,12 +6,12 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final parent = pulumi_simple_index.ResourceType('parent', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final aliasURN = pulumi_simple_index.ResourceType('aliasURN', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(urn: 'urn:pulumi:test::l2-resource-option-alias::simple:index:Resource::aliasURN')], ));
-    final aliasNewName = pulumi_simple_index.ResourceType('aliasNewName', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(aliases: [pulumi.Alias(name: ('aliasName').input())], ));
-    final aliasNoParent = pulumi_simple_index.ResourceType('aliasNoParent', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(noParent: true)], ));
-    final aliasParent = pulumi_simple_index.ResourceType('aliasParent', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(parent: aliasURN)], ));
-    final aliasType = pulumi_simple_index.ResourceType('aliasType', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ), options: pulumi.CustomResourceOptions(aliases: [pulumi.Alias(type: ('component:index:Custom').input())], ));
+    final parent = pulumi_simple_index.ResourceType('parent', args: .new(value: .input(true), ));
+    final aliasURN = pulumi_simple_index.ResourceType('aliasURN', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(urn: 'urn:pulumi:test::l2-resource-option-alias::simple:index:Resource::aliasURN')], ));
+    final aliasNewName = pulumi_simple_index.ResourceType('aliasNewName', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(aliases: [pulumi.Alias(name: ('aliasName').input())], ));
+    final aliasNoParent = pulumi_simple_index.ResourceType('aliasNoParent', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(noParent: true)], ));
+    final aliasParent = pulumi_simple_index.ResourceType('aliasParent', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(parent: parent, aliases: [pulumi.Alias(parent: aliasURN)], ));
+    final aliasType = pulumi_simple_index.ResourceType('aliasType', args: .new(value: .input(true), ), options: pulumi.CustomResourceOptions(aliases: [pulumi.Alias(type: ('component:index:Custom').input())], ));
 
     _outputProperties = [
     ];

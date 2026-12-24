@@ -1,6 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'content_safety_endpoint_deployment_resource_properties.dart';
+import 'managed_online_endpoint_deployment_resource_properties.dart';
+import 'open_aiendpoint_deployment_resource_properties.dart';
+import 'speech_endpoint_deployment_resource_properties.dart';
 
 /// {@template pulumi_machinelearningservices_endpoint_deployment_args_doc}
 /// The set of arguments for EndpointDeployment.
@@ -51,4 +54,72 @@ class const EndpointDeploymentArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class EndpointDeploymentArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Azure.ContentSafety' =>
+      EndpointDeploymentArgsPropertiesUnionAsContentSafetyEndpointDeploymentResourceProperties(
+        ContentSafetyEndpointDeploymentResourceProperties.fromMap(map),
+      ),
+    'Azure.OpenAI' =>
+      EndpointDeploymentArgsPropertiesUnionAsOpenAIEndpointDeploymentResourceProperties(
+        OpenAIEndpointDeploymentResourceProperties.fromMap(map),
+      ),
+    'Azure.Speech' =>
+      EndpointDeploymentArgsPropertiesUnionAsSpeechEndpointDeploymentResourceProperties(
+        SpeechEndpointDeploymentResourceProperties.fromMap(map),
+      ),
+    'managedOnlineEndpoint' =>
+      EndpointDeploymentArgsPropertiesUnionAsManagedOnlineEndpointDeploymentResourceProperties(
+        ManagedOnlineEndpointDeploymentResourceProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown EndpointDeploymentArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const EndpointDeploymentArgsPropertiesUnionAsContentSafetyEndpointDeploymentResourceProperties(
+  final ContentSafetyEndpointDeploymentResourceProperties value,
+) extends EndpointDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Azure.ContentSafety',
+    ...value.toMap(),
+  };
+}
+
+final class const EndpointDeploymentArgsPropertiesUnionAsOpenAIEndpointDeploymentResourceProperties(
+  final OpenAIEndpointDeploymentResourceProperties value,
+) extends EndpointDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Azure.OpenAI', ...value.toMap()};
+}
+
+final class const EndpointDeploymentArgsPropertiesUnionAsSpeechEndpointDeploymentResourceProperties(
+  final SpeechEndpointDeploymentResourceProperties value,
+) extends EndpointDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Azure.Speech', ...value.toMap()};
+}
+
+final class const EndpointDeploymentArgsPropertiesUnionAsManagedOnlineEndpointDeploymentResourceProperties(
+  final ManagedOnlineEndpointDeploymentResourceProperties value,
+) extends EndpointDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'managedOnlineEndpoint',
+    ...value.toMap(),
+  };
 }

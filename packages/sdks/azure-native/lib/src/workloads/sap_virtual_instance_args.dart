@@ -1,7 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'deployment_configuration.dart';
+import 'deployment_with_osconfiguration.dart';
+import 'discovery_configuration.dart';
 import 'managed_rgconfiguration.dart';
 import 'sapvirtual_instance_identity.dart';
 
@@ -99,4 +100,66 @@ class const SapVirtualInstanceArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'configurationType' wire property.
+sealed class SapVirtualInstanceArgsConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['configurationType']) {
+    'Deployment' =>
+      SapVirtualInstanceArgsConfigurationUnionAsDeploymentConfiguration(
+        DeploymentConfiguration.fromMap(map),
+      ),
+    'DeploymentWithOSConfig' =>
+      SapVirtualInstanceArgsConfigurationUnionAsDeploymentWithOSConfiguration(
+        DeploymentWithOSConfiguration.fromMap(map),
+      ),
+    'Discovery' =>
+      SapVirtualInstanceArgsConfigurationUnionAsDiscoveryConfiguration(
+        DiscoveryConfiguration.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SapVirtualInstanceArgsConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const SapVirtualInstanceArgsConfigurationUnionAsDeploymentConfiguration(
+  final DeploymentConfiguration value,
+) extends SapVirtualInstanceArgsConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Deployment',
+    ...value.toMap(),
+  };
+}
+
+final class const SapVirtualInstanceArgsConfigurationUnionAsDeploymentWithOSConfiguration(
+  final DeploymentWithOSConfiguration value,
+) extends SapVirtualInstanceArgsConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'DeploymentWithOSConfig',
+    ...value.toMap(),
+  };
+}
+
+final class const SapVirtualInstanceArgsConfigurationUnionAsDiscoveryConfiguration(
+  final DiscoveryConfiguration value,
+) extends SapVirtualInstanceArgsConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'configurationType': 'Discovery',
+    ...value.toMap(),
+  };
 }

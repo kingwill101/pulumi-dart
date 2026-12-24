@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'some_resource_args.dart';
 
 class SomeResource extends pulumi.CustomResource {
@@ -15,11 +16,11 @@ class SomeResource extends pulumi.CustomResource {
     SomeResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'keywords:index:SomeResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '20.0.0').merge(options),
-        ) {
+         'keywords:index:SomeResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '20.0.0').merge(options),
+       ) {
     builtins = registerOutput<String>('builtins');
     lambda = registerOutput<String>('lambda');
     property = registerOutput<String>('property');

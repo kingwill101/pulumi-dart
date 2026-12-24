@@ -1,8 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'registry_endpoint_anonymous_authentication.dart';
+import 'registry_endpoint_artifact_pull_secret_authentication.dart';
+import 'registry_endpoint_system_assigned_identity_authentication.dart';
 import 'registry_endpoint_trusted_settings.dart';
+import 'registry_endpoint_user_assigned_identity_authentication.dart';
 
 /// RegistryEndpoint properties
 class const RegistryEndpointProperties({
@@ -40,4 +42,75 @@ class const RegistryEndpointProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'method' wire property.
+sealed class RegistryEndpointPropertiesAuthenticationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['method']) {
+    'Anonymous' =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointAnonymousAuthentication(
+        RegistryEndpointAnonymousAuthentication.fromMap(map),
+      ),
+    'ArtifactPullSecret' =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointArtifactPullSecretAuthentication(
+        RegistryEndpointArtifactPullSecretAuthentication.fromMap(map),
+      ),
+    'SystemAssignedManagedIdentity' =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointSystemAssignedIdentityAuthentication(
+        RegistryEndpointSystemAssignedIdentityAuthentication.fromMap(map),
+      ),
+    'UserAssignedManagedIdentity' =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointUserAssignedIdentityAuthentication(
+        RegistryEndpointUserAssignedIdentityAuthentication.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown RegistryEndpointPropertiesAuthenticationUnion discriminator',
+    ),
+  };
+}
+
+final class const RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointAnonymousAuthentication(
+  final RegistryEndpointAnonymousAuthentication value,
+) extends RegistryEndpointPropertiesAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'method': 'Anonymous', ...value.toMap()};
+}
+
+final class const RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointArtifactPullSecretAuthentication(
+  final RegistryEndpointArtifactPullSecretAuthentication value,
+) extends RegistryEndpointPropertiesAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'method': 'ArtifactPullSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointSystemAssignedIdentityAuthentication(
+  final RegistryEndpointSystemAssignedIdentityAuthentication value,
+) extends RegistryEndpointPropertiesAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'method': 'SystemAssignedManagedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointUserAssignedIdentityAuthentication(
+  final RegistryEndpointUserAssignedIdentityAuthentication value,
+) extends RegistryEndpointPropertiesAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'method': 'UserAssignedManagedIdentity',
+    ...value.toMap(),
+  };
 }

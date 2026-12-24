@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'a2_aprotection_container_mapping_details_response.dart';
 import 'health_error_response.dart';
+import 'in_mage_rcm_protection_container_mapping_details_response.dart';
+import 'vmware_cbt_protection_container_mapping_details_response.dart';
 
 /// Protection container mapping properties.
 class const ProtectionContainerMappingPropertiesResponse({
@@ -110,4 +111,64 @@ class const ProtectionContainerMappingPropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'A2A' =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsA2AProtectionContainerMappingDetailsResponse(
+        A2AProtectionContainerMappingDetailsResponse.fromMap(map),
+      ),
+    'InMageRcm' =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmProtectionContainerMappingDetailsResponse(
+        InMageRcmProtectionContainerMappingDetailsResponse.fromMap(map),
+      ),
+    'VMwareCbt' =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsVMwareCbtProtectionContainerMappingDetailsResponse(
+        VMwareCbtProtectionContainerMappingDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsA2AProtectionContainerMappingDetailsResponse(
+  final A2AProtectionContainerMappingDetailsResponse value,
+) extends
+    ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'A2A', ...value.toMap()};
+}
+
+final class const ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmProtectionContainerMappingDetailsResponse(
+  final InMageRcmProtectionContainerMappingDetailsResponse value,
+) extends
+    ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'InMageRcm',
+    ...value.toMap(),
+  };
+}
+
+final class const ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsVMwareCbtProtectionContainerMappingDetailsResponse(
+  final VMwareCbtProtectionContainerMappingDetailsResponse value,
+) extends
+    ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'VMwareCbt',
+    ...value.toMap(),
+  };
 }

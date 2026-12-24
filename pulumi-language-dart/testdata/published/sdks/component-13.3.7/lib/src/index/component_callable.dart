@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_callable_args.dart';
 import 'component_callable_echo_map_args.dart';
 import 'component_callable_echo_map_result.dart';
@@ -19,12 +20,12 @@ class ComponentCallable extends pulumi.ComponentResource {
     ComponentCallableArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'component:index:ComponentCallable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
-          remote: true,
-        ) {
+         'component:index:ComponentCallable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
+         remote: true,
+       ) {
     value = registerOutput<String?>('value');
   }
 

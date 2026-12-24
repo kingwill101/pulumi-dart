@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_creation_role_provider_args.dart';
+
 import 'package:pulumi_aws/iam.dart' as pulumi_aws_iam;
 
 /// ClusterCreationRoleProvider is a component that wraps creating a role provider that can be passed to the `Cluster`'s `creationRoleProvider`. This can be used to provide a specific role to use for the creation of the EKS cluster different from the role being used to run the Pulumi deployment.
@@ -15,12 +17,12 @@ class ClusterCreationRoleProvider extends pulumi.ComponentResource {
     ClusterCreationRoleProviderArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'eks:index:ClusterCreationRoleProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
-          remote: true,
-        ) {
+         'eks:index:ClusterCreationRoleProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
+         remote: true,
+       ) {
     role = registerOutput<pulumi_aws_iam.Role?>('role');
   }
 }

@@ -29,7 +29,10 @@ func ConfigPropertyParseExpression(property schemair.Property, rawExpr string) s
 			wireType = "String"
 		}
 		parseWire := scalarConfigParseExpression(wireType, "guardedValue")
-		return NullGuardedExpression(rawExpr, fmt.Sprintf("%s.fromValue(%s as %s)", typeSpec.ReferenceType, parseWire, wireType))
+		if wireType != "String" {
+			parseWire += "!"
+		}
+		return NullGuardedExpression(rawExpr, fmt.Sprintf("%s.fromValue(%s)", typeSpec.ReferenceType, parseWire))
 	}
 	return scalarConfigParseExpression(typeSpec.DartType, rawExpr)
 }

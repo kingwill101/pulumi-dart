@@ -1,10 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'akri_connector_template_aio_metadata_response.dart';
 import 'akri_connector_template_device_inbound_endpoint_type_response.dart';
 import 'akri_connector_template_diagnostics_response.dart';
+import 'akri_connector_template_helm_configuration_response.dart';
+import 'akri_connector_template_managed_configuration_response.dart';
 import 'akri_connectors_mqtt_connection_configuration_response.dart';
 
 /// AkriConnectorTemplate properties.
@@ -96,4 +96,52 @@ class const AkriConnectorTemplatePropertiesResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'runtimeConfigurationType' wire property.
+sealed class AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['runtimeConfigurationType']) {
+    'HelmConfiguration' =>
+      AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnionAsAkriConnectorTemplateHelmConfigurationResponse(
+        AkriConnectorTemplateHelmConfigurationResponse.fromMap(map),
+      ),
+    'ManagedConfiguration' =>
+      AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnionAsAkriConnectorTemplateManagedConfigurationResponse(
+        AkriConnectorTemplateManagedConfigurationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnion discriminator',
+    ),
+  };
+}
+
+final class const AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnionAsAkriConnectorTemplateHelmConfigurationResponse(
+  final AkriConnectorTemplateHelmConfigurationResponse value,
+) extends AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'runtimeConfigurationType': 'HelmConfiguration',
+    ...value.toMap(),
+  };
+}
+
+final class const AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnionAsAkriConnectorTemplateManagedConfigurationResponse(
+  final AkriConnectorTemplateManagedConfigurationResponse value,
+) extends AkriConnectorTemplatePropertiesResponseRuntimeConfigurationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'runtimeConfigurationType': 'ManagedConfiguration',
+    ...value.toMap(),
+  };
 }

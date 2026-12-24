@@ -11,7 +11,8 @@ class _IndexModuleNamespace {
   final Custom = module_index.Custom.new;
   final CustomArgs = module_index.CustomArgs.new;
   final CustomProviderValueResult = module_index.CustomProviderValueResult.new;
-  final CustomProviderValueResultArgs = module_index.CustomProviderValueResult.new;
+  final CustomProviderValueResultArgs =
+      module_index.CustomProviderValueResult.new;
   final ProviderValueArgs = module_index.ProviderValueArgs.new;
   final ProviderValueResult = module_index.ProviderValueResult.new;
   final ProviderValueResultArgs = module_index.ProviderValueResult.new;
@@ -31,10 +32,12 @@ class _ProvidersModuleNamespace {
   final PrefixedResultArgs = module_providers.PrefixedResult.new;
   final ProviderArgs = module_providers.ProviderArgs.new;
   final ProviderIdentityResult = module_providers.ProviderIdentityResult.new;
-  final ProviderIdentityResultArgs = module_providers.ProviderIdentityResult.new;
+  final ProviderIdentityResultArgs =
+      module_providers.ProviderIdentityResult.new;
   final ProviderPrefixedArgs = module_providers.ProviderPrefixedArgs.new;
   final ProviderPrefixedResult = module_providers.ProviderPrefixedResult.new;
-  final ProviderPrefixedResultArgs = module_providers.ProviderPrefixedResult.new;
+  final ProviderPrefixedResultArgs =
+      module_providers.ProviderPrefixedResult.new;
   final identity = module_providers.identity;
   final identityOutput = module_providers.identityOutput;
   final prefixed = module_providers.prefixed;

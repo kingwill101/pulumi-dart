@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// {@template pulumi_providers_provider_args_doc}
@@ -11,14 +9,15 @@ class const ProviderArgs({
   final pulumi.Input<String?>? someConfig,
 }) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'someConfig': ?someConfig,
-    };
+    return <String, dynamic>{'someConfig': ?someConfig};
   }
 
   factory fromMap(Map<String, dynamic> map) {
     return .new(
-      someConfig: pulumi.decodeOptionalInput(map['someConfig'], pulumi.decodeString),
+      someConfig: pulumi.decodeOptionalInput(
+        map['someConfig'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

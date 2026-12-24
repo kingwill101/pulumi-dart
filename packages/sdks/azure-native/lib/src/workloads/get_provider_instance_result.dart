@@ -1,9 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'db2_provider_instance_properties_response.dart';
 import 'error_detail_response.dart';
+import 'hana_db_provider_instance_properties_response.dart';
 import 'health_response.dart';
+import 'ms_sql_server_provider_instance_properties_response.dart';
+import 'oracle_provider_instance_properties_response.dart';
+import 'prometheus_ha_cluster_provider_instance_properties_response.dart';
+import 'prometheus_os_provider_instance_properties_response.dart';
+import 'sap_net_weaver_provider_instance_properties_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getProviderInstance.
@@ -80,4 +85,111 @@ class const GetProviderInstanceResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'providerType' wire property.
+sealed class GetProviderInstanceResultProviderSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['providerType']) {
+    'Db2' =>
+      GetProviderInstanceResultProviderSettingsUnionAsDb2ProviderInstancePropertiesResponse(
+        Db2ProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'MsSqlServer' =>
+      GetProviderInstanceResultProviderSettingsUnionAsMsSqlServerProviderInstancePropertiesResponse(
+        MsSqlServerProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'Oracle' =>
+      GetProviderInstanceResultProviderSettingsUnionAsOracleProviderInstancePropertiesResponse(
+        OracleProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'PrometheusHaCluster' =>
+      GetProviderInstanceResultProviderSettingsUnionAsPrometheusHaClusterProviderInstancePropertiesResponse(
+        PrometheusHaClusterProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'PrometheusOS' =>
+      GetProviderInstanceResultProviderSettingsUnionAsPrometheusOsProviderInstancePropertiesResponse(
+        PrometheusOsProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'SapHana' =>
+      GetProviderInstanceResultProviderSettingsUnionAsHanaDbProviderInstancePropertiesResponse(
+        HanaDbProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    'SapNetWeaver' =>
+      GetProviderInstanceResultProviderSettingsUnionAsSapNetWeaverProviderInstancePropertiesResponse(
+        SapNetWeaverProviderInstancePropertiesResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetProviderInstanceResultProviderSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsDb2ProviderInstancePropertiesResponse(
+  final Db2ProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'Db2', ...value.toMap()};
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsMsSqlServerProviderInstancePropertiesResponse(
+  final MsSqlServerProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'MsSqlServer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsOracleProviderInstancePropertiesResponse(
+  final OracleProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'Oracle', ...value.toMap()};
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsPrometheusHaClusterProviderInstancePropertiesResponse(
+  final PrometheusHaClusterProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'PrometheusHaCluster',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsPrometheusOsProviderInstancePropertiesResponse(
+  final PrometheusOsProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'PrometheusOS',
+    ...value.toMap(),
+  };
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsHanaDbProviderInstancePropertiesResponse(
+  final HanaDbProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'providerType': 'SapHana', ...value.toMap()};
+}
+
+final class const GetProviderInstanceResultProviderSettingsUnionAsSapNetWeaverProviderInstancePropertiesResponse(
+  final SapNetWeaverProviderInstancePropertiesResponse value,
+) extends GetProviderInstanceResultProviderSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'providerType': 'SapNetWeaver',
+    ...value.toMap(),
+  };
 }

@@ -1,7 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_blob_datastore_response.dart';
+import 'azure_data_lake_gen1_datastore_response.dart';
+import 'azure_data_lake_gen2_datastore_response.dart';
+import 'azure_file_datastore_response.dart';
+import 'one_lake_datastore_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getDatastore.
@@ -51,4 +54,91 @@ class const GetDatastoreResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'datastoreType' wire property.
+sealed class GetDatastoreResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['datastoreType']) {
+    'AzureBlob' =>
+      GetDatastoreResultPropertiesUnionAsAzureBlobDatastoreResponse(
+        AzureBlobDatastoreResponse.fromMap(map),
+      ),
+    'AzureDataLakeGen1' =>
+      GetDatastoreResultPropertiesUnionAsAzureDataLakeGen1DatastoreResponse(
+        AzureDataLakeGen1DatastoreResponse.fromMap(map),
+      ),
+    'AzureDataLakeGen2' =>
+      GetDatastoreResultPropertiesUnionAsAzureDataLakeGen2DatastoreResponse(
+        AzureDataLakeGen2DatastoreResponse.fromMap(map),
+      ),
+    'AzureFile' =>
+      GetDatastoreResultPropertiesUnionAsAzureFileDatastoreResponse(
+        AzureFileDatastoreResponse.fromMap(map),
+      ),
+    'OneLake' => GetDatastoreResultPropertiesUnionAsOneLakeDatastoreResponse(
+      OneLakeDatastoreResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetDatastoreResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetDatastoreResultPropertiesUnionAsAzureBlobDatastoreResponse(
+  final AzureBlobDatastoreResponse value,
+) extends GetDatastoreResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureBlob',
+    ...value.toMap(),
+  };
+}
+
+final class const GetDatastoreResultPropertiesUnionAsAzureDataLakeGen1DatastoreResponse(
+  final AzureDataLakeGen1DatastoreResponse value,
+) extends GetDatastoreResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureDataLakeGen1',
+    ...value.toMap(),
+  };
+}
+
+final class const GetDatastoreResultPropertiesUnionAsAzureDataLakeGen2DatastoreResponse(
+  final AzureDataLakeGen2DatastoreResponse value,
+) extends GetDatastoreResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureDataLakeGen2',
+    ...value.toMap(),
+  };
+}
+
+final class const GetDatastoreResultPropertiesUnionAsAzureFileDatastoreResponse(
+  final AzureFileDatastoreResponse value,
+) extends GetDatastoreResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'AzureFile',
+    ...value.toMap(),
+  };
+}
+
+final class const GetDatastoreResultPropertiesUnionAsOneLakeDatastoreResponse(
+  final OneLakeDatastoreResponse value,
+) extends GetDatastoreResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datastoreType': 'OneLake',
+    ...value.toMap(),
+  };
 }

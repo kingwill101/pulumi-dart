@@ -1,8 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'instant_rpadditional_details_response.dart';
+import 'log_schedule_policy_response.dart';
+import 'long_term_retention_policy_response.dart';
+import 'long_term_schedule_policy_response.dart';
+import 'simple_retention_policy_response.dart';
+import 'simple_schedule_policy_response.dart';
+import 'simple_schedule_policy_v2_response.dart';
 import 'tiering_policy_response.dart';
 
 /// IaaS VM workload-specific backup policy.
@@ -116,4 +120,128 @@ class const AzureIaaSVMProtectionPolicyResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['retentionPolicyType']) {
+    'LongTermRetentionPolicy' =>
+      AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        LongTermRetentionPolicyResponse.fromMap(map),
+      ),
+    'SimpleRetentionPolicy' =>
+      AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        SimpleRetentionPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+  final LongTermRetentionPolicyResponse value,
+) extends AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+  final SimpleRetentionPolicyResponse value,
+) extends AzureIaaSVMProtectionPolicyResponseRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['schedulePolicyType']) {
+    'LogSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+        LogSchedulePolicyResponse.fromMap(map),
+      ),
+    'LongTermSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+        LongTermSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicy' =>
+      AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+        SimpleSchedulePolicyResponse.fromMap(map),
+      ),
+    'SimpleSchedulePolicyV2' =>
+      AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+        SimpleSchedulePolicyV2Response.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+  final LogSchedulePolicyResponse value,
+) extends AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+  final LongTermSchedulePolicyResponse value,
+) extends AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+  final SimpleSchedulePolicyResponse value,
+) extends AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+  final SimpleSchedulePolicyV2Response value,
+) extends AzureIaaSVMProtectionPolicyResponseSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

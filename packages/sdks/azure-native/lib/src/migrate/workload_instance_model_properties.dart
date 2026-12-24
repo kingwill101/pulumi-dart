@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'apache_tomcat_workload_instance_model_custom_properties.dart';
+import 'iisworkload_instance_model_custom_properties.dart';
 
 /// Workload instance model properties.
 class const WorkloadInstanceModelProperties({
@@ -66,4 +67,50 @@ class const WorkloadInstanceModelProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class WorkloadInstanceModelPropertiesCustomPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'ApacheTomcatWorkloadInstanceModelCustomProperties' =>
+      WorkloadInstanceModelPropertiesCustomPropertiesUnionAsApacheTomcatWorkloadInstanceModelCustomProperties(
+        ApacheTomcatWorkloadInstanceModelCustomProperties.fromMap(map),
+      ),
+    'IISWorkloadInstanceModelCustomProperties' =>
+      WorkloadInstanceModelPropertiesCustomPropertiesUnionAsIISWorkloadInstanceModelCustomProperties(
+        IISWorkloadInstanceModelCustomProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown WorkloadInstanceModelPropertiesCustomPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const WorkloadInstanceModelPropertiesCustomPropertiesUnionAsApacheTomcatWorkloadInstanceModelCustomProperties(
+  final ApacheTomcatWorkloadInstanceModelCustomProperties value,
+) extends WorkloadInstanceModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'ApacheTomcatWorkloadInstanceModelCustomProperties',
+    ...value.toMap(),
+  };
+}
+
+final class const WorkloadInstanceModelPropertiesCustomPropertiesUnionAsIISWorkloadInstanceModelCustomProperties(
+  final IISWorkloadInstanceModelCustomProperties value,
+) extends WorkloadInstanceModelPropertiesCustomPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'IISWorkloadInstanceModelCustomProperties',
+    ...value.toMap(),
+  };
 }

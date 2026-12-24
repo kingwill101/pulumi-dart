@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'get_data_catalog_encryption_settings_data_catalog_encryption_setting_connection_password_encryption.dart';

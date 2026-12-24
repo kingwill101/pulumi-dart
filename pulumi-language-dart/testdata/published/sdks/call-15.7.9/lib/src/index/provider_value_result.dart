@@ -1,15 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by providerValue.
-class const ProviderValueResult({
-  final String? result,
-}) {
+class const ProviderValueResult({final String? result}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'result': ?result,
-    };
+    return <String, dynamic>{'result': ?result};
   }
 
   factory fromMap(Map<String, dynamic> map) {

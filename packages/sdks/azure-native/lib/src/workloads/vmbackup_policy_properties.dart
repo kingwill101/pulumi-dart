@@ -1,8 +1,12 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'instant_rpadditional_details.dart';
+import 'log_schedule_policy.dart';
+import 'long_term_retention_policy.dart';
+import 'long_term_schedule_policy.dart';
+import 'simple_retention_policy.dart';
+import 'simple_schedule_policy.dart';
+import 'simple_schedule_policy_v2.dart';
 import 'tiering_policy.dart';
 
 /// Defines the policy properties for virtual machine backup.
@@ -119,4 +123,126 @@ class const VMBackupPolicyProperties({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'retentionPolicyType' wire property.
+sealed class VMBackupPolicyPropertiesRetentionPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['retentionPolicyType']) {
+        'LongTermRetentionPolicy' =>
+          VMBackupPolicyPropertiesRetentionPolicyUnionAsLongTermRetentionPolicy(
+            LongTermRetentionPolicy.fromMap(map),
+          ),
+        'SimpleRetentionPolicy' =>
+          VMBackupPolicyPropertiesRetentionPolicyUnionAsSimpleRetentionPolicy(
+            SimpleRetentionPolicy.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown VMBackupPolicyPropertiesRetentionPolicyUnion discriminator',
+        ),
+      };
+}
+
+final class const VMBackupPolicyPropertiesRetentionPolicyUnionAsLongTermRetentionPolicy(
+  final LongTermRetentionPolicy value,
+) extends VMBackupPolicyPropertiesRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'LongTermRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const VMBackupPolicyPropertiesRetentionPolicyUnionAsSimpleRetentionPolicy(
+  final SimpleRetentionPolicy value,
+) extends VMBackupPolicyPropertiesRetentionPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'retentionPolicyType': 'SimpleRetentionPolicy',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'schedulePolicyType' wire property.
+sealed class VMBackupPolicyPropertiesSchedulePolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) =>
+      switch (map['schedulePolicyType']) {
+        'LogSchedulePolicy' =>
+          VMBackupPolicyPropertiesSchedulePolicyUnionAsLogSchedulePolicy(
+            LogSchedulePolicy.fromMap(map),
+          ),
+        'LongTermSchedulePolicy' =>
+          VMBackupPolicyPropertiesSchedulePolicyUnionAsLongTermSchedulePolicy(
+            LongTermSchedulePolicy.fromMap(map),
+          ),
+        'SimpleSchedulePolicy' =>
+          VMBackupPolicyPropertiesSchedulePolicyUnionAsSimpleSchedulePolicy(
+            SimpleSchedulePolicy.fromMap(map),
+          ),
+        'SimpleSchedulePolicyV2' =>
+          VMBackupPolicyPropertiesSchedulePolicyUnionAsSimpleSchedulePolicyV2(
+            SimpleSchedulePolicyV2.fromMap(map),
+          ),
+        _ => throw FormatException(
+          'Unknown VMBackupPolicyPropertiesSchedulePolicyUnion discriminator',
+        ),
+      };
+}
+
+final class const VMBackupPolicyPropertiesSchedulePolicyUnionAsLogSchedulePolicy(
+  final LogSchedulePolicy value,
+) extends VMBackupPolicyPropertiesSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LogSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const VMBackupPolicyPropertiesSchedulePolicyUnionAsLongTermSchedulePolicy(
+  final LongTermSchedulePolicy value,
+) extends VMBackupPolicyPropertiesSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'LongTermSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const VMBackupPolicyPropertiesSchedulePolicyUnionAsSimpleSchedulePolicy(
+  final SimpleSchedulePolicy value,
+) extends VMBackupPolicyPropertiesSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicy',
+    ...value.toMap(),
+  };
+}
+
+final class const VMBackupPolicyPropertiesSchedulePolicyUnionAsSimpleSchedulePolicyV2(
+  final SimpleSchedulePolicyV2 value,
+) extends VMBackupPolicyPropertiesSchedulePolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'schedulePolicyType': 'SimpleSchedulePolicyV2',
+    ...value.toMap(),
+  };
 }

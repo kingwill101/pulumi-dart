@@ -6,9 +6,9 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final firstResource = pulumi_camelnames_cool_module.SomeResource('firstResource', args: pulumi_camelnames_cool_module.SomeResourceArgs(theInput: pulumi.Input.asInput(true), ));
-    final secondResource = pulumi_camelnames_cool_module.SomeResource('secondResource', args: pulumi_camelnames_cool_module.SomeResourceArgs(theInput: pulumi.Input.asInput(pulumi.output(firstResource.theOutput).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
-    final thirdResource = pulumi_camelnames_cool_module.SomeResource('thirdResource', args: pulumi_camelnames_cool_module.SomeResourceArgs(theInput: pulumi.Input.asInput(true), resourceName: pulumi.Input.asInput('my-cluster'), ));
+    final firstResource = pulumi_camelnames_cool_module.SomeResource('firstResource', args: .new(theInput: .input(true), ));
+    final secondResource = pulumi_camelnames_cool_module.SomeResource('secondResource', args: .new(theInput: .input(pulumi.output(firstResource.theOutput).apply<bool>((value) => value is String ? bool.parse((value).toString()) : value as bool)), ));
+    final thirdResource = pulumi_camelnames_cool_module.SomeResource('thirdResource', args: .new(theInput: .input(true), resourceName: .input('my-cluster'), ));
 
     _outputProperties = [
     ];

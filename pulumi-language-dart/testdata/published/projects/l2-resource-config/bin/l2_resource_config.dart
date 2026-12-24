@@ -7,8 +7,8 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final prov = pulumi_config_providers.ProviderProvider('prov', args: pulumi_config_providers.ProviderArgs(name: pulumi.Input.asInput('my config'), pluginDownloadURL: pulumi.Input.asInput('not the same as the pulumi resource option'), ));
-    final res = pulumi_config_index.ResourceType('res', args: pulumi_config_index.ResourceArgs(text: pulumi.Input.asInput(pulumi.output(prov.version).apply<String>((value) => (value).toString())), ));
+    final prov = pulumi_config_providers.ProviderProvider('prov', args: .new(name: .input('my config'), pluginDownloadURL: .input('not the same as the pulumi resource option'), ));
+    final res = pulumi_config_index.ResourceType('res', args: .new(text: .input(pulumi.output(prov.version).apply<String>((value) => (value).toString())), ));
 
     _outputProperties = [
       pulumi.OutputProperty('pluginDownloadURL', pulumi.output(prov.pluginDownloadURL).apply<Object?>((value) => value)),

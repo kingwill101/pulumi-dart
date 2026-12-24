@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'tar_gzip_read_settings_response.dart';
+import 'tar_read_settings_response.dart';
+import 'zip_deflate_read_settings_response.dart';
 
 /// Delimited text read settings.
 class const DelimitedTextReadSettingsResponse({
@@ -35,4 +37,61 @@ class const DelimitedTextReadSettingsResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DelimitedTextReadSettingsResponseCompressionPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'TarGZipReadSettings' =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+        TarGZipReadSettingsResponse.fromMap(map),
+      ),
+    'TarReadSettings' =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+        TarReadSettingsResponse.fromMap(map),
+      ),
+    'ZipDeflateReadSettings' =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+        ZipDeflateReadSettingsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DelimitedTextReadSettingsResponseCompressionPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+  final TarGZipReadSettingsResponse value,
+) extends DelimitedTextReadSettingsResponseCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'TarGZipReadSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+  final TarReadSettingsResponse value,
+) extends DelimitedTextReadSettingsResponseCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TarReadSettings', ...value.toMap()};
+}
+
+final class const DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+  final ZipDeflateReadSettingsResponse value,
+) extends DelimitedTextReadSettingsResponseCompressionPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ZipDeflateReadSettings',
+    ...value.toMap(),
+  };
 }

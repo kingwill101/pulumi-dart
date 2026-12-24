@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'basic_authentication_response.dart';
+import 'client_cert_authentication_response.dart';
+import 'oauth_authentication_response.dart';
 
 class const HttpRequestResponse({
   /// Gets or sets the authentication method of the request.
@@ -43,4 +45,61 @@ class const HttpRequestResponse({
       uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class HttpRequestResponseAuthenticationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ActiveDirectoryOAuth' =>
+      HttpRequestResponseAuthenticationUnionAsOAuthAuthenticationResponse(
+        OAuthAuthenticationResponse.fromMap(map),
+      ),
+    'Basic' =>
+      HttpRequestResponseAuthenticationUnionAsBasicAuthenticationResponse(
+        BasicAuthenticationResponse.fromMap(map),
+      ),
+    'ClientCertificate' =>
+      HttpRequestResponseAuthenticationUnionAsClientCertAuthenticationResponse(
+        ClientCertAuthenticationResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown HttpRequestResponseAuthenticationUnion discriminator',
+    ),
+  };
+}
+
+final class const HttpRequestResponseAuthenticationUnionAsOAuthAuthenticationResponse(
+  final OAuthAuthenticationResponse value,
+) extends HttpRequestResponseAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ActiveDirectoryOAuth',
+    ...value.toMap(),
+  };
+}
+
+final class const HttpRequestResponseAuthenticationUnionAsBasicAuthenticationResponse(
+  final BasicAuthenticationResponse value,
+) extends HttpRequestResponseAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Basic', ...value.toMap()};
+}
+
+final class const HttpRequestResponseAuthenticationUnionAsClientCertAuthenticationResponse(
+  final ClientCertAuthenticationResponse value,
+) extends HttpRequestResponseAuthenticationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ClientCertificate',
+    ...value.toMap(),
+  };
 }

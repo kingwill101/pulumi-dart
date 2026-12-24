@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes an image source that is an image version in an Azure Compute Gallery or a Direct Shared Gallery.

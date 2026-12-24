@@ -1,7 +1,10 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'dart:core' as core show override;
+import 'dart:core';
+
 /// Caching behavior for the requests
-enum CacheBehavior(@override final String wireValue)
+enum CacheBehavior(@core.override final String wireValue)
     implements pulumi.PulumiEnum<String> {
   bypassCache("BypassCache"),
   override("Override"),

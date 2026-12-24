@@ -1,7 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'databases_solution_summary_response.dart';
+import 'servers_solution_summary_response.dart';
 import 'solution_details_response.dart';
 
 /// Class for solution properties.
@@ -60,4 +60,47 @@ class const SolutionPropertiesResponse({
       tool: pulumi.decodeOptionalInput(map['tool'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'instanceType' wire property.
+sealed class SolutionPropertiesResponseSummaryUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
+    'Databases' =>
+      SolutionPropertiesResponseSummaryUnionAsDatabasesSolutionSummaryResponse(
+        DatabasesSolutionSummaryResponse.fromMap(map),
+      ),
+    'Servers' =>
+      SolutionPropertiesResponseSummaryUnionAsServersSolutionSummaryResponse(
+        ServersSolutionSummaryResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown SolutionPropertiesResponseSummaryUnion discriminator',
+    ),
+  };
+}
+
+final class const SolutionPropertiesResponseSummaryUnionAsDatabasesSolutionSummaryResponse(
+  final DatabasesSolutionSummaryResponse value,
+) extends SolutionPropertiesResponseSummaryUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'instanceType': 'Databases',
+    ...value.toMap(),
+  };
+}
+
+final class const SolutionPropertiesResponseSummaryUnionAsServersSolutionSummaryResponse(
+  final ServersSolutionSummaryResponse value,
+) extends SolutionPropertiesResponseSummaryUnion {
+  @override
+  Map<String, dynamic> toMap() => {'instanceType': 'Servers', ...value.toMap()};
 }

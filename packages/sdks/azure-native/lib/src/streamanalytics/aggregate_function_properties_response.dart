@@ -1,9 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_machine_learning_web_service_function_binding_response.dart';
 import 'function_input_response.dart';
 import 'function_output_response.dart';
+import 'java_script_function_binding_response.dart';
 
 /// The properties that are associated with an aggregate function.
 class const AggregateFunctionPropertiesResponse({
@@ -62,4 +62,50 @@ class const AggregateFunctionPropertiesResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AggregateFunctionPropertiesResponseBindingUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Microsoft.MachineLearning/WebService' =>
+      AggregateFunctionPropertiesResponseBindingUnionAsAzureMachineLearningWebServiceFunctionBindingResponse(
+        AzureMachineLearningWebServiceFunctionBindingResponse.fromMap(map),
+      ),
+    'Microsoft.StreamAnalytics/JavascriptUdf' =>
+      AggregateFunctionPropertiesResponseBindingUnionAsJavaScriptFunctionBindingResponse(
+        JavaScriptFunctionBindingResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown AggregateFunctionPropertiesResponseBindingUnion discriminator',
+    ),
+  };
+}
+
+final class const AggregateFunctionPropertiesResponseBindingUnionAsAzureMachineLearningWebServiceFunctionBindingResponse(
+  final AzureMachineLearningWebServiceFunctionBindingResponse value,
+) extends AggregateFunctionPropertiesResponseBindingUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.MachineLearning/WebService',
+    ...value.toMap(),
+  };
+}
+
+final class const AggregateFunctionPropertiesResponseBindingUnionAsJavaScriptFunctionBindingResponse(
+  final JavaScriptFunctionBindingResponse value,
+) extends AggregateFunctionPropertiesResponseBindingUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'Microsoft.StreamAnalytics/JavascriptUdf',
+    ...value.toMap(),
+  };
 }

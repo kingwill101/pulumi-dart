@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_custom_ref_output_args.dart';
 import 'custom.dart';
 
@@ -16,12 +17,12 @@ class ComponentCustomRefOutput extends pulumi.ComponentResource {
     ComponentCustomRefOutputArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'component:index:ComponentCustomRefOutput',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
-          remote: true,
-        ) {
+         'component:index:ComponentCustomRefOutput',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '13.3.7').merge(options),
+         remote: true,
+       ) {
     ref = registerOutput<Custom?>('ref');
     value = registerOutput<String?>('value');
   }

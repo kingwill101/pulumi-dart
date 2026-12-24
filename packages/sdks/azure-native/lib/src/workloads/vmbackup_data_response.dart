@@ -1,8 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'disk_exclusion_properties_response.dart';
+import 'existing_recovery_services_vault_response.dart';
+import 'new_recovery_services_vault_response.dart';
 import 'vmbackup_policy_properties_response.dart';
 
 /// Defines the VM Backup data for a virtual instance for SAP.
@@ -54,4 +54,44 @@ class const VMBackupDataResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'vaultType' wire property.
+sealed class VMBackupDataResponseRecoveryServicesVaultUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['vaultType']) {
+    'Existing' =>
+      VMBackupDataResponseRecoveryServicesVaultUnionAsExistingRecoveryServicesVaultResponse(
+        ExistingRecoveryServicesVaultResponse.fromMap(map),
+      ),
+    'New' =>
+      VMBackupDataResponseRecoveryServicesVaultUnionAsNewRecoveryServicesVaultResponse(
+        NewRecoveryServicesVaultResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown VMBackupDataResponseRecoveryServicesVaultUnion discriminator',
+    ),
+  };
+}
+
+final class const VMBackupDataResponseRecoveryServicesVaultUnionAsExistingRecoveryServicesVaultResponse(
+  final ExistingRecoveryServicesVaultResponse value,
+) extends VMBackupDataResponseRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'Existing', ...value.toMap()};
+}
+
+final class const VMBackupDataResponseRecoveryServicesVaultUnionAsNewRecoveryServicesVaultResponse(
+  final NewRecoveryServicesVaultResponse value,
+) extends VMBackupDataResponseRecoveryServicesVaultUnion {
+  @override
+  Map<String, dynamic> toMap() => {'vaultType': 'New', ...value.toMap()};
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'p2_sconnection_configurationget_p2s_vpn_gateway_p2s_vpn_connection_health_response.dart';

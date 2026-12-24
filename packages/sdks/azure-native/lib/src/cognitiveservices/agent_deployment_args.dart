@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'hosted_agent_deployment.dart';
+import 'managed_agent_deployment.dart';
 
 /// {@template pulumi_cognitiveservices_agent_deployment_args_doc}
 /// The set of arguments for AgentDeployment.
@@ -52,4 +53,48 @@ class const AgentDeploymentArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'deploymentType' wire property.
+sealed class AgentDeploymentArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['deploymentType']) {
+    'Hosted' => AgentDeploymentArgsPropertiesUnionAsHostedAgentDeployment(
+      HostedAgentDeployment.fromMap(map),
+    ),
+    'Managed' => AgentDeploymentArgsPropertiesUnionAsManagedAgentDeployment(
+      ManagedAgentDeployment.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AgentDeploymentArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const AgentDeploymentArgsPropertiesUnionAsHostedAgentDeployment(
+  final HostedAgentDeployment value,
+) extends AgentDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'deploymentType': 'Hosted',
+    ...value.toMap(),
+  };
+}
+
+final class const AgentDeploymentArgsPropertiesUnionAsManagedAgentDeployment(
+  final ManagedAgentDeployment value,
+) extends AgentDeploymentArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'deploymentType': 'Managed',
+    ...value.toMap(),
+  };
 }

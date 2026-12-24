@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'endpoint_deployment_config_blue_green_update_policy_traffic_routing_configuration_canary_size.dart';

@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'managed_disk_details_response.dart';
+import 'storage_account_details_response.dart';
 
 /// Details of the data to be used for importing data to azure.
 class DataImportDetailsResponse {
@@ -36,4 +37,50 @@ class DataImportDetailsResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'dataAccountType' wire property.
+sealed class DataImportDetailsResponseAccountDetailsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataAccountType']) {
+    'ManagedDisk' =>
+      DataImportDetailsResponseAccountDetailsUnionAsManagedDiskDetailsResponse(
+        ManagedDiskDetailsResponse.fromMap(map),
+      ),
+    'StorageAccount' =>
+      DataImportDetailsResponseAccountDetailsUnionAsStorageAccountDetailsResponse(
+        StorageAccountDetailsResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataImportDetailsResponseAccountDetailsUnion discriminator',
+    ),
+  };
+}
+
+final class const DataImportDetailsResponseAccountDetailsUnionAsManagedDiskDetailsResponse(
+  final ManagedDiskDetailsResponse value,
+) extends DataImportDetailsResponseAccountDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'dataAccountType': 'ManagedDisk',
+    ...value.toMap(),
+  };
+}
+
+final class const DataImportDetailsResponseAccountDetailsUnionAsStorageAccountDetailsResponse(
+  final StorageAccountDetailsResponse value,
+) extends DataImportDetailsResponseAccountDetailsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'dataAccountType': 'StorageAccount',
+    ...value.toMap(),
+  };
 }

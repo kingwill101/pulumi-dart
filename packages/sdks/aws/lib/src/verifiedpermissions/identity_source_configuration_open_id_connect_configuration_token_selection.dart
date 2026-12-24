@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'identity_source_configuration_open_id_connect_configuration_token_selection_access_token_only.dart';

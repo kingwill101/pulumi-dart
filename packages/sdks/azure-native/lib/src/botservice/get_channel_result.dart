@@ -1,9 +1,26 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'acs_chat_channel_response.dart';
+import 'alexa_channel_response.dart';
+import 'direct_line_channel_response.dart';
+import 'direct_line_speech_channel_response.dart';
+import 'email_channel_response.dart';
+import 'facebook_channel_response.dart';
+import 'kik_channel_response.dart';
+import 'line_channel_response.dart';
+import 'm365_extensions_response.dart';
+import 'ms_teams_channel_response.dart';
+import 'omnichannel_response.dart';
+import 'outlook_channel_response.dart';
+import 'search_assistant_response.dart';
 import 'sku_response.dart';
+import 'skype_channel_response.dart';
+import 'slack_channel_response.dart';
+import 'sms_channel_response.dart';
 import 'system_data_response.dart';
+import 'telegram_channel_response.dart';
+import 'telephony_channel_response.dart';
+import 'web_chat_channel_response.dart';
 
 /// Result data returned by getChannel.
 class const GetChannelResult({
@@ -88,4 +105,275 @@ class const GetChannelResult({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'channelName' wire property.
+sealed class GetChannelResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['channelName']) {
+    'AcsChatChannel' => GetChannelResultPropertiesUnionAsAcsChatChannelResponse(
+      AcsChatChannelResponse.fromMap(map),
+    ),
+    'AlexaChannel' => GetChannelResultPropertiesUnionAsAlexaChannelResponse(
+      AlexaChannelResponse.fromMap(map),
+    ),
+    'DirectLineChannel' =>
+      GetChannelResultPropertiesUnionAsDirectLineChannelResponse(
+        DirectLineChannelResponse.fromMap(map),
+      ),
+    'DirectLineSpeechChannel' =>
+      GetChannelResultPropertiesUnionAsDirectLineSpeechChannelResponse(
+        DirectLineSpeechChannelResponse.fromMap(map),
+      ),
+    'EmailChannel' => GetChannelResultPropertiesUnionAsEmailChannelResponse(
+      EmailChannelResponse.fromMap(map),
+    ),
+    'FacebookChannel' =>
+      GetChannelResultPropertiesUnionAsFacebookChannelResponse(
+        FacebookChannelResponse.fromMap(map),
+      ),
+    'KikChannel' => GetChannelResultPropertiesUnionAsKikChannelResponse(
+      KikChannelResponse.fromMap(map),
+    ),
+    'LineChannel' => GetChannelResultPropertiesUnionAsLineChannelResponse(
+      LineChannelResponse.fromMap(map),
+    ),
+    'M365Extensions' => GetChannelResultPropertiesUnionAsM365ExtensionsResponse(
+      M365ExtensionsResponse.fromMap(map),
+    ),
+    'MsTeamsChannel' => GetChannelResultPropertiesUnionAsMsTeamsChannelResponse(
+      MsTeamsChannelResponse.fromMap(map),
+    ),
+    'Omnichannel' => GetChannelResultPropertiesUnionAsOmnichannelResponse(
+      OmnichannelResponse.fromMap(map),
+    ),
+    'OutlookChannel' => GetChannelResultPropertiesUnionAsOutlookChannelResponse(
+      OutlookChannelResponse.fromMap(map),
+    ),
+    'SearchAssistant' =>
+      GetChannelResultPropertiesUnionAsSearchAssistantResponse(
+        SearchAssistantResponse.fromMap(map),
+      ),
+    'SkypeChannel' => GetChannelResultPropertiesUnionAsSkypeChannelResponse(
+      SkypeChannelResponse.fromMap(map),
+    ),
+    'SlackChannel' => GetChannelResultPropertiesUnionAsSlackChannelResponse(
+      SlackChannelResponse.fromMap(map),
+    ),
+    'SmsChannel' => GetChannelResultPropertiesUnionAsSmsChannelResponse(
+      SmsChannelResponse.fromMap(map),
+    ),
+    'TelegramChannel' =>
+      GetChannelResultPropertiesUnionAsTelegramChannelResponse(
+        TelegramChannelResponse.fromMap(map),
+      ),
+    'TelephonyChannel' =>
+      GetChannelResultPropertiesUnionAsTelephonyChannelResponse(
+        TelephonyChannelResponse.fromMap(map),
+      ),
+    'WebChatChannel' => GetChannelResultPropertiesUnionAsWebChatChannelResponse(
+      WebChatChannelResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetChannelResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsAcsChatChannelResponse(
+  final AcsChatChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'AcsChatChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsAlexaChannelResponse(
+  final AlexaChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'AlexaChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsDirectLineChannelResponse(
+  final DirectLineChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'DirectLineChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsDirectLineSpeechChannelResponse(
+  final DirectLineSpeechChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'DirectLineSpeechChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsEmailChannelResponse(
+  final EmailChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'EmailChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsFacebookChannelResponse(
+  final FacebookChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'FacebookChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsKikChannelResponse(
+  final KikChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'KikChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsLineChannelResponse(
+  final LineChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'LineChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsM365ExtensionsResponse(
+  final M365ExtensionsResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'M365Extensions',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsMsTeamsChannelResponse(
+  final MsTeamsChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'MsTeamsChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsOmnichannelResponse(
+  final OmnichannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'Omnichannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsOutlookChannelResponse(
+  final OutlookChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'OutlookChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsSearchAssistantResponse(
+  final SearchAssistantResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'SearchAssistant',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsSkypeChannelResponse(
+  final SkypeChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'SkypeChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsSlackChannelResponse(
+  final SlackChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'SlackChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsSmsChannelResponse(
+  final SmsChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'SmsChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsTelegramChannelResponse(
+  final TelegramChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'TelegramChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsTelephonyChannelResponse(
+  final TelephonyChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'TelephonyChannel',
+    ...value.toMap(),
+  };
+}
+
+final class const GetChannelResultPropertiesUnionAsWebChatChannelResponse(
+  final WebChatChannelResponse value,
+) extends GetChannelResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'channelName': 'WebChatChannel',
+    ...value.toMap(),
+  };
 }

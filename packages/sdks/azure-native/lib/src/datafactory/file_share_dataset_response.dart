@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format_response.dart';
 import 'dataset_compression_response.dart';
 import 'dataset_folder_response.dart';
+import 'json_format_response.dart';
 import 'linked_service_reference_response.dart';
+import 'orc_format_response.dart';
 import 'parameter_specification_response.dart';
+import 'parquet_format_response.dart';
+import 'text_format_response.dart';
 
 /// An on-premises file system dataset.
 class const FileShareDatasetResponse({
@@ -150,4 +153,73 @@ class const FileShareDatasetResponse({
       type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class FileShareDatasetResponseFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => FileShareDatasetResponseFormatUnionAsAvroFormatResponse(
+      AvroFormatResponse.fromMap(map),
+    ),
+    'JsonFormat' => FileShareDatasetResponseFormatUnionAsJsonFormatResponse(
+      JsonFormatResponse.fromMap(map),
+    ),
+    'OrcFormat' => FileShareDatasetResponseFormatUnionAsOrcFormatResponse(
+      OrcFormatResponse.fromMap(map),
+    ),
+    'ParquetFormat' =>
+      FileShareDatasetResponseFormatUnionAsParquetFormatResponse(
+        ParquetFormatResponse.fromMap(map),
+      ),
+    'TextFormat' => FileShareDatasetResponseFormatUnionAsTextFormatResponse(
+      TextFormatResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown FileShareDatasetResponseFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const FileShareDatasetResponseFormatUnionAsAvroFormatResponse(
+  final AvroFormatResponse value,
+) extends FileShareDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetResponseFormatUnionAsJsonFormatResponse(
+  final JsonFormatResponse value,
+) extends FileShareDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetResponseFormatUnionAsOrcFormatResponse(
+  final OrcFormatResponse value,
+) extends FileShareDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetResponseFormatUnionAsParquetFormatResponse(
+  final ParquetFormatResponse value,
+) extends FileShareDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const FileShareDatasetResponseFormatUnionAsTextFormatResponse(
+  final TextFormatResponse value,
+) extends FileShareDatasetResponseFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of the fallback route. IoT Hub uses these properties when it routes messages to the fallback endpoint.

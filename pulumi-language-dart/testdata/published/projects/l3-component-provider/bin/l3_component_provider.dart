@@ -16,8 +16,8 @@ class ProviderComponent extends pulumi.ComponentResource {
 
   ProviderComponent(String name, {required ProviderComponentArgs args, bool registerInputs = true, pulumi.ComponentResourceOptions? options})
       : super('components:index:ProviderComponent', name, registerInputs ? pulumi.Input.mapToInputs(args.toMap()) : const {}, options) {
-    final prov = pulumi_config_providers.ProviderProvider(name + '-' + ('prov'), args: pulumi_config_providers.ProviderArgs(name: pulumi.Input.asInput('my config'), ), options: pulumi.CustomResourceOptions(parent: this, ));
-    final res = pulumi_config_index.ResourceType(name + '-' + ('res'), args: pulumi_config_index.ResourceArgs(text: pulumi.Input.asInput(pulumi.output(args.text).apply<String>((value) => (value).toString())), ), options: pulumi.CustomResourceOptions(provider: prov, parent: this, ));
+    final prov = pulumi_config_providers.ProviderProvider(name + '-' + ('prov'), args: .new(name: .input('my config'), ), options: pulumi.CustomResourceOptions(parent: this, ));
+    final res = pulumi_config_index.ResourceType(name + '-' + ('res'), args: .new(text: .input(pulumi.output(args.text).apply<String>((value) => (value).toString())), ), options: pulumi.CustomResourceOptions(provider: prov, parent: this, ));
     result = pulumi.output(res.text);
     registerOutputs({'result': result, });
   }
@@ -27,7 +27,7 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final myComponent = ProviderComponent('myComponent', args: ProviderComponentArgs(text: pulumi.Input.asInput(pulumi.output('hello').apply<String>((value) => value as String)), ));
+    final myComponent = ProviderComponent('myComponent', args: ProviderComponentArgs(text: .input(pulumi.output('hello').apply<String>((value) => value as String)), ));
 
     _outputProperties = [
       pulumi.OutputProperty('result', pulumi.output(myComponent.result).apply<Object?>((value) => value)),

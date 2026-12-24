@@ -1,6 +1,5 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data.dart';
 
 /// {@template pulumi_index_resource_args_doc}
@@ -21,23 +20,58 @@ class const ResourceArgs({
     return <String, dynamic>{
       'private': private,
       'privateArray': privateArray,
-      'privateData': pulumi.Input.mapInputValue<Data, Map<String, dynamic>>(privateData, (value) => value.toMap()),
-      'privateDataArray': pulumi.Input.mapInputValue<List<Data>, List<Map<String, dynamic>>>(privateDataArray, (value) => pulumi.Input.encodeList<Data, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'privateDataMap': pulumi.Input.mapInputValue<Map<String, Data>, Map<String, Map<String, dynamic>>>(privateDataMap, (value) => pulumi.Input.encodeMapValues<Data, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'privateData': pulumi.Input.mapInputValue<Data, Map<String, dynamic>>(
+        privateData,
+        (value) => value.toMap(),
+      ),
+      'privateDataArray':
+          pulumi.Input.mapInputValue<List<Data>, List<Map<String, dynamic>>>(
+            privateDataArray,
+            (value) => pulumi.Input.encodeList<Data, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
+      'privateDataMap':
+          pulumi.Input.mapInputValue<
+            Map<String, Data>,
+            Map<String, Map<String, dynamic>>
+          >(
+            privateDataMap,
+            (value) => pulumi.Input.encodeMapValues<Data, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'privateMap': privateMap,
       'public': public,
-      'publicData': pulumi.Input.mapInputValue<Data, Map<String, dynamic>>(publicData, (value) => value.toMap()),
+      'publicData': pulumi.Input.mapInputValue<Data, Map<String, dynamic>>(
+        publicData,
+        (value) => value.toMap(),
+      ),
     };
   }
 
   factory fromMap(Map<String, dynamic> map) {
     return .new(
       private: pulumi.decodeInput(map['private'], pulumi.decodeString),
-      privateArray: pulumi.decodeInput(map['privateArray'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      privateArray: pulumi.decodeInput(
+        map['privateArray'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
       privateData: pulumi.decodeObjectInput(map['privateData'], Data.fromMap),
-      privateDataArray: pulumi.decodeInput(map['privateDataArray'], (value) => pulumi.decodeObjectList(value, Data.fromMap)),
-      privateDataMap: pulumi.decodeInput(map['privateDataMap'], (value) => pulumi.decodeObjectMap(value, Data.fromMap)),
-      privateMap: pulumi.decodeInput(map['privateMap'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      privateDataArray: pulumi.decodeInput(
+        map['privateDataArray'],
+        (value) => pulumi.decodeObjectList(value, Data.fromMap),
+      ),
+      privateDataMap: pulumi.decodeInput(
+        map['privateDataMap'],
+        (value) => pulumi.decodeObjectMap(value, Data.fromMap),
+      ),
+      privateMap: pulumi.decodeInput(
+        map['privateMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
       public: pulumi.decodeInput(map['public'], pulumi.decodeString),
       publicData: pulumi.decodeObjectInput(map['publicData'], Data.fromMap),
     );

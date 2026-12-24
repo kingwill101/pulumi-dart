@@ -1,11 +1,14 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'avro_format.dart';
 import 'dataset_compression.dart';
 import 'dataset_folder.dart';
+import 'json_format.dart';
 import 'linked_service_reference.dart';
+import 'orc_format.dart';
 import 'parameter_specification.dart';
+import 'parquet_format.dart';
+import 'text_format.dart';
 
 /// A single Amazon Simple Storage Service (S3) object or a set of S3 objects.
 class const AmazonS3Dataset({
@@ -147,4 +150,68 @@ class const AmazonS3Dataset({
       version: pulumi.decodeOptionalInput(map['version'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class AmazonS3DatasetFormatUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AvroFormat' => AmazonS3DatasetFormatUnionAsAvroFormat(
+      AvroFormat.fromMap(map),
+    ),
+    'JsonFormat' => AmazonS3DatasetFormatUnionAsJsonFormat(
+      JsonFormat.fromMap(map),
+    ),
+    'OrcFormat' => AmazonS3DatasetFormatUnionAsOrcFormat(
+      OrcFormat.fromMap(map),
+    ),
+    'ParquetFormat' => AmazonS3DatasetFormatUnionAsParquetFormat(
+      ParquetFormat.fromMap(map),
+    ),
+    'TextFormat' => AmazonS3DatasetFormatUnionAsTextFormat(
+      TextFormat.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown AmazonS3DatasetFormatUnion discriminator',
+    ),
+  };
+}
+
+final class const AmazonS3DatasetFormatUnionAsAvroFormat(final AvroFormat value)
+    extends AmazonS3DatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AvroFormat', ...value.toMap()};
+}
+
+final class const AmazonS3DatasetFormatUnionAsJsonFormat(final JsonFormat value)
+    extends AmazonS3DatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'JsonFormat', ...value.toMap()};
+}
+
+final class const AmazonS3DatasetFormatUnionAsOrcFormat(final OrcFormat value)
+    extends AmazonS3DatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'OrcFormat', ...value.toMap()};
+}
+
+final class const AmazonS3DatasetFormatUnionAsParquetFormat(
+  final ParquetFormat value,
+) extends AmazonS3DatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ParquetFormat', ...value.toMap()};
+}
+
+final class const AmazonS3DatasetFormatUnionAsTextFormat(final TextFormat value)
+    extends AmazonS3DatasetFormatUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TextFormat', ...value.toMap()};
 }

@@ -7,9 +7,9 @@ class GeneratedStack extends pulumi.Stack {
   late final List<pulumi.OutputProperty> _outputProperties;
 
   GeneratedStack() {
-    final target = pulumi_simple_index.ResourceType('target', args: pulumi_simple_index.ResourceArgs(value: pulumi.Input.asInput(true), ));
-    final other = pulumi_nestedobject_index.Container('other', args: pulumi_nestedobject_index.ContainerArgs(inputs: pulumi.Input.asInput(<String>['a']), ));
-    final skipped = pulumi_nestedobject_index.Container('skipped', args: pulumi_nestedobject_index.ContainerArgs(inputs: pulumi.Input.asInput(<String>['b']), ));
+    final target = pulumi_simple_index.ResourceType('target', args: .new(value: .input(true), ));
+    final other = pulumi_nestedobject_index.Container('other', args: .new(inputs: .input(<String>['a']), ));
+    final skipped = pulumi_nestedobject_index.Container('skipped', args: .new(inputs: .input(<String>['b']), ));
 
     _outputProperties = [
       pulumi.OutputProperty('skippedOutput', pulumi.output(pulumi.output(['skipped-', skipped.details.apply<dynamic>((value) => pulumi.indexValue(value, 0)?.key)]).apply<String>((values) => values.map((value) => value.toString()).join())).apply<Object?>((value) => value)),

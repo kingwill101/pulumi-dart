@@ -1,8 +1,9 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'mltable_data_response.dart';
 import 'system_data_response.dart';
+import 'uri_file_data_version_response.dart';
+import 'uri_folder_data_version_response.dart';
 
 /// Result data returned by getDataVersion.
 class const GetDataVersionResult({
@@ -51,4 +52,54 @@ class const GetDataVersionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'dataType' wire property.
+sealed class GetDataVersionResultPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
+    'mltable' => GetDataVersionResultPropertiesUnionAsMLTableDataResponse(
+      MLTableDataResponse.fromMap(map),
+    ),
+    'uri_file' =>
+      GetDataVersionResultPropertiesUnionAsUriFileDataVersionResponse(
+        UriFileDataVersionResponse.fromMap(map),
+      ),
+    'uri_folder' =>
+      GetDataVersionResultPropertiesUnionAsUriFolderDataVersionResponse(
+        UriFolderDataVersionResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetDataVersionResultPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const GetDataVersionResultPropertiesUnionAsMLTableDataResponse(
+  final MLTableDataResponse value,
+) extends GetDataVersionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'mltable', ...value.toMap()};
+}
+
+final class const GetDataVersionResultPropertiesUnionAsUriFileDataVersionResponse(
+  final UriFileDataVersionResponse value,
+) extends GetDataVersionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_file', ...value.toMap()};
+}
+
+final class const GetDataVersionResultPropertiesUnionAsUriFolderDataVersionResponse(
+  final UriFolderDataVersionResponse value,
+) extends GetDataVersionResultPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'dataType': 'uri_folder', ...value.toMap()};
 }

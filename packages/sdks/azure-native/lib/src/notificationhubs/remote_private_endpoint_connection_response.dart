@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a Private Endpoint that is connected to Notification Hubs namespace using Private Endpoint Connection.

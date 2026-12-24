@@ -8,7 +8,7 @@ class GeneratedStack extends pulumi.Stack {
   GeneratedStack() {
     final config = pulumi.Config();
     final prefix = config.require('prefix');
-    final item = [for (final range in pulumi.rangeEntries(2)) pulumi_nestedobject_index.Target('item-' + range.key.toString(), args: pulumi_nestedobject_index.TargetArgs(name: pulumi.Input.asInput((prefix).toString() + '-' + (range.value).toString()), ))];
+    final item = [for (final range in pulumi.rangeEntries(2)) pulumi_nestedobject_index.Target('item-' + range.key.toString(), args: .new(name: .input((prefix).toString() + '-' + (range.value).toString()), ))];
 
     _outputProperties = [
     ];

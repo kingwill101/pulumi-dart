@@ -65,7 +65,7 @@ func TestGeneratePackageEmitsConfigClass(t *testing.T) {
 	assert.Contains(t, content, "bool? get enabled")
 	assert.Contains(t, content, "return (raw).toBool();")
 	assert.Contains(t, content, "WidgetMode? get mode")
-	assert.Contains(t, content, "return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue as String) };")
+	assert.Contains(t, content, "return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue) };")
 	assert.Contains(t, content, "WidgetMetadata? get metadata")
 	assert.Contains(
 		t,

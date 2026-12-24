@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a list of Media types (f.k.a MIME Types) and associated file extensions subject to filtering.

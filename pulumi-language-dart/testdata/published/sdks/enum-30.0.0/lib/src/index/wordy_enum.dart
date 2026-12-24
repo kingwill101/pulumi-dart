@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WordyEnum(@override final String wireValue) implements pulumi.PulumiEnum<String> {
+enum WordyEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAValueWithSpaces("A Value With Spaces."),
   valueItSGotApostrophes("It's got apostrophes"),
   valueUNDERSCOREPREFIX("_UNDERSCORE_PREFIX"),

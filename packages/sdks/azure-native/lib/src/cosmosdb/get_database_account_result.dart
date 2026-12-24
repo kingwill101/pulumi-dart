@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'analytical_storage_configuration_response.dart';
@@ -7,12 +5,14 @@ import 'api_properties_response.dart';
 import 'capability_response.dart';
 import 'capacity_response.dart';
 import 'consistency_policy_response.dart';
+import 'continuous_mode_backup_policy_response.dart';
 import 'cors_policy_response.dart';
 import 'database_account_keys_metadata_response.dart';
 import 'failover_policy_response.dart';
 import 'ip_address_or_range_response.dart';
 import 'location_response.dart';
 import 'managed_service_identity_response.dart';
+import 'periodic_mode_backup_policy_response.dart';
 import 'private_endpoint_connection_response.dart';
 import 'restore_parameters_response.dart';
 import 'system_data_response.dart';
@@ -604,4 +604,44 @@ class GetDatabaseAccountResult {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetDatabaseAccountResultBackupPolicyUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'Continuous' =>
+      GetDatabaseAccountResultBackupPolicyUnionAsContinuousModeBackupPolicyResponse(
+        ContinuousModeBackupPolicyResponse.fromMap(map),
+      ),
+    'Periodic' =>
+      GetDatabaseAccountResultBackupPolicyUnionAsPeriodicModeBackupPolicyResponse(
+        PeriodicModeBackupPolicyResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetDatabaseAccountResultBackupPolicyUnion discriminator',
+    ),
+  };
+}
+
+final class const GetDatabaseAccountResultBackupPolicyUnionAsContinuousModeBackupPolicyResponse(
+  final ContinuousModeBackupPolicyResponse value,
+) extends GetDatabaseAccountResultBackupPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Continuous', ...value.toMap()};
+}
+
+final class const GetDatabaseAccountResultBackupPolicyUnionAsPeriodicModeBackupPolicyResponse(
+  final PeriodicModeBackupPolicyResponse value,
+) extends GetDatabaseAccountResultBackupPolicyUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Periodic', ...value.toMap()};
 }

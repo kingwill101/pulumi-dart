@@ -1,9 +1,10 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'connector_error_definition_response.dart';
+import 'hana_backup_data_response.dart';
+import 'sql_backup_data_response.dart';
 import 'system_data_response.dart';
+import 'vmbackup_data_response.dart';
 
 /// Result data returned by getACSSBackupConnection.
 class const GetACSSBackupConnectionResult({
@@ -81,4 +82,54 @@ class const GetACSSBackupConnectionResult({
       type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
+}
+
+/// Typed variants selected by the 'backupType' wire property.
+sealed class GetACSSBackupConnectionResultBackupDataUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['backupType']) {
+    'HANA' =>
+      GetACSSBackupConnectionResultBackupDataUnionAsHanaBackupDataResponse(
+        HanaBackupDataResponse.fromMap(map),
+      ),
+    'SQL' =>
+      GetACSSBackupConnectionResultBackupDataUnionAsSqlBackupDataResponse(
+        SqlBackupDataResponse.fromMap(map),
+      ),
+    'VM' => GetACSSBackupConnectionResultBackupDataUnionAsVMBackupDataResponse(
+      VMBackupDataResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown GetACSSBackupConnectionResultBackupDataUnion discriminator',
+    ),
+  };
+}
+
+final class const GetACSSBackupConnectionResultBackupDataUnionAsHanaBackupDataResponse(
+  final HanaBackupDataResponse value,
+) extends GetACSSBackupConnectionResultBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'HANA', ...value.toMap()};
+}
+
+final class const GetACSSBackupConnectionResultBackupDataUnionAsSqlBackupDataResponse(
+  final SqlBackupDataResponse value,
+) extends GetACSSBackupConnectionResultBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'SQL', ...value.toMap()};
+}
+
+final class const GetACSSBackupConnectionResultBackupDataUnionAsVMBackupDataResponse(
+  final VMBackupDataResponse value,
+) extends GetACSSBackupConnectionResultBackupDataUnion {
+  @override
+  Map<String, dynamic> toMap() => {'backupType': 'VM', ...value.toMap()};
 }

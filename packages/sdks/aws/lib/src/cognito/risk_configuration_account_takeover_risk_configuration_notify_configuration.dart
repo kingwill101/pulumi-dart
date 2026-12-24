@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'risk_configuration_account_takeover_risk_configuration_notify_configuration_block_email.dart';

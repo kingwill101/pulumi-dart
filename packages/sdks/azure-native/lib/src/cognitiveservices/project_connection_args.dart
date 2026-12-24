@@ -1,6 +1,17 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'aadauth_type_connection_properties.dart';
+import 'access_key_auth_type_connection_properties.dart';
+import 'account_key_auth_type_connection_properties.dart';
+import 'api_key_auth_connection_properties.dart';
+import 'custom_keys_connection_properties.dart';
+import 'managed_identity_auth_type_connection_properties.dart';
+import 'none_auth_type_connection_properties.dart';
+import 'oauth2_auth_type_connection_properties.dart';
+import 'patauth_type_connection_properties.dart';
+import 'sasauth_type_connection_properties.dart';
+import 'service_principal_auth_type_connection_properties.dart';
+import 'username_password_auth_type_connection_properties.dart';
 
 /// {@template pulumi_cognitiveservices_project_connection_args_doc}
 /// The set of arguments for ProjectConnection.
@@ -47,4 +58,163 @@ class const ProjectConnectionArgs({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class ProjectConnectionArgsPropertiesUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'AAD' =>
+      ProjectConnectionArgsPropertiesUnionAsAADAuthTypeConnectionProperties(
+        AADAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'AccessKey' =>
+      ProjectConnectionArgsPropertiesUnionAsAccessKeyAuthTypeConnectionProperties(
+        AccessKeyAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'AccountKey' =>
+      ProjectConnectionArgsPropertiesUnionAsAccountKeyAuthTypeConnectionProperties(
+        AccountKeyAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'ApiKey' =>
+      ProjectConnectionArgsPropertiesUnionAsApiKeyAuthConnectionProperties(
+        ApiKeyAuthConnectionProperties.fromMap(map),
+      ),
+    'CustomKeys' =>
+      ProjectConnectionArgsPropertiesUnionAsCustomKeysConnectionProperties(
+        CustomKeysConnectionProperties.fromMap(map),
+      ),
+    'ManagedIdentity' =>
+      ProjectConnectionArgsPropertiesUnionAsManagedIdentityAuthTypeConnectionProperties(
+        ManagedIdentityAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'None' =>
+      ProjectConnectionArgsPropertiesUnionAsNoneAuthTypeConnectionProperties(
+        NoneAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'OAuth2' =>
+      ProjectConnectionArgsPropertiesUnionAsOAuth2AuthTypeConnectionProperties(
+        OAuth2AuthTypeConnectionProperties.fromMap(map),
+      ),
+    'PAT' =>
+      ProjectConnectionArgsPropertiesUnionAsPATAuthTypeConnectionProperties(
+        PATAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'SAS' =>
+      ProjectConnectionArgsPropertiesUnionAsSASAuthTypeConnectionProperties(
+        SASAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'ServicePrincipal' =>
+      ProjectConnectionArgsPropertiesUnionAsServicePrincipalAuthTypeConnectionProperties(
+        ServicePrincipalAuthTypeConnectionProperties.fromMap(map),
+      ),
+    'UsernamePassword' =>
+      ProjectConnectionArgsPropertiesUnionAsUsernamePasswordAuthTypeConnectionProperties(
+        UsernamePasswordAuthTypeConnectionProperties.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ProjectConnectionArgsPropertiesUnion discriminator',
+    ),
+  };
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsAADAuthTypeConnectionProperties(
+  final AADAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'AAD', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsAccessKeyAuthTypeConnectionProperties(
+  final AccessKeyAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'AccessKey', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsAccountKeyAuthTypeConnectionProperties(
+  final AccountKeyAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'AccountKey', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsApiKeyAuthConnectionProperties(
+  final ApiKeyAuthConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'ApiKey', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsCustomKeysConnectionProperties(
+  final CustomKeysConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'CustomKeys', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsManagedIdentityAuthTypeConnectionProperties(
+  final ManagedIdentityAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'ManagedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsNoneAuthTypeConnectionProperties(
+  final NoneAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'None', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsOAuth2AuthTypeConnectionProperties(
+  final OAuth2AuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'OAuth2', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsPATAuthTypeConnectionProperties(
+  final PATAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'PAT', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsSASAuthTypeConnectionProperties(
+  final SASAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'SAS', ...value.toMap()};
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsServicePrincipalAuthTypeConnectionProperties(
+  final ServicePrincipalAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'ServicePrincipal',
+    ...value.toMap(),
+  };
+}
+
+final class const ProjectConnectionArgsPropertiesUnionAsUsernamePasswordAuthTypeConnectionProperties(
+  final UsernamePasswordAuthTypeConnectionProperties value,
+) extends ProjectConnectionArgsPropertiesUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'UsernamePassword',
+    ...value.toMap(),
+  };
 }

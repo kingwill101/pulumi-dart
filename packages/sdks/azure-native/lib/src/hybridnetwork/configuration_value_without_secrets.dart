@@ -1,6 +1,7 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'open_deployment_resource_reference.dart';
+import 'secret_deployment_resource_reference.dart';
 
 /// The ConfigurationValue with no secrets.
 class const ConfigurationValueWithoutSecrets({
@@ -39,4 +40,46 @@ class const ConfigurationValueWithoutSecrets({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'idType' wire property.
+sealed class ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
+    'Open' =>
+      ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReference(
+        OpenDeploymentResourceReference.fromMap(map),
+      ),
+    'Secret' =>
+      ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReference(
+        SecretDeploymentResourceReference.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnion discriminator',
+    ),
+  };
+}
+
+final class const ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReference(
+  final OpenDeploymentResourceReference value,
+) extends
+    ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Open', ...value.toMap()};
+}
+
+final class const ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReference(
+  final SecretDeploymentResourceReference value,
+) extends
+    ConfigurationValueWithoutSecretsConfigurationGroupSchemaResourceReferenceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'idType': 'Secret', ...value.toMap()};
 }

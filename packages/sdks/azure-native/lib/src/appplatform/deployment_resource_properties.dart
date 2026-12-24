@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'build_result_user_source_info.dart';
+import 'custom_container_user_source_info.dart';
 import 'deployment_settings.dart';
+import 'jar_uploaded_user_source_info.dart';
+import 'net_core_zip_uploaded_user_source_info.dart';
+import 'source_uploaded_user_source_info.dart';
+import 'uploaded_user_source_info.dart';
+import 'war_uploaded_user_source_info.dart';
 
 /// Deployment resource properties payload
 class const DeploymentResourceProperties({
@@ -37,4 +42,100 @@ class const DeploymentResourceProperties({
       source: pulumi.decodeOptionalInput(map['source'], (value) => value),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class DeploymentResourcePropertiesSourceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'BuildResult' =>
+      DeploymentResourcePropertiesSourceUnionAsBuildResultUserSourceInfo(
+        BuildResultUserSourceInfo.fromMap(map),
+      ),
+    'Container' =>
+      DeploymentResourcePropertiesSourceUnionAsCustomContainerUserSourceInfo(
+        CustomContainerUserSourceInfo.fromMap(map),
+      ),
+    'Jar' => DeploymentResourcePropertiesSourceUnionAsJarUploadedUserSourceInfo(
+      JarUploadedUserSourceInfo.fromMap(map),
+    ),
+    'NetCoreZip' =>
+      DeploymentResourcePropertiesSourceUnionAsNetCoreZipUploadedUserSourceInfo(
+        NetCoreZipUploadedUserSourceInfo.fromMap(map),
+      ),
+    'Source' =>
+      DeploymentResourcePropertiesSourceUnionAsSourceUploadedUserSourceInfo(
+        SourceUploadedUserSourceInfo.fromMap(map),
+      ),
+    'UploadedUserSourceInfo' =>
+      DeploymentResourcePropertiesSourceUnionAsUploadedUserSourceInfo(
+        UploadedUserSourceInfo.fromMap(map),
+      ),
+    'War' => DeploymentResourcePropertiesSourceUnionAsWarUploadedUserSourceInfo(
+      WarUploadedUserSourceInfo.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown DeploymentResourcePropertiesSourceUnion discriminator',
+    ),
+  };
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsBuildResultUserSourceInfo(
+  final BuildResultUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'BuildResult', ...value.toMap()};
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsCustomContainerUserSourceInfo(
+  final CustomContainerUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Container', ...value.toMap()};
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsJarUploadedUserSourceInfo(
+  final JarUploadedUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Jar', ...value.toMap()};
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsNetCoreZipUploadedUserSourceInfo(
+  final NetCoreZipUploadedUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'NetCoreZip', ...value.toMap()};
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsSourceUploadedUserSourceInfo(
+  final SourceUploadedUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'Source', ...value.toMap()};
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsUploadedUserSourceInfo(
+  final UploadedUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'UploadedUserSourceInfo',
+    ...value.toMap(),
+  };
+}
+
+final class const DeploymentResourcePropertiesSourceUnionAsWarUploadedUserSourceInfo(
+  final WarUploadedUserSourceInfo value,
+) extends DeploymentResourcePropertiesSourceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'War', ...value.toMap()};
 }

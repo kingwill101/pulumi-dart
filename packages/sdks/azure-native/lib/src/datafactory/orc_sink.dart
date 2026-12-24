@@ -1,8 +1,13 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_blob_fswrite_settings.dart';
+import 'azure_blob_storage_write_settings.dart';
+import 'azure_data_lake_store_write_settings.dart';
+import 'azure_file_storage_write_settings.dart';
+import 'file_server_write_settings.dart';
+import 'lake_house_write_settings.dart';
 import 'orc_write_settings.dart';
+import 'sftp_write_settings.dart';
 
 /// A copy activity ORC sink.
 class const OrcSink({
@@ -89,4 +94,119 @@ class const OrcSink({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class OrcSinkStoreSettingsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureBlobFSWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+        AzureBlobFSWriteSettings.fromMap(map),
+      ),
+    'AzureBlobStorageWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+        AzureBlobStorageWriteSettings.fromMap(map),
+      ),
+    'AzureDataLakeStoreWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+        AzureDataLakeStoreWriteSettings.fromMap(map),
+      ),
+    'AzureFileStorageWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+        AzureFileStorageWriteSettings.fromMap(map),
+      ),
+    'FileServerWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsFileServerWriteSettings(
+        FileServerWriteSettings.fromMap(map),
+      ),
+    'LakeHouseWriteSettings' =>
+      OrcSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+        LakeHouseWriteSettings.fromMap(map),
+      ),
+    'SftpWriteSettings' => OrcSinkStoreSettingsUnionAsSftpWriteSettings(
+      SftpWriteSettings.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown OrcSinkStoreSettingsUnion discriminator',
+    ),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(
+  final AzureBlobFSWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobFSWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(
+  final AzureBlobStorageWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureBlobStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+  final AzureDataLakeStoreWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureDataLakeStoreWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(
+  final AzureFileStorageWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'AzureFileStorageWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsFileServerWriteSettings(
+  final FileServerWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'FileServerWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsLakeHouseWriteSettings(
+  final LakeHouseWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'LakeHouseWriteSettings',
+    ...value.toMap(),
+  };
+}
+
+final class const OrcSinkStoreSettingsUnionAsSftpWriteSettings(
+  final SftpWriteSettings value,
+) extends OrcSinkStoreSettingsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SftpWriteSettings',
+    ...value.toMap(),
+  };
 }

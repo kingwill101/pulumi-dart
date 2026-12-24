@@ -1,9 +1,16 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'azure_function_event_subscription_destination.dart';
 import 'dead_letter_with_resource_identity.dart';
 import 'delivery_with_resource_identity.dart';
+import 'event_hub_event_subscription_destination.dart';
+import 'hybrid_connection_event_subscription_destination.dart';
+import 'monitor_alert_event_subscription_destination.dart';
+import 'namespace_topic_event_subscription_destination.dart';
+import 'service_bus_queue_event_subscription_destination.dart';
+import 'service_bus_topic_event_subscription_destination.dart';
+import 'storage_queue_event_subscription_destination.dart';
+import 'web_hook_event_subscription_destination.dart';
 
 /// Properties of the destination info for event subscription supporting push.
 class const PushInfo({
@@ -88,4 +95,144 @@ class const PushInfo({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'endpointType' wire property.
+sealed class PushInfoDestinationUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
+    'AzureFunction' =>
+      PushInfoDestinationUnionAsAzureFunctionEventSubscriptionDestination(
+        AzureFunctionEventSubscriptionDestination.fromMap(map),
+      ),
+    'EventHub' =>
+      PushInfoDestinationUnionAsEventHubEventSubscriptionDestination(
+        EventHubEventSubscriptionDestination.fromMap(map),
+      ),
+    'HybridConnection' =>
+      PushInfoDestinationUnionAsHybridConnectionEventSubscriptionDestination(
+        HybridConnectionEventSubscriptionDestination.fromMap(map),
+      ),
+    'MonitorAlert' =>
+      PushInfoDestinationUnionAsMonitorAlertEventSubscriptionDestination(
+        MonitorAlertEventSubscriptionDestination.fromMap(map),
+      ),
+    'NamespaceTopic' =>
+      PushInfoDestinationUnionAsNamespaceTopicEventSubscriptionDestination(
+        NamespaceTopicEventSubscriptionDestination.fromMap(map),
+      ),
+    'ServiceBusQueue' =>
+      PushInfoDestinationUnionAsServiceBusQueueEventSubscriptionDestination(
+        ServiceBusQueueEventSubscriptionDestination.fromMap(map),
+      ),
+    'ServiceBusTopic' =>
+      PushInfoDestinationUnionAsServiceBusTopicEventSubscriptionDestination(
+        ServiceBusTopicEventSubscriptionDestination.fromMap(map),
+      ),
+    'StorageQueue' =>
+      PushInfoDestinationUnionAsStorageQueueEventSubscriptionDestination(
+        StorageQueueEventSubscriptionDestination.fromMap(map),
+      ),
+    'WebHook' => PushInfoDestinationUnionAsWebHookEventSubscriptionDestination(
+      WebHookEventSubscriptionDestination.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown PushInfoDestinationUnion discriminator',
+    ),
+  };
+}
+
+final class const PushInfoDestinationUnionAsAzureFunctionEventSubscriptionDestination(
+  final AzureFunctionEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'AzureFunction',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsEventHubEventSubscriptionDestination(
+  final EventHubEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'EventHub',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsHybridConnectionEventSubscriptionDestination(
+  final HybridConnectionEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'HybridConnection',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsMonitorAlertEventSubscriptionDestination(
+  final MonitorAlertEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'MonitorAlert',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsNamespaceTopicEventSubscriptionDestination(
+  final NamespaceTopicEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'NamespaceTopic',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsServiceBusQueueEventSubscriptionDestination(
+  final ServiceBusQueueEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'ServiceBusQueue',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsServiceBusTopicEventSubscriptionDestination(
+  final ServiceBusTopicEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'ServiceBusTopic',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsStorageQueueEventSubscriptionDestination(
+  final StorageQueueEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'endpointType': 'StorageQueue',
+    ...value.toMap(),
+  };
+}
+
+final class const PushInfoDestinationUnionAsWebHookEventSubscriptionDestination(
+  final WebHookEventSubscriptionDestination value,
+) extends PushInfoDestinationUnion {
+  @override
+  Map<String, dynamic> toMap() => {'endpointType': 'WebHook', ...value.toMap()};
 }

@@ -1,11 +1,21 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'access_key_info_base_response.dart';
+import 'azure_resource_response.dart';
 import 'configuration_info_response.dart';
+import 'confluent_bootstrap_server_response.dart';
+import 'confluent_schema_registry_response.dart';
+import 'easy_auth_microsoft_entra_idauth_info_response.dart';
 import 'public_network_solution_response.dart';
+import 'secret_auth_info_response.dart';
 import 'secret_store_response.dart';
+import 'self_hosted_server_response.dart';
+import 'service_principal_certificate_auth_info_response.dart';
+import 'service_principal_secret_auth_info_response.dart';
+import 'system_assigned_identity_auth_info_response.dart';
 import 'system_data_response.dart';
+import 'user_account_auth_info_response.dart';
+import 'user_assigned_identity_auth_info_response.dart';
 import 'vnet_solution_response.dart';
 
 /// Result data returned by getConnector.
@@ -113,4 +123,194 @@ class const GetConnectorResult({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'authType' wire property.
+sealed class GetConnectorResultAuthInfoUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
+    'accessKey' => GetConnectorResultAuthInfoUnionAsAccessKeyInfoBaseResponse(
+      AccessKeyInfoBaseResponse.fromMap(map),
+    ),
+    'easyAuthMicrosoftEntraID' =>
+      GetConnectorResultAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfoResponse(
+        EasyAuthMicrosoftEntraIDAuthInfoResponse.fromMap(map),
+      ),
+    'secret' => GetConnectorResultAuthInfoUnionAsSecretAuthInfoResponse(
+      SecretAuthInfoResponse.fromMap(map),
+    ),
+    'servicePrincipalCertificate' =>
+      GetConnectorResultAuthInfoUnionAsServicePrincipalCertificateAuthInfoResponse(
+        ServicePrincipalCertificateAuthInfoResponse.fromMap(map),
+      ),
+    'servicePrincipalSecret' =>
+      GetConnectorResultAuthInfoUnionAsServicePrincipalSecretAuthInfoResponse(
+        ServicePrincipalSecretAuthInfoResponse.fromMap(map),
+      ),
+    'systemAssignedIdentity' =>
+      GetConnectorResultAuthInfoUnionAsSystemAssignedIdentityAuthInfoResponse(
+        SystemAssignedIdentityAuthInfoResponse.fromMap(map),
+      ),
+    'userAccount' =>
+      GetConnectorResultAuthInfoUnionAsUserAccountAuthInfoResponse(
+        UserAccountAuthInfoResponse.fromMap(map),
+      ),
+    'userAssignedIdentity' =>
+      GetConnectorResultAuthInfoUnionAsUserAssignedIdentityAuthInfoResponse(
+        UserAssignedIdentityAuthInfoResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetConnectorResultAuthInfoUnion discriminator',
+    ),
+  };
+}
+
+final class const GetConnectorResultAuthInfoUnionAsAccessKeyInfoBaseResponse(
+  final AccessKeyInfoBaseResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'accessKey', ...value.toMap()};
+}
+
+final class const GetConnectorResultAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfoResponse(
+  final EasyAuthMicrosoftEntraIDAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'easyAuthMicrosoftEntraID',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultAuthInfoUnionAsSecretAuthInfoResponse(
+  final SecretAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'secret', ...value.toMap()};
+}
+
+final class const GetConnectorResultAuthInfoUnionAsServicePrincipalCertificateAuthInfoResponse(
+  final ServicePrincipalCertificateAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalCertificate',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultAuthInfoUnionAsServicePrincipalSecretAuthInfoResponse(
+  final ServicePrincipalSecretAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'servicePrincipalSecret',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultAuthInfoUnionAsSystemAssignedIdentityAuthInfoResponse(
+  final SystemAssignedIdentityAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'systemAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultAuthInfoUnionAsUserAccountAuthInfoResponse(
+  final UserAccountAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {'authType': 'userAccount', ...value.toMap()};
+}
+
+final class const GetConnectorResultAuthInfoUnionAsUserAssignedIdentityAuthInfoResponse(
+  final UserAssignedIdentityAuthInfoResponse value,
+) extends GetConnectorResultAuthInfoUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'authType': 'userAssignedIdentity',
+    ...value.toMap(),
+  };
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class GetConnectorResultTargetServiceUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'AzureResource' =>
+      GetConnectorResultTargetServiceUnionAsAzureResourceResponse(
+        AzureResourceResponse.fromMap(map),
+      ),
+    'ConfluentBootstrapServer' =>
+      GetConnectorResultTargetServiceUnionAsConfluentBootstrapServerResponse(
+        ConfluentBootstrapServerResponse.fromMap(map),
+      ),
+    'ConfluentSchemaRegistry' =>
+      GetConnectorResultTargetServiceUnionAsConfluentSchemaRegistryResponse(
+        ConfluentSchemaRegistryResponse.fromMap(map),
+      ),
+    'SelfHostedServer' =>
+      GetConnectorResultTargetServiceUnionAsSelfHostedServerResponse(
+        SelfHostedServerResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown GetConnectorResultTargetServiceUnion discriminator',
+    ),
+  };
+}
+
+final class const GetConnectorResultTargetServiceUnionAsAzureResourceResponse(
+  final AzureResourceResponse value,
+) extends GetConnectorResultTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'AzureResource', ...value.toMap()};
+}
+
+final class const GetConnectorResultTargetServiceUnionAsConfluentBootstrapServerResponse(
+  final ConfluentBootstrapServerResponse value,
+) extends GetConnectorResultTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentBootstrapServer',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultTargetServiceUnionAsConfluentSchemaRegistryResponse(
+  final ConfluentSchemaRegistryResponse value,
+) extends GetConnectorResultTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'ConfluentSchemaRegistry',
+    ...value.toMap(),
+  };
+}
+
+final class const GetConnectorResultTargetServiceUnionAsSelfHostedServerResponse(
+  final SelfHostedServerResponse value,
+) extends GetConnectorResultTargetServiceUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'type': 'SelfHostedServer',
+    ...value.toMap(),
+  };
 }

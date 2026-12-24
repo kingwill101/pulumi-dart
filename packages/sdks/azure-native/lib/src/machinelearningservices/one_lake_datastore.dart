@@ -1,8 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'account_key_datastore_credentials.dart';
+import 'certificate_datastore_credentials.dart';
 import 'lake_house_artifact.dart';
+import 'none_datastore_credentials.dart';
+import 'sas_datastore_credentials.dart';
+import 'service_principal_datastore_credentials.dart';
 
 /// OneLake (Trident) datastore configuration.
 class OneLakeDatastore {
@@ -112,4 +115,84 @@ class OneLakeDatastore {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'credentialsType' wire property.
+sealed class OneLakeDatastoreCredentialsUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
+    'AccountKey' =>
+      OneLakeDatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(
+        AccountKeyDatastoreCredentials.fromMap(map),
+      ),
+    'Certificate' =>
+      OneLakeDatastoreCredentialsUnionAsCertificateDatastoreCredentials(
+        CertificateDatastoreCredentials.fromMap(map),
+      ),
+    'None' => OneLakeDatastoreCredentialsUnionAsNoneDatastoreCredentials(
+      NoneDatastoreCredentials.fromMap(map),
+    ),
+    'Sas' => OneLakeDatastoreCredentialsUnionAsSasDatastoreCredentials(
+      SasDatastoreCredentials.fromMap(map),
+    ),
+    'ServicePrincipal' =>
+      OneLakeDatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+        ServicePrincipalDatastoreCredentials.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown OneLakeDatastoreCredentialsUnion discriminator',
+    ),
+  };
+}
+
+final class const OneLakeDatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(
+  final AccountKeyDatastoreCredentials value,
+) extends OneLakeDatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'AccountKey',
+    ...value.toMap(),
+  };
+}
+
+final class const OneLakeDatastoreCredentialsUnionAsCertificateDatastoreCredentials(
+  final CertificateDatastoreCredentials value,
+) extends OneLakeDatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'Certificate',
+    ...value.toMap(),
+  };
+}
+
+final class const OneLakeDatastoreCredentialsUnionAsNoneDatastoreCredentials(
+  final NoneDatastoreCredentials value,
+) extends OneLakeDatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'None', ...value.toMap()};
+}
+
+final class const OneLakeDatastoreCredentialsUnionAsSasDatastoreCredentials(
+  final SasDatastoreCredentials value,
+) extends OneLakeDatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {'credentialsType': 'Sas', ...value.toMap()};
+}
+
+final class const OneLakeDatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+  final ServicePrincipalDatastoreCredentials value,
+) extends OneLakeDatastoreCredentialsUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'credentialsType': 'ServicePrincipal',
+    ...value.toMap(),
+  };
 }

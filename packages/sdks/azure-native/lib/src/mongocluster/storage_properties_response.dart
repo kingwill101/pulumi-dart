@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The storage properties of the cluster. This includes the data storage size and scaling applied to servers in the cluster.

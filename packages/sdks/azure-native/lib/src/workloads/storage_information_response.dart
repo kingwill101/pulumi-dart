@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage details of all the Storage accounts attached to the VM. For e.g. NFS on AFS Shared Storage.

@@ -1,11 +1,11 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 import 'contact_details_response.dart';
 import 'copy_progress_response.dart';
 import 'data_export_details_response.dart';
 import 'data_import_details_response.dart';
+import 'datacenter_address_instruction_response_response.dart';
+import 'datacenter_address_location_response_response.dart';
 import 'device_erasure_details_response.dart';
 import 'job_stages_response.dart';
 import 'key_encryption_key_response.dart';
@@ -287,4 +287,52 @@ class const DataBoxJobDetailsResponse({
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'datacenterAddressType' wire property.
+sealed class DataBoxJobDetailsResponseDatacenterAddressUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(
+    Map<String, dynamic> map,
+  ) => switch (map['datacenterAddressType']) {
+    'DatacenterAddressInstruction' =>
+      DataBoxJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+        DatacenterAddressInstructionResponseResponse.fromMap(map),
+      ),
+    'DatacenterAddressLocation' =>
+      DataBoxJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+        DatacenterAddressLocationResponseResponse.fromMap(map),
+      ),
+    _ => throw FormatException(
+      'Unknown DataBoxJobDetailsResponseDatacenterAddressUnion discriminator',
+    ),
+  };
+}
+
+final class const DataBoxJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+  final DatacenterAddressInstructionResponseResponse value,
+) extends DataBoxJobDetailsResponseDatacenterAddressUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datacenterAddressType': 'DatacenterAddressInstruction',
+    ...value.toMap(),
+  };
+}
+
+final class const DataBoxJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+  final DatacenterAddressLocationResponseResponse value,
+) extends DataBoxJobDetailsResponseDatacenterAddressUnion {
+  @override
+  Map<String, dynamic> toMap() => {
+    'datacenterAddressType': 'DatacenterAddressLocation',
+    ...value.toMap(),
+  };
 }

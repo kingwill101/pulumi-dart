@@ -66,6 +66,10 @@ type rawEnumValueSpec struct {
 }
 
 type rawPropertyTypeSpec struct {
+	Discriminator *struct {
+		PropertyName string            `json:"propertyName"`
+		Mapping      map[string]string `json:"mapping"`
+	} `json:"discriminator"`
 	Description          string                `json:"description"`
 	Secret               bool                  `json:"secret"`
 	Plain                bool                  `json:"plain"`

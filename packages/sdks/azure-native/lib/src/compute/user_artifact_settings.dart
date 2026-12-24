@@ -1,5 +1,3 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Additional settings for the VM app that contains the target package and config file name when it is deployed to target VM or VM scale set.

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'greet_args.dart';
 import 'greet_result.dart';
 import '../internal/package_registration.dart' as package_registration;
@@ -23,10 +24,12 @@ pulumi.Output<GreetResult> greetOutput(
   GreetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'myext:index:greet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(GreetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'myext:index:greet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(GreetResult.fromMap);
 }

@@ -1,6 +1,8 @@
-// ignore_for_file: unused_element, unnecessary_cast
-
 import 'package:pulumi/pulumi.dart' as pulumi;
+
+import 'exec_action_response.dart';
+import 'httpget_action_response.dart';
+import 'tcpsocket_action_response.dart';
 
 /// Probe describes a health check to be performed against an App Instance to determine whether it is alive or ready to receive traffic.
 class ProbeResponse {
@@ -84,4 +86,52 @@ class ProbeResponse {
       ),
     );
   }
+}
+
+/// Typed variants selected by the 'type' wire property.
+sealed class ProbeResponseProbeActionUnion
+    implements pulumi.Input<Map<String, dynamic>> {
+  const new();
+
+  Map<String, dynamic> toMap();
+
+  @override
+  pulumi.Output<Map<String, dynamic>> toOutput() =>
+      pulumi.Output.create(toMap());
+
+  factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
+    'ExecAction' => ProbeResponseProbeActionUnionAsExecActionResponse(
+      ExecActionResponse.fromMap(map),
+    ),
+    'HTTPGetAction' => ProbeResponseProbeActionUnionAsHTTPGetActionResponse(
+      HTTPGetActionResponse.fromMap(map),
+    ),
+    'TCPSocketAction' => ProbeResponseProbeActionUnionAsTCPSocketActionResponse(
+      TCPSocketActionResponse.fromMap(map),
+    ),
+    _ => throw FormatException(
+      'Unknown ProbeResponseProbeActionUnion discriminator',
+    ),
+  };
+}
+
+final class const ProbeResponseProbeActionUnionAsExecActionResponse(
+  final ExecActionResponse value,
+) extends ProbeResponseProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'ExecAction', ...value.toMap()};
+}
+
+final class const ProbeResponseProbeActionUnionAsHTTPGetActionResponse(
+  final HTTPGetActionResponse value,
+) extends ProbeResponseProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'HTTPGetAction', ...value.toMap()};
+}
+
+final class const ProbeResponseProbeActionUnionAsTCPSocketActionResponse(
+  final TCPSocketActionResponse value,
+) extends ProbeResponseProbeActionUnion {
+  @override
+  Map<String, dynamic> toMap() => {'type': 'TCPSocketAction', ...value.toMap()};
 }

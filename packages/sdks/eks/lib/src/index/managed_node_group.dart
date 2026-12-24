@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_node_group_args.dart';
+
 import 'package:pulumi_aws/eks.dart' as pulumi_aws_eks;
 
 /// Manages an EKS Node Group, which can provision and optionally update an Auto Scaling Group of Kubernetes worker nodes compatible with EKS. Additional documentation about this functionality can be found in the [EKS User Guide](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html).
@@ -1052,6 +1054,7 @@ import 'package:pulumi_aws/eks.dart' as pulumi_aws_eks;
 class ManagedNodeGroup extends pulumi.ComponentResource {
   /// The AWS managed node group.
   late final pulumi.Output<pulumi_aws_eks.NodeGroup?> nodeGroup;
+
   /// The name of the placement group created for the managed node group.
   late final pulumi.Output<String?> placementGroupName;
 
@@ -1064,12 +1067,12 @@ class ManagedNodeGroup extends pulumi.ComponentResource {
     ManagedNodeGroupArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'eks:index:ManagedNodeGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
-          remote: true,
-        ) {
+         'eks:index:ManagedNodeGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.ComponentResourceOptions(version: '4.7.0').merge(options),
+         remote: true,
+       ) {
     nodeGroup = registerOutput<pulumi_aws_eks.NodeGroup?>('nodeGroup');
     placementGroupName = registerOutput<String?>('placementGroupName');
   }
