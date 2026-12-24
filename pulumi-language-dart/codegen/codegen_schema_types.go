@@ -92,7 +92,7 @@ func dartSchemaUnionTypeSpec(
 		}
 		if common.DartType != candidate.DartType || common.Kind != candidate.Kind {
 			if useReferences && len(union.ElementTypes) == 2 && union.Discriminator == "" {
-				return scalarUnionType(*common, candidate)
+				return binaryUnionType(*common, candidate)
 			}
 			return makePackageTypeSpec("dynamic", "dynamic")
 		}

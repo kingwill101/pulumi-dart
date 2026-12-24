@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// Input properties used for looking up and filtering RegistryPolicy resources.
 class const RegistryPolicyState({
   /// The policy document. This is a JSON formatted string.
@@ -11,6 +13,22 @@ class const RegistryPolicyState({
   /// The registry ID where the registry was created.
   final pulumi.Input<String?>? registryId,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>? get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,

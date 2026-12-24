@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'lifecycle_policy_document.dart';
+
 /// {@template pulumi_ecr_lifecycle_policy_lifecycle_policy_args_doc}
 /// The set of arguments for LifecyclePolicy.
 /// {@endtemplate}
@@ -14,6 +16,23 @@ class const LifecyclePolicyArgs({
   /// Name of the repository to apply the policy.
   required final pulumi.Input<String> repository,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, LifecyclePolicyDocument>>
+  get policyValue =>
+      policy.toOutput().apply<pulumi.Union<String, LifecyclePolicyDocument>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, LifecyclePolicyDocument>.fromT0(
+            item,
+          ),
+          LifecyclePolicyDocument item =>
+            pulumi.Union<String, LifecyclePolicyDocument>.fromT1(item),
+          Map item => pulumi.Union<String, LifecyclePolicyDocument>.fromT1(
+            pulumi.decodeObject(item, LifecyclePolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,

@@ -76,6 +76,7 @@ type Property struct {
 }
 
 type Type struct {
+	WirePair          *[2]Type
 	ScalarUnion       string
 	TaggedUnion       *TaggedUnion
 	Kind              string

@@ -189,6 +189,30 @@ values. AWS API Gateway's `Route.indexValue` uses `StringOrBool` for a file
 name or a boolean flag. Existing calls such as `targetPort: .input(8080)`
 continue to work.
 
+Some properties accept two different shapes, such as a single IAM action or
+a list of actions. Their typed getters expose `Union<A, B>`. Use `match` to
+handle both alternatives while preserving the surrounding Pulumi output.
+
+```dart
+// Import package:pulumi_aws/iam.dart as iam.
+final statement = iam.PolicyStatement(
+  effect: .input(iam.PolicyStatementEffect.aLLOW),
+  action: .input(['s3:GetObject', 's3:ListBucket']),
+);
+final actions = statement.actionValue?.apply<List<String>>(
+  (value) => value?.match<List<String>>(
+    (single) => [single],
+    (multiple) => multiple,
+  ) ?? const <String>[],
+);
+```
+
+The getter leaves the original wire field unchanged. For a property that
+can hold a boolean or a nested object, such as EKS `ClusterArgs.fargate`,
+`fargateValue` accepts a decoded map or an existing `FargateProfile` as the
+object alternative. Two objects with no discriminator share the same wire
+shape, so the generator leaves those fields open.
+
 For a direct property with a complete discriminator mapping to local object
 types, the SDK also generates a sealed union alongside its argument class.
 For example, Azure Native's `DataConnectorPropertiesCredentialsUnion.fromMap`

@@ -9,6 +9,7 @@ import 'bucket_replication_configuration.dart';
 import 'bucket_server_side_encryption_configuration.dart';
 import 'bucket_versioning.dart';
 import 'bucket_website.dart';
+import 'policy_document.dart';
 
 /// {@template pulumi_s3_bucket_bucket_args_doc}
 /// The set of arguments for Bucket.
@@ -76,6 +77,22 @@ class const BucketArgs({
   /// Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
   final pulumi.Input<BucketWebsite?>? website,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>? get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accelerationStatus': ?accelerationStatus,

@@ -104,6 +104,59 @@ class const JSONSchemaPropsPatch({
   /// x-kubernetes-validations describes a list of validation rules written in the CEL expression language.
   final pulumi.Input<List<ValidationRulePatch>?>? xKubernetesValidations,
 }) {
+  /// Typed view of [additionalItems].
+  pulumi.Output<pulumi.Union<bool, JSONSchemaProps>?>?
+  get additionalItemsValue =>
+      additionalItems?.toOutput().apply<pulumi.Union<bool, JSONSchemaProps>?>(
+        (value) => switch (value) {
+          null => null,
+          bool item => pulumi.Union<bool, JSONSchemaProps>.fromT0(item),
+          JSONSchemaProps item => pulumi.Union<bool, JSONSchemaProps>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<bool, JSONSchemaProps>.fromT1(
+            pulumi.decodeObject(item, JSONSchemaProps.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for additionalItems'),
+        },
+      );
+
+  /// Typed view of [additionalProperties].
+  pulumi.Output<pulumi.Union<bool, JSONSchemaProps>?>?
+  get additionalPropertiesValue => additionalProperties
+      ?.toOutput()
+      .apply<pulumi.Union<bool, JSONSchemaProps>?>(
+        (value) => switch (value) {
+          null => null,
+          bool item => pulumi.Union<bool, JSONSchemaProps>.fromT0(item),
+          JSONSchemaProps item => pulumi.Union<bool, JSONSchemaProps>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<bool, JSONSchemaProps>.fromT1(
+            pulumi.decodeObject(item, JSONSchemaProps.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for additionalProperties'),
+        },
+      );
+
+  /// Typed view of [items].
+  pulumi.Output<pulumi.Union<JSONSchemaProps, List<dynamic>>?>?
+  get itemsValue =>
+      items?.toOutput().apply<pulumi.Union<JSONSchemaProps, List<dynamic>>?>(
+        (value) => switch (value) {
+          null => null,
+          JSONSchemaProps item =>
+            pulumi.Union<JSONSchemaProps, List<dynamic>>.fromT0(item),
+          Map item => pulumi.Union<JSONSchemaProps, List<dynamic>>.fromT0(
+            pulumi.decodeObject(item, JSONSchemaProps.fromMap),
+          ),
+          List item => pulumi.Union<JSONSchemaProps, List<dynamic>>.fromT1(
+            pulumi.decodeList(item, (value) => value),
+          ),
+          _ => throw FormatException('Invalid value for items'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '\$ref': ?ref,

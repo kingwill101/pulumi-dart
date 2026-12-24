@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'lifecycle_policy_document.dart';
+
 /// Input properties used for looking up and filtering LifecyclePolicy resources.
 class const LifecyclePolicyState({
   /// The policy document. This is a JSON formatted string. See more details about [Policy Parameters](http://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html#lifecycle_policy_parameters) in the official AWS docs. Consider using the `aws.ecr.getLifecyclePolicyDocument` dataSource to generate/manage the JSON document used for the `policy` argument.
@@ -14,6 +16,24 @@ class const LifecyclePolicyState({
   /// Name of the repository to apply the policy.
   final pulumi.Input<String?>? repository,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, LifecyclePolicyDocument>?>?
+  get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, LifecyclePolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, LifecyclePolicyDocument>.fromT0(
+            item,
+          ),
+          LifecyclePolicyDocument item =>
+            pulumi.Union<String, LifecyclePolicyDocument>.fromT1(item),
+          Map item => pulumi.Union<String, LifecyclePolicyDocument>.fromT1(
+            pulumi.decodeObject(item, LifecyclePolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,

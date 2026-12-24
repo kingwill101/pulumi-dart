@@ -41,11 +41,10 @@ func dartTypeSpecFromRawPropertyType(
 			return packageTypeSpec{Kind: "dynamic", DartType: "dynamic", TaggedUnion: tagged}
 		}
 	}
-	if useReferenceTypes && len(typ.OneOf) == 2 && typ.Discriminator == nil &&
-		primitiveUnionMember(typ.OneOf[0]) && primitiveUnionMember(typ.OneOf[1]) {
-		left := dartTypeSpecFromRawPropertyType(typ.OneOf[0], namedTypeRefs, true, externalRefs)
-		right := dartTypeSpecFromRawPropertyType(typ.OneOf[1], namedTypeRefs, true, externalRefs)
-		if result := scalarUnionType(left, right); result.ScalarUnion != "" {
+	binary := useReferenceTypes && len(typ.OneOf) == 2 && typ.Discriminator == nil
+	// A schema may provide a default type alongside oneOf.
+	if binary && typ.Type != "" {
+		if result, ok := commonRawUnionType(typ.OneOf, namedTypeRefs, true, externalRefs, true); ok && (result.WirePair != nil || result.ScalarUnion != "") {
 			return result
 		}
 	}
@@ -80,15 +79,15 @@ func dartTypeSpecFromRawPropertyType(
 		return makePackageTypeSpec("object", "Map<String, dynamic>")
 	}
 
-	for _, candidates := range [][]rawPropertyTypeSpec{typ.OneOf, typ.AnyOf} {
-		if resolved, ok := commonRawUnionType(candidates, namedTypeRefs, useReferenceTypes, externalRefs); ok {
+	for index, candidates := range [][]rawPropertyTypeSpec{typ.OneOf, typ.AnyOf} {
+		if resolved, ok := commonRawUnionType(candidates, namedTypeRefs, useReferenceTypes, externalRefs, index == 0 && binary); ok {
 			return resolved
 		}
 	}
 	return makePackageTypeSpec("dynamic", "dynamic")
 }
 
-func commonRawUnionType(candidates []rawPropertyTypeSpec, named map[string]packageNamedTypeRef, useRefs bool, external *externalRefResolver) (packageTypeSpec, bool) {
+func commonRawUnionType(candidates []rawPropertyTypeSpec, named map[string]packageNamedTypeRef, useRefs bool, external *externalRefResolver, binary bool) (packageTypeSpec, bool) {
 	var common *packageTypeSpec
 	for _, candidate := range candidates {
 		resolved := dartTypeSpecFromRawPropertyType(candidate, named, useRefs, external)
@@ -97,6 +96,10 @@ func commonRawUnionType(candidates []rawPropertyTypeSpec, named map[string]packa
 			continue
 		}
 		if common.DartType != resolved.DartType || common.Kind != resolved.Kind {
+			if binary {
+				result := binaryUnionType(*common, resolved)
+				return result, result.ScalarUnion != "" || result.WirePair != nil
+			}
 			return packageTypeSpec{}, false
 		}
 	}

@@ -5,6 +5,18 @@ class const AWSPrincipal({
   /// AWS account identifier or ARN.
   required final pulumi.Input<dynamic> aWS,
 }) {
+  /// Typed view of [aWS].
+  pulumi.Output<pulumi.Union<String, List<String>>> get aWSValue =>
+      aWS.toOutput().apply<pulumi.Union<String, List<String>>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for aWS'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'AWS': aWS};
   }

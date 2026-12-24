@@ -123,6 +123,7 @@ export 'src/scalar_union.dart';
 export 'src/decode.dart';
 export 'src/input_collections.dart';
 export 'src/input_union.dart';
+export 'src/union.dart';
 export 'src/pulumi_enum.dart';
 export 'src/input_args.dart';
 export 'src/invoke.dart';

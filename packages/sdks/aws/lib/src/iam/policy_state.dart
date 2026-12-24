@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// Input properties used for looking up and filtering Policy resources.
 class const PolicyState({
   /// ARN assigned by AWS to this policy.
@@ -35,6 +37,22 @@ class const PolicyState({
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   final pulumi.Input<Map<String, String>?>? tagsAll,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>? get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,

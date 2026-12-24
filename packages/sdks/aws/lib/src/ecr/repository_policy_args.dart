@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// {@template pulumi_ecr_repository_policy_repository_policy_args_doc}
 /// The set of arguments for RepositoryPolicy.
 /// {@endtemplate}
@@ -14,6 +16,21 @@ class const RepositoryPolicyArgs({
   /// Name of the repository to apply the policy.
   required final pulumi.Input<String> repository,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>> get policyValue =>
+      policy.toOutput().apply<pulumi.Union<String, PolicyDocument>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': policy,

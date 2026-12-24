@@ -31,6 +31,58 @@ class const PolicyStatement({
   /// An optional statement ID to differentiate between your statements.
   final pulumi.Input<String?>? sid,
 }) {
+  /// Typed view of [action].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get actionValue =>
+      action?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for action'),
+        },
+      );
+
+  /// Typed view of [notAction].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get notActionValue =>
+      notAction?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for notAction'),
+        },
+      );
+
+  /// Typed view of [notResource].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get notResourceValue =>
+      notResource?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for notResource'),
+        },
+      );
+
+  /// Typed view of [resource].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get resourceValue =>
+      resource?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for resource'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'Action': ?action,

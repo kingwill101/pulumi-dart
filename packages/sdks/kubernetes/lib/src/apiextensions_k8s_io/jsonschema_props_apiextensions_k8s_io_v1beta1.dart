@@ -101,6 +101,92 @@ class const JSONSchemaPropsApiextensionsK8sIoV1beta1({
   /// x-kubernetes-preserve-unknown-fields stops the API server decoding step from pruning fields which are not specified in the validation schema. This affects fields recursively, but switches back to normal pruning behaviour if nested properties or additionalProperties are specified in the schema. This can either be true or undefined. False is forbidden.
   final pulumi.Input<bool?>? xKubernetesPreserveUnknownFields,
 }) {
+  /// Typed view of [additionalItems].
+  pulumi.Output<pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>?>?
+  get additionalItemsValue => additionalItems
+      ?.toOutput()
+      .apply<pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>?>(
+        (value) => switch (value) {
+          null => null,
+          bool item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT0(
+              item,
+            ),
+          JSONSchemaPropsApiextensionsK8sIoV1beta1 item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT1(
+              item,
+            ),
+          Map item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT1(
+              pulumi.decodeObject(
+                item,
+                JSONSchemaPropsApiextensionsK8sIoV1beta1.fromMap,
+              ),
+            ),
+          _ => throw FormatException('Invalid value for additionalItems'),
+        },
+      );
+
+  /// Typed view of [additionalProperties].
+  pulumi.Output<pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>?>?
+  get additionalPropertiesValue => additionalProperties
+      ?.toOutput()
+      .apply<pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>?>(
+        (value) => switch (value) {
+          null => null,
+          bool item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT0(
+              item,
+            ),
+          JSONSchemaPropsApiextensionsK8sIoV1beta1 item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT1(
+              item,
+            ),
+          Map item =>
+            pulumi.Union<bool, JSONSchemaPropsApiextensionsK8sIoV1beta1>.fromT1(
+              pulumi.decodeObject(
+                item,
+                JSONSchemaPropsApiextensionsK8sIoV1beta1.fromMap,
+              ),
+            ),
+          _ => throw FormatException('Invalid value for additionalProperties'),
+        },
+      );
+
+  /// Typed view of [items].
+  pulumi.Output<
+    pulumi.Union<JSONSchemaPropsApiextensionsK8sIoV1beta1, List<dynamic>>?
+  >?
+  get itemsValue =>
+      items?.toOutput().apply<
+        pulumi.Union<JSONSchemaPropsApiextensionsK8sIoV1beta1, List<dynamic>>?
+      >(
+        (value) => switch (value) {
+          null => null,
+          JSONSchemaPropsApiextensionsK8sIoV1beta1 item =>
+            pulumi.Union<
+              JSONSchemaPropsApiextensionsK8sIoV1beta1,
+              List<dynamic>
+            >.fromT0(item),
+          Map item =>
+            pulumi.Union<
+              JSONSchemaPropsApiextensionsK8sIoV1beta1,
+              List<dynamic>
+            >.fromT0(
+              pulumi.decodeObject(
+                item,
+                JSONSchemaPropsApiextensionsK8sIoV1beta1.fromMap,
+              ),
+            ),
+          List item =>
+            pulumi.Union<
+              JSONSchemaPropsApiextensionsK8sIoV1beta1,
+              List<dynamic>
+            >.fromT1(pulumi.decodeList(item, (value) => value)),
+          _ => throw FormatException('Invalid value for items'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '\$ref': ?ref,

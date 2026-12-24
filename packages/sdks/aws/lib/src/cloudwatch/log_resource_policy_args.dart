@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// {@template pulumi_cloudwatch_log_resource_policy_log_resource_policy_args_doc}
 /// The set of arguments for LogResourcePolicy.
 /// {@endtemplate}
@@ -17,6 +19,21 @@ class const LogResourcePolicyArgs({
   /// ARN of the CloudWatch Logs resource to which the resource policy is attached. Exactly one of `policyName` or `resourceArn` must be specified and this argument is required for resource-scoped policies. Only one policy can be attached per log group resource ARN.
   final pulumi.Input<String?>? resourceArn,
 }) {
+  /// Typed view of [policyDocument].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>> get policyDocumentValue =>
+      policyDocument.toOutput().apply<pulumi.Union<String, PolicyDocument>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policyDocument'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyDocument': policyDocument,

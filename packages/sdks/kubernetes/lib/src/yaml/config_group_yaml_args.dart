@@ -20,6 +20,32 @@ class const ConfigGroupYamlArgs({
   /// YAML text containing Kubernetes resource definitions.
   final pulumi.Input<dynamic>? yaml,
 }) {
+  /// Typed view of [files].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get filesValue =>
+      files?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for files'),
+        },
+      );
+
+  /// Typed view of [yaml].
+  pulumi.Output<pulumi.Union<String, List<String>>?>? get yamlValue =>
+      yaml?.toOutput().apply<pulumi.Union<String, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for yaml'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'files': ?files,

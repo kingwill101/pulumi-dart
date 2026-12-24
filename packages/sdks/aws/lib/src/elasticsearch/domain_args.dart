@@ -11,6 +11,7 @@ import 'domain_log_publishing_option.dart';
 import 'domain_node_to_node_encryption.dart';
 import 'domain_snapshot_options.dart';
 import 'domain_vpc_options.dart';
+import 'policy_document.dart';
 
 /// {@template pulumi_elasticsearch_domain_domain_args_doc}
 /// The set of arguments for Domain.
@@ -70,6 +71,23 @@ class const DomainArgs({
   /// Configuration block for VPC related options. Adding or removing this configuration forces a new resource ([documentation](https://docs.aws.amazon.com/elasticsearch-service/latest/developerguide/es-vpc.html#es-vpc-limitations)). Detailed below.
   final pulumi.Input<DomainVpcOptions?>? vpcOptions,
 }) {
+  /// Typed view of [accessPolicies].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>?
+  get accessPoliciesValue =>
+      accessPolicies?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for accessPolicies'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicies': ?accessPolicies,

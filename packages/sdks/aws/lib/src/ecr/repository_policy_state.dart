@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// Input properties used for looking up and filtering RepositoryPolicy resources.
 class const RepositoryPolicyState({
   /// The policy document. This is a JSON formatted string.
@@ -14,6 +16,22 @@ class const RepositoryPolicyState({
   /// Name of the repository to apply the policy.
   final pulumi.Input<String?>? repository,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>? get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policy': ?policy,

@@ -21,7 +21,7 @@ type ObjectClass struct {
 }
 
 type ObjectProperty struct {
-	ScalarGetter      string
+	UnionGetter       string
 	NameLiteral       string
 	FieldName         string
 	Docs              string

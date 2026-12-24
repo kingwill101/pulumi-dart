@@ -9,6 +9,7 @@ import 'bucket_replication_configuration.dart';
 import 'bucket_server_side_encryption_configuration.dart';
 import 'bucket_versioning.dart';
 import 'bucket_website.dart';
+import 'policy_document.dart';
 
 /// Input properties used for looking up and filtering Bucket resources.
 class const BucketState({
@@ -97,6 +98,22 @@ class const BucketState({
   /// (**Deprecated**) Website endpoint, if the bucket is configured with a website. If not, this will be an empty string. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
   final pulumi.Input<String?>? websiteEndpoint,
 }) {
+  /// Typed view of [policy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>? get policyValue =>
+      policy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accelerationStatus': ?accelerationStatus,

@@ -153,6 +153,23 @@ class const CallbackFunctionArgs({
   /// Configuration block for VPC. See below.
   final pulumi.Input<FunctionVpcConfig?>? vpcConfig,
 }) {
+  /// Typed view of [policies].
+  pulumi.Output<pulumi.Union<Map<String, String>, List<String>>?>?
+  get policiesValue => policies
+      ?.toOutput()
+      .apply<pulumi.Union<Map<String, String>, List<String>>?>(
+        (value) => switch (value) {
+          null => null,
+          Map item => pulumi.Union<Map<String, String>, List<String>>.fromT0(
+            pulumi.decodeMap(item, pulumi.decodeString),
+          ),
+          List item => pulumi.Union<Map<String, String>, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for policies'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceleratorConfig':

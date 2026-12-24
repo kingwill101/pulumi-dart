@@ -6,9 +6,11 @@ import 'auto_mode_options.dart';
 import 'cluster_node_group_options.dart';
 import 'core_dns_addon_options.dart';
 import 'creation_role_provider.dart';
+import 'fargate_profile.dart';
 import 'kube_proxy_addon_options.dart';
 import 'kubeconfig_options.dart';
 import 'role_mapping.dart';
+import 'storage_class.dart';
 import 'user_mapping.dart';
 import 'vpc_cni_options.dart';
 
@@ -323,6 +325,44 @@ class const ClusterArgs({
   /// The VPC in which to create the cluster and its worker nodes. If unset, the cluster will be created in the default VPC.
   final pulumi.Input<String?>? vpcId,
 }) {
+  /// Typed view of [fargate].
+  pulumi.Output<pulumi.Union<bool, FargateProfile>?>? get fargateValue =>
+      fargate?.toOutput().apply<pulumi.Union<bool, FargateProfile>?>(
+        (value) => switch (value) {
+          null => null,
+          bool item => pulumi.Union<bool, FargateProfile>.fromT0(item),
+          FargateProfile item => pulumi.Union<bool, FargateProfile>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<bool, FargateProfile>.fromT1(
+            pulumi.decodeObject(item, FargateProfile.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for fargate'),
+        },
+      );
+
+  /// Typed view of [storageClasses].
+  pulumi.Output<pulumi.Union<String, Map<String, StorageClass>>?>?
+  get storageClassesValue => storageClasses
+      ?.toOutput()
+      .apply<pulumi.Union<String, Map<String, StorageClass>>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, Map<String, StorageClass>>.fromT0(
+            item,
+          ),
+          Map item => pulumi.Union<String, Map<String, StorageClass>>.fromT1(
+            pulumi.decodeMap<StorageClass>(
+              item,
+              (entry) => entry is StorageClass
+                  ? entry
+                  : pulumi.decodeObject(entry, StorageClass.fromMap),
+            ),
+          ),
+          _ => throw FormatException('Invalid value for storageClasses'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessEntries':

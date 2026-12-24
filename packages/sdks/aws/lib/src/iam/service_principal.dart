@@ -5,6 +5,18 @@ class const ServicePrincipal({
   /// The service principal identifier.
   required final pulumi.Input<dynamic> service,
 }) {
+  /// Typed view of [service].
+  pulumi.Output<pulumi.Union<String, List<String>>> get serviceValue =>
+      service.toOutput().apply<pulumi.Union<String, List<String>>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, List<String>>.fromT0(item),
+          List item => pulumi.Union<String, List<String>>.fromT1(
+            pulumi.decodeList(item, pulumi.decodeString),
+          ),
+          _ => throw FormatException('Invalid value for service'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'Service': service};
   }

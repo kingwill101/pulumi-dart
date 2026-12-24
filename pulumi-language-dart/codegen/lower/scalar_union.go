@@ -6,8 +6,8 @@ import (
 	"github.com/kingwill101/pulumi-dart/pulumi-language-dart/codegen/schemair"
 )
 
-func scalarUnionGetter(spec schemair.ObjectClass, p schemair.Property) string {
-	if p.TypeSpec.ScalarUnion == "" {
+func unionGetter(spec schemair.ObjectClass, p schemair.Property) string {
+	if p.TypeSpec.ScalarUnion == "" && p.TypeSpec.WirePair == nil {
 		return ""
 	}
 	name := p.FieldName + "Value"
@@ -17,6 +17,9 @@ func scalarUnionGetter(spec schemair.ObjectClass, p schemair.Property) string {
 		}
 	}
 	typ := "pulumi." + p.TypeSpec.ScalarUnion
+	if pair := p.TypeSpec.WirePair; pair != nil {
+		return pairGetter(spec, p, name, *pair)
+	}
 	optional := ""
 	if !p.Required {
 		optional = "?"

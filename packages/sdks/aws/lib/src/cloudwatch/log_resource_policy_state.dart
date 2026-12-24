@@ -1,5 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
+
 /// Input properties used for looking up and filtering LogResourcePolicy resources.
 class const LogResourcePolicyState({
   /// Details of the resource policy, including the identity of the principal that is enabled to put logs to this account. This is formatted as a JSON string. Maximum length of 5120 characters.
@@ -20,6 +22,23 @@ class const LogResourcePolicyState({
   /// Revision ID of the resource policy. Only populated for resource-scoped policies.
   final pulumi.Input<String?>? revisionId,
 }) {
+  /// Typed view of [policyDocument].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>?
+  get policyDocumentValue =>
+      policyDocument?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for policyDocument'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyDocument': ?policyDocument,

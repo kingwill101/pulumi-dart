@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
 import 'role_inline_policy.dart';
 
 /// Input properties used for looking up and filtering Role resources.
@@ -53,6 +54,23 @@ class const RoleState({
   /// Stable and unique string identifying the role.
   final pulumi.Input<String?>? uniqueId,
 }) {
+  /// Typed view of [assumeRolePolicy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>?>?
+  get assumeRolePolicyValue =>
+      assumeRolePolicy?.toOutput().apply<pulumi.Union<String, PolicyDocument>?>(
+        (value) => switch (value) {
+          null => null,
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for assumeRolePolicy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,

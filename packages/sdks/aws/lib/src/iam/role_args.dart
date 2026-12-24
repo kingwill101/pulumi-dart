@@ -1,5 +1,6 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
+import 'policy_document.dart';
 import 'role_inline_policy.dart';
 
 /// {@template pulumi_iam_role_role_args_doc}
@@ -44,6 +45,22 @@ class const RoleArgs({
   /// Key-value mapping of tags for the IAM role. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [assumeRolePolicy].
+  pulumi.Output<pulumi.Union<String, PolicyDocument>>
+  get assumeRolePolicyValue =>
+      assumeRolePolicy.toOutput().apply<pulumi.Union<String, PolicyDocument>>(
+        (value) => switch (value) {
+          String item => pulumi.Union<String, PolicyDocument>.fromT0(item),
+          PolicyDocument item => pulumi.Union<String, PolicyDocument>.fromT1(
+            item,
+          ),
+          Map item => pulumi.Union<String, PolicyDocument>.fromT1(
+            pulumi.decodeObject(item, PolicyDocument.fromMap),
+          ),
+          _ => throw FormatException('Invalid value for assumeRolePolicy'),
+        },
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assumeRolePolicy': assumeRolePolicy,

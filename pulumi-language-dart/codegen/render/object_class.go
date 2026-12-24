@@ -38,7 +38,7 @@ func ObjectClass(declaration dartir.ObjectClass) []byte {
 		}
 		writeObjectConstructor(&b, declaration)
 	}
-	writeScalarGetters(&b, declaration.Properties)
+	writeUnionGetters(&b, declaration.Properties)
 	writeObjectToMap(&b, declaration.Properties)
 	writeObjectFromMap(&b, declaration)
 	b.WriteString("}\n")
