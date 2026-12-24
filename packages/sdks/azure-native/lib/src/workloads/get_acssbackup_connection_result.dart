@@ -38,6 +38,13 @@ class const GetACSSBackupConnectionResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [backupData].
+  GetACSSBackupConnectionResultBackupDataUnion? get backupDataValue =>
+      pulumi.decodeOptional(
+        backupData,
+        GetACSSBackupConnectionResultBackupDataUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -94,6 +101,25 @@ sealed class GetACSSBackupConnectionResultBackupDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetACSSBackupConnectionResultBackupDataUnion item => item,
+    HanaBackupDataResponse item =>
+      GetACSSBackupConnectionResultBackupDataUnionAsHanaBackupDataResponse(
+        item,
+      ),
+    SqlBackupDataResponse item =>
+      GetACSSBackupConnectionResultBackupDataUnionAsSqlBackupDataResponse(item),
+    VMBackupDataResponse item =>
+      GetACSSBackupConnectionResultBackupDataUnionAsVMBackupDataResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetACSSBackupConnectionResultBackupDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetACSSBackupConnectionResultBackupDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['backupType']) {
     'HANA' =>

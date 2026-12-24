@@ -33,6 +33,23 @@ class const EntityTypePrimaryDiscount({
   /// This is the globally unique identifier of the Discount which will not change for the lifetime of the Discount.
   final pulumi.Input<String?>? systemId,
 }) {
+  /// Typed view of [discountTypeProperties].
+  pulumi.Output<EntityTypePrimaryDiscountDiscountTypePropertiesUnion?>?
+  get discountTypePropertiesValue => switch (discountTypeProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        EntityTypePrimaryDiscountDiscountTypePropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : EntityTypePrimaryDiscountDiscountTypePropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appliedScopeType': ?appliedScopeType,
@@ -82,6 +99,37 @@ sealed class EntityTypePrimaryDiscountDiscountTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EntityTypePrimaryDiscountDiscountTypePropertiesUnion item => item,
+    DiscountCustomPrice item =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPrice(
+        item,
+      ),
+    DiscountCustomPriceMultiCurrency item =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountCustomPriceMultiCurrency(
+        item,
+      ),
+    DiscountProduct item =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProduct(
+        item,
+      ),
+    DiscountProductFamily item =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountProductFamily(
+        item,
+      ),
+    DiscountTypeProductSku item =>
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnionAsDiscountTypeProductSku(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EntityTypePrimaryDiscountDiscountTypePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EntityTypePrimaryDiscountDiscountTypePropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['discountType']) {
     'CustomPrice' =>

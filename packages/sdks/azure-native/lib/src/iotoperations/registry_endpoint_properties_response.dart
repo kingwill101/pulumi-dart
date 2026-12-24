@@ -20,6 +20,14 @@ class const RegistryEndpointPropertiesResponse({
   /// Trust settings for the registry endpoint
   final pulumi.Input<RegistryEndpointTrustedSettingsResponse?>? trustSettings,
 }) {
+  /// Typed view of [authentication].
+  pulumi.Output<RegistryEndpointPropertiesResponseAuthenticationUnion>
+  get authenticationValue => pulumi
+      .decodeUnionInput<RegistryEndpointPropertiesResponseAuthenticationUnion>(
+        authentication,
+        RegistryEndpointPropertiesResponseAuthenticationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': authentication,
@@ -62,6 +70,33 @@ sealed class RegistryEndpointPropertiesResponseAuthenticationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RegistryEndpointPropertiesResponseAuthenticationUnion item => item,
+    RegistryEndpointAnonymousAuthenticationResponse item =>
+      RegistryEndpointPropertiesResponseAuthenticationUnionAsRegistryEndpointAnonymousAuthenticationResponse(
+        item,
+      ),
+    RegistryEndpointArtifactPullSecretAuthenticationResponse item =>
+      RegistryEndpointPropertiesResponseAuthenticationUnionAsRegistryEndpointArtifactPullSecretAuthenticationResponse(
+        item,
+      ),
+    RegistryEndpointSystemAssignedIdentityAuthenticationResponse item =>
+      RegistryEndpointPropertiesResponseAuthenticationUnionAsRegistryEndpointSystemAssignedIdentityAuthenticationResponse(
+        item,
+      ),
+    RegistryEndpointUserAssignedIdentityAuthenticationResponse item =>
+      RegistryEndpointPropertiesResponseAuthenticationUnionAsRegistryEndpointUserAssignedIdentityAuthenticationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RegistryEndpointPropertiesResponseAuthenticationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RegistryEndpointPropertiesResponseAuthenticationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['method']) {
     'Anonymous' =>

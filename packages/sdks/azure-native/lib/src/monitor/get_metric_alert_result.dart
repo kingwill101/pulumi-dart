@@ -64,6 +64,12 @@ class const GetMetricAlertResult({
   /// the period of time (in ISO 8601 duration format) that is used to monitor alert activity based on the threshold.
   final String? windowSize,
 }) {
+  /// Typed view of [criteria].
+  GetMetricAlertResultCriteriaUnion? get criteriaValue => pulumi.decodeOptional(
+    criteria,
+    GetMetricAlertResultCriteriaUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': ?switch (actions) {
@@ -161,6 +167,29 @@ sealed class GetMetricAlertResultCriteriaUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetMetricAlertResultCriteriaUnion item => item,
+    MetricAlertMultipleResourceMultipleMetricCriteriaResponse item =>
+      GetMetricAlertResultCriteriaUnionAsMetricAlertMultipleResourceMultipleMetricCriteriaResponse(
+        item,
+      ),
+    MetricAlertSingleResourceMultipleMetricCriteriaResponse item =>
+      GetMetricAlertResultCriteriaUnionAsMetricAlertSingleResourceMultipleMetricCriteriaResponse(
+        item,
+      ),
+    WebtestLocationAvailabilityCriteriaResponse item =>
+      GetMetricAlertResultCriteriaUnionAsWebtestLocationAvailabilityCriteriaResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetMetricAlertResultCriteriaUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetMetricAlertResultCriteriaUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
     'Microsoft.Azure.Monitor.MultipleResourceMultipleMetricCriteria' =>

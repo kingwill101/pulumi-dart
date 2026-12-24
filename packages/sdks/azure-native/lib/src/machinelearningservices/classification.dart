@@ -102,6 +102,19 @@ class Classification {
   }) : logVerbosity = logVerbosity ?? pulumi.Input.fromValue('Info'),
        primaryMetric = primaryMetric ?? pulumi.Input.fromValue('AUCWeighted');
 
+  /// Typed view of [nCrossValidations].
+  pulumi.Output<ClassificationNCrossValidationsUnion?>?
+  get nCrossValidationsValue => switch (nCrossValidations) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ClassificationNCrossValidationsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ClassificationNCrossValidationsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cvSplitColumnNames': ?cvSplitColumnNames,
@@ -224,6 +237,21 @@ sealed class ClassificationNCrossValidationsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ClassificationNCrossValidationsUnion item => item,
+    AutoNCrossValidations item =>
+      ClassificationNCrossValidationsUnionAsAutoNCrossValidations(item),
+    CustomNCrossValidations item =>
+      ClassificationNCrossValidationsUnionAsCustomNCrossValidations(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ClassificationNCrossValidationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ClassificationNCrossValidationsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' => ClassificationNCrossValidationsUnionAsAutoNCrossValidations(

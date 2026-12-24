@@ -41,6 +41,19 @@ class const ConditionalCreditArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ConditionalCreditArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ConditionalCreditArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ConditionalCreditArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conditionalCreditName': ?conditionalCreditName,
@@ -113,6 +126,25 @@ sealed class ConditionalCreditArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConditionalCreditArgsPropertiesUnion item => item,
+    ContributorConditionalCreditProperties item =>
+      ConditionalCreditArgsPropertiesUnionAsContributorConditionalCreditProperties(
+        item,
+      ),
+    PrimaryConditionalCreditProperties item =>
+      ConditionalCreditArgsPropertiesUnionAsPrimaryConditionalCreditProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConditionalCreditArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConditionalCreditArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
     'Contributor' =>

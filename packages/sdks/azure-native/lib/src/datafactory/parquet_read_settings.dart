@@ -13,6 +13,19 @@ class const ParquetReadSettings({
   /// Expected value is 'ParquetReadSettings'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<ParquetReadSettingsCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ParquetReadSettingsCompressionPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ParquetReadSettingsCompressionPropertiesUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -41,6 +54,25 @@ sealed class ParquetReadSettingsCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ParquetReadSettingsCompressionPropertiesUnion item => item,
+    TarGZipReadSettings item =>
+      ParquetReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(item),
+    TarReadSettings item =>
+      ParquetReadSettingsCompressionPropertiesUnionAsTarReadSettings(item),
+    ZipDeflateReadSettings item =>
+      ParquetReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ParquetReadSettingsCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ParquetReadSettingsCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

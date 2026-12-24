@@ -17,6 +17,19 @@ class const FunctionResponse({
   /// Resource type
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<FunctionResponsePropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<FunctionResponsePropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : FunctionResponsePropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -49,6 +62,21 @@ sealed class FunctionResponsePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FunctionResponsePropertiesUnion item => item,
+    AggregateFunctionPropertiesResponse item =>
+      FunctionResponsePropertiesUnionAsAggregateFunctionPropertiesResponse(
+        item,
+      ),
+    ScalarFunctionPropertiesResponse item =>
+      FunctionResponsePropertiesUnionAsScalarFunctionPropertiesResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      FunctionResponsePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid FunctionResponsePropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Aggregate' =>

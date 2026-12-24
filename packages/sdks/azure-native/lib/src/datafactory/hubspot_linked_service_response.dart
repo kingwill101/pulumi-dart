@@ -50,6 +50,45 @@ class const HubspotLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<HubspotLinkedServiceResponseAccessTokenUnion?>?
+  get accessTokenValue => switch (accessToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<HubspotLinkedServiceResponseAccessTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : HubspotLinkedServiceResponseAccessTokenUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [clientSecret].
+  pulumi.Output<HubspotLinkedServiceResponseClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<HubspotLinkedServiceResponseClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : HubspotLinkedServiceResponseClientSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [refreshToken].
+  pulumi.Output<HubspotLinkedServiceResponseRefreshTokenUnion?>?
+  get refreshTokenValue => switch (refreshToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<HubspotLinkedServiceResponseRefreshTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : HubspotLinkedServiceResponseRefreshTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -151,6 +190,23 @@ sealed class HubspotLinkedServiceResponseAccessTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceResponseAccessTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      HubspotLinkedServiceResponseAccessTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      HubspotLinkedServiceResponseAccessTokenUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceResponseAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceResponseAccessTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HubspotLinkedServiceResponseAccessTokenUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -194,6 +250,23 @@ sealed class HubspotLinkedServiceResponseClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceResponseClientSecretUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      HubspotLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      HubspotLinkedServiceResponseClientSecretUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceResponseClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceResponseClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HubspotLinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -236,6 +309,23 @@ sealed class HubspotLinkedServiceResponseRefreshTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceResponseRefreshTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      HubspotLinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      HubspotLinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceResponseRefreshTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceResponseRefreshTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

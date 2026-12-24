@@ -90,6 +90,62 @@ class ForecastingSettingsResponse {
            targetAggregateFunction ?? pulumi.Input.fromValue('None'),
        useStl = useStl ?? pulumi.Input.fromValue('None');
 
+  /// Typed view of [forecastHorizon].
+  pulumi.Output<ForecastingSettingsResponseForecastHorizonUnion?>?
+  get forecastHorizonValue => switch (forecastHorizon) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ForecastingSettingsResponseForecastHorizonUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ForecastingSettingsResponseForecastHorizonUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [seasonality].
+  pulumi.Output<ForecastingSettingsResponseSeasonalityUnion?>?
+  get seasonalityValue => switch (seasonality) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ForecastingSettingsResponseSeasonalityUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ForecastingSettingsResponseSeasonalityUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [targetLags].
+  pulumi.Output<ForecastingSettingsResponseTargetLagsUnion?>?
+  get targetLagsValue => switch (targetLags) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ForecastingSettingsResponseTargetLagsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ForecastingSettingsResponseTargetLagsUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [targetRollingWindowSize].
+  pulumi.Output<ForecastingSettingsResponseTargetRollingWindowSizeUnion?>?
+  get targetRollingWindowSizeValue => switch (targetRollingWindowSize) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        ForecastingSettingsResponseTargetRollingWindowSizeUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : ForecastingSettingsResponseTargetRollingWindowSizeUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'countryOrRegionForHolidays': ?countryOrRegionForHolidays,
@@ -174,6 +230,25 @@ sealed class ForecastingSettingsResponseForecastHorizonUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ForecastingSettingsResponseForecastHorizonUnion item => item,
+    AutoForecastHorizonResponse item =>
+      ForecastingSettingsResponseForecastHorizonUnionAsAutoForecastHorizonResponse(
+        item,
+      ),
+    CustomForecastHorizonResponse item =>
+      ForecastingSettingsResponseForecastHorizonUnionAsCustomForecastHorizonResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ForecastingSettingsResponseForecastHorizonUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ForecastingSettingsResponseForecastHorizonUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' =>
       ForecastingSettingsResponseForecastHorizonUnionAsAutoForecastHorizonResponse(
@@ -213,6 +288,25 @@ sealed class ForecastingSettingsResponseSeasonalityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ForecastingSettingsResponseSeasonalityUnion item => item,
+    AutoSeasonalityResponse item =>
+      ForecastingSettingsResponseSeasonalityUnionAsAutoSeasonalityResponse(
+        item,
+      ),
+    CustomSeasonalityResponse item =>
+      ForecastingSettingsResponseSeasonalityUnionAsCustomSeasonalityResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ForecastingSettingsResponseSeasonalityUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ForecastingSettingsResponseSeasonalityUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' =>
@@ -254,6 +348,23 @@ sealed class ForecastingSettingsResponseTargetLagsUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ForecastingSettingsResponseTargetLagsUnion item => item,
+    AutoTargetLagsResponse item =>
+      ForecastingSettingsResponseTargetLagsUnionAsAutoTargetLagsResponse(item),
+    CustomTargetLagsResponse item =>
+      ForecastingSettingsResponseTargetLagsUnionAsCustomTargetLagsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ForecastingSettingsResponseTargetLagsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ForecastingSettingsResponseTargetLagsUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' =>
       ForecastingSettingsResponseTargetLagsUnionAsAutoTargetLagsResponse(
@@ -293,6 +404,25 @@ sealed class ForecastingSettingsResponseTargetRollingWindowSizeUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ForecastingSettingsResponseTargetRollingWindowSizeUnion item => item,
+    AutoTargetRollingWindowSizeResponse item =>
+      ForecastingSettingsResponseTargetRollingWindowSizeUnionAsAutoTargetRollingWindowSizeResponse(
+        item,
+      ),
+    CustomTargetRollingWindowSizeResponse item =>
+      ForecastingSettingsResponseTargetRollingWindowSizeUnionAsCustomTargetRollingWindowSizeResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ForecastingSettingsResponseTargetRollingWindowSizeUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ForecastingSettingsResponseTargetRollingWindowSizeUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' =>

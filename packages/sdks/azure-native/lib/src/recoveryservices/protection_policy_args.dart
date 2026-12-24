@@ -33,6 +33,19 @@ class const ProtectionPolicyArgs({
   /// The name of the recovery services vault.
   required final pulumi.Input<String> vaultName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ProtectionPolicyArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ProtectionPolicyArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ProtectionPolicyArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eTag': ?eTag,
@@ -83,6 +96,31 @@ sealed class ProtectionPolicyArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectionPolicyArgsPropertiesUnion item => item,
+    AzureIaaSVMProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsAzureIaaSVMProtectionPolicy(item),
+    AzureSqlProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsAzureSqlProtectionPolicy(item),
+    AzureFileShareProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsAzureFileShareProtectionPolicy(item),
+    AzureVmWorkloadProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsAzureVmWorkloadProtectionPolicy(
+        item,
+      ),
+    GenericProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsGenericProtectionPolicy(item),
+    MabProtectionPolicy item =>
+      ProtectionPolicyArgsPropertiesUnionAsMabProtectionPolicy(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectionPolicyArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectionPolicyArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['backupManagementType']) {

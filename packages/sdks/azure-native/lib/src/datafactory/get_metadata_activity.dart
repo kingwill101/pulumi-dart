@@ -67,6 +67,32 @@ class const GetMetadataActivity({
   /// Activity user properties.
   final pulumi.Input<List<UserProperty>?>? userProperties,
 }) {
+  /// Typed view of [formatSettings].
+  pulumi.Output<GetMetadataActivityFormatSettingsUnion?>?
+  get formatSettingsValue => switch (formatSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GetMetadataActivityFormatSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GetMetadataActivityFormatSettingsUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [storeSettings].
+  pulumi.Output<GetMetadataActivityStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GetMetadataActivityStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GetMetadataActivityStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset':
@@ -179,6 +205,27 @@ sealed class GetMetadataActivityFormatSettingsUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GetMetadataActivityFormatSettingsUnion item => item,
+    BinaryReadSettings item =>
+      GetMetadataActivityFormatSettingsUnionAsBinaryReadSettings(item),
+    DelimitedTextReadSettings item =>
+      GetMetadataActivityFormatSettingsUnionAsDelimitedTextReadSettings(item),
+    JsonReadSettings item =>
+      GetMetadataActivityFormatSettingsUnionAsJsonReadSettings(item),
+    ParquetReadSettings item =>
+      GetMetadataActivityFormatSettingsUnionAsParquetReadSettings(item),
+    XmlReadSettings item =>
+      GetMetadataActivityFormatSettingsUnionAsXmlReadSettings(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetMetadataActivityFormatSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetMetadataActivityFormatSettingsUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BinaryReadSettings' =>
       GetMetadataActivityFormatSettingsUnionAsBinaryReadSettings(
@@ -263,6 +310,53 @@ sealed class GetMetadataActivityStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetMetadataActivityStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        item,
+      ),
+    AmazonS3ReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        item,
+      ),
+    AzureFileStorageReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsFtpReadSettings(item),
+    GoogleCloudStorageReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        item,
+      ),
+    HdfsReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsHdfsReadSettings(item),
+    HttpReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsHttpReadSettings(item),
+    LakeHouseReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        item,
+      ),
+    SftpReadSettings item =>
+      GetMetadataActivityStoreSettingsUnionAsSftpReadSettings(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetMetadataActivityStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetMetadataActivityStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

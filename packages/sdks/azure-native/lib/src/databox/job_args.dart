@@ -67,6 +67,15 @@ class JobArgs {
     required this.transferType,
   }) : deliveryType = deliveryType ?? pulumi.Input.fromValue('NonScheduled');
 
+  /// Typed view of [details].
+  pulumi.Output<JobArgsDetailsUnion?>? get detailsValue => switch (details) {
+    null => null,
+    final input => pulumi.decodeUnionInput<JobArgsDetailsUnion?>(
+      input,
+      (value) => value == null ? null : JobArgsDetailsUnion.fromValue(value),
+    ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deliveryInfo':
@@ -136,6 +145,21 @@ sealed class JobArgsDetailsUnion implements pulumi.Input<Map<String, dynamic>> {
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JobArgsDetailsUnion item => item,
+    DataBoxJobDetails item => JobArgsDetailsUnionAsDataBoxJobDetails(item),
+    DataBoxCustomerDiskJobDetails item =>
+      JobArgsDetailsUnionAsDataBoxCustomerDiskJobDetails(item),
+    DataBoxDiskJobDetails item => JobArgsDetailsUnionAsDataBoxDiskJobDetails(
+      item,
+    ),
+    DataBoxHeavyJobDetails item => JobArgsDetailsUnionAsDataBoxHeavyJobDetails(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, JobArgsDetailsUnion.fromMap),
+    _ => throw FormatException('Invalid JobArgsDetailsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobDetailsType']) {
     'DataBox' => JobArgsDetailsUnionAsDataBoxJobDetails(

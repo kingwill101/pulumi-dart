@@ -35,6 +35,20 @@ class const AppFiguresLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientKey].
+  pulumi.Output<AppFiguresLinkedServiceClientKeyUnion> get clientKeyValue =>
+      pulumi.decodeUnionInput<AppFiguresLinkedServiceClientKeyUnion>(
+        clientKey,
+        AppFiguresLinkedServiceClientKeyUnion.fromValue,
+      );
+
+  /// Typed view of [password].
+  pulumi.Output<AppFiguresLinkedServicePasswordUnion> get passwordValue =>
+      pulumi.decodeUnionInput<AppFiguresLinkedServicePasswordUnion>(
+        password,
+        AppFiguresLinkedServicePasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -103,6 +117,22 @@ sealed class AppFiguresLinkedServiceClientKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AppFiguresLinkedServiceClientKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AppFiguresLinkedServiceClientKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => AppFiguresLinkedServiceClientKeyUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      AppFiguresLinkedServiceClientKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AppFiguresLinkedServiceClientKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AppFiguresLinkedServiceClientKeyUnionAsAzureKeyVaultSecretReference(
@@ -144,6 +174,22 @@ sealed class AppFiguresLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AppFiguresLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AppFiguresLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => AppFiguresLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      AppFiguresLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AppFiguresLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

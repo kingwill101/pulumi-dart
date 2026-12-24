@@ -58,6 +58,31 @@ class const ConnectorArgs({
   /// The VNet solution.
   final pulumi.Input<VNetSolution?>? vNetSolution,
 }) {
+  /// Typed view of [authInfo].
+  pulumi.Output<ConnectorArgsAuthInfoUnion?>? get authInfoValue =>
+      switch (authInfo) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ConnectorArgsAuthInfoUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ConnectorArgsAuthInfoUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [targetService].
+  pulumi.Output<ConnectorArgsTargetServiceUnion?>? get targetServiceValue =>
+      switch (targetService) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ConnectorArgsTargetServiceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ConnectorArgsTargetServiceUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authInfo': ?authInfo,
@@ -146,6 +171,29 @@ sealed class ConnectorArgsAuthInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectorArgsAuthInfoUnion item => item,
+    AccessKeyInfoBase item => ConnectorArgsAuthInfoUnionAsAccessKeyInfoBase(
+      item,
+    ),
+    EasyAuthMicrosoftEntraIDAuthInfo item =>
+      ConnectorArgsAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(item),
+    SecretAuthInfo item => ConnectorArgsAuthInfoUnionAsSecretAuthInfo(item),
+    ServicePrincipalCertificateAuthInfo item =>
+      ConnectorArgsAuthInfoUnionAsServicePrincipalCertificateAuthInfo(item),
+    ServicePrincipalSecretAuthInfo item =>
+      ConnectorArgsAuthInfoUnionAsServicePrincipalSecretAuthInfo(item),
+    SystemAssignedIdentityAuthInfo item =>
+      ConnectorArgsAuthInfoUnionAsSystemAssignedIdentityAuthInfo(item),
+    UserAccountAuthInfo item => ConnectorArgsAuthInfoUnionAsUserAccountAuthInfo(
+      item,
+    ),
+    UserAssignedIdentityAuthInfo item =>
+      ConnectorArgsAuthInfoUnionAsUserAssignedIdentityAuthInfo(item),
+    Map map => pulumi.decodeObject(map, ConnectorArgsAuthInfoUnion.fromMap),
+    _ => throw FormatException('Invalid ConnectorArgsAuthInfoUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'accessKey' => ConnectorArgsAuthInfoUnionAsAccessKeyInfoBase(
@@ -264,6 +312,23 @@ sealed class ConnectorArgsTargetServiceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectorArgsTargetServiceUnion item => item,
+    AzureResource item => ConnectorArgsTargetServiceUnionAsAzureResource(item),
+    ConfluentBootstrapServer item =>
+      ConnectorArgsTargetServiceUnionAsConfluentBootstrapServer(item),
+    ConfluentSchemaRegistry item =>
+      ConnectorArgsTargetServiceUnionAsConfluentSchemaRegistry(item),
+    SelfHostedServer item => ConnectorArgsTargetServiceUnionAsSelfHostedServer(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConnectorArgsTargetServiceUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid ConnectorArgsTargetServiceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureResource' => ConnectorArgsTargetServiceUnionAsAzureResource(

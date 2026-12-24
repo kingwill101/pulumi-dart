@@ -26,6 +26,13 @@ class const AgentDeploymentArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<AgentDeploymentArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<AgentDeploymentArgsPropertiesUnion>(
+        properties,
+        AgentDeploymentArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -65,6 +72,21 @@ sealed class AgentDeploymentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AgentDeploymentArgsPropertiesUnion item => item,
+    HostedAgentDeployment item =>
+      AgentDeploymentArgsPropertiesUnionAsHostedAgentDeployment(item),
+    ManagedAgentDeployment item =>
+      AgentDeploymentArgsPropertiesUnionAsManagedAgentDeployment(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AgentDeploymentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AgentDeploymentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['deploymentType']) {
     'Hosted' => AgentDeploymentArgsPropertiesUnionAsHostedAgentDeployment(

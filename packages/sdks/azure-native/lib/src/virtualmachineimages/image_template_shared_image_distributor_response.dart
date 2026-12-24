@@ -56,6 +56,23 @@ class ImageTemplateSharedImageDistributorResponse {
     this.versioning,
   }) : excludeFromLatest = excludeFromLatest ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [versioning].
+  pulumi.Output<ImageTemplateSharedImageDistributorResponseVersioningUnion?>?
+  get versioningValue => switch (versioning) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        ImageTemplateSharedImageDistributorResponseVersioningUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : ImageTemplateSharedImageDistributorResponseVersioningUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactTags': ?artifactTags,
@@ -130,6 +147,25 @@ sealed class ImageTemplateSharedImageDistributorResponseVersioningUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ImageTemplateSharedImageDistributorResponseVersioningUnion item => item,
+    DistributeVersionerLatestResponse item =>
+      ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerLatestResponse(
+        item,
+      ),
+    DistributeVersionerSourceResponse item =>
+      ImageTemplateSharedImageDistributorResponseVersioningUnionAsDistributeVersionerSourceResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ImageTemplateSharedImageDistributorResponseVersioningUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ImageTemplateSharedImageDistributorResponseVersioningUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['scheme']) {
     'Latest' =>

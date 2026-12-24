@@ -132,6 +132,57 @@ class const HDInsightOnDemandLinkedService({
   /// Specifies the size of the Zoo Keeper node for the HDInsight cluster.
   final pulumi.Input<dynamic>? zookeeperNodeSize,
 }) {
+  /// Typed view of [clusterPassword].
+  pulumi.Output<HDInsightOnDemandLinkedServiceClusterPasswordUnion?>?
+  get clusterPasswordValue => switch (clusterPassword) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        HDInsightOnDemandLinkedServiceClusterPasswordUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : HDInsightOnDemandLinkedServiceClusterPasswordUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [clusterSshPassword].
+  pulumi.Output<HDInsightOnDemandLinkedServiceClusterSshPasswordUnion?>?
+  get clusterSshPasswordValue => switch (clusterSshPassword) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        HDInsightOnDemandLinkedServiceClusterSshPasswordUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : HDInsightOnDemandLinkedServiceClusterSshPasswordUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalLinkedServiceNames':
@@ -390,6 +441,23 @@ sealed class HDInsightOnDemandLinkedServiceClusterPasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HDInsightOnDemandLinkedServiceClusterPasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HDInsightOnDemandLinkedServiceClusterPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      HDInsightOnDemandLinkedServiceClusterPasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HDInsightOnDemandLinkedServiceClusterPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HDInsightOnDemandLinkedServiceClusterPasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HDInsightOnDemandLinkedServiceClusterPasswordUnionAsAzureKeyVaultSecretReference(
@@ -433,6 +501,23 @@ sealed class HDInsightOnDemandLinkedServiceClusterSshPasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HDInsightOnDemandLinkedServiceClusterSshPasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HDInsightOnDemandLinkedServiceClusterSshPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HDInsightOnDemandLinkedServiceClusterSshPasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HDInsightOnDemandLinkedServiceClusterSshPasswordUnionAsAzureKeyVaultSecretReference(
@@ -475,6 +560,25 @@ sealed class HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      HDInsightOnDemandLinkedServiceServicePrincipalKeyUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HDInsightOnDemandLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

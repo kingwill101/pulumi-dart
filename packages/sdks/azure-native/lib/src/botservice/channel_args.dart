@@ -50,6 +50,18 @@ class const ChannelArgs({
   /// Contains resource tags defined as key/value pairs.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ChannelArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ChannelArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ChannelArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelName': ?channelName,
@@ -108,6 +120,34 @@ sealed class ChannelArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ChannelArgsPropertiesUnion item => item,
+    AcsChatChannel item => ChannelArgsPropertiesUnionAsAcsChatChannel(item),
+    AlexaChannel item => ChannelArgsPropertiesUnionAsAlexaChannel(item),
+    DirectLineChannel item => ChannelArgsPropertiesUnionAsDirectLineChannel(
+      item,
+    ),
+    DirectLineSpeechChannel item =>
+      ChannelArgsPropertiesUnionAsDirectLineSpeechChannel(item),
+    EmailChannel item => ChannelArgsPropertiesUnionAsEmailChannel(item),
+    FacebookChannel item => ChannelArgsPropertiesUnionAsFacebookChannel(item),
+    KikChannel item => ChannelArgsPropertiesUnionAsKikChannel(item),
+    LineChannel item => ChannelArgsPropertiesUnionAsLineChannel(item),
+    M365Extensions item => ChannelArgsPropertiesUnionAsM365Extensions(item),
+    MsTeamsChannel item => ChannelArgsPropertiesUnionAsMsTeamsChannel(item),
+    Omnichannel item => ChannelArgsPropertiesUnionAsOmnichannel(item),
+    OutlookChannel item => ChannelArgsPropertiesUnionAsOutlookChannel(item),
+    SearchAssistant item => ChannelArgsPropertiesUnionAsSearchAssistant(item),
+    SkypeChannel item => ChannelArgsPropertiesUnionAsSkypeChannel(item),
+    SlackChannel item => ChannelArgsPropertiesUnionAsSlackChannel(item),
+    SmsChannel item => ChannelArgsPropertiesUnionAsSmsChannel(item),
+    TelegramChannel item => ChannelArgsPropertiesUnionAsTelegramChannel(item),
+    TelephonyChannel item => ChannelArgsPropertiesUnionAsTelephonyChannel(item),
+    WebChatChannel item => ChannelArgsPropertiesUnionAsWebChatChannel(item),
+    Map map => pulumi.decodeObject(map, ChannelArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ChannelArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['channelName']) {
     'AcsChatChannel' => ChannelArgsPropertiesUnionAsAcsChatChannel(

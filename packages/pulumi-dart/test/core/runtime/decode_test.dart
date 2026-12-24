@@ -1,7 +1,7 @@
 import 'package:pulumi/pulumi.dart';
 import 'package:test/test.dart';
 
-enum _Color(final String wireValue) implements PulumiEnum<String> {
+enum _Color(@override final String wireValue) implements PulumiEnum<String> {
   red('red'),
   blue('blue');
 
@@ -22,7 +22,40 @@ class _Point {
       _Point(x: decodeInt(map['x']), y: decodeInt(map['y']));
 }
 
+class _Variant(final String tag) implements Input<Map<String, dynamic>> {
+  @override
+  Output<Map<String, dynamic>> toOutput() => Output.create({'kind': tag});
+}
+
 void main() {
+  group('decodeUnionInput', () {
+    _Variant decode(dynamic value) => _Variant(value['kind'] as String);
+
+    test('preserves a supplied variant and a decoded secret variant', () async {
+      final direct = _Variant('dog');
+      expect(
+        await decodeUnionInput<_Variant>(direct, decode).getValue(),
+        same(direct),
+      );
+      final secret = Output.createSecret(Output.create({'kind': 'cat'}));
+      final data = await decodeUnionInput<_Variant>(secret, decode).getData();
+      expect(data.isSecret, isTrue);
+      expect(data.value?.tag, 'cat');
+    });
+
+    test('skips decoding unknown values and preserves known nulls', () async {
+      final unknown = Output.createUnknown<dynamic>();
+      final data = await decodeUnionInput<_Variant>(unknown, decode).getData();
+      expect(data.isKnown, isFalse);
+      final known = await decodeUnionInput<_Variant?>(
+        Output.create(null),
+        (value) => null,
+      ).getData();
+      expect(known.isKnown, isTrue);
+      expect(known.value, isNull);
+    });
+  });
+
   group('decode helpers', () {
     test('decode scalars', () {
       expect(decodeString('a'), 'a');

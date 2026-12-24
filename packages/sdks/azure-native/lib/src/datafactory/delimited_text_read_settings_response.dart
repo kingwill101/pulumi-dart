@@ -16,6 +16,23 @@ class const DelimitedTextReadSettingsResponse({
   /// Expected value is 'DelimitedTextReadSettings'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<DelimitedTextReadSettingsResponseCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        DelimitedTextReadSettingsResponseCompressionPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : DelimitedTextReadSettingsResponseCompressionPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -49,6 +66,29 @@ sealed class DelimitedTextReadSettingsResponseCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DelimitedTextReadSettingsResponseCompressionPropertiesUnion item => item,
+    TarGZipReadSettingsResponse item =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+        item,
+      ),
+    TarReadSettingsResponse item =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+        item,
+      ),
+    ZipDeflateReadSettingsResponse item =>
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DelimitedTextReadSettingsResponseCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DelimitedTextReadSettingsResponseCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

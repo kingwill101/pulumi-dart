@@ -13,6 +13,23 @@ class const JsonReadSettingsResponse({
   /// Expected value is 'JsonReadSettings'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<JsonReadSettingsResponseCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        JsonReadSettingsResponseCompressionPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : JsonReadSettingsResponseCompressionPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -41,6 +58,29 @@ sealed class JsonReadSettingsResponseCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JsonReadSettingsResponseCompressionPropertiesUnion item => item,
+    TarGZipReadSettingsResponse item =>
+      JsonReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+        item,
+      ),
+    TarReadSettingsResponse item =>
+      JsonReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+        item,
+      ),
+    ZipDeflateReadSettingsResponse item =>
+      JsonReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      JsonReadSettingsResponseCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JsonReadSettingsResponseCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

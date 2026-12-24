@@ -42,6 +42,13 @@ class const GetCustomDomainResult({
   /// Special validation or data may be required when delivering CDN to some regions due to local compliance reasons. E.g. ICP license number of a custom domain is required to deliver content in China.
   final String? validationData,
 }) {
+  /// Typed view of [customHttpsParameters].
+  GetCustomDomainResultCustomHttpsParametersUnion?
+  get customHttpsParametersValue => pulumi.decodeOptional(
+    customHttpsParameters,
+    GetCustomDomainResultCustomHttpsParametersUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -111,6 +118,25 @@ sealed class GetCustomDomainResultCustomHttpsParametersUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetCustomDomainResultCustomHttpsParametersUnion item => item,
+    UserManagedHttpsParametersResponse item =>
+      GetCustomDomainResultCustomHttpsParametersUnionAsUserManagedHttpsParametersResponse(
+        item,
+      ),
+    CdnManagedHttpsParametersResponse item =>
+      GetCustomDomainResultCustomHttpsParametersUnionAsCdnManagedHttpsParametersResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetCustomDomainResultCustomHttpsParametersUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetCustomDomainResultCustomHttpsParametersUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

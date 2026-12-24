@@ -47,6 +47,19 @@ class const SybaseLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<SybaseLinkedServiceResponsePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SybaseLinkedServiceResponsePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SybaseLinkedServiceResponsePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -130,6 +143,23 @@ sealed class SybaseLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SybaseLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      SybaseLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      SybaseLinkedServiceResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SybaseLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SybaseLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

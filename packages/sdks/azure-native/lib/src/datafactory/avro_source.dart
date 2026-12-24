@@ -39,6 +39,18 @@ class const AvroSource({
   /// Expected value is 'AvroSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<AvroSourceStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<AvroSourceStoreSettingsUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : AvroSourceStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -92,6 +104,42 @@ sealed class AvroSourceStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AvroSourceStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(item),
+    AmazonS3ReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(item),
+    AzureFileStorageReadSettings item =>
+      AvroSourceStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      AvroSourceStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item => AvroSourceStoreSettingsUnionAsFtpReadSettings(item),
+    GoogleCloudStorageReadSettings item =>
+      AvroSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(item),
+    HdfsReadSettings item => AvroSourceStoreSettingsUnionAsHdfsReadSettings(
+      item,
+    ),
+    HttpReadSettings item => AvroSourceStoreSettingsUnionAsHttpReadSettings(
+      item,
+    ),
+    LakeHouseReadSettings item =>
+      AvroSourceStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      AvroSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(item),
+    SftpReadSettings item => AvroSourceStoreSettingsUnionAsSftpReadSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, AvroSourceStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid AvroSourceStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

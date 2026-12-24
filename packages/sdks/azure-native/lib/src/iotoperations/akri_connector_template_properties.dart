@@ -28,6 +28,16 @@ class const AkriConnectorTemplateProperties({
   /// The runtime configuration for the Connector template.
   required final pulumi.Input<dynamic> runtimeConfiguration,
 }) {
+  /// Typed view of [runtimeConfiguration].
+  pulumi.Output<AkriConnectorTemplatePropertiesRuntimeConfigurationUnion>
+  get runtimeConfigurationValue =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplatePropertiesRuntimeConfigurationUnion
+      >(
+        runtimeConfiguration,
+        AkriConnectorTemplatePropertiesRuntimeConfigurationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aioMetadata':
@@ -100,6 +110,25 @@ sealed class AkriConnectorTemplatePropertiesRuntimeConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplatePropertiesRuntimeConfigurationUnion item => item,
+    AkriConnectorTemplateHelmConfiguration item =>
+      AkriConnectorTemplatePropertiesRuntimeConfigurationUnionAsAkriConnectorTemplateHelmConfiguration(
+        item,
+      ),
+    AkriConnectorTemplateManagedConfiguration item =>
+      AkriConnectorTemplatePropertiesRuntimeConfigurationUnionAsAkriConnectorTemplateManagedConfiguration(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplatePropertiesRuntimeConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplatePropertiesRuntimeConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

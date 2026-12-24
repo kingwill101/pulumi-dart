@@ -28,6 +28,13 @@ class const GetHciEdgeDeviceJobResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetHciEdgeDeviceJobResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetHciEdgeDeviceJobResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -69,6 +76,25 @@ sealed class GetHciEdgeDeviceJobResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetHciEdgeDeviceJobResultPropertiesUnion item => item,
+    HciCollectLogJobPropertiesResponse item =>
+      GetHciEdgeDeviceJobResultPropertiesUnionAsHciCollectLogJobPropertiesResponse(
+        item,
+      ),
+    HciRemoteSupportJobPropertiesResponse item =>
+      GetHciEdgeDeviceJobResultPropertiesUnionAsHciRemoteSupportJobPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetHciEdgeDeviceJobResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetHciEdgeDeviceJobResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'CollectLog' =>

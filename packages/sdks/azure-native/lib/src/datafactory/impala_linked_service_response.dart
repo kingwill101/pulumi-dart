@@ -65,6 +65,19 @@ class const ImpalaLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<ImpalaLinkedServiceResponsePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ImpalaLinkedServiceResponsePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ImpalaLinkedServiceResponsePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
@@ -178,6 +191,23 @@ sealed class ImpalaLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ImpalaLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      ImpalaLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      ImpalaLinkedServiceResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ImpalaLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ImpalaLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

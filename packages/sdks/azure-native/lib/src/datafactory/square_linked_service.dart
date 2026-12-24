@@ -53,6 +53,19 @@ class const SquareLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<SquareLinkedServiceClientSecretUnion?>? get clientSecretValue =>
+      switch (clientSecret) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SquareLinkedServiceClientSecretUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SquareLinkedServiceClientSecretUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -153,6 +166,22 @@ sealed class SquareLinkedServiceClientSecretUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SquareLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SquareLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SquareLinkedServiceClientSecretUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SquareLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SquareLinkedServiceClientSecretUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

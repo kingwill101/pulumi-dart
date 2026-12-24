@@ -47,6 +47,19 @@ class const ZohoLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<ZohoLinkedServiceResponseAccessTokenUnion?>?
+  get accessTokenValue => switch (accessToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ZohoLinkedServiceResponseAccessTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ZohoLinkedServiceResponseAccessTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -142,6 +155,23 @@ sealed class ZohoLinkedServiceResponseAccessTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ZohoLinkedServiceResponseAccessTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      ZohoLinkedServiceResponseAccessTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      ZohoLinkedServiceResponseAccessTokenUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ZohoLinkedServiceResponseAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ZohoLinkedServiceResponseAccessTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

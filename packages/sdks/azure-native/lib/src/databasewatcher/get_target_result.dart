@@ -26,6 +26,12 @@ class const GetTargetResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetTargetResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetTargetResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,6 +71,24 @@ sealed class GetTargetResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetTargetResultPropertiesUnion item => item,
+    SqlDbSingleDatabaseTargetPropertiesResponse item =>
+      GetTargetResultPropertiesUnionAsSqlDbSingleDatabaseTargetPropertiesResponse(
+        item,
+      ),
+    SqlDbElasticPoolTargetPropertiesResponse item =>
+      GetTargetResultPropertiesUnionAsSqlDbElasticPoolTargetPropertiesResponse(
+        item,
+      ),
+    SqlMiTargetPropertiesResponse item =>
+      GetTargetResultPropertiesUnionAsSqlMiTargetPropertiesResponse(item),
+    SqlVmTargetPropertiesResponse item =>
+      GetTargetResultPropertiesUnionAsSqlVmTargetPropertiesResponse(item),
+    Map map => pulumi.decodeObject(map, GetTargetResultPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid GetTargetResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['targetType']) {
     'SqlDb' =>

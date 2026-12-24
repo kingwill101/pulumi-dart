@@ -50,6 +50,45 @@ class const HubspotLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<HubspotLinkedServiceAccessTokenUnion?>? get accessTokenValue =>
+      switch (accessToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<HubspotLinkedServiceAccessTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : HubspotLinkedServiceAccessTokenUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [clientSecret].
+  pulumi.Output<HubspotLinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<HubspotLinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : HubspotLinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [refreshToken].
+  pulumi.Output<HubspotLinkedServiceRefreshTokenUnion?>?
+  get refreshTokenValue => switch (refreshToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<HubspotLinkedServiceRefreshTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : HubspotLinkedServiceRefreshTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -149,6 +188,22 @@ sealed class HubspotLinkedServiceAccessTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceAccessTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HubspotLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HubspotLinkedServiceAccessTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceAccessTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HubspotLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
@@ -191,6 +246,22 @@ sealed class HubspotLinkedServiceClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HubspotLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HubspotLinkedServiceClientSecretUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       HubspotLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
@@ -232,6 +303,22 @@ sealed class HubspotLinkedServiceRefreshTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HubspotLinkedServiceRefreshTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HubspotLinkedServiceRefreshTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HubspotLinkedServiceRefreshTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      HubspotLinkedServiceRefreshTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HubspotLinkedServiceRefreshTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

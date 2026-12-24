@@ -58,6 +58,18 @@ class const FileShareDataset({
   /// Expected value is 'FileShare'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<FileShareDatasetFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input => pulumi.decodeUnionInput<FileShareDatasetFormatUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : FileShareDatasetFormatUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -163,6 +175,17 @@ sealed class FileShareDatasetFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FileShareDatasetFormatUnion item => item,
+    AvroFormat item => FileShareDatasetFormatUnionAsAvroFormat(item),
+    JsonFormat item => FileShareDatasetFormatUnionAsJsonFormat(item),
+    OrcFormat item => FileShareDatasetFormatUnionAsOrcFormat(item),
+    ParquetFormat item => FileShareDatasetFormatUnionAsParquetFormat(item),
+    TextFormat item => FileShareDatasetFormatUnionAsTextFormat(item),
+    Map map => pulumi.decodeObject(map, FileShareDatasetFormatUnion.fromMap),
+    _ => throw FormatException('Invalid FileShareDatasetFormatUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => FileShareDatasetFormatUnionAsAvroFormat(

@@ -24,6 +24,13 @@ class const GetEndpointDeploymentResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetEndpointDeploymentResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetEndpointDeploymentResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -63,6 +70,33 @@ sealed class GetEndpointDeploymentResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetEndpointDeploymentResultPropertiesUnion item => item,
+    ContentSafetyEndpointDeploymentResourcePropertiesResponse item =>
+      GetEndpointDeploymentResultPropertiesUnionAsContentSafetyEndpointDeploymentResourcePropertiesResponse(
+        item,
+      ),
+    OpenAIEndpointDeploymentResourcePropertiesResponse item =>
+      GetEndpointDeploymentResultPropertiesUnionAsOpenAIEndpointDeploymentResourcePropertiesResponse(
+        item,
+      ),
+    SpeechEndpointDeploymentResourcePropertiesResponse item =>
+      GetEndpointDeploymentResultPropertiesUnionAsSpeechEndpointDeploymentResourcePropertiesResponse(
+        item,
+      ),
+    ManagedOnlineEndpointDeploymentResourcePropertiesResponse item =>
+      GetEndpointDeploymentResultPropertiesUnionAsManagedOnlineEndpointDeploymentResourcePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetEndpointDeploymentResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetEndpointDeploymentResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Azure.ContentSafety' =>

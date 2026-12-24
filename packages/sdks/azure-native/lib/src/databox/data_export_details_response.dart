@@ -26,6 +26,14 @@ class DataExportDetailsResponse {
   }) : logCollectionLevel =
            logCollectionLevel ?? pulumi.Input.fromValue('Error');
 
+  /// Typed view of [accountDetails].
+  pulumi.Output<DataExportDetailsResponseAccountDetailsUnion>
+  get accountDetailsValue =>
+      pulumi.decodeUnionInput<DataExportDetailsResponseAccountDetailsUnion>(
+        accountDetails,
+        DataExportDetailsResponseAccountDetailsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountDetails': accountDetails,
@@ -66,6 +74,25 @@ sealed class DataExportDetailsResponseAccountDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataExportDetailsResponseAccountDetailsUnion item => item,
+    ManagedDiskDetailsResponse item =>
+      DataExportDetailsResponseAccountDetailsUnionAsManagedDiskDetailsResponse(
+        item,
+      ),
+    StorageAccountDetailsResponse item =>
+      DataExportDetailsResponseAccountDetailsUnionAsStorageAccountDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataExportDetailsResponseAccountDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataExportDetailsResponseAccountDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dataAccountType']) {
     'ManagedDisk' =>

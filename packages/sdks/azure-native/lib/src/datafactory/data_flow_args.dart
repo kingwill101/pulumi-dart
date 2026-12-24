@@ -21,6 +21,13 @@ class const DataFlowArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DataFlowArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<DataFlowArgsPropertiesUnion>(
+        properties,
+        DataFlowArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataFlowName': ?dataFlowName,
@@ -56,6 +63,17 @@ sealed class DataFlowArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataFlowArgsPropertiesUnion item => item,
+    Flowlet item => DataFlowArgsPropertiesUnionAsFlowlet(item),
+    MappingDataFlow item => DataFlowArgsPropertiesUnionAsMappingDataFlow(item),
+    WranglingDataFlow item => DataFlowArgsPropertiesUnionAsWranglingDataFlow(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, DataFlowArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DataFlowArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Flowlet' => DataFlowArgsPropertiesUnionAsFlowlet(Flowlet.fromMap(map)),

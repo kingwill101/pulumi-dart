@@ -40,6 +40,19 @@ class const BinarySourceResponse({
   /// Expected value is 'BinarySource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<BinarySourceResponseStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<BinarySourceResponseStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : BinarySourceResponseStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -97,6 +110,65 @@ sealed class BinarySourceResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BinarySourceResponseStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        item,
+      ),
+    AmazonS3ReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+        item,
+      ),
+    AzureBlobFSReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        item,
+      ),
+    AzureFileStorageReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        item,
+      ),
+    FileServerReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+        item,
+      ),
+    FtpReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(item),
+    GoogleCloudStorageReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    HdfsReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(item),
+    HttpReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(item),
+    LakeHouseReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+        item,
+      ),
+    OracleCloudStorageReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    SftpReadSettingsResponse item =>
+      BinarySourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      BinarySourceResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BinarySourceResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

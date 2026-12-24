@@ -52,6 +52,13 @@ class const BinaryDataset({
   /// Expected value is 'Binary'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<BinaryDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<BinaryDatasetLocationUnion>(
+        location,
+        BinaryDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -135,6 +142,42 @@ sealed class BinaryDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BinaryDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      BinaryDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => BinaryDatasetLocationUnionAsAmazonS3Location(item),
+    AzureBlobFSLocation item => BinaryDatasetLocationUnionAsAzureBlobFSLocation(
+      item,
+    ),
+    AzureBlobStorageLocation item =>
+      BinaryDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      BinaryDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      BinaryDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => BinaryDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => BinaryDatasetLocationUnionAsFtpServerLocation(
+      item,
+    ),
+    GoogleCloudStorageLocation item =>
+      BinaryDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => BinaryDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => BinaryDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => BinaryDatasetLocationUnionAsLakeHouseLocation(
+      item,
+    ),
+    OracleCloudStorageLocation item =>
+      BinaryDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => BinaryDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, BinaryDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid BinaryDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

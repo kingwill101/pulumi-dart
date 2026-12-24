@@ -24,6 +24,13 @@ class const GetDiscoveryRuleResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDiscoveryRuleResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetDiscoveryRuleResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -63,6 +70,25 @@ sealed class GetDiscoveryRuleResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDiscoveryRuleResultPropertiesUnion item => item,
+    ApplicationInsightsTopologyDiscoveryRulePropertiesResponse item =>
+      GetDiscoveryRuleResultPropertiesUnionAsApplicationInsightsTopologyDiscoveryRulePropertiesResponse(
+        item,
+      ),
+    ResourceGraphQueryDiscoveryRulePropertiesResponse item =>
+      GetDiscoveryRuleResultPropertiesUnionAsResourceGraphQueryDiscoveryRulePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetDiscoveryRuleResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetDiscoveryRuleResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

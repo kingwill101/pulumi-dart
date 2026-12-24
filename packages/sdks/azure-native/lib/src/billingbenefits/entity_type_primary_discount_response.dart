@@ -51,6 +51,23 @@ class const EntityTypePrimaryDiscountResponse({
   /// This is the globally unique identifier of the Discount which will not change for the lifetime of the Discount.
   final pulumi.Input<String?>? systemId,
 }) {
+  /// Typed view of [discountTypeProperties].
+  pulumi.Output<EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion?>?
+  get discountTypePropertiesValue => switch (discountTypeProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appliedScopeType': ?appliedScopeType,
@@ -127,6 +144,37 @@ sealed class EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion item => item,
+    DiscountCustomPriceResponse item =>
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnionAsDiscountCustomPriceResponse(
+        item,
+      ),
+    DiscountCustomPriceMultiCurrencyResponse item =>
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnionAsDiscountCustomPriceMultiCurrencyResponse(
+        item,
+      ),
+    DiscountProductResponse item =>
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnionAsDiscountProductResponse(
+        item,
+      ),
+    DiscountProductFamilyResponse item =>
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnionAsDiscountProductFamilyResponse(
+        item,
+      ),
+    DiscountTypeProductSkuResponse item =>
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnionAsDiscountTypeProductSkuResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EntityTypePrimaryDiscountResponseDiscountTypePropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['discountType']) {
     'CustomPrice' =>

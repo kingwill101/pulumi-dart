@@ -114,6 +114,43 @@ class LabelingJob {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [identity].
+  pulumi.Output<LabelingJobIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<LabelingJobIdentityUnion?>(
+          input,
+          (value) =>
+              value == null ? null : LabelingJobIdentityUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [labelingJobMediaProperties].
+  pulumi.Output<LabelingJobLabelingJobMediaPropertiesUnion?>?
+  get labelingJobMediaPropertiesValue => switch (labelingJobMediaProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<LabelingJobLabelingJobMediaPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : LabelingJobLabelingJobMediaPropertiesUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [mlAssistConfiguration].
+  pulumi.Output<LabelingJobMlAssistConfigurationUnion?>?
+  get mlAssistConfigurationValue => switch (mlAssistConfiguration) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<LabelingJobMlAssistConfigurationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : LabelingJobMlAssistConfigurationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -265,6 +302,15 @@ sealed class LabelingJobIdentityUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobIdentityUnion item => item,
+    AmlToken item => LabelingJobIdentityUnionAsAmlToken(item),
+    ManagedIdentity item => LabelingJobIdentityUnionAsManagedIdentity(item),
+    UserIdentity item => LabelingJobIdentityUnionAsUserIdentity(item),
+    Map map => pulumi.decodeObject(map, LabelingJobIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid LabelingJobIdentityUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => LabelingJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),
     'Managed' => LabelingJobIdentityUnionAsManagedIdentity(
@@ -316,6 +362,25 @@ sealed class LabelingJobLabelingJobMediaPropertiesUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobLabelingJobMediaPropertiesUnion item => item,
+    LabelingJobImageProperties item =>
+      LabelingJobLabelingJobMediaPropertiesUnionAsLabelingJobImageProperties(
+        item,
+      ),
+    LabelingJobTextProperties item =>
+      LabelingJobLabelingJobMediaPropertiesUnionAsLabelingJobTextProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      LabelingJobLabelingJobMediaPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LabelingJobLabelingJobMediaPropertiesUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['mediaType']) {
     'Image' =>
       LabelingJobLabelingJobMediaPropertiesUnionAsLabelingJobImageProperties(
@@ -355,6 +420,23 @@ sealed class LabelingJobMlAssistConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobMlAssistConfigurationUnion item => item,
+    MLAssistConfigurationDisabled item =>
+      LabelingJobMlAssistConfigurationUnionAsMLAssistConfigurationDisabled(
+        item,
+      ),
+    MLAssistConfigurationEnabled item =>
+      LabelingJobMlAssistConfigurationUnionAsMLAssistConfigurationEnabled(item),
+    Map map => pulumi.decodeObject(
+      map,
+      LabelingJobMlAssistConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LabelingJobMlAssistConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mlAssist']) {
     'Disabled' =>

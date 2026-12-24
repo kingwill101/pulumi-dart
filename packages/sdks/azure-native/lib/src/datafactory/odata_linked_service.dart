@@ -68,6 +68,68 @@ class const ODataLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<ODataLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ODataLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ODataLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalEmbeddedCert].
+  pulumi.Output<ODataLinkedServiceServicePrincipalEmbeddedCertUnion?>?
+  get servicePrincipalEmbeddedCertValue =>
+      switch (servicePrincipalEmbeddedCert) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            ODataLinkedServiceServicePrincipalEmbeddedCertUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : ODataLinkedServiceServicePrincipalEmbeddedCertUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalEmbeddedCertPassword].
+  pulumi.Output<ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?>?
+  get servicePrincipalEmbeddedCertPasswordValue =>
+      switch (servicePrincipalEmbeddedCertPassword) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<ODataLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ODataLinkedServiceServicePrincipalKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ODataLinkedServiceServicePrincipalKeyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadResourceId': ?aadResourceId,
@@ -189,6 +251,18 @@ sealed class ODataLinkedServicePasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ODataLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ODataLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => ODataLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ODataLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid ODataLinkedServicePasswordUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       ODataLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
@@ -230,6 +304,23 @@ sealed class ODataLinkedServiceServicePrincipalEmbeddedCertUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ODataLinkedServiceServicePrincipalEmbeddedCertUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ODataLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      ODataLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ODataLinkedServiceServicePrincipalEmbeddedCertUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ODataLinkedServiceServicePrincipalEmbeddedCertUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -274,6 +365,25 @@ sealed class ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       ODataLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
@@ -316,6 +426,23 @@ sealed class ODataLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ODataLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ODataLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      ODataLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ODataLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ODataLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

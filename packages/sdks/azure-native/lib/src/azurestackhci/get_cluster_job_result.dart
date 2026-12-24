@@ -24,6 +24,10 @@ class const GetClusterJobResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetClusterJobResultPropertiesUnion? get propertiesValue => pulumi
+      .decodeOptional(properties, GetClusterJobResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -63,6 +67,25 @@ sealed class GetClusterJobResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetClusterJobResultPropertiesUnion item => item,
+    HciConfigureCvmJobPropertiesResponse item =>
+      GetClusterJobResultPropertiesUnionAsHciConfigureCvmJobPropertiesResponse(
+        item,
+      ),
+    HciConfigureSdnIntegrationJobPropertiesResponse item =>
+      GetClusterJobResultPropertiesUnionAsHciConfigureSdnIntegrationJobPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetClusterJobResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetClusterJobResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'ConfigureCVM' =>

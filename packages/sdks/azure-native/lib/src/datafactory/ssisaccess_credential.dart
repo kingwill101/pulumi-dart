@@ -14,6 +14,13 @@ class const SSISAccessCredential({
   /// UseName for windows authentication. Type: string (or Expression with resultType string).
   required final pulumi.Input<dynamic> userName,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<SSISAccessCredentialPasswordUnion> get passwordValue =>
+      pulumi.decodeUnionInput<SSISAccessCredentialPasswordUnion>(
+        password,
+        SSISAccessCredentialPasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': domain,
@@ -41,6 +48,20 @@ sealed class SSISAccessCredentialPasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SSISAccessCredentialPasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SSISAccessCredentialPasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SSISAccessCredentialPasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SSISAccessCredentialPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SSISAccessCredentialPasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

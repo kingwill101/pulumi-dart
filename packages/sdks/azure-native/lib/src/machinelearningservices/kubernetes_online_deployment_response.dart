@@ -117,6 +117,23 @@ class KubernetesOnlineDeploymentResponse {
            egressPublicNetworkAccess ?? pulumi.Input.fromValue('Enabled'),
        instanceType = instanceType ?? pulumi.Input.fromValue('Standard_F4s_v2');
 
+  /// Typed view of [scaleSettings].
+  pulumi.Output<KubernetesOnlineDeploymentResponseScaleSettingsUnion?>?
+  get scaleSettingsValue => switch (scaleSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        KubernetesOnlineDeploymentResponseScaleSettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : KubernetesOnlineDeploymentResponseScaleSettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appInsightsEnabled': ?appInsightsEnabled,
@@ -258,6 +275,25 @@ sealed class KubernetesOnlineDeploymentResponseScaleSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    KubernetesOnlineDeploymentResponseScaleSettingsUnion item => item,
+    DefaultScaleSettingsResponse item =>
+      KubernetesOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+        item,
+      ),
+    TargetUtilizationScaleSettingsResponse item =>
+      KubernetesOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      KubernetesOnlineDeploymentResponseScaleSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid KubernetesOnlineDeploymentResponseScaleSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['scaleType']) {
     'Default' =>

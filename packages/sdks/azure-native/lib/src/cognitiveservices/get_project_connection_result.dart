@@ -30,6 +30,13 @@ class const GetProjectConnectionResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetProjectConnectionResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetProjectConnectionResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -64,6 +71,65 @@ sealed class GetProjectConnectionResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProjectConnectionResultPropertiesUnion item => item,
+    AADAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsAADAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    AccessKeyAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsAccessKeyAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    AccountKeyAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsAccountKeyAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    ApiKeyAuthConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsApiKeyAuthConnectionPropertiesResponse(
+        item,
+      ),
+    CustomKeysConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsCustomKeysConnectionPropertiesResponse(
+        item,
+      ),
+    ManagedIdentityAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsManagedIdentityAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    NoneAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsNoneAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    OAuth2AuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsOAuth2AuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    PATAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsPATAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    SASAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsSASAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    ServicePrincipalAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsServicePrincipalAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    UsernamePasswordAuthTypeConnectionPropertiesResponse item =>
+      GetProjectConnectionResultPropertiesUnionAsUsernamePasswordAuthTypeConnectionPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProjectConnectionResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProjectConnectionResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'AAD' =>

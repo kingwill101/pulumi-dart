@@ -63,6 +63,36 @@ class const CosmosDbLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accountKey].
+  pulumi.Output<CosmosDbLinkedServiceAccountKeyUnion?>? get accountKeyValue =>
+      switch (accountKey) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<CosmosDbLinkedServiceAccountKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : CosmosDbLinkedServiceAccountKeyUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<CosmosDbLinkedServiceServicePrincipalCredentialUnion?>?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CosmosDbLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CosmosDbLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountEndpoint': ?accountEndpoint,
@@ -183,6 +213,22 @@ sealed class CosmosDbLinkedServiceAccountKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    CosmosDbLinkedServiceAccountKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      CosmosDbLinkedServiceAccountKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => CosmosDbLinkedServiceAccountKeyUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      CosmosDbLinkedServiceAccountKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CosmosDbLinkedServiceAccountKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       CosmosDbLinkedServiceAccountKeyUnionAsAzureKeyVaultSecretReference(
@@ -224,6 +270,23 @@ sealed class CosmosDbLinkedServiceServicePrincipalCredentialUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CosmosDbLinkedServiceServicePrincipalCredentialUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      CosmosDbLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      CosmosDbLinkedServiceServicePrincipalCredentialUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CosmosDbLinkedServiceServicePrincipalCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CosmosDbLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

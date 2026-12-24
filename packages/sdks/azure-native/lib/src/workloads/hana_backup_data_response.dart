@@ -30,6 +30,14 @@ class const HanaBackupDataResponse({
   /// Path of the SSL key store.
   final pulumi.Input<SSLConfigurationResponse?>? sslConfiguration,
 }) {
+  /// Typed view of [recoveryServicesVault].
+  pulumi.Output<HanaBackupDataResponseRecoveryServicesVaultUnion>
+  get recoveryServicesVaultValue =>
+      pulumi.decodeUnionInput<HanaBackupDataResponseRecoveryServicesVaultUnion>(
+        recoveryServicesVault,
+        HanaBackupDataResponseRecoveryServicesVaultUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupPolicy':
@@ -95,6 +103,25 @@ sealed class HanaBackupDataResponseRecoveryServicesVaultUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HanaBackupDataResponseRecoveryServicesVaultUnion item => item,
+    ExistingRecoveryServicesVaultResponse item =>
+      HanaBackupDataResponseRecoveryServicesVaultUnionAsExistingRecoveryServicesVaultResponse(
+        item,
+      ),
+    NewRecoveryServicesVaultResponse item =>
+      HanaBackupDataResponseRecoveryServicesVaultUnionAsNewRecoveryServicesVaultResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      HanaBackupDataResponseRecoveryServicesVaultUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HanaBackupDataResponseRecoveryServicesVaultUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['vaultType']) {
     'Existing' =>

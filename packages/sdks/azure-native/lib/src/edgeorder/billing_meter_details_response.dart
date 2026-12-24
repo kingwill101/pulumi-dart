@@ -21,6 +21,14 @@ class const BillingMeterDetailsResponse({
   /// Represent Term Type details.
   required final pulumi.Input<TermTypeDetailsResponse> termTypeDetails,
 }) {
+  /// Typed view of [meterDetails].
+  pulumi.Output<BillingMeterDetailsResponseMeterDetailsUnion>
+  get meterDetailsValue =>
+      pulumi.decodeUnionInput<BillingMeterDetailsResponseMeterDetailsUnion>(
+        meterDetails,
+        BillingMeterDetailsResponseMeterDetailsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'frequency': frequency,
@@ -62,6 +70,25 @@ sealed class BillingMeterDetailsResponseMeterDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BillingMeterDetailsResponseMeterDetailsUnion item => item,
+    Pav2MeterDetailsResponse item =>
+      BillingMeterDetailsResponseMeterDetailsUnionAsPav2MeterDetailsResponse(
+        item,
+      ),
+    PurchaseMeterDetailsResponse item =>
+      BillingMeterDetailsResponseMeterDetailsUnionAsPurchaseMeterDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      BillingMeterDetailsResponseMeterDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BillingMeterDetailsResponseMeterDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['billingType']) {
     'Pav2' =>

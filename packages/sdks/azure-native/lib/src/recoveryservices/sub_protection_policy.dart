@@ -29,6 +29,32 @@ class const SubProtectionPolicy({
   /// Tiering policy specifies the criteria to move RP to the target tier.
   final pulumi.Input<Map<String, TieringPolicy>?>? tieringPolicy,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<SubProtectionPolicyRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SubProtectionPolicyRetentionPolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SubProtectionPolicyRetentionPolicyUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [schedulePolicy].
+  pulumi.Output<SubProtectionPolicySchedulePolicyUnion?>?
+  get schedulePolicyValue => switch (schedulePolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SubProtectionPolicySchedulePolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SubProtectionPolicySchedulePolicyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyType': ?policyType,
@@ -91,6 +117,21 @@ sealed class SubProtectionPolicyRetentionPolicyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SubProtectionPolicyRetentionPolicyUnion item => item,
+    LongTermRetentionPolicy item =>
+      SubProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(item),
+    SimpleRetentionPolicy item =>
+      SubProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SubProtectionPolicyRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SubProtectionPolicyRetentionPolicyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['retentionPolicyType']) {
         'LongTermRetentionPolicy' =>
@@ -137,6 +178,25 @@ sealed class SubProtectionPolicySchedulePolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SubProtectionPolicySchedulePolicyUnion item => item,
+    LogSchedulePolicy item =>
+      SubProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(item),
+    LongTermSchedulePolicy item =>
+      SubProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(item),
+    SimpleSchedulePolicy item =>
+      SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(item),
+    SimpleSchedulePolicyV2 item =>
+      SubProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SubProtectionPolicySchedulePolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SubProtectionPolicySchedulePolicyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['schedulePolicyType']) {

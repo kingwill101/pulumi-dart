@@ -46,6 +46,12 @@ class const GetComputeResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetComputeResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetComputeResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -99,6 +105,34 @@ sealed class GetComputeResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetComputeResultPropertiesUnion item => item,
+    AKSResponse item => GetComputeResultPropertiesUnionAsAKSResponse(item),
+    AmlComputeResponse item =>
+      GetComputeResultPropertiesUnionAsAmlComputeResponse(item),
+    ComputeInstanceResponse item =>
+      GetComputeResultPropertiesUnionAsComputeInstanceResponse(item),
+    DataFactoryResponse item =>
+      GetComputeResultPropertiesUnionAsDataFactoryResponse(item),
+    DataLakeAnalyticsResponse item =>
+      GetComputeResultPropertiesUnionAsDataLakeAnalyticsResponse(item),
+    DatabricksResponse item =>
+      GetComputeResultPropertiesUnionAsDatabricksResponse(item),
+    HDInsightResponse item =>
+      GetComputeResultPropertiesUnionAsHDInsightResponse(item),
+    KubernetesResponse item =>
+      GetComputeResultPropertiesUnionAsKubernetesResponse(item),
+    SynapseSparkResponse item =>
+      GetComputeResultPropertiesUnionAsSynapseSparkResponse(item),
+    VirtualMachineResponse item =>
+      GetComputeResultPropertiesUnionAsVirtualMachineResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetComputeResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetComputeResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['computeType']) {
     'AKS' => GetComputeResultPropertiesUnionAsAKSResponse(

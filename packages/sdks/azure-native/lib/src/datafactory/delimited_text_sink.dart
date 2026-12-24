@@ -39,6 +39,19 @@ class const DelimitedTextSink({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<DelimitedTextSinkStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DelimitedTextSinkStoreSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DelimitedTextSinkStoreSettingsUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +119,33 @@ sealed class DelimitedTextSinkStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DelimitedTextSinkStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(item),
+    AzureBlobStorageWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(item),
+    AzureDataLakeStoreWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(
+        item,
+      ),
+    AzureFileStorageWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(item),
+    FileServerWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsFileServerWriteSettings(item),
+    LakeHouseWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsLakeHouseWriteSettings(item),
+    SftpWriteSettings item =>
+      DelimitedTextSinkStoreSettingsUnionAsSftpWriteSettings(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DelimitedTextSinkStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DelimitedTextSinkStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

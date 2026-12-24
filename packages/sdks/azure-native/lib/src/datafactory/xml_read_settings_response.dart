@@ -25,6 +25,22 @@ class const XmlReadSettingsResponse({
   /// Indicates what validation method is used when reading the xml files. Allowed values: 'none', 'xsd', or 'dtd'. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? validationMode,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<XmlReadSettingsResponseCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<XmlReadSettingsResponseCompressionPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : XmlReadSettingsResponseCompressionPropertiesUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -73,6 +89,29 @@ sealed class XmlReadSettingsResponseCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    XmlReadSettingsResponseCompressionPropertiesUnion item => item,
+    TarGZipReadSettingsResponse item =>
+      XmlReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+        item,
+      ),
+    TarReadSettingsResponse item =>
+      XmlReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+        item,
+      ),
+    ZipDeflateReadSettingsResponse item =>
+      XmlReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      XmlReadSettingsResponseCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid XmlReadSettingsResponseCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

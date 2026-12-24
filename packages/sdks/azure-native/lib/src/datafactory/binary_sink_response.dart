@@ -35,6 +35,19 @@ class const BinarySinkResponse({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<BinarySinkResponseStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<BinarySinkResponseStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : BinarySinkResponseStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -93,6 +106,43 @@ sealed class BinarySinkResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BinarySinkResponseStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        item,
+      ),
+    AzureFileStorageWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        item,
+      ),
+    FileServerWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+        item,
+      ),
+    LakeHouseWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+        item,
+      ),
+    SftpWriteSettingsResponse item =>
+      BinarySinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      BinarySinkResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BinarySinkResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

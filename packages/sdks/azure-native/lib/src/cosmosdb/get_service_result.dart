@@ -22,6 +22,12 @@ class const GetServiceResult({
   /// The type of Azure resource.
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetServiceResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetServiceResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -56,6 +62,31 @@ sealed class GetServiceResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetServiceResultPropertiesUnion item => item,
+    DataTransferServiceResourcePropertiesResponse item =>
+      GetServiceResultPropertiesUnionAsDataTransferServiceResourcePropertiesResponse(
+        item,
+      ),
+    GraphAPIComputeServiceResourcePropertiesResponse item =>
+      GetServiceResultPropertiesUnionAsGraphAPIComputeServiceResourcePropertiesResponse(
+        item,
+      ),
+    MaterializedViewsBuilderServiceResourcePropertiesResponse item =>
+      GetServiceResultPropertiesUnionAsMaterializedViewsBuilderServiceResourcePropertiesResponse(
+        item,
+      ),
+    SqlDedicatedGatewayServiceResourcePropertiesResponse item =>
+      GetServiceResultPropertiesUnionAsSqlDedicatedGatewayServiceResourcePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetServiceResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetServiceResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['serviceType']) {
     'DataTransfer' =>

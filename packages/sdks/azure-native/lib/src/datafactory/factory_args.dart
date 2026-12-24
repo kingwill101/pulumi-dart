@@ -43,6 +43,18 @@ class const FactoryArgs({
   /// The resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [repoConfiguration].
+  pulumi.Output<FactoryArgsRepoConfigurationUnion?>?
+  get repoConfigurationValue => switch (repoConfiguration) {
+    null => null,
+    final input => pulumi.decodeUnionInput<FactoryArgsRepoConfigurationUnion?>(
+      input,
+      (value) => value == null
+          ? null
+          : FactoryArgsRepoConfigurationUnion.fromValue(value),
+    ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryption':
@@ -138,6 +150,21 @@ sealed class FactoryArgsRepoConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FactoryArgsRepoConfigurationUnion item => item,
+    FactoryGitHubConfiguration item =>
+      FactoryArgsRepoConfigurationUnionAsFactoryGitHubConfiguration(item),
+    FactoryVSTSConfiguration item =>
+      FactoryArgsRepoConfigurationUnionAsFactoryVSTSConfiguration(item),
+    Map map => pulumi.decodeObject(
+      map,
+      FactoryArgsRepoConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FactoryArgsRepoConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FactoryGitHubConfiguration' =>

@@ -29,6 +29,19 @@ class const JobResourcePropertiesResponse({
   /// The Job trigger related configuration.
   final pulumi.Input<ManualJobTriggerConfigResponse?>? triggerConfig,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<JobResourcePropertiesResponseSourceUnion?>? get sourceValue =>
+      switch (source) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<JobResourcePropertiesResponseSourceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : JobResourcePropertiesResponseSourceUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedComponentReferences':
@@ -94,6 +107,45 @@ sealed class JobResourcePropertiesResponseSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JobResourcePropertiesResponseSourceUnion item => item,
+    BuildResultUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsBuildResultUserSourceInfoResponse(
+        item,
+      ),
+    CustomContainerUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsCustomContainerUserSourceInfoResponse(
+        item,
+      ),
+    JarUploadedUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsJarUploadedUserSourceInfoResponse(
+        item,
+      ),
+    NetCoreZipUploadedUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsNetCoreZipUploadedUserSourceInfoResponse(
+        item,
+      ),
+    SourceUploadedUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsSourceUploadedUserSourceInfoResponse(
+        item,
+      ),
+    UploadedUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsUploadedUserSourceInfoResponse(
+        item,
+      ),
+    WarUploadedUserSourceInfoResponse item =>
+      JobResourcePropertiesResponseSourceUnionAsWarUploadedUserSourceInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      JobResourcePropertiesResponseSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JobResourcePropertiesResponseSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BuildResult' =>

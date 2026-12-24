@@ -16,6 +16,23 @@ class const CreatePolicyInputProperties({
   /// The ReplicationProviderSettings.
   final pulumi.Input<dynamic>? providerSpecificInput,
 }) {
+  /// Typed view of [providerSpecificInput].
+  pulumi.Output<CreatePolicyInputPropertiesProviderSpecificInputUnion?>?
+  get providerSpecificInputValue => switch (providerSpecificInput) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CreatePolicyInputPropertiesProviderSpecificInputUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CreatePolicyInputPropertiesProviderSpecificInputUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'providerSpecificInput': ?providerSpecificInput};
   }
@@ -40,6 +57,57 @@ sealed class CreatePolicyInputPropertiesProviderSpecificInputUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CreatePolicyInputPropertiesProviderSpecificInputUnion item => item,
+    A2APolicyCreationInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsA2APolicyCreationInput(
+        item,
+      ),
+    A2ACrossClusterMigrationPolicyCreationInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsA2ACrossClusterMigrationPolicyCreationInput(
+        item,
+      ),
+    HyperVReplicaPolicyInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsHyperVReplicaPolicyInput(
+        item,
+      ),
+    HyperVReplicaBluePolicyInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsHyperVReplicaBluePolicyInput(
+        item,
+      ),
+    HyperVReplicaAzurePolicyInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsHyperVReplicaAzurePolicyInput(
+        item,
+      ),
+    InMagePolicyInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsInMagePolicyInput(
+        item,
+      ),
+    InMageAzureV2PolicyInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsInMageAzureV2PolicyInput(
+        item,
+      ),
+    InMageRcmPolicyCreationInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsInMageRcmPolicyCreationInput(
+        item,
+      ),
+    InMageRcmFailbackPolicyCreationInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsInMageRcmFailbackPolicyCreationInput(
+        item,
+      ),
+    VMwareCbtPolicyCreationInput item =>
+      CreatePolicyInputPropertiesProviderSpecificInputUnionAsVMwareCbtPolicyCreationInput(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CreatePolicyInputPropertiesProviderSpecificInputUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CreatePolicyInputPropertiesProviderSpecificInputUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

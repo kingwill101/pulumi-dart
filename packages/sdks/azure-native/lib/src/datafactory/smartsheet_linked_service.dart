@@ -32,6 +32,13 @@ class const SmartsheetLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<SmartsheetLinkedServiceApiTokenUnion> get apiTokenValue =>
+      pulumi.decodeUnionInput<SmartsheetLinkedServiceApiTokenUnion>(
+        apiToken,
+        SmartsheetLinkedServiceApiTokenUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -100,6 +107,22 @@ sealed class SmartsheetLinkedServiceApiTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SmartsheetLinkedServiceApiTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SmartsheetLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SmartsheetLinkedServiceApiTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SmartsheetLinkedServiceApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SmartsheetLinkedServiceApiTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

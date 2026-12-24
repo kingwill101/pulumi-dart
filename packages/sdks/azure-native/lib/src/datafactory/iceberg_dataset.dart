@@ -48,6 +48,13 @@ class const IcebergDataset({
   /// Expected value is 'Iceberg'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<IcebergDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<IcebergDatasetLocationUnion>(
+        location,
+        IcebergDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -122,6 +129,43 @@ sealed class IcebergDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    IcebergDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      IcebergDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => IcebergDatasetLocationUnionAsAmazonS3Location(
+      item,
+    ),
+    AzureBlobFSLocation item =>
+      IcebergDatasetLocationUnionAsAzureBlobFSLocation(item),
+    AzureBlobStorageLocation item =>
+      IcebergDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      IcebergDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      IcebergDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => IcebergDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => IcebergDatasetLocationUnionAsFtpServerLocation(
+      item,
+    ),
+    GoogleCloudStorageLocation item =>
+      IcebergDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => IcebergDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => IcebergDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => IcebergDatasetLocationUnionAsLakeHouseLocation(
+      item,
+    ),
+    OracleCloudStorageLocation item =>
+      IcebergDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => IcebergDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, IcebergDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid IcebergDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

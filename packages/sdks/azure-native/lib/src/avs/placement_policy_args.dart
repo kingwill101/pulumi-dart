@@ -23,6 +23,19 @@ class const PlacementPolicyArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<PlacementPolicyArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<PlacementPolicyArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : PlacementPolicyArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -66,6 +79,21 @@ sealed class PlacementPolicyArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PlacementPolicyArgsPropertiesUnion item => item,
+    VmHostPlacementPolicyProperties item =>
+      PlacementPolicyArgsPropertiesUnionAsVmHostPlacementPolicyProperties(item),
+    VmVmPlacementPolicyProperties item =>
+      PlacementPolicyArgsPropertiesUnionAsVmVmPlacementPolicyProperties(item),
+    Map map => pulumi.decodeObject(
+      map,
+      PlacementPolicyArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PlacementPolicyArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'VmHost' =>

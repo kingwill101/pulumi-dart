@@ -38,6 +38,23 @@ class const SapCloudForCustomerLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<SapCloudForCustomerLinkedServiceResponsePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        SapCloudForCustomerLinkedServiceResponsePasswordUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : SapCloudForCustomerLinkedServiceResponsePasswordUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -112,6 +129,25 @@ sealed class SapCloudForCustomerLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SapCloudForCustomerLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      SapCloudForCustomerLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      SapCloudForCustomerLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SapCloudForCustomerLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SapCloudForCustomerLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

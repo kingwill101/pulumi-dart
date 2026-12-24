@@ -22,6 +22,44 @@ class const AkriConnectorTemplateRuntimeImageConfigurationSettingsResponse({
   /// Optional image tag or digest. If not specified, the default tag is `latest`.
   final pulumi.Input<dynamic>? tagDigestSettings,
 }) {
+  /// Typed view of [registrySettings].
+  pulumi.Output<
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion?
+  >?
+  get registrySettingsValue => switch (registrySettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [tagDigestSettings].
+  pulumi.Output<
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion?
+  >?
+  get tagDigestSettingsValue => switch (tagDigestSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageName': imageName,
@@ -62,6 +100,28 @@ sealed class AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegis
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion
+    item =>
+      item,
+    AkriConnectorsContainerRegistryResponse item =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsContainerRegistryResponse(
+        item,
+      ),
+    AkriConnectorsRegistryEndpointRefResponse item =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorsRegistryEndpointRefResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseRegistrySettingsUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,
@@ -112,6 +172,28 @@ sealed class AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDi
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion
+    item =>
+      item,
+    AkriConnectorsDigestResponse item =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsDigestResponse(
+        item,
+      ),
+    AkriConnectorsTagResponse item =>
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnionAsAkriConnectorsTagResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateRuntimeImageConfigurationSettingsResponseTagDigestSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['tagDigestType']) {
     'Digest' =>

@@ -39,6 +39,17 @@ class const OrcSink({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<OrcSinkStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OrcSinkStoreSettingsUnion?>(
+          input,
+          (value) =>
+              value == null ? null : OrcSinkStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +117,27 @@ sealed class OrcSinkStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OrcSinkStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(item),
+    AzureBlobStorageWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(item),
+    AzureDataLakeStoreWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(item),
+    AzureFileStorageWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(item),
+    FileServerWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsFileServerWriteSettings(item),
+    LakeHouseWriteSettings item =>
+      OrcSinkStoreSettingsUnionAsLakeHouseWriteSettings(item),
+    SftpWriteSettings item => OrcSinkStoreSettingsUnionAsSftpWriteSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, OrcSinkStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid OrcSinkStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

@@ -33,6 +33,12 @@ class const GetTriggerResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetTriggerResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetTriggerResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -74,6 +80,31 @@ sealed class GetTriggerResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetTriggerResultPropertiesUnion item => item,
+    BlobEventsTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsBlobEventsTriggerResponse(item),
+    BlobTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsBlobTriggerResponse(item),
+    ChainingTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsChainingTriggerResponse(item),
+    CustomEventsTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsCustomEventsTriggerResponse(item),
+    MultiplePipelineTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsMultiplePipelineTriggerResponse(item),
+    RerunTumblingWindowTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsRerunTumblingWindowTriggerResponse(item),
+    ScheduleTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsScheduleTriggerResponse(item),
+    TumblingWindowTriggerResponse item =>
+      GetTriggerResultPropertiesUnionAsTumblingWindowTriggerResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetTriggerResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetTriggerResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BlobEventsTrigger' =>

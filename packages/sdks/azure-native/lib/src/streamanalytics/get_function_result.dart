@@ -20,6 +20,10 @@ class const GetFunctionResult({
   /// Resource type
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetFunctionResultPropertiesUnion? get propertiesValue => pulumi
+      .decodeOptional(properties, GetFunctionResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -54,6 +58,23 @@ sealed class GetFunctionResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetFunctionResultPropertiesUnion item => item,
+    AggregateFunctionPropertiesResponse item =>
+      GetFunctionResultPropertiesUnionAsAggregateFunctionPropertiesResponse(
+        item,
+      ),
+    ScalarFunctionPropertiesResponse item =>
+      GetFunctionResultPropertiesUnionAsScalarFunctionPropertiesResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetFunctionResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetFunctionResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Aggregate' =>

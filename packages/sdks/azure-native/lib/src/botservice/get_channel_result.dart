@@ -60,6 +60,12 @@ class const GetChannelResult({
   /// Entity zones
   final List<String>? zones,
 }) {
+  /// Typed view of [properties].
+  GetChannelResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetChannelResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -117,6 +123,53 @@ sealed class GetChannelResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetChannelResultPropertiesUnion item => item,
+    AcsChatChannelResponse item =>
+      GetChannelResultPropertiesUnionAsAcsChatChannelResponse(item),
+    AlexaChannelResponse item =>
+      GetChannelResultPropertiesUnionAsAlexaChannelResponse(item),
+    DirectLineChannelResponse item =>
+      GetChannelResultPropertiesUnionAsDirectLineChannelResponse(item),
+    DirectLineSpeechChannelResponse item =>
+      GetChannelResultPropertiesUnionAsDirectLineSpeechChannelResponse(item),
+    EmailChannelResponse item =>
+      GetChannelResultPropertiesUnionAsEmailChannelResponse(item),
+    FacebookChannelResponse item =>
+      GetChannelResultPropertiesUnionAsFacebookChannelResponse(item),
+    KikChannelResponse item =>
+      GetChannelResultPropertiesUnionAsKikChannelResponse(item),
+    LineChannelResponse item =>
+      GetChannelResultPropertiesUnionAsLineChannelResponse(item),
+    M365ExtensionsResponse item =>
+      GetChannelResultPropertiesUnionAsM365ExtensionsResponse(item),
+    MsTeamsChannelResponse item =>
+      GetChannelResultPropertiesUnionAsMsTeamsChannelResponse(item),
+    OmnichannelResponse item =>
+      GetChannelResultPropertiesUnionAsOmnichannelResponse(item),
+    OutlookChannelResponse item =>
+      GetChannelResultPropertiesUnionAsOutlookChannelResponse(item),
+    SearchAssistantResponse item =>
+      GetChannelResultPropertiesUnionAsSearchAssistantResponse(item),
+    SkypeChannelResponse item =>
+      GetChannelResultPropertiesUnionAsSkypeChannelResponse(item),
+    SlackChannelResponse item =>
+      GetChannelResultPropertiesUnionAsSlackChannelResponse(item),
+    SmsChannelResponse item =>
+      GetChannelResultPropertiesUnionAsSmsChannelResponse(item),
+    TelegramChannelResponse item =>
+      GetChannelResultPropertiesUnionAsTelegramChannelResponse(item),
+    TelephonyChannelResponse item =>
+      GetChannelResultPropertiesUnionAsTelephonyChannelResponse(item),
+    WebChatChannelResponse item =>
+      GetChannelResultPropertiesUnionAsWebChatChannelResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetChannelResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetChannelResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['channelName']) {
     'AcsChatChannel' => GetChannelResultPropertiesUnionAsAcsChatChannelResponse(

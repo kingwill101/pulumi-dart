@@ -43,6 +43,19 @@ class const DelimitedTextSource({
   /// Expected value is 'DelimitedTextSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<DelimitedTextSourceStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<DelimitedTextSourceStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : DelimitedTextSourceStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -105,6 +118,53 @@ sealed class DelimitedTextSourceStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DelimitedTextSourceStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(
+        item,
+      ),
+    AmazonS3ReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(
+        item,
+      ),
+    AzureFileStorageReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsFtpReadSettings(item),
+    GoogleCloudStorageReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(
+        item,
+      ),
+    HdfsReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsHdfsReadSettings(item),
+    HttpReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsHttpReadSettings(item),
+    LakeHouseReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(
+        item,
+      ),
+    SftpReadSettings item =>
+      DelimitedTextSourceStoreSettingsUnionAsSftpReadSettings(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DelimitedTextSourceStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DelimitedTextSourceStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

@@ -62,6 +62,19 @@ class const PhoenixLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<PhoenixLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<PhoenixLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : PhoenixLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
@@ -165,6 +178,20 @@ sealed class PhoenixLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PhoenixLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      PhoenixLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => PhoenixLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      PhoenixLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PhoenixLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

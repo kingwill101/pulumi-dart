@@ -13,6 +13,22 @@ class const ScalingPolicyResponse({
   /// Specifies the trigger associated with this scaling policy.
   required final pulumi.Input<dynamic> scalingTrigger,
 }) {
+  /// Typed view of [scalingMechanism].
+  pulumi.Output<ScalingPolicyResponseScalingMechanismUnion>
+  get scalingMechanismValue =>
+      pulumi.decodeUnionInput<ScalingPolicyResponseScalingMechanismUnion>(
+        scalingMechanism,
+        ScalingPolicyResponseScalingMechanismUnion.fromValue,
+      );
+
+  /// Typed view of [scalingTrigger].
+  pulumi.Output<ScalingPolicyResponseScalingTriggerUnion>
+  get scalingTriggerValue =>
+      pulumi.decodeUnionInput<ScalingPolicyResponseScalingTriggerUnion>(
+        scalingTrigger,
+        ScalingPolicyResponseScalingTriggerUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scalingMechanism': scalingMechanism,
@@ -44,6 +60,25 @@ sealed class ScalingPolicyResponseScalingMechanismUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ScalingPolicyResponseScalingMechanismUnion item => item,
+    AddRemoveIncrementalNamedPartitionScalingMechanismResponse item =>
+      ScalingPolicyResponseScalingMechanismUnionAsAddRemoveIncrementalNamedPartitionScalingMechanismResponse(
+        item,
+      ),
+    PartitionInstanceCountScaleMechanismResponse item =>
+      ScalingPolicyResponseScalingMechanismUnionAsPartitionInstanceCountScaleMechanismResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ScalingPolicyResponseScalingMechanismUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ScalingPolicyResponseScalingMechanismUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'AddRemoveIncrementalNamedPartition' =>
@@ -90,6 +125,25 @@ sealed class ScalingPolicyResponseScalingTriggerUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ScalingPolicyResponseScalingTriggerUnion item => item,
+    AveragePartitionLoadScalingTriggerResponse item =>
+      ScalingPolicyResponseScalingTriggerUnionAsAveragePartitionLoadScalingTriggerResponse(
+        item,
+      ),
+    AverageServiceLoadScalingTriggerResponse item =>
+      ScalingPolicyResponseScalingTriggerUnionAsAverageServiceLoadScalingTriggerResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ScalingPolicyResponseScalingTriggerUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ScalingPolicyResponseScalingTriggerUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'AveragePartitionLoadTrigger' =>

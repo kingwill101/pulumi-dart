@@ -15,6 +15,22 @@ class const RulesEngineAction({
   /// Override the route configuration.
   final pulumi.Input<dynamic>? routeConfigurationOverride,
 }) {
+  /// Typed view of [routeConfigurationOverride].
+  pulumi.Output<RulesEngineActionRouteConfigurationOverrideUnion?>?
+  get routeConfigurationOverrideValue => switch (routeConfigurationOverride) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<RulesEngineActionRouteConfigurationOverrideUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : RulesEngineActionRouteConfigurationOverrideUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'requestHeaderActions':
@@ -73,6 +89,25 @@ sealed class RulesEngineActionRouteConfigurationOverrideUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RulesEngineActionRouteConfigurationOverrideUnion item => item,
+    ForwardingConfiguration item =>
+      RulesEngineActionRouteConfigurationOverrideUnionAsForwardingConfiguration(
+        item,
+      ),
+    RedirectConfiguration item =>
+      RulesEngineActionRouteConfigurationOverrideUnionAsRedirectConfiguration(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RulesEngineActionRouteConfigurationOverrideUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RulesEngineActionRouteConfigurationOverrideUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
     '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration' =>

@@ -13,6 +13,14 @@ class const UnencryptedCredentialsResponse({
   /// Secrets related to this job.
   required final pulumi.Input<dynamic> jobSecrets,
 }) {
+  /// Typed view of [jobSecrets].
+  pulumi.Output<UnencryptedCredentialsResponseJobSecretsUnion>
+  get jobSecretsValue =>
+      pulumi.decodeUnionInput<UnencryptedCredentialsResponseJobSecretsUnion>(
+        jobSecrets,
+        UnencryptedCredentialsResponseJobSecretsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'jobName': jobName, 'jobSecrets': jobSecrets};
   }
@@ -35,6 +43,33 @@ sealed class UnencryptedCredentialsResponseJobSecretsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    UnencryptedCredentialsResponseJobSecretsUnion item => item,
+    DataboxJobSecretsResponse item =>
+      UnencryptedCredentialsResponseJobSecretsUnionAsDataboxJobSecretsResponse(
+        item,
+      ),
+    CustomerDiskJobSecretsResponse item =>
+      UnencryptedCredentialsResponseJobSecretsUnionAsCustomerDiskJobSecretsResponse(
+        item,
+      ),
+    DataBoxDiskJobSecretsResponse item =>
+      UnencryptedCredentialsResponseJobSecretsUnionAsDataBoxDiskJobSecretsResponse(
+        item,
+      ),
+    DataBoxHeavyJobSecretsResponse item =>
+      UnencryptedCredentialsResponseJobSecretsUnionAsDataBoxHeavyJobSecretsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      UnencryptedCredentialsResponseJobSecretsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid UnencryptedCredentialsResponseJobSecretsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobSecretsType']) {
     'DataBox' =>

@@ -91,6 +91,19 @@ class DomainEventSubscriptionArgs {
   }) : eventDeliverySchema =
            eventDeliverySchema ?? pulumi.Input.fromValue('EventGridSchema');
 
+  /// Typed view of [destination].
+  pulumi.Output<DomainEventSubscriptionArgsDestinationUnion?>?
+  get destinationValue => switch (destination) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<DomainEventSubscriptionArgsDestinationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : DomainEventSubscriptionArgsDestinationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deadLetterDestination':
@@ -189,6 +202,53 @@ sealed class DomainEventSubscriptionArgsDestinationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DomainEventSubscriptionArgsDestinationUnion item => item,
+    AzureFunctionEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsAzureFunctionEventSubscriptionDestination(
+        item,
+      ),
+    EventHubEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsEventHubEventSubscriptionDestination(
+        item,
+      ),
+    HybridConnectionEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsHybridConnectionEventSubscriptionDestination(
+        item,
+      ),
+    MonitorAlertEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsMonitorAlertEventSubscriptionDestination(
+        item,
+      ),
+    NamespaceTopicEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsNamespaceTopicEventSubscriptionDestination(
+        item,
+      ),
+    ServiceBusQueueEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsServiceBusQueueEventSubscriptionDestination(
+        item,
+      ),
+    ServiceBusTopicEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsServiceBusTopicEventSubscriptionDestination(
+        item,
+      ),
+    StorageQueueEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsStorageQueueEventSubscriptionDestination(
+        item,
+      ),
+    WebHookEventSubscriptionDestination item =>
+      DomainEventSubscriptionArgsDestinationUnionAsWebHookEventSubscriptionDestination(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DomainEventSubscriptionArgsDestinationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DomainEventSubscriptionArgsDestinationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
     'AzureFunction' =>

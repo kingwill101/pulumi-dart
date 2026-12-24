@@ -100,6 +100,13 @@ class VirtualMachineImageTemplateArgs {
   }) : buildTimeoutInMinutes =
            buildTimeoutInMinutes ?? pulumi.Input.fromValue(0);
 
+  /// Typed view of [source].
+  pulumi.Output<VirtualMachineImageTemplateArgsSourceUnion> get sourceValue =>
+      pulumi.decodeUnionInput<VirtualMachineImageTemplateArgsSourceUnion>(
+        source,
+        VirtualMachineImageTemplateArgsSourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRun':
@@ -222,6 +229,29 @@ sealed class VirtualMachineImageTemplateArgsSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    VirtualMachineImageTemplateArgsSourceUnion item => item,
+    ImageTemplateManagedImageSource item =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateManagedImageSource(
+        item,
+      ),
+    ImageTemplatePlatformImageSource item =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplatePlatformImageSource(
+        item,
+      ),
+    ImageTemplateSharedImageVersionSource item =>
+      VirtualMachineImageTemplateArgsSourceUnionAsImageTemplateSharedImageVersionSource(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      VirtualMachineImageTemplateArgsSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VirtualMachineImageTemplateArgsSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ManagedImage' =>

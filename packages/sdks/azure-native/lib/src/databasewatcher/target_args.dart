@@ -22,6 +22,17 @@ class const TargetArgs({
   /// The database watcher name.
   required final pulumi.Input<String> watcherName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<TargetArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<TargetArgsPropertiesUnion?>(
+          input,
+          (value) =>
+              value == null ? null : TargetArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'properties': ?properties,
@@ -60,6 +71,20 @@ sealed class TargetArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TargetArgsPropertiesUnion item => item,
+    SqlDbSingleDatabaseTargetProperties item =>
+      TargetArgsPropertiesUnionAsSqlDbSingleDatabaseTargetProperties(item),
+    SqlDbElasticPoolTargetProperties item =>
+      TargetArgsPropertiesUnionAsSqlDbElasticPoolTargetProperties(item),
+    SqlMiTargetProperties item =>
+      TargetArgsPropertiesUnionAsSqlMiTargetProperties(item),
+    SqlVmTargetProperties item =>
+      TargetArgsPropertiesUnionAsSqlVmTargetProperties(item),
+    Map map => pulumi.decodeObject(map, TargetArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid TargetArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['targetType']) {
     'SqlDb' => TargetArgsPropertiesUnionAsSqlDbSingleDatabaseTargetProperties(

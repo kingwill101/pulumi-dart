@@ -61,6 +61,18 @@ class const AmazonS3Dataset({
   /// The version for the S3 object. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? version,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<AmazonS3DatasetFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input => pulumi.decodeUnionInput<AmazonS3DatasetFormatUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : AmazonS3DatasetFormatUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -162,6 +174,17 @@ sealed class AmazonS3DatasetFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonS3DatasetFormatUnion item => item,
+    AvroFormat item => AmazonS3DatasetFormatUnionAsAvroFormat(item),
+    JsonFormat item => AmazonS3DatasetFormatUnionAsJsonFormat(item),
+    OrcFormat item => AmazonS3DatasetFormatUnionAsOrcFormat(item),
+    ParquetFormat item => AmazonS3DatasetFormatUnionAsParquetFormat(item),
+    TextFormat item => AmazonS3DatasetFormatUnionAsTextFormat(item),
+    Map map => pulumi.decodeObject(map, AmazonS3DatasetFormatUnion.fromMap),
+    _ => throw FormatException('Invalid AmazonS3DatasetFormatUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => AmazonS3DatasetFormatUnionAsAvroFormat(

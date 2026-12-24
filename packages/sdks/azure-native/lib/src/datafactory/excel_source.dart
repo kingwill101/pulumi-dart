@@ -39,6 +39,18 @@ class const ExcelSource({
   /// Expected value is 'ExcelSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<ExcelSourceStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ExcelSourceStoreSettingsUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ExcelSourceStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -92,6 +104,44 @@ sealed class ExcelSourceStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ExcelSourceStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(item),
+    AmazonS3ReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(item),
+    AzureFileStorageReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item => ExcelSourceStoreSettingsUnionAsFtpReadSettings(
+      item,
+    ),
+    GoogleCloudStorageReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(item),
+    HdfsReadSettings item => ExcelSourceStoreSettingsUnionAsHdfsReadSettings(
+      item,
+    ),
+    HttpReadSettings item => ExcelSourceStoreSettingsUnionAsHttpReadSettings(
+      item,
+    ),
+    LakeHouseReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      ExcelSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(item),
+    SftpReadSettings item => ExcelSourceStoreSettingsUnionAsSftpReadSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, ExcelSourceStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid ExcelSourceStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

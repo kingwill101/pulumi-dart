@@ -49,6 +49,18 @@ class const AzureBlobFSDataset({
   /// Expected value is 'AzureBlobFSFile'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<AzureBlobFSDatasetFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input => pulumi.decodeUnionInput<AzureBlobFSDatasetFormatUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : AzureBlobFSDatasetFormatUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -139,6 +151,17 @@ sealed class AzureBlobFSDatasetFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobFSDatasetFormatUnion item => item,
+    AvroFormat item => AzureBlobFSDatasetFormatUnionAsAvroFormat(item),
+    JsonFormat item => AzureBlobFSDatasetFormatUnionAsJsonFormat(item),
+    OrcFormat item => AzureBlobFSDatasetFormatUnionAsOrcFormat(item),
+    ParquetFormat item => AzureBlobFSDatasetFormatUnionAsParquetFormat(item),
+    TextFormat item => AzureBlobFSDatasetFormatUnionAsTextFormat(item),
+    Map map => pulumi.decodeObject(map, AzureBlobFSDatasetFormatUnion.fromMap),
+    _ => throw FormatException('Invalid AzureBlobFSDatasetFormatUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => AzureBlobFSDatasetFormatUnionAsAvroFormat(

@@ -69,6 +69,23 @@ class const AzureBlobStorageLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountKey':
@@ -208,6 +225,25 @@ sealed class AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobStorageLinkedServiceResponseServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

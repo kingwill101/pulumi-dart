@@ -43,6 +43,19 @@ class const RoutingRuleResponse({
   >?
   webApplicationFirewallPolicyLink,
 }) {
+  /// Typed view of [routeConfiguration].
+  pulumi.Output<RoutingRuleResponseRouteConfigurationUnion?>?
+  get routeConfigurationValue => switch (routeConfiguration) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<RoutingRuleResponseRouteConfigurationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : RoutingRuleResponseRouteConfigurationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acceptedProtocols': ?acceptedProtocols,
@@ -130,6 +143,25 @@ sealed class RoutingRuleResponseRouteConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RoutingRuleResponseRouteConfigurationUnion item => item,
+    ForwardingConfigurationResponse item =>
+      RoutingRuleResponseRouteConfigurationUnionAsForwardingConfigurationResponse(
+        item,
+      ),
+    RedirectConfigurationResponse item =>
+      RoutingRuleResponseRouteConfigurationUnionAsRedirectConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RoutingRuleResponseRouteConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RoutingRuleResponseRouteConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['odataType']) {
     '#Microsoft.Azure.FrontDoor.Models.FrontdoorForwardingConfiguration' =>

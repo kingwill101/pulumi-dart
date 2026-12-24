@@ -23,6 +23,19 @@ class const DiscoveryRuleArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DiscoveryRuleArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DiscoveryRuleArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DiscoveryRuleArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureMonitorWorkspaceName': azureMonitorWorkspaceName,
@@ -69,6 +82,25 @@ sealed class DiscoveryRuleArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DiscoveryRuleArgsPropertiesUnion item => item,
+    ApplicationInsightsTopologyDiscoveryRuleProperties item =>
+      DiscoveryRuleArgsPropertiesUnionAsApplicationInsightsTopologyDiscoveryRuleProperties(
+        item,
+      ),
+    ResourceGraphQueryDiscoveryRuleProperties item =>
+      DiscoveryRuleArgsPropertiesUnionAsResourceGraphQueryDiscoveryRuleProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DiscoveryRuleArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DiscoveryRuleArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

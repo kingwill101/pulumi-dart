@@ -12,6 +12,19 @@ class const AkriConnectorTemplateManagedConfiguration({
   /// Expected value is 'ManagedConfiguration'.
   required final pulumi.Input<String> runtimeConfigurationType,
 }) {
+  /// Typed view of [managedConfigurationSettings].
+  pulumi.Output<
+    AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+  >
+  get managedConfigurationSettingsValue =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+      >(
+        managedConfigurationSettings,
+        AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+            .fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedConfigurationSettings': managedConfigurationSettings,
@@ -43,6 +56,28 @@ sealed class AkriConnectorTemplateManagedConfigurationManagedConfigurationSettin
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+    item =>
+      item,
+    AkriConnectorTemplateRuntimeImageConfiguration item =>
+      AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeImageConfiguration(
+        item,
+      ),
+    AkriConnectorTemplateRuntimeStatefulSetConfiguration item =>
+      AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeStatefulSetConfiguration(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateManagedConfigurationManagedConfigurationSettingsUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

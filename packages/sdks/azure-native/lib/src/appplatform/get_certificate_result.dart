@@ -24,6 +24,13 @@ class const GetCertificateResult({
   /// The type of the resource.
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetCertificateResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetCertificateResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -63,6 +70,25 @@ sealed class GetCertificateResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetCertificateResultPropertiesUnion item => item,
+    ContentCertificatePropertiesResponse item =>
+      GetCertificateResultPropertiesUnionAsContentCertificatePropertiesResponse(
+        item,
+      ),
+    KeyVaultCertificatePropertiesResponse item =>
+      GetCertificateResultPropertiesUnionAsKeyVaultCertificatePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetCertificateResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetCertificateResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ContentCertificate' =>

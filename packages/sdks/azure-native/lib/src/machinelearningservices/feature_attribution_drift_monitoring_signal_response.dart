@@ -33,6 +33,19 @@ class const FeatureAttributionDriftMonitoringSignalResponse({
   /// Expected value is 'FeatureAttributionDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [referenceData].
+  pulumi.Output<
+    FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
+  >
+  get referenceDataValue =>
+      pulumi.decodeUnionInput<
+        FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
+      >(
+        referenceData,
+        FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
+            .fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureDataTypeOverride': ?featureDataTypeOverride,
@@ -96,6 +109,30 @@ sealed class FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion item =>
+      item,
+    FixedInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsFixedInputDataResponse(
+        item,
+      ),
+    RollingInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsRollingInputDataResponse(
+        item,
+      ),
+    StaticInputDataResponse item =>
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnionAsStaticInputDataResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FeatureAttributionDriftMonitoringSignalResponseReferenceDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
     'Fixed' =>

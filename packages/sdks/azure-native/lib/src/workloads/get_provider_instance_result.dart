@@ -40,6 +40,13 @@ class const GetProviderInstanceResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [providerSettings].
+  GetProviderInstanceResultProviderSettingsUnion? get providerSettingsValue =>
+      pulumi.decodeOptional(
+        providerSettings,
+        GetProviderInstanceResultProviderSettingsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -97,6 +104,45 @@ sealed class GetProviderInstanceResultProviderSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProviderInstanceResultProviderSettingsUnion item => item,
+    Db2ProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsDb2ProviderInstancePropertiesResponse(
+        item,
+      ),
+    MsSqlServerProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsMsSqlServerProviderInstancePropertiesResponse(
+        item,
+      ),
+    OracleProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsOracleProviderInstancePropertiesResponse(
+        item,
+      ),
+    PrometheusHaClusterProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsPrometheusHaClusterProviderInstancePropertiesResponse(
+        item,
+      ),
+    PrometheusOsProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsPrometheusOsProviderInstancePropertiesResponse(
+        item,
+      ),
+    HanaDbProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsHanaDbProviderInstancePropertiesResponse(
+        item,
+      ),
+    SapNetWeaverProviderInstancePropertiesResponse item =>
+      GetProviderInstanceResultProviderSettingsUnionAsSapNetWeaverProviderInstancePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProviderInstanceResultProviderSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProviderInstanceResultProviderSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['providerType']) {
     'Db2' =>

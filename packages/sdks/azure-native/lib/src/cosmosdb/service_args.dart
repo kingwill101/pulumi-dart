@@ -22,6 +22,18 @@ class const ServiceArgs({
   /// Cosmos DB service name.
   final pulumi.Input<String?>? serviceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ServiceArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ServiceArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ServiceArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -60,6 +72,28 @@ sealed class ServiceArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ServiceArgsPropertiesUnion item => item,
+    DataTransferServiceResourceCreateUpdateProperties item =>
+      ServiceArgsPropertiesUnionAsDataTransferServiceResourceCreateUpdateProperties(
+        item,
+      ),
+    GraphAPIComputeServiceResourceCreateUpdateProperties item =>
+      ServiceArgsPropertiesUnionAsGraphAPIComputeServiceResourceCreateUpdateProperties(
+        item,
+      ),
+    MaterializedViewsBuilderServiceResourceCreateUpdateProperties item =>
+      ServiceArgsPropertiesUnionAsMaterializedViewsBuilderServiceResourceCreateUpdateProperties(
+        item,
+      ),
+    SqlDedicatedGatewayServiceResourceCreateUpdateProperties item =>
+      ServiceArgsPropertiesUnionAsSqlDedicatedGatewayServiceResourceCreateUpdateProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(map, ServiceArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ServiceArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['serviceType']) {
     'DataTransfer' =>

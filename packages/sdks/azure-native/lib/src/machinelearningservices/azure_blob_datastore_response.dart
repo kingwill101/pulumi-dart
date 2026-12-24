@@ -79,6 +79,14 @@ class AzureBlobDatastoreResponse {
   }) : serviceDataAccessAuthIdentity =
            serviceDataAccessAuthIdentity ?? pulumi.Input.fromValue('None');
 
+  /// Typed view of [credentials].
+  pulumi.Output<AzureBlobDatastoreResponseCredentialsUnion>
+  get credentialsValue =>
+      pulumi.decodeUnionInput<AzureBlobDatastoreResponseCredentialsUnion>(
+        credentials,
+        AzureBlobDatastoreResponseCredentialsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -159,6 +167,37 @@ sealed class AzureBlobDatastoreResponseCredentialsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobDatastoreResponseCredentialsUnion item => item,
+    AccountKeyDatastoreCredentialsResponse item =>
+      AzureBlobDatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+        item,
+      ),
+    CertificateDatastoreCredentialsResponse item =>
+      AzureBlobDatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+        item,
+      ),
+    NoneDatastoreCredentialsResponse item =>
+      AzureBlobDatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+        item,
+      ),
+    SasDatastoreCredentialsResponse item =>
+      AzureBlobDatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+        item,
+      ),
+    ServicePrincipalDatastoreCredentialsResponse item =>
+      AzureBlobDatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobDatastoreResponseCredentialsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobDatastoreResponseCredentialsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
     'AccountKey' =>

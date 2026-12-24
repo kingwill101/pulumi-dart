@@ -26,6 +26,13 @@ class const DatastoreArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DatastoreArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<DatastoreArgsPropertiesUnion>(
+        properties,
+        DatastoreArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -66,6 +73,25 @@ sealed class DatastoreArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DatastoreArgsPropertiesUnion item => item,
+    AzureBlobDatastore item => DatastoreArgsPropertiesUnionAsAzureBlobDatastore(
+      item,
+    ),
+    AzureDataLakeGen1Datastore item =>
+      DatastoreArgsPropertiesUnionAsAzureDataLakeGen1Datastore(item),
+    AzureDataLakeGen2Datastore item =>
+      DatastoreArgsPropertiesUnionAsAzureDataLakeGen2Datastore(item),
+    AzureFileDatastore item => DatastoreArgsPropertiesUnionAsAzureFileDatastore(
+      item,
+    ),
+    OneLakeDatastore item => DatastoreArgsPropertiesUnionAsOneLakeDatastore(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, DatastoreArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DatastoreArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['datastoreType']) {
     'AzureBlob' => DatastoreArgsPropertiesUnionAsAzureBlobDatastore(

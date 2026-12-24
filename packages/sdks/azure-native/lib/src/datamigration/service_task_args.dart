@@ -52,6 +52,18 @@ class const ServiceTaskArgs({
   /// Name of the Task
   final pulumi.Input<String?>? taskName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ServiceTaskArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ServiceTaskArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ServiceTaskArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -87,6 +99,120 @@ sealed class ServiceTaskArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ServiceTaskArgsPropertiesUnion item => item,
+    ConnectToMongoDbTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToMongoDbTaskProperties(item),
+    ConnectToSourceMySqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToSourceMySqlTaskProperties(item),
+    ConnectToSourceOracleSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToSourceOracleSyncTaskProperties(
+        item,
+      ),
+    ConnectToSourcePostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToSourcePostgreSqlSyncTaskProperties(
+        item,
+      ),
+    ConnectToSourceSqlServerTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToSourceSqlServerTaskProperties(
+        item,
+      ),
+    ConnectToSourceSqlServerSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToSourceSqlServerSyncTaskProperties(
+        item,
+      ),
+    ConnectToTargetAzureDbForMySqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetAzureDbForMySqlTaskProperties(
+        item,
+      ),
+    ConnectToTargetAzureDbForPostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetAzureDbForPostgreSqlSyncTaskProperties(
+        item,
+      ),
+    ConnectToTargetSqlMITaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetSqlMITaskProperties(item),
+    ConnectToTargetSqlMISyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetSqlMISyncTaskProperties(
+        item,
+      ),
+    ConnectToTargetOracleAzureDbForPostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetOracleAzureDbForPostgreSqlSyncTaskProperties(
+        item,
+      ),
+    ConnectToTargetSqlDbTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetSqlDbTaskProperties(item),
+    ConnectToTargetSqlSqlDbSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsConnectToTargetSqlSqlDbSyncTaskProperties(
+        item,
+      ),
+    GetTdeCertificatesSqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetTdeCertificatesSqlTaskProperties(item),
+    GetUserTablesSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetUserTablesSqlSyncTaskProperties(item),
+    GetUserTablesSqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetUserTablesSqlTaskProperties(item),
+    GetUserTablesMySqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetUserTablesMySqlTaskProperties(item),
+    GetUserTablesOracleTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetUserTablesOracleTaskProperties(item),
+    GetUserTablesPostgreSqlTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsGetUserTablesPostgreSqlTaskProperties(
+        item,
+      ),
+    MigrateMongoDbTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateMongoDbTaskProperties(item),
+    MigrateMySqlAzureDbForMySqlOfflineTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateMySqlAzureDbForMySqlOfflineTaskProperties(
+        item,
+      ),
+    MigrateMySqlAzureDbForMySqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateMySqlAzureDbForMySqlSyncTaskProperties(
+        item,
+      ),
+    MigrateOracleAzureDbForPostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateOracleAzureDbForPostgreSqlSyncTaskProperties(
+        item,
+      ),
+    MigratePostgreSqlAzureDbForPostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigratePostgreSqlAzureDbForPostgreSqlSyncTaskProperties(
+        item,
+      ),
+    MigrateSqlServerSqlDbSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateSqlServerSqlDbSyncTaskProperties(
+        item,
+      ),
+    MigrateSqlServerSqlMITaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateSqlServerSqlMITaskProperties(item),
+    MigrateSqlServerSqlMISyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateSqlServerSqlMISyncTaskProperties(
+        item,
+      ),
+    MigrateSqlServerSqlDbTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateSqlServerSqlDbTaskProperties(item),
+    MigrateSsisTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsMigrateSsisTaskProperties(item),
+    ValidateMongoDbTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsValidateMongoDbTaskProperties(item),
+    ValidateOracleAzureDbForPostgreSqlSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsValidateOracleAzureDbForPostgreSqlSyncTaskProperties(
+        item,
+      ),
+    ValidateMigrationInputSqlServerSqlMITaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsValidateMigrationInputSqlServerSqlMITaskProperties(
+        item,
+      ),
+    ValidateMigrationInputSqlServerSqlMISyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsValidateMigrationInputSqlServerSqlMISyncTaskProperties(
+        item,
+      ),
+    ValidateMigrationInputSqlServerSqlDbSyncTaskProperties item =>
+      ServiceTaskArgsPropertiesUnionAsValidateMigrationInputSqlServerSqlDbSyncTaskProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(map, ServiceTaskArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ServiceTaskArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['taskType']) {
     'Connect.MongoDb' =>

@@ -20,6 +20,18 @@ class const HttpRequest({
   /// Gets or sets the URI of the request.
   final pulumi.Input<String?>? uri,
 }) {
+  /// Typed view of [authentication].
+  pulumi.Output<HttpRequestAuthenticationUnion?>? get authenticationValue =>
+      switch (authentication) {
+        null => null,
+        final input => pulumi.decodeUnionInput<HttpRequestAuthenticationUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : HttpRequestAuthenticationUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': ?authentication,
@@ -57,6 +69,18 @@ sealed class HttpRequestAuthenticationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HttpRequestAuthenticationUnion item => item,
+    OAuthAuthentication item =>
+      HttpRequestAuthenticationUnionAsOAuthAuthentication(item),
+    BasicAuthentication item =>
+      HttpRequestAuthenticationUnionAsBasicAuthentication(item),
+    ClientCertAuthentication item =>
+      HttpRequestAuthenticationUnionAsClientCertAuthentication(item),
+    Map map => pulumi.decodeObject(map, HttpRequestAuthenticationUnion.fromMap),
+    _ => throw FormatException('Invalid HttpRequestAuthenticationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ActiveDirectoryOAuth' =>

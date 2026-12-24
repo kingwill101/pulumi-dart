@@ -39,6 +39,19 @@ class const JsonSinkResponse({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<JsonSinkResponseStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<JsonSinkResponseStoreSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : JsonSinkResponseStoreSettingsUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +119,39 @@ sealed class JsonSinkResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JsonSinkResponseStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        item,
+      ),
+    AzureFileStorageWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        item,
+      ),
+    FileServerWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(item),
+    LakeHouseWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(item),
+    SftpWriteSettingsResponse item =>
+      JsonSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      JsonSinkResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JsonSinkResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

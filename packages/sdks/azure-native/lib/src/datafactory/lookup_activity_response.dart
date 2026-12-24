@@ -152,6 +152,13 @@ class const LookupActivityResponse({
   /// Activity user properties.
   final pulumi.Input<List<UserPropertyResponse>?>? userProperties,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<LookupActivityResponseSourceUnion> get sourceValue =>
+      pulumi.decodeUnionInput<LookupActivityResponseSourceUnion>(
+        source,
+        LookupActivityResponseSourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset':
@@ -261,6 +268,243 @@ sealed class LookupActivityResponseSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    LookupActivityResponseSourceUnion item => item,
+    AmazonMWSSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAmazonMWSSourceResponse(item),
+    AmazonRdsForOracleSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAmazonRdsForOracleSourceResponse(item),
+    AmazonRdsForSqlServerSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAmazonRdsForSqlServerSourceResponse(
+        item,
+      ),
+    AmazonRedshiftSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAmazonRedshiftSourceResponse(item),
+    AvroSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAvroSourceResponse(item),
+    AzureBlobFSSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureBlobFSSourceResponse(item),
+    AzureDataExplorerSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureDataExplorerSourceResponse(item),
+    AzureDataLakeStoreSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureDataLakeStoreSourceResponse(item),
+    AzureDatabricksDeltaLakeSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureDatabricksDeltaLakeSourceResponse(
+        item,
+      ),
+    AzureMariaDBSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureMariaDBSourceResponse(item),
+    AzureMySqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureMySqlSourceResponse(item),
+    AzurePostgreSqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzurePostgreSqlSourceResponse(item),
+    AzureSqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureSqlSourceResponse(item),
+    AzureTableSourceResponse item =>
+      LookupActivityResponseSourceUnionAsAzureTableSourceResponse(item),
+    BinarySourceResponse item =>
+      LookupActivityResponseSourceUnionAsBinarySourceResponse(item),
+    BlobSourceResponse item =>
+      LookupActivityResponseSourceUnionAsBlobSourceResponse(item),
+    CassandraSourceResponse item =>
+      LookupActivityResponseSourceUnionAsCassandraSourceResponse(item),
+    CommonDataServiceForAppsSourceResponse item =>
+      LookupActivityResponseSourceUnionAsCommonDataServiceForAppsSourceResponse(
+        item,
+      ),
+    ConcurSourceResponse item =>
+      LookupActivityResponseSourceUnionAsConcurSourceResponse(item),
+    CosmosDbMongoDbApiSourceResponse item =>
+      LookupActivityResponseSourceUnionAsCosmosDbMongoDbApiSourceResponse(item),
+    CosmosDbSqlApiSourceResponse item =>
+      LookupActivityResponseSourceUnionAsCosmosDbSqlApiSourceResponse(item),
+    CouchbaseSourceResponse item =>
+      LookupActivityResponseSourceUnionAsCouchbaseSourceResponse(item),
+    Db2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsDb2SourceResponse(item),
+    DelimitedTextSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDelimitedTextSourceResponse(item),
+    DocumentDbCollectionSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDocumentDbCollectionSourceResponse(
+        item,
+      ),
+    DrillSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDrillSourceResponse(item),
+    DynamicsAXSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDynamicsAXSourceResponse(item),
+    DynamicsCrmSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDynamicsCrmSourceResponse(item),
+    DynamicsSourceResponse item =>
+      LookupActivityResponseSourceUnionAsDynamicsSourceResponse(item),
+    EloquaSourceResponse item =>
+      LookupActivityResponseSourceUnionAsEloquaSourceResponse(item),
+    ExcelSourceResponse item =>
+      LookupActivityResponseSourceUnionAsExcelSourceResponse(item),
+    FileSystemSourceResponse item =>
+      LookupActivityResponseSourceUnionAsFileSystemSourceResponse(item),
+    GoogleAdWordsSourceResponse item =>
+      LookupActivityResponseSourceUnionAsGoogleAdWordsSourceResponse(item),
+    GoogleBigQuerySourceResponse item =>
+      LookupActivityResponseSourceUnionAsGoogleBigQuerySourceResponse(item),
+    GoogleBigQueryV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsGoogleBigQueryV2SourceResponse(item),
+    GreenplumSourceResponse item =>
+      LookupActivityResponseSourceUnionAsGreenplumSourceResponse(item),
+    HBaseSourceResponse item =>
+      LookupActivityResponseSourceUnionAsHBaseSourceResponse(item),
+    HdfsSourceResponse item =>
+      LookupActivityResponseSourceUnionAsHdfsSourceResponse(item),
+    HiveSourceResponse item =>
+      LookupActivityResponseSourceUnionAsHiveSourceResponse(item),
+    HttpSourceResponse item =>
+      LookupActivityResponseSourceUnionAsHttpSourceResponse(item),
+    HubspotSourceResponse item =>
+      LookupActivityResponseSourceUnionAsHubspotSourceResponse(item),
+    ImpalaSourceResponse item =>
+      LookupActivityResponseSourceUnionAsImpalaSourceResponse(item),
+    InformixSourceResponse item =>
+      LookupActivityResponseSourceUnionAsInformixSourceResponse(item),
+    JiraSourceResponse item =>
+      LookupActivityResponseSourceUnionAsJiraSourceResponse(item),
+    JsonSourceResponse item =>
+      LookupActivityResponseSourceUnionAsJsonSourceResponse(item),
+    LakeHouseTableSourceResponse item =>
+      LookupActivityResponseSourceUnionAsLakeHouseTableSourceResponse(item),
+    MagentoSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMagentoSourceResponse(item),
+    MariaDBSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMariaDBSourceResponse(item),
+    MarketoSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMarketoSourceResponse(item),
+    MicrosoftAccessSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMicrosoftAccessSourceResponse(item),
+    MongoDbAtlasSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMongoDbAtlasSourceResponse(item),
+    MongoDbSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMongoDbSourceResponse(item),
+    MongoDbV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsMongoDbV2SourceResponse(item),
+    MySqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsMySqlSourceResponse(item),
+    NetezzaSourceResponse item =>
+      LookupActivityResponseSourceUnionAsNetezzaSourceResponse(item),
+    ODataSourceResponse item =>
+      LookupActivityResponseSourceUnionAsODataSourceResponse(item),
+    OdbcSourceResponse item =>
+      LookupActivityResponseSourceUnionAsOdbcSourceResponse(item),
+    Office365SourceResponse item =>
+      LookupActivityResponseSourceUnionAsOffice365SourceResponse(item),
+    OracleServiceCloudSourceResponse item =>
+      LookupActivityResponseSourceUnionAsOracleServiceCloudSourceResponse(item),
+    OracleSourceResponse item =>
+      LookupActivityResponseSourceUnionAsOracleSourceResponse(item),
+    OrcSourceResponse item =>
+      LookupActivityResponseSourceUnionAsOrcSourceResponse(item),
+    ParquetSourceResponse item =>
+      LookupActivityResponseSourceUnionAsParquetSourceResponse(item),
+    PaypalSourceResponse item =>
+      LookupActivityResponseSourceUnionAsPaypalSourceResponse(item),
+    PhoenixSourceResponse item =>
+      LookupActivityResponseSourceUnionAsPhoenixSourceResponse(item),
+    PostgreSqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsPostgreSqlSourceResponse(item),
+    PostgreSqlV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsPostgreSqlV2SourceResponse(item),
+    PrestoSourceResponse item =>
+      LookupActivityResponseSourceUnionAsPrestoSourceResponse(item),
+    QuickBooksSourceResponse item =>
+      LookupActivityResponseSourceUnionAsQuickBooksSourceResponse(item),
+    RelationalSourceResponse item =>
+      LookupActivityResponseSourceUnionAsRelationalSourceResponse(item),
+    ResponsysSourceResponse item =>
+      LookupActivityResponseSourceUnionAsResponsysSourceResponse(item),
+    RestSourceResponse item =>
+      LookupActivityResponseSourceUnionAsRestSourceResponse(item),
+    SalesforceMarketingCloudSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSalesforceMarketingCloudSourceResponse(
+        item,
+      ),
+    SalesforceServiceCloudSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSalesforceServiceCloudSourceResponse(
+        item,
+      ),
+    SalesforceServiceCloudV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsSalesforceServiceCloudV2SourceResponse(
+        item,
+      ),
+    SalesforceSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSalesforceSourceResponse(item),
+    SalesforceV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsSalesforceV2SourceResponse(item),
+    SapBwSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapBwSourceResponse(item),
+    SapCloudForCustomerSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapCloudForCustomerSourceResponse(
+        item,
+      ),
+    SapEccSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapEccSourceResponse(item),
+    SapHanaSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapHanaSourceResponse(item),
+    SapOdpSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapOdpSourceResponse(item),
+    SapOpenHubSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapOpenHubSourceResponse(item),
+    SapTableSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSapTableSourceResponse(item),
+    ServiceNowSourceResponse item =>
+      LookupActivityResponseSourceUnionAsServiceNowSourceResponse(item),
+    ServiceNowV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsServiceNowV2SourceResponse(item),
+    SharePointOnlineListSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSharePointOnlineListSourceResponse(
+        item,
+      ),
+    ShopifySourceResponse item =>
+      LookupActivityResponseSourceUnionAsShopifySourceResponse(item),
+    SnowflakeSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSnowflakeSourceResponse(item),
+    SnowflakeV2SourceResponse item =>
+      LookupActivityResponseSourceUnionAsSnowflakeV2SourceResponse(item),
+    SparkSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSparkSourceResponse(item),
+    SqlDWSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSqlDWSourceResponse(item),
+    SqlMISourceResponse item =>
+      LookupActivityResponseSourceUnionAsSqlMISourceResponse(item),
+    SqlServerSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSqlServerSourceResponse(item),
+    SqlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSqlSourceResponse(item),
+    SquareSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSquareSourceResponse(item),
+    SybaseSourceResponse item =>
+      LookupActivityResponseSourceUnionAsSybaseSourceResponse(item),
+    TabularSourceResponse item =>
+      LookupActivityResponseSourceUnionAsTabularSourceResponse(item),
+    TeradataSourceResponse item =>
+      LookupActivityResponseSourceUnionAsTeradataSourceResponse(item),
+    VerticaSourceResponse item =>
+      LookupActivityResponseSourceUnionAsVerticaSourceResponse(item),
+    WarehouseSourceResponse item =>
+      LookupActivityResponseSourceUnionAsWarehouseSourceResponse(item),
+    WebSourceResponse item =>
+      LookupActivityResponseSourceUnionAsWebSourceResponse(item),
+    XeroSourceResponse item =>
+      LookupActivityResponseSourceUnionAsXeroSourceResponse(item),
+    XmlSourceResponse item =>
+      LookupActivityResponseSourceUnionAsXmlSourceResponse(item),
+    ZohoSourceResponse item =>
+      LookupActivityResponseSourceUnionAsZohoSourceResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      LookupActivityResponseSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LookupActivityResponseSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSSource' =>

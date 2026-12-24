@@ -9,6 +9,24 @@ class const StorageConfiguration({
   /// The properties of the transport directory attached to the VIS. The default for transportFileShareConfiguration is the createAndMount flow if storage configuration is missing.
   final pulumi.Input<dynamic>? transportFileShareConfiguration,
 }) {
+  /// Typed view of [transportFileShareConfiguration].
+  pulumi.Output<StorageConfigurationTransportFileShareConfigurationUnion?>?
+  get transportFileShareConfigurationValue =>
+      switch (transportFileShareConfiguration) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            StorageConfigurationTransportFileShareConfigurationUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : StorageConfigurationTransportFileShareConfigurationUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'transportFileShareConfiguration': ?transportFileShareConfiguration,
@@ -35,6 +53,29 @@ sealed class StorageConfigurationTransportFileShareConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StorageConfigurationTransportFileShareConfigurationUnion item => item,
+    CreateAndMountFileShareConfiguration item =>
+      StorageConfigurationTransportFileShareConfigurationUnionAsCreateAndMountFileShareConfiguration(
+        item,
+      ),
+    MountFileShareConfiguration item =>
+      StorageConfigurationTransportFileShareConfigurationUnionAsMountFileShareConfiguration(
+        item,
+      ),
+    SkipFileShareConfiguration item =>
+      StorageConfigurationTransportFileShareConfigurationUnionAsSkipFileShareConfiguration(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      StorageConfigurationTransportFileShareConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StorageConfigurationTransportFileShareConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

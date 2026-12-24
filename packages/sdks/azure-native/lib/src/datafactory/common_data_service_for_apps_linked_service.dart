@@ -65,6 +65,42 @@ class const CommonDataServiceForAppsLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<CommonDataServiceForAppsLinkedServicePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CommonDataServiceForAppsLinkedServicePasswordUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CommonDataServiceForAppsLinkedServicePasswordUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<
+    CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion?
+  >?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -177,6 +213,23 @@ sealed class CommonDataServiceForAppsLinkedServicePasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    CommonDataServiceForAppsLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      CommonDataServiceForAppsLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      CommonDataServiceForAppsLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CommonDataServiceForAppsLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CommonDataServiceForAppsLinkedServicePasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       CommonDataServiceForAppsLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
@@ -219,6 +272,27 @@ sealed class CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnio
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion item =>
+      item,
+    AzureKeyVaultSecretReference item =>
+      CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CommonDataServiceForAppsLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -30,6 +30,26 @@ class const ConfigurationValueWithoutSecretsResponse({
   /// The scope of the publisher.
   required final pulumi.Input<String> publisherScope,
 }) {
+  /// Typed view of [configurationGroupSchemaResourceReference].
+  pulumi.Output<
+    ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion?
+  >?
+  get configurationGroupSchemaResourceReferenceValue =>
+      switch (configurationGroupSchemaResourceReference) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupSchemaName': configurationGroupSchemaName,
@@ -93,6 +113,28 @@ sealed class ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaRes
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion
+    item =>
+      item,
+    OpenDeploymentResourceReferenceResponse item =>
+      ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReferenceResponse(
+        item,
+      ),
+    SecretDeploymentResourceReferenceResponse item =>
+      ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReferenceResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConfigurationValueWithoutSecretsResponseConfigurationGroupSchemaResourceReferenceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
     'Open' =>

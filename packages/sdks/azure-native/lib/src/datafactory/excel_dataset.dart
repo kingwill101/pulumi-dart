@@ -67,6 +67,13 @@ class const ExcelDataset({
   /// Expected value is 'Excel'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<ExcelDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<ExcelDatasetLocationUnion>(
+        location,
+        ExcelDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -166,6 +173,42 @@ sealed class ExcelDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ExcelDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      ExcelDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => ExcelDatasetLocationUnionAsAmazonS3Location(item),
+    AzureBlobFSLocation item => ExcelDatasetLocationUnionAsAzureBlobFSLocation(
+      item,
+    ),
+    AzureBlobStorageLocation item =>
+      ExcelDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      ExcelDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      ExcelDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => ExcelDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => ExcelDatasetLocationUnionAsFtpServerLocation(
+      item,
+    ),
+    GoogleCloudStorageLocation item =>
+      ExcelDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => ExcelDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => ExcelDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => ExcelDatasetLocationUnionAsLakeHouseLocation(
+      item,
+    ),
+    OracleCloudStorageLocation item =>
+      ExcelDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => ExcelDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, ExcelDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid ExcelDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

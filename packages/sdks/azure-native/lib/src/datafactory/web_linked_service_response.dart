@@ -30,6 +30,14 @@ class const WebLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [typeProperties].
+  pulumi.Output<WebLinkedServiceResponseTypePropertiesUnion>
+  get typePropertiesValue =>
+      pulumi.decodeUnionInput<WebLinkedServiceResponseTypePropertiesUnion>(
+        typeProperties,
+        WebLinkedServiceResponseTypePropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -98,6 +106,29 @@ sealed class WebLinkedServiceResponseTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebLinkedServiceResponseTypePropertiesUnion item => item,
+    WebAnonymousAuthenticationResponse item =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebAnonymousAuthenticationResponse(
+        item,
+      ),
+    WebBasicAuthenticationResponse item =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebBasicAuthenticationResponse(
+        item,
+      ),
+    WebClientCertificateAuthenticationResponse item =>
+      WebLinkedServiceResponseTypePropertiesUnionAsWebClientCertificateAuthenticationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebLinkedServiceResponseTypePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebLinkedServiceResponseTypePropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

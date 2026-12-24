@@ -146,6 +146,13 @@ class const GetLinkedServiceResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetLinkedServiceResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetLinkedServiceResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -187,6 +194,423 @@ sealed class GetLinkedServiceResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetLinkedServiceResultPropertiesUnion item => item,
+    AmazonMWSLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonMWSLinkedServiceResponse(
+        item,
+      ),
+    AmazonRdsForOracleLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonRdsForOracleLinkedServiceResponse(
+        item,
+      ),
+    AmazonRdsForSqlServerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonRdsForSqlServerLinkedServiceResponse(
+        item,
+      ),
+    AmazonRedshiftLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonRedshiftLinkedServiceResponse(
+        item,
+      ),
+    AmazonS3LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonS3LinkedServiceResponse(
+        item,
+      ),
+    AmazonS3CompatibleLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAmazonS3CompatibleLinkedServiceResponse(
+        item,
+      ),
+    AppFiguresLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAppFiguresLinkedServiceResponse(
+        item,
+      ),
+    AsanaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAsanaLinkedServiceResponse(item),
+    AzureBatchLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureBatchLinkedServiceResponse(
+        item,
+      ),
+    AzureBlobFSLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureBlobFSLinkedServiceResponse(
+        item,
+      ),
+    AzureBlobStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureBlobStorageLinkedServiceResponse(
+        item,
+      ),
+    AzureDataExplorerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureDataExplorerLinkedServiceResponse(
+        item,
+      ),
+    AzureDataLakeAnalyticsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureDataLakeAnalyticsLinkedServiceResponse(
+        item,
+      ),
+    AzureDataLakeStoreLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureDataLakeStoreLinkedServiceResponse(
+        item,
+      ),
+    AzureDatabricksLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureDatabricksLinkedServiceResponse(
+        item,
+      ),
+    AzureDatabricksDeltaLakeLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureDatabricksDeltaLakeLinkedServiceResponse(
+        item,
+      ),
+    AzureFileStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureFileStorageLinkedServiceResponse(
+        item,
+      ),
+    AzureFunctionLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureFunctionLinkedServiceResponse(
+        item,
+      ),
+    AzureKeyVaultLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureKeyVaultLinkedServiceResponse(
+        item,
+      ),
+    AzureMLLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureMLLinkedServiceResponse(item),
+    AzureMLServiceLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureMLServiceLinkedServiceResponse(
+        item,
+      ),
+    AzureMariaDBLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureMariaDBLinkedServiceResponse(
+        item,
+      ),
+    AzureMySqlLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureMySqlLinkedServiceResponse(
+        item,
+      ),
+    AzurePostgreSqlLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzurePostgreSqlLinkedServiceResponse(
+        item,
+      ),
+    AzureSearchLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureSearchLinkedServiceResponse(
+        item,
+      ),
+    AzureSqlDWLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureSqlDWLinkedServiceResponse(
+        item,
+      ),
+    AzureSqlDatabaseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureSqlDatabaseLinkedServiceResponse(
+        item,
+      ),
+    AzureSqlMILinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureSqlMILinkedServiceResponse(
+        item,
+      ),
+    AzureStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureStorageLinkedServiceResponse(
+        item,
+      ),
+    AzureSynapseArtifactsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureSynapseArtifactsLinkedServiceResponse(
+        item,
+      ),
+    AzureTableStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsAzureTableStorageLinkedServiceResponse(
+        item,
+      ),
+    CassandraLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCassandraLinkedServiceResponse(
+        item,
+      ),
+    CommonDataServiceForAppsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCommonDataServiceForAppsLinkedServiceResponse(
+        item,
+      ),
+    ConcurLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsConcurLinkedServiceResponse(item),
+    CosmosDbLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCosmosDbLinkedServiceResponse(
+        item,
+      ),
+    CosmosDbMongoDbApiLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCosmosDbMongoDbApiLinkedServiceResponse(
+        item,
+      ),
+    CouchbaseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCouchbaseLinkedServiceResponse(
+        item,
+      ),
+    CustomDataSourceLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsCustomDataSourceLinkedServiceResponse(
+        item,
+      ),
+    DataworldLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDataworldLinkedServiceResponse(
+        item,
+      ),
+    Db2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDb2LinkedServiceResponse(item),
+    DrillLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDrillLinkedServiceResponse(item),
+    DynamicsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDynamicsLinkedServiceResponse(
+        item,
+      ),
+    DynamicsAXLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDynamicsAXLinkedServiceResponse(
+        item,
+      ),
+    DynamicsCrmLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsDynamicsCrmLinkedServiceResponse(
+        item,
+      ),
+    EloquaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsEloquaLinkedServiceResponse(item),
+    FileServerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsFileServerLinkedServiceResponse(
+        item,
+      ),
+    FtpServerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsFtpServerLinkedServiceResponse(
+        item,
+      ),
+    GoogleAdWordsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGoogleAdWordsLinkedServiceResponse(
+        item,
+      ),
+    GoogleBigQueryLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGoogleBigQueryLinkedServiceResponse(
+        item,
+      ),
+    GoogleBigQueryV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGoogleBigQueryV2LinkedServiceResponse(
+        item,
+      ),
+    GoogleCloudStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGoogleCloudStorageLinkedServiceResponse(
+        item,
+      ),
+    GoogleSheetsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGoogleSheetsLinkedServiceResponse(
+        item,
+      ),
+    GreenplumLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsGreenplumLinkedServiceResponse(
+        item,
+      ),
+    HBaseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHBaseLinkedServiceResponse(item),
+    HDInsightLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHDInsightLinkedServiceResponse(
+        item,
+      ),
+    HDInsightOnDemandLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHDInsightOnDemandLinkedServiceResponse(
+        item,
+      ),
+    HdfsLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHdfsLinkedServiceResponse(item),
+    HiveLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHiveLinkedServiceResponse(item),
+    HttpLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHttpLinkedServiceResponse(item),
+    HubspotLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsHubspotLinkedServiceResponse(item),
+    ImpalaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsImpalaLinkedServiceResponse(item),
+    InformixLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsInformixLinkedServiceResponse(
+        item,
+      ),
+    JiraLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsJiraLinkedServiceResponse(item),
+    LakeHouseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsLakeHouseLinkedServiceResponse(
+        item,
+      ),
+    MagentoLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMagentoLinkedServiceResponse(item),
+    MariaDBLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMariaDBLinkedServiceResponse(item),
+    MarketoLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMarketoLinkedServiceResponse(item),
+    MicrosoftAccessLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMicrosoftAccessLinkedServiceResponse(
+        item,
+      ),
+    MongoDbLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMongoDbLinkedServiceResponse(item),
+    MongoDbAtlasLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMongoDbAtlasLinkedServiceResponse(
+        item,
+      ),
+    MongoDbV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMongoDbV2LinkedServiceResponse(
+        item,
+      ),
+    MySqlLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsMySqlLinkedServiceResponse(item),
+    NetezzaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsNetezzaLinkedServiceResponse(item),
+    ODataLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsODataLinkedServiceResponse(item),
+    OdbcLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsOdbcLinkedServiceResponse(item),
+    Office365LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsOffice365LinkedServiceResponse(
+        item,
+      ),
+    OracleLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsOracleLinkedServiceResponse(item),
+    OracleCloudStorageLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsOracleCloudStorageLinkedServiceResponse(
+        item,
+      ),
+    OracleServiceCloudLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsOracleServiceCloudLinkedServiceResponse(
+        item,
+      ),
+    PaypalLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsPaypalLinkedServiceResponse(item),
+    PhoenixLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsPhoenixLinkedServiceResponse(item),
+    PostgreSqlLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsPostgreSqlLinkedServiceResponse(
+        item,
+      ),
+    PostgreSqlV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsPostgreSqlV2LinkedServiceResponse(
+        item,
+      ),
+    PrestoLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsPrestoLinkedServiceResponse(item),
+    QuickBooksLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsQuickBooksLinkedServiceResponse(
+        item,
+      ),
+    QuickbaseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsQuickbaseLinkedServiceResponse(
+        item,
+      ),
+    ResponsysLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsResponsysLinkedServiceResponse(
+        item,
+      ),
+    RestServiceLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsRestServiceLinkedServiceResponse(
+        item,
+      ),
+    SalesforceLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSalesforceLinkedServiceResponse(
+        item,
+      ),
+    SalesforceMarketingCloudLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSalesforceMarketingCloudLinkedServiceResponse(
+        item,
+      ),
+    SalesforceServiceCloudLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSalesforceServiceCloudLinkedServiceResponse(
+        item,
+      ),
+    SalesforceServiceCloudV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSalesforceServiceCloudV2LinkedServiceResponse(
+        item,
+      ),
+    SalesforceV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSalesforceV2LinkedServiceResponse(
+        item,
+      ),
+    SapBWLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapBWLinkedServiceResponse(item),
+    SapCloudForCustomerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapCloudForCustomerLinkedServiceResponse(
+        item,
+      ),
+    SapEccLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapEccLinkedServiceResponse(item),
+    SapHanaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapHanaLinkedServiceResponse(item),
+    SapOdpLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapOdpLinkedServiceResponse(item),
+    SapOpenHubLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapOpenHubLinkedServiceResponse(
+        item,
+      ),
+    SapTableLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSapTableLinkedServiceResponse(
+        item,
+      ),
+    ServiceNowLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsServiceNowLinkedServiceResponse(
+        item,
+      ),
+    ServiceNowV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsServiceNowV2LinkedServiceResponse(
+        item,
+      ),
+    SftpServerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSftpServerLinkedServiceResponse(
+        item,
+      ),
+    SharePointOnlineListLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSharePointOnlineListLinkedServiceResponse(
+        item,
+      ),
+    ShopifyLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsShopifyLinkedServiceResponse(item),
+    SmartsheetLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSmartsheetLinkedServiceResponse(
+        item,
+      ),
+    SnowflakeLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSnowflakeLinkedServiceResponse(
+        item,
+      ),
+    SnowflakeV2LinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSnowflakeV2LinkedServiceResponse(
+        item,
+      ),
+    SparkLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSparkLinkedServiceResponse(item),
+    SqlServerLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSqlServerLinkedServiceResponse(
+        item,
+      ),
+    SquareLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSquareLinkedServiceResponse(item),
+    SybaseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsSybaseLinkedServiceResponse(item),
+    TeamDeskLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsTeamDeskLinkedServiceResponse(
+        item,
+      ),
+    TeradataLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsTeradataLinkedServiceResponse(
+        item,
+      ),
+    TwilioLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsTwilioLinkedServiceResponse(item),
+    VerticaLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsVerticaLinkedServiceResponse(item),
+    WarehouseLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsWarehouseLinkedServiceResponse(
+        item,
+      ),
+    WebLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsWebLinkedServiceResponse(item),
+    XeroLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsXeroLinkedServiceResponse(item),
+    ZendeskLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsZendeskLinkedServiceResponse(item),
+    ZohoLinkedServiceResponse item =>
+      GetLinkedServiceResultPropertiesUnionAsZohoLinkedServiceResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetLinkedServiceResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetLinkedServiceResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWS' =>

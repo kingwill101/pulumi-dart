@@ -26,6 +26,19 @@ class const JobResourceProperties({
   /// The Job trigger related configuration.
   final pulumi.Input<ManualJobTriggerConfig?>? triggerConfig,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<JobResourcePropertiesSourceUnion?>? get sourceValue =>
+      switch (source) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<JobResourcePropertiesSourceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : JobResourcePropertiesSourceUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedComponentReferences':
@@ -84,6 +97,31 @@ sealed class JobResourcePropertiesSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JobResourcePropertiesSourceUnion item => item,
+    BuildResultUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsBuildResultUserSourceInfo(item),
+    CustomContainerUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsCustomContainerUserSourceInfo(item),
+    JarUploadedUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsJarUploadedUserSourceInfo(item),
+    NetCoreZipUploadedUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsNetCoreZipUploadedUserSourceInfo(item),
+    SourceUploadedUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsSourceUploadedUserSourceInfo(item),
+    UploadedUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsUploadedUserSourceInfo(item),
+    WarUploadedUserSourceInfo item =>
+      JobResourcePropertiesSourceUnionAsWarUploadedUserSourceInfo(item),
+    Map map => pulumi.decodeObject(
+      map,
+      JobResourcePropertiesSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JobResourcePropertiesSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BuildResult' =>

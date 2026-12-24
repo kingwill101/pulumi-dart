@@ -44,6 +44,19 @@ class const CassandraLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<CassandraLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<CassandraLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : CassandraLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -123,6 +136,22 @@ sealed class CassandraLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CassandraLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      CassandraLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => CassandraLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      CassandraLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CassandraLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

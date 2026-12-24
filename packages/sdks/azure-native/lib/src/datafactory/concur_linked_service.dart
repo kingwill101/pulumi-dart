@@ -50,6 +50,19 @@ class const ConcurLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<ConcurLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ConcurLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ConcurLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -142,6 +155,20 @@ sealed class ConcurLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConcurLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ConcurLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => ConcurLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ConcurLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConcurLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

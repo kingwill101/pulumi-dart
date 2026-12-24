@@ -131,6 +131,36 @@ class SweepJob {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [earlyTermination].
+  pulumi.Output<SweepJobEarlyTerminationUnion?>? get earlyTerminationValue =>
+      switch (earlyTermination) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SweepJobEarlyTerminationUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : SweepJobEarlyTerminationUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [identity].
+  pulumi.Output<SweepJobIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SweepJobIdentityUnion?>(
+          input,
+          (value) =>
+              value == null ? null : SweepJobIdentityUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [samplingAlgorithm].
+  pulumi.Output<SweepJobSamplingAlgorithmUnion> get samplingAlgorithmValue =>
+      pulumi.decodeUnionInput<SweepJobSamplingAlgorithmUnion>(
+        samplingAlgorithm,
+        SweepJobSamplingAlgorithmUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -272,6 +302,17 @@ sealed class SweepJobEarlyTerminationUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobEarlyTerminationUnion item => item,
+    BanditPolicy item => SweepJobEarlyTerminationUnionAsBanditPolicy(item),
+    MedianStoppingPolicy item =>
+      SweepJobEarlyTerminationUnionAsMedianStoppingPolicy(item),
+    TruncationSelectionPolicy item =>
+      SweepJobEarlyTerminationUnionAsTruncationSelectionPolicy(item),
+    Map map => pulumi.decodeObject(map, SweepJobEarlyTerminationUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobEarlyTerminationUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['policyType']) {
     'Bandit' => SweepJobEarlyTerminationUnionAsBanditPolicy(
       BanditPolicy.fromMap(map),
@@ -327,6 +368,15 @@ sealed class SweepJobIdentityUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobIdentityUnion item => item,
+    AmlToken item => SweepJobIdentityUnionAsAmlToken(item),
+    ManagedIdentity item => SweepJobIdentityUnionAsManagedIdentity(item),
+    UserIdentity item => SweepJobIdentityUnionAsUserIdentity(item),
+    Map map => pulumi.decodeObject(map, SweepJobIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobIdentityUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => SweepJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),
     'Managed' => SweepJobIdentityUnionAsManagedIdentity(
@@ -374,6 +424,18 @@ sealed class SweepJobSamplingAlgorithmUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobSamplingAlgorithmUnion item => item,
+    BayesianSamplingAlgorithm item =>
+      SweepJobSamplingAlgorithmUnionAsBayesianSamplingAlgorithm(item),
+    GridSamplingAlgorithm item =>
+      SweepJobSamplingAlgorithmUnionAsGridSamplingAlgorithm(item),
+    RandomSamplingAlgorithm item =>
+      SweepJobSamplingAlgorithmUnionAsRandomSamplingAlgorithm(item),
+    Map map => pulumi.decodeObject(map, SweepJobSamplingAlgorithmUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobSamplingAlgorithmUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['samplingAlgorithmType']) {

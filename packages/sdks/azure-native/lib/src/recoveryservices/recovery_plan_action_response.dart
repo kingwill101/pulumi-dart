@@ -18,6 +18,14 @@ class const RecoveryPlanActionResponse({
   /// The list of failover types.
   required final pulumi.Input<List<String>> failoverTypes,
 }) {
+  /// Typed view of [customDetails].
+  pulumi.Output<RecoveryPlanActionResponseCustomDetailsUnion>
+  get customDetailsValue =>
+      pulumi.decodeUnionInput<RecoveryPlanActionResponseCustomDetailsUnion>(
+        customDetails,
+        RecoveryPlanActionResponseCustomDetailsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionName': actionName,
@@ -53,6 +61,29 @@ sealed class RecoveryPlanActionResponseCustomDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RecoveryPlanActionResponseCustomDetailsUnion item => item,
+    RecoveryPlanAutomationRunbookActionDetailsResponse item =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanAutomationRunbookActionDetailsResponse(
+        item,
+      ),
+    RecoveryPlanManualActionDetailsResponse item =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanManualActionDetailsResponse(
+        item,
+      ),
+    RecoveryPlanScriptActionDetailsResponse item =>
+      RecoveryPlanActionResponseCustomDetailsUnionAsRecoveryPlanScriptActionDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RecoveryPlanActionResponseCustomDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RecoveryPlanActionResponseCustomDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'AutomationRunbookActionDetails' =>

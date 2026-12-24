@@ -20,6 +20,19 @@ class const DeploymentResourceProperties({
   /// Uploaded source information of the deployment.
   final pulumi.Input<dynamic>? source,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<DeploymentResourcePropertiesSourceUnion?>? get sourceValue =>
+      switch (source) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DeploymentResourcePropertiesSourceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DeploymentResourcePropertiesSourceUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
@@ -54,6 +67,37 @@ sealed class DeploymentResourcePropertiesSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeploymentResourcePropertiesSourceUnion item => item,
+    BuildResultUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsBuildResultUserSourceInfo(item),
+    CustomContainerUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsCustomContainerUserSourceInfo(
+        item,
+      ),
+    JarUploadedUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsJarUploadedUserSourceInfo(item),
+    NetCoreZipUploadedUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsNetCoreZipUploadedUserSourceInfo(
+        item,
+      ),
+    SourceUploadedUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsSourceUploadedUserSourceInfo(
+        item,
+      ),
+    UploadedUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsUploadedUserSourceInfo(item),
+    WarUploadedUserSourceInfo item =>
+      DeploymentResourcePropertiesSourceUnionAsWarUploadedUserSourceInfo(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DeploymentResourcePropertiesSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeploymentResourcePropertiesSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BuildResult' =>

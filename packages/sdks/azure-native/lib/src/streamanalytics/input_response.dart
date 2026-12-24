@@ -17,6 +17,18 @@ class const InputResponse({
   /// Resource type
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<InputResponsePropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<InputResponsePropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : InputResponsePropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -49,6 +61,16 @@ sealed class InputResponsePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    InputResponsePropertiesUnion item => item,
+    ReferenceInputPropertiesResponse item =>
+      InputResponsePropertiesUnionAsReferenceInputPropertiesResponse(item),
+    StreamInputPropertiesResponse item =>
+      InputResponsePropertiesUnionAsStreamInputPropertiesResponse(item),
+    Map map => pulumi.decodeObject(map, InputResponsePropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid InputResponsePropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Reference' =>

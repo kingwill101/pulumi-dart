@@ -20,6 +20,23 @@ class const PolicyPropertiesResponse({
   /// The ReplicationChannelSetting.
   final pulumi.Input<dynamic>? providerSpecificDetails,
 }) {
+  /// Typed view of [providerSpecificDetails].
+  pulumi.Output<PolicyPropertiesResponseProviderSpecificDetailsUnion?>?
+  get providerSpecificDetailsValue => switch (providerSpecificDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        PolicyPropertiesResponseProviderSpecificDetailsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : PolicyPropertiesResponseProviderSpecificDetailsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'friendlyName': ?friendlyName,
@@ -51,6 +68,61 @@ sealed class PolicyPropertiesResponseProviderSpecificDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PolicyPropertiesResponseProviderSpecificDetailsUnion item => item,
+    A2APolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsA2APolicyDetailsResponse(
+        item,
+      ),
+    HyperVReplicaPolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaPolicyDetailsResponse(
+        item,
+      ),
+    HyperVReplicaBluePolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBluePolicyDetailsResponse(
+        item,
+      ),
+    HyperVReplicaAzurePolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaAzurePolicyDetailsResponse(
+        item,
+      ),
+    HyperVReplicaBasePolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBasePolicyDetailsResponse(
+        item,
+      ),
+    InMagePolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsInMagePolicyDetailsResponse(
+        item,
+      ),
+    InMageAzureV2PolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsInMageAzureV2PolicyDetailsResponse(
+        item,
+      ),
+    InMageBasePolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsInMageBasePolicyDetailsResponse(
+        item,
+      ),
+    InMageRcmPolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmPolicyDetailsResponse(
+        item,
+      ),
+    InMageRcmFailbackPolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmFailbackPolicyDetailsResponse(
+        item,
+      ),
+    VmwareCbtPolicyDetailsResponse item =>
+      PolicyPropertiesResponseProviderSpecificDetailsUnionAsVmwareCbtPolicyDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      PolicyPropertiesResponseProviderSpecificDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PolicyPropertiesResponseProviderSpecificDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

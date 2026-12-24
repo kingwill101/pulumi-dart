@@ -56,6 +56,19 @@ class const MongoDbLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<MongoDbLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<MongoDbLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : MongoDbLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowSelfSignedServerCert': ?allowSelfSignedServerCert,
@@ -149,6 +162,20 @@ sealed class MongoDbLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MongoDbLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      MongoDbLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => MongoDbLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      MongoDbLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MongoDbLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

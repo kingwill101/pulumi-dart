@@ -47,6 +47,29 @@ class const OutputArgs({
   /// The time frame for filtering Stream Analytics job outputs.
   final pulumi.Input<String?>? timeWindow,
 }) {
+  /// Typed view of [datasource].
+  pulumi.Output<OutputArgsDatasourceUnion?>? get datasourceValue =>
+      switch (datasource) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OutputArgsDatasourceUnion?>(
+          input,
+          (value) =>
+              value == null ? null : OutputArgsDatasourceUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [serialization].
+  pulumi.Output<OutputArgsSerializationUnion?>? get serializationValue =>
+      switch (serialization) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OutputArgsSerializationUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : OutputArgsSerializationUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasource': ?datasource,
@@ -102,6 +125,38 @@ sealed class OutputArgsDatasourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutputArgsDatasourceUnion item => item,
+    GatewayMessageBusOutputDataSource item =>
+      OutputArgsDatasourceUnionAsGatewayMessageBusOutputDataSource(item),
+    AzureFunctionOutputDataSource item =>
+      OutputArgsDatasourceUnionAsAzureFunctionOutputDataSource(item),
+    AzureDataLakeStoreOutputDataSource item =>
+      OutputArgsDatasourceUnionAsAzureDataLakeStoreOutputDataSource(item),
+    EventHubV2OutputDataSource item =>
+      OutputArgsDatasourceUnionAsEventHubV2OutputDataSource(item),
+    EventHubOutputDataSource item =>
+      OutputArgsDatasourceUnionAsEventHubOutputDataSource(item),
+    ServiceBusQueueOutputDataSource item =>
+      OutputArgsDatasourceUnionAsServiceBusQueueOutputDataSource(item),
+    ServiceBusTopicOutputDataSource item =>
+      OutputArgsDatasourceUnionAsServiceBusTopicOutputDataSource(item),
+    AzureSynapseOutputDataSource item =>
+      OutputArgsDatasourceUnionAsAzureSynapseOutputDataSource(item),
+    AzureSqlDatabaseOutputDataSource item =>
+      OutputArgsDatasourceUnionAsAzureSqlDatabaseOutputDataSource(item),
+    BlobOutputDataSource item =>
+      OutputArgsDatasourceUnionAsBlobOutputDataSource(item),
+    DocumentDbOutputDataSource item =>
+      OutputArgsDatasourceUnionAsDocumentDbOutputDataSource(item),
+    AzureTableOutputDataSource item =>
+      OutputArgsDatasourceUnionAsAzureTableOutputDataSource(item),
+    PowerBIOutputDataSource item =>
+      OutputArgsDatasourceUnionAsPowerBIOutputDataSource(item),
+    Map map => pulumi.decodeObject(map, OutputArgsDatasourceUnion.fromMap),
+    _ => throw FormatException('Invalid OutputArgsDatasourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'GatewayMessageBus' =>
@@ -297,6 +352,23 @@ sealed class OutputArgsSerializationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutputArgsSerializationUnion item => item,
+    AvroSerialization item => OutputArgsSerializationUnionAsAvroSerialization(
+      item,
+    ),
+    CsvSerialization item => OutputArgsSerializationUnionAsCsvSerialization(
+      item,
+    ),
+    JsonSerialization item => OutputArgsSerializationUnionAsJsonSerialization(
+      item,
+    ),
+    ParquetSerialization item =>
+      OutputArgsSerializationUnionAsParquetSerialization(item),
+    Map map => pulumi.decodeObject(map, OutputArgsSerializationUnion.fromMap),
+    _ => throw FormatException('Invalid OutputArgsSerializationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Avro' => OutputArgsSerializationUnionAsAvroSerialization(

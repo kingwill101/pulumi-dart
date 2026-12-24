@@ -45,6 +45,19 @@ class const AzureFunctionLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [functionKey].
+  pulumi.Output<AzureFunctionLinkedServiceFunctionKeyUnion?>?
+  get functionKeyValue => switch (functionKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AzureFunctionLinkedServiceFunctionKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AzureFunctionLinkedServiceFunctionKeyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -140,6 +153,23 @@ sealed class AzureFunctionLinkedServiceFunctionKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureFunctionLinkedServiceFunctionKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureFunctionLinkedServiceFunctionKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureFunctionLinkedServiceFunctionKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureFunctionLinkedServiceFunctionKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureFunctionLinkedServiceFunctionKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

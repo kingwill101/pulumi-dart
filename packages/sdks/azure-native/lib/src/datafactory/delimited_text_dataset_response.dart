@@ -75,6 +75,13 @@ class const DelimitedTextDatasetResponse({
   /// Expected value is 'DelimitedText'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<DelimitedTextDatasetResponseLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<DelimitedTextDatasetResponseLocationUnion>(
+        location,
+        DelimitedTextDatasetResponseLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -190,6 +197,67 @@ sealed class DelimitedTextDatasetResponseLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DelimitedTextDatasetResponseLocationUnion item => item,
+    AmazonS3CompatibleLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(
+        item,
+      ),
+    AmazonS3LocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAmazonS3LocationResponse(item),
+    AzureBlobFSLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(
+        item,
+      ),
+    AzureBlobStorageLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(
+        item,
+      ),
+    AzureDataLakeStoreLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(
+        item,
+      ),
+    AzureFileStorageLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(
+        item,
+      ),
+    FileServerLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsFileServerLocationResponse(
+        item,
+      ),
+    FtpServerLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsFtpServerLocationResponse(
+        item,
+      ),
+    GoogleCloudStorageLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(
+        item,
+      ),
+    HdfsLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsHdfsLocationResponse(item),
+    HttpServerLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsHttpServerLocationResponse(
+        item,
+      ),
+    LakeHouseLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsLakeHouseLocationResponse(
+        item,
+      ),
+    OracleCloudStorageLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(
+        item,
+      ),
+    SftpLocationResponse item =>
+      DelimitedTextDatasetResponseLocationUnionAsSftpLocationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DelimitedTextDatasetResponseLocationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DelimitedTextDatasetResponseLocationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

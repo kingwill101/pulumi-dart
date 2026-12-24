@@ -21,6 +21,17 @@ class const DrillArgs({
   /// The name of the service group.
   required final pulumi.Input<String> serviceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DrillArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<DrillArgsPropertiesUnion?>(
+          input,
+          (value) =>
+              value == null ? null : DrillArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'drillName': ?drillName,
@@ -66,6 +77,17 @@ sealed class DrillArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DrillArgsPropertiesUnion item => item,
+    RegionalDrillProperties item =>
+      DrillArgsPropertiesUnionAsRegionalDrillProperties(item),
+    ZonalDrillProperties item => DrillArgsPropertiesUnionAsZonalDrillProperties(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, DrillArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DrillArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['drillType']) {
     'Regional' => DrillArgsPropertiesUnionAsRegionalDrillProperties(

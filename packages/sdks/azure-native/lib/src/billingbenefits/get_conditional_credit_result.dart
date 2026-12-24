@@ -51,6 +51,13 @@ class const GetConditionalCreditResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetConditionalCreditResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetConditionalCreditResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -112,6 +119,25 @@ sealed class GetConditionalCreditResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConditionalCreditResultPropertiesUnion item => item,
+    ContributorConditionalCreditPropertiesResponse item =>
+      GetConditionalCreditResultPropertiesUnionAsContributorConditionalCreditPropertiesResponse(
+        item,
+      ),
+    PrimaryConditionalCreditPropertiesResponse item =>
+      GetConditionalCreditResultPropertiesUnionAsPrimaryConditionalCreditPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConditionalCreditResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetConditionalCreditResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
     'Contributor' =>

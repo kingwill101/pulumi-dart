@@ -44,6 +44,16 @@ class const DynamicsAXLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion>
+  get servicePrincipalKeyValue =>
+      pulumi.decodeUnionInput<
+        DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion
+      >(
+        servicePrincipalKey,
+        DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadResourceId': aadResourceId,
@@ -128,6 +138,25 @@ sealed class DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      DynamicsAXLinkedServiceResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      DynamicsAXLinkedServiceResponseServicePrincipalKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DynamicsAXLinkedServiceResponseServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

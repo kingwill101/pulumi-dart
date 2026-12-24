@@ -18,6 +18,13 @@ class const CmdkeySetupResponse({
   /// The user name of data source access. Type: string.
   required final pulumi.Input<dynamic> userName,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<CmdkeySetupResponsePasswordUnion> get passwordValue =>
+      pulumi.decodeUnionInput<CmdkeySetupResponsePasswordUnion>(
+        password,
+        CmdkeySetupResponsePasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -47,6 +54,23 @@ sealed class CmdkeySetupResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CmdkeySetupResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      CmdkeySetupResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      CmdkeySetupResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CmdkeySetupResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CmdkeySetupResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

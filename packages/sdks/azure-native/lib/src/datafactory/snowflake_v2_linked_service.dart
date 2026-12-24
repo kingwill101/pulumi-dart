@@ -128,6 +128,61 @@ class SnowflakeV2LinkedService {
   }) : authenticationType =
            authenticationType ?? pulumi.Input.fromValue('Basic');
 
+  /// Typed view of [clientSecret].
+  pulumi.Output<SnowflakeV2LinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SnowflakeV2LinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SnowflakeV2LinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<SnowflakeV2LinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SnowflakeV2LinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SnowflakeV2LinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [privateKey].
+  pulumi.Output<SnowflakeV2LinkedServicePrivateKeyUnion?>?
+  get privateKeyValue => switch (privateKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SnowflakeV2LinkedServicePrivateKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SnowflakeV2LinkedServicePrivateKeyUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [privateKeyPassphrase].
+  pulumi.Output<SnowflakeV2LinkedServicePrivateKeyPassphraseUnion?>?
+  get privateKeyPassphraseValue => switch (privateKeyPassphrase) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<SnowflakeV2LinkedServicePrivateKeyPassphraseUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SnowflakeV2LinkedServicePrivateKeyPassphraseUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountIdentifier': accountIdentifier,
@@ -245,6 +300,23 @@ sealed class SnowflakeV2LinkedServiceClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SnowflakeV2LinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SnowflakeV2LinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SnowflakeV2LinkedServiceClientSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SnowflakeV2LinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SnowflakeV2LinkedServiceClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       SnowflakeV2LinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
@@ -286,6 +358,22 @@ sealed class SnowflakeV2LinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SnowflakeV2LinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SnowflakeV2LinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SnowflakeV2LinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SnowflakeV2LinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SnowflakeV2LinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -329,6 +417,24 @@ sealed class SnowflakeV2LinkedServicePrivateKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SnowflakeV2LinkedServicePrivateKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SnowflakeV2LinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item => SnowflakeV2LinkedServicePrivateKeyUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SnowflakeV2LinkedServicePrivateKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SnowflakeV2LinkedServicePrivateKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       SnowflakeV2LinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
@@ -370,6 +476,23 @@ sealed class SnowflakeV2LinkedServicePrivateKeyPassphraseUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SnowflakeV2LinkedServicePrivateKeyPassphraseUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SnowflakeV2LinkedServicePrivateKeyPassphraseUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SnowflakeV2LinkedServicePrivateKeyPassphraseUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SnowflakeV2LinkedServicePrivateKeyPassphraseUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

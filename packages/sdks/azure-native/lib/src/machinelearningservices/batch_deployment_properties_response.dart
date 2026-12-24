@@ -117,6 +117,19 @@ class BatchDeploymentPropertiesResponse {
        outputFileName =
            outputFileName ?? pulumi.Input.fromValue('predictions.csv');
 
+  /// Typed view of [model].
+  pulumi.Output<BatchDeploymentPropertiesResponseModelUnion?>? get modelValue =>
+      switch (model) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<BatchDeploymentPropertiesResponseModelUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : BatchDeploymentPropertiesResponseModelUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codeConfiguration':
@@ -233,6 +246,29 @@ sealed class BatchDeploymentPropertiesResponseModelUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BatchDeploymentPropertiesResponseModelUnion item => item,
+    DataPathAssetReferenceResponse item =>
+      BatchDeploymentPropertiesResponseModelUnionAsDataPathAssetReferenceResponse(
+        item,
+      ),
+    IdAssetReferenceResponse item =>
+      BatchDeploymentPropertiesResponseModelUnionAsIdAssetReferenceResponse(
+        item,
+      ),
+    OutputPathAssetReferenceResponse item =>
+      BatchDeploymentPropertiesResponseModelUnionAsOutputPathAssetReferenceResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      BatchDeploymentPropertiesResponseModelUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BatchDeploymentPropertiesResponseModelUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['referenceType']) {
     'DataPath' =>

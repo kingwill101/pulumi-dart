@@ -20,6 +20,19 @@ class const WorkloadNetworkDhcpArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<WorkloadNetworkDhcpArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<WorkloadNetworkDhcpArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : WorkloadNetworkDhcpArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhcpId': ?dhcpId,
@@ -58,6 +71,21 @@ sealed class WorkloadNetworkDhcpArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WorkloadNetworkDhcpArgsPropertiesUnion item => item,
+    WorkloadNetworkDhcpRelay item =>
+      WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpRelay(item),
+    WorkloadNetworkDhcpServer item =>
+      WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpServer(item),
+    Map map => pulumi.decodeObject(
+      map,
+      WorkloadNetworkDhcpArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WorkloadNetworkDhcpArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dhcpType']) {
     'RELAY' => WorkloadNetworkDhcpArgsPropertiesUnionAsWorkloadNetworkDhcpRelay(

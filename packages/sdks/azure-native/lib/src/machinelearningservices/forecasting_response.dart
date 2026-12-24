@@ -105,6 +105,19 @@ class ForecastingResponse {
            primaryMetric ??
            pulumi.Input.fromValue('NormalizedRootMeanSquaredError');
 
+  /// Typed view of [nCrossValidations].
+  pulumi.Output<ForecastingResponseNCrossValidationsUnion?>?
+  get nCrossValidationsValue => switch (nCrossValidations) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ForecastingResponseNCrossValidationsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ForecastingResponseNCrossValidationsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cvSplitColumnNames': ?cvSplitColumnNames,
@@ -231,6 +244,25 @@ sealed class ForecastingResponseNCrossValidationsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ForecastingResponseNCrossValidationsUnion item => item,
+    AutoNCrossValidationsResponse item =>
+      ForecastingResponseNCrossValidationsUnionAsAutoNCrossValidationsResponse(
+        item,
+      ),
+    CustomNCrossValidationsResponse item =>
+      ForecastingResponseNCrossValidationsUnionAsCustomNCrossValidationsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ForecastingResponseNCrossValidationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ForecastingResponseNCrossValidationsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' =>

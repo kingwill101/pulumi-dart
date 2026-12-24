@@ -55,6 +55,33 @@ class const MoveResourcePropertiesResponse({
   /// Gets or sets the Target ARM Id of the resource.
   required final pulumi.Input<String> targetId,
 }) {
+  /// Typed view of [resourceSettings].
+  pulumi.Output<MoveResourcePropertiesResponseResourceSettingsUnion?>?
+  get resourceSettingsValue => switch (resourceSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        MoveResourcePropertiesResponseResourceSettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : MoveResourcePropertiesResponseResourceSettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [sourceResourceSettings].
+  pulumi.Output<MoveResourcePropertiesResponseSourceResourceSettingsUnion>
+  get sourceResourceSettingsValue =>
+      pulumi.decodeUnionInput<
+        MoveResourcePropertiesResponseSourceResourceSettingsUnion
+      >(
+        sourceResourceSettings,
+        MoveResourcePropertiesResponseSourceResourceSettingsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dependsOn':
@@ -161,6 +188,69 @@ sealed class MoveResourcePropertiesResponseResourceSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MoveResourcePropertiesResponseResourceSettingsUnion item => item,
+    AvailabilitySetResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+        item,
+      ),
+    DiskEncryptionSetResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+        item,
+      ),
+    VirtualMachineResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+        item,
+      ),
+    KeyVaultResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+        item,
+      ),
+    LoadBalancerResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+        item,
+      ),
+    NetworkInterfaceResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+        item,
+      ),
+    NetworkSecurityGroupResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+        item,
+      ),
+    PublicIPAddressResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+        item,
+      ),
+    VirtualNetworkResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+        item,
+      ),
+    SqlServerResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+        item,
+      ),
+    SqlDatabaseResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+        item,
+      ),
+    SqlElasticPoolResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+        item,
+      ),
+    ResourceGroupResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MoveResourcePropertiesResponseResourceSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MoveResourcePropertiesResponseResourceSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['resourceType']) {
     'Microsoft.Compute/availabilitySets' =>
@@ -361,6 +451,69 @@ sealed class MoveResourcePropertiesResponseSourceResourceSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MoveResourcePropertiesResponseSourceResourceSettingsUnion item => item,
+    AvailabilitySetResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsAvailabilitySetResourceSettingsResponse(
+        item,
+      ),
+    DiskEncryptionSetResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsDiskEncryptionSetResourceSettingsResponse(
+        item,
+      ),
+    VirtualMachineResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualMachineResourceSettingsResponse(
+        item,
+      ),
+    KeyVaultResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsKeyVaultResourceSettingsResponse(
+        item,
+      ),
+    LoadBalancerResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsLoadBalancerResourceSettingsResponse(
+        item,
+      ),
+    NetworkInterfaceResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkInterfaceResourceSettingsResponse(
+        item,
+      ),
+    NetworkSecurityGroupResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsNetworkSecurityGroupResourceSettingsResponse(
+        item,
+      ),
+    PublicIPAddressResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsPublicIPAddressResourceSettingsResponse(
+        item,
+      ),
+    VirtualNetworkResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsVirtualNetworkResourceSettingsResponse(
+        item,
+      ),
+    SqlServerResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlServerResourceSettingsResponse(
+        item,
+      ),
+    SqlDatabaseResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlDatabaseResourceSettingsResponse(
+        item,
+      ),
+    SqlElasticPoolResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsSqlElasticPoolResourceSettingsResponse(
+        item,
+      ),
+    ResourceGroupResourceSettingsResponse item =>
+      MoveResourcePropertiesResponseSourceResourceSettingsUnionAsResourceGroupResourceSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MoveResourcePropertiesResponseSourceResourceSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MoveResourcePropertiesResponseSourceResourceSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['resourceType']) {
     'Microsoft.Compute/availabilitySets' =>

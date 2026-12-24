@@ -26,6 +26,13 @@ class const ConnectionDeploymentArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ConnectionDeploymentArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<ConnectionDeploymentArgsPropertiesUnion>(
+        properties,
+        ConnectionDeploymentArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': connectionName,
@@ -74,6 +81,33 @@ sealed class ConnectionDeploymentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConnectionDeploymentArgsPropertiesUnion item => item,
+    ContentSafetyEndpointDeploymentResourceProperties item =>
+      ConnectionDeploymentArgsPropertiesUnionAsContentSafetyEndpointDeploymentResourceProperties(
+        item,
+      ),
+    OpenAIEndpointDeploymentResourceProperties item =>
+      ConnectionDeploymentArgsPropertiesUnionAsOpenAIEndpointDeploymentResourceProperties(
+        item,
+      ),
+    SpeechEndpointDeploymentResourceProperties item =>
+      ConnectionDeploymentArgsPropertiesUnionAsSpeechEndpointDeploymentResourceProperties(
+        item,
+      ),
+    ManagedOnlineEndpointDeploymentResourceProperties item =>
+      ConnectionDeploymentArgsPropertiesUnionAsManagedOnlineEndpointDeploymentResourceProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConnectionDeploymentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConnectionDeploymentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Azure.ContentSafety' =>

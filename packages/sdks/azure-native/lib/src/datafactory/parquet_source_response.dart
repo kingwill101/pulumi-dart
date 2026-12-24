@@ -43,6 +43,19 @@ class const ParquetSourceResponse({
   /// Expected value is 'ParquetSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<ParquetSourceResponseStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ParquetSourceResponseStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ParquetSourceResponseStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -105,6 +118,65 @@ sealed class ParquetSourceResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ParquetSourceResponseStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        item,
+      ),
+    AmazonS3ReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(
+        item,
+      ),
+    AzureBlobFSReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        item,
+      ),
+    AzureFileStorageReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        item,
+      ),
+    FileServerReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(
+        item,
+      ),
+    FtpReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(item),
+    GoogleCloudStorageReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    HdfsReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(item),
+    HttpReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(item),
+    LakeHouseReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(
+        item,
+      ),
+    OracleCloudStorageReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    SftpReadSettingsResponse item =>
+      ParquetSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ParquetSourceResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ParquetSourceResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

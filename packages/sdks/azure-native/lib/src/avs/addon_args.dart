@@ -22,6 +22,17 @@ class const AddonArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<AddonArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<AddonArgsPropertiesUnion?>(
+          input,
+          (value) =>
+              value == null ? null : AddonArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonName': ?addonName,
@@ -63,6 +74,22 @@ sealed class AddonArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AddonArgsPropertiesUnion item => item,
+    AddonArcProperties item => AddonArgsPropertiesUnionAsAddonArcProperties(
+      item,
+    ),
+    AddonHcxProperties item => AddonArgsPropertiesUnionAsAddonHcxProperties(
+      item,
+    ),
+    AddonSrmProperties item => AddonArgsPropertiesUnionAsAddonSrmProperties(
+      item,
+    ),
+    AddonVrProperties item => AddonArgsPropertiesUnionAsAddonVrProperties(item),
+    Map map => pulumi.decodeObject(map, AddonArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid AddonArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['addonType']) {
     'Arc' => AddonArgsPropertiesUnionAsAddonArcProperties(

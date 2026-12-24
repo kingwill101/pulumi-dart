@@ -58,6 +58,13 @@ class const XmlDataset({
   /// Expected value is 'Xml'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<XmlDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<XmlDatasetLocationUnion>(
+        location,
+        XmlDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -148,6 +155,38 @@ sealed class XmlDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    XmlDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      XmlDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => XmlDatasetLocationUnionAsAmazonS3Location(item),
+    AzureBlobFSLocation item => XmlDatasetLocationUnionAsAzureBlobFSLocation(
+      item,
+    ),
+    AzureBlobStorageLocation item =>
+      XmlDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      XmlDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      XmlDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => XmlDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => XmlDatasetLocationUnionAsFtpServerLocation(item),
+    GoogleCloudStorageLocation item =>
+      XmlDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => XmlDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => XmlDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => XmlDatasetLocationUnionAsLakeHouseLocation(item),
+    OracleCloudStorageLocation item =>
+      XmlDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => XmlDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, XmlDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid XmlDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

@@ -11,6 +11,17 @@ class const ExampleArgs({
   final pulumi.Input<List<dynamic>?>? arrayOfUnionOf,
   final pulumi.Input<dynamic>? unionOf,
 }) {
+  /// Typed view of [unionOf].
+  pulumi.Output<ExampleArgsUnionOfUnion?>? get unionOfValue =>
+      switch (unionOf) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ExampleArgsUnionOfUnion?>(
+          input,
+          (value) =>
+              value == null ? null : ExampleArgsUnionOfUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arrayOfUnionOf': ?arrayOfUnionOf,
@@ -39,6 +50,14 @@ sealed class ExampleArgsUnionOfUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ExampleArgsUnionOfUnion item => item,
+    VariantOne item => ExampleArgsUnionOfUnionAsVariantOne(item),
+    VariantTwo item => ExampleArgsUnionOfUnionAsVariantTwo(item),
+    Map map => pulumi.decodeObject(map, ExampleArgsUnionOfUnion.fromMap),
+    _ => throw FormatException('Invalid ExampleArgsUnionOfUnion value'),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

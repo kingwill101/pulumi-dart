@@ -30,6 +30,13 @@ class const GetNetworkFunctionDefinitionVersionResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetNetworkFunctionDefinitionVersionResultPropertiesUnion?
+  get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetNetworkFunctionDefinitionVersionResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -76,6 +83,25 @@ sealed class GetNetworkFunctionDefinitionVersionResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetNetworkFunctionDefinitionVersionResultPropertiesUnion item => item,
+    ContainerizedNetworkFunctionDefinitionVersionResponse item =>
+      GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersionResponse(
+        item,
+      ),
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse item =>
+      GetNetworkFunctionDefinitionVersionResultPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersionResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetNetworkFunctionDefinitionVersionResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetNetworkFunctionDefinitionVersionResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

@@ -28,6 +28,12 @@ class const GetDrillResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDrillResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetDrillResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -72,6 +78,16 @@ sealed class GetDrillResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDrillResultPropertiesUnion item => item,
+    RegionalDrillPropertiesResponse item =>
+      GetDrillResultPropertiesUnionAsRegionalDrillPropertiesResponse(item),
+    ZonalDrillPropertiesResponse item =>
+      GetDrillResultPropertiesUnionAsZonalDrillPropertiesResponse(item),
+    Map map => pulumi.decodeObject(map, GetDrillResultPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid GetDrillResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['drillType']) {
     'Regional' =>

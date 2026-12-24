@@ -18,6 +18,23 @@ class const AzureSqlProtectionPolicyResponse({
   /// Retention policy details.
   final pulumi.Input<dynamic>? retentionPolicy,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<AzureSqlProtectionPolicyResponseRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureSqlProtectionPolicyResponseRetentionPolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureSqlProtectionPolicyResponseRetentionPolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -59,6 +76,25 @@ sealed class AzureSqlProtectionPolicyResponseRetentionPolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureSqlProtectionPolicyResponseRetentionPolicyUnion item => item,
+    LongTermRetentionPolicyResponse item =>
+      AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        item,
+      ),
+    SimpleRetentionPolicyResponse item =>
+      AzureSqlProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureSqlProtectionPolicyResponseRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureSqlProtectionPolicyResponseRetentionPolicyUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

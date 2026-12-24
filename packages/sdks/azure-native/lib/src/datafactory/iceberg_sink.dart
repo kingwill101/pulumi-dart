@@ -39,6 +39,18 @@ class const IcebergSink({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<IcebergSinkStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<IcebergSinkStoreSettingsUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : IcebergSinkStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +118,27 @@ sealed class IcebergSinkStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    IcebergSinkStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(item),
+    AzureBlobStorageWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(item),
+    AzureDataLakeStoreWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(item),
+    AzureFileStorageWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(item),
+    FileServerWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsFileServerWriteSettings(item),
+    LakeHouseWriteSettings item =>
+      IcebergSinkStoreSettingsUnionAsLakeHouseWriteSettings(item),
+    SftpWriteSettings item => IcebergSinkStoreSettingsUnionAsSftpWriteSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, IcebergSinkStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid IcebergSinkStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

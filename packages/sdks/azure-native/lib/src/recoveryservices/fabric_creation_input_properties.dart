@@ -9,6 +9,19 @@ class const FabricCreationInputProperties({
   /// Fabric provider specific creation input.
   final pulumi.Input<dynamic>? customDetails,
 }) {
+  /// Typed view of [customDetails].
+  pulumi.Output<FabricCreationInputPropertiesCustomDetailsUnion?>?
+  get customDetailsValue => switch (customDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<FabricCreationInputPropertiesCustomDetailsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : FabricCreationInputPropertiesCustomDetailsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'customDetails': ?customDetails};
   }
@@ -33,6 +46,29 @@ sealed class FabricCreationInputPropertiesCustomDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FabricCreationInputPropertiesCustomDetailsUnion item => item,
+    AzureFabricCreationInput item =>
+      FabricCreationInputPropertiesCustomDetailsUnionAsAzureFabricCreationInput(
+        item,
+      ),
+    InMageRcmFabricCreationInput item =>
+      FabricCreationInputPropertiesCustomDetailsUnionAsInMageRcmFabricCreationInput(
+        item,
+      ),
+    VMwareV2FabricCreationInput item =>
+      FabricCreationInputPropertiesCustomDetailsUnionAsVMwareV2FabricCreationInput(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FabricCreationInputPropertiesCustomDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FabricCreationInputPropertiesCustomDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'Azure' =>

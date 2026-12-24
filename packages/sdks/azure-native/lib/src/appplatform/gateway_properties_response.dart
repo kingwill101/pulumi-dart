@@ -101,6 +101,23 @@ class GatewayPropertiesResponse {
   }) : httpsOnly = httpsOnly ?? pulumi.Input.fromValue(false),
        public = public ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [responseCacheProperties].
+  pulumi.Output<GatewayPropertiesResponseResponseCachePropertiesUnion?>?
+  get responseCachePropertiesValue => switch (responseCacheProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        GatewayPropertiesResponseResponseCachePropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : GatewayPropertiesResponseResponseCachePropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonConfigs': ?addonConfigs,
@@ -247,6 +264,25 @@ sealed class GatewayPropertiesResponseResponseCachePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GatewayPropertiesResponseResponseCachePropertiesUnion item => item,
+    GatewayLocalResponseCachePerInstancePropertiesResponse item =>
+      GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerInstancePropertiesResponse(
+        item,
+      ),
+    GatewayLocalResponseCachePerRoutePropertiesResponse item =>
+      GatewayPropertiesResponseResponseCachePropertiesUnionAsGatewayLocalResponseCachePerRoutePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GatewayPropertiesResponseResponseCachePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GatewayPropertiesResponseResponseCachePropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

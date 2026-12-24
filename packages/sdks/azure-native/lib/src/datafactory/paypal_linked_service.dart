@@ -47,6 +47,19 @@ class const PaypalLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<PaypalLinkedServiceClientSecretUnion?>? get clientSecretValue =>
+      switch (clientSecret) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<PaypalLinkedServiceClientSecretUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : PaypalLinkedServiceClientSecretUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -137,6 +150,22 @@ sealed class PaypalLinkedServiceClientSecretUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PaypalLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      PaypalLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => PaypalLinkedServiceClientSecretUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      PaypalLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PaypalLinkedServiceClientSecretUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

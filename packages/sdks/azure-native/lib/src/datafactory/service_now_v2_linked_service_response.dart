@@ -50,6 +50,36 @@ class const ServiceNowV2LinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<ServiceNowV2LinkedServiceResponseClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        ServiceNowV2LinkedServiceResponseClientSecretUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : ServiceNowV2LinkedServiceResponseClientSecretUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<ServiceNowV2LinkedServiceResponsePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ServiceNowV2LinkedServiceResponsePasswordUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ServiceNowV2LinkedServiceResponsePasswordUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -139,6 +169,25 @@ sealed class ServiceNowV2LinkedServiceResponseClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ServiceNowV2LinkedServiceResponseClientSecretUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      ServiceNowV2LinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      ServiceNowV2LinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ServiceNowV2LinkedServiceResponseClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ServiceNowV2LinkedServiceResponseClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       ServiceNowV2LinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -181,6 +230,25 @@ sealed class ServiceNowV2LinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ServiceNowV2LinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      ServiceNowV2LinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      ServiceNowV2LinkedServiceResponsePasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ServiceNowV2LinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ServiceNowV2LinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -18,6 +18,19 @@ class const SelfHostedIntegrationRuntime({
   /// Expected value is 'SelfHosted'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [linkedInfo].
+  pulumi.Output<SelfHostedIntegrationRuntimeLinkedInfoUnion?>?
+  get linkedInfoValue => switch (linkedInfo) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SelfHostedIntegrationRuntimeLinkedInfoUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SelfHostedIntegrationRuntimeLinkedInfoUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -57,6 +70,25 @@ sealed class SelfHostedIntegrationRuntimeLinkedInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SelfHostedIntegrationRuntimeLinkedInfoUnion item => item,
+    LinkedIntegrationRuntimeKeyAuthorization item =>
+      SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeKeyAuthorization(
+        item,
+      ),
+    LinkedIntegrationRuntimeRbacAuthorization item =>
+      SelfHostedIntegrationRuntimeLinkedInfoUnionAsLinkedIntegrationRuntimeRbacAuthorization(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SelfHostedIntegrationRuntimeLinkedInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SelfHostedIntegrationRuntimeLinkedInfoUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

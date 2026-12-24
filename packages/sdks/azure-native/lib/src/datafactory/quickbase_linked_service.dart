@@ -35,6 +35,13 @@ class const QuickbaseLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [userToken].
+  pulumi.Output<QuickbaseLinkedServiceUserTokenUnion> get userTokenValue =>
+      pulumi.decodeUnionInput<QuickbaseLinkedServiceUserTokenUnion>(
+        userToken,
+        QuickbaseLinkedServiceUserTokenUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -105,6 +112,22 @@ sealed class QuickbaseLinkedServiceUserTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    QuickbaseLinkedServiceUserTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      QuickbaseLinkedServiceUserTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => QuickbaseLinkedServiceUserTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      QuickbaseLinkedServiceUserTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid QuickbaseLinkedServiceUserTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

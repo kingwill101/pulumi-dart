@@ -50,6 +50,19 @@ class const FtpServerLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<FtpServerLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<FtpServerLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : FtpServerLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -136,6 +149,22 @@ sealed class FtpServerLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FtpServerLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      FtpServerLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => FtpServerLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      FtpServerLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FtpServerLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

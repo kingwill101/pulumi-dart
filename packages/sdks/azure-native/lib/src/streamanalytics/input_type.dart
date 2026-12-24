@@ -11,6 +11,17 @@ class const InputType({
   /// The properties that are associated with an input. Required on PUT (CreateOrReplace) requests.
   final pulumi.Input<dynamic>? properties,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<InputTypePropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<InputTypePropertiesUnion?>(
+          input,
+          (value) =>
+              value == null ? null : InputTypePropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'name': ?name, 'properties': ?properties};
   }
@@ -36,6 +47,16 @@ sealed class InputTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    InputTypePropertiesUnion item => item,
+    ReferenceInputProperties item =>
+      InputTypePropertiesUnionAsReferenceInputProperties(item),
+    StreamInputProperties item =>
+      InputTypePropertiesUnionAsStreamInputProperties(item),
+    Map map => pulumi.decodeObject(map, InputTypePropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid InputTypePropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Reference' => InputTypePropertiesUnionAsReferenceInputProperties(

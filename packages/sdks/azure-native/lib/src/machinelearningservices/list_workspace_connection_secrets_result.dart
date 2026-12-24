@@ -29,6 +29,13 @@ class const ListWorkspaceConnectionSecretsResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  ListWorkspaceConnectionSecretsResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        ListWorkspaceConnectionSecretsResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -63,6 +70,65 @@ sealed class ListWorkspaceConnectionSecretsResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ListWorkspaceConnectionSecretsResultPropertiesUnion item => item,
+    AADAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsAADAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    AccessKeyAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsAccessKeyAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    AccountKeyAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsAccountKeyAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    ApiKeyAuthWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsApiKeyAuthWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    CustomKeysWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsCustomKeysWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    ManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsManagedIdentityAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    NoneAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsNoneAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    OAuth2AuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsOAuth2AuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    PATAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsPATAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    SASAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsSASAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    ServicePrincipalAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsServicePrincipalAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    UsernamePasswordAuthTypeWorkspaceConnectionPropertiesResponse item =>
+      ListWorkspaceConnectionSecretsResultPropertiesUnionAsUsernamePasswordAuthTypeWorkspaceConnectionPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ListWorkspaceConnectionSecretsResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ListWorkspaceConnectionSecretsResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'AAD' =>

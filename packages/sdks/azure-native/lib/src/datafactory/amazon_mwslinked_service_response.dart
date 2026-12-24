@@ -56,6 +56,32 @@ class const AmazonMWSLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [mwsAuthToken].
+  pulumi.Output<AmazonMWSLinkedServiceResponseMwsAuthTokenUnion?>?
+  get mwsAuthTokenValue => switch (mwsAuthToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AmazonMWSLinkedServiceResponseMwsAuthTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonMWSLinkedServiceResponseMwsAuthTokenUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [secretKey].
+  pulumi.Output<AmazonMWSLinkedServiceResponseSecretKeyUnion?>?
+  get secretKeyValue => switch (secretKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AmazonMWSLinkedServiceResponseSecretKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonMWSLinkedServiceResponseSecretKeyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': accessKeyId,
@@ -155,6 +181,25 @@ sealed class AmazonMWSLinkedServiceResponseMwsAuthTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonMWSLinkedServiceResponseMwsAuthTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonMWSLinkedServiceResponseMwsAuthTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonMWSLinkedServiceResponseMwsAuthTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AmazonMWSLinkedServiceResponseMwsAuthTokenUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -197,6 +242,23 @@ sealed class AmazonMWSLinkedServiceResponseSecretKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonMWSLinkedServiceResponseSecretKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AmazonMWSLinkedServiceResponseSecretKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AmazonMWSLinkedServiceResponseSecretKeyUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonMWSLinkedServiceResponseSecretKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonMWSLinkedServiceResponseSecretKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

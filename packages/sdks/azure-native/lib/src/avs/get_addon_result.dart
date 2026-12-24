@@ -26,6 +26,12 @@ class const GetAddonResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetAddonResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetAddonResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,6 +71,20 @@ sealed class GetAddonResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetAddonResultPropertiesUnion item => item,
+    AddonArcPropertiesResponse item =>
+      GetAddonResultPropertiesUnionAsAddonArcPropertiesResponse(item),
+    AddonHcxPropertiesResponse item =>
+      GetAddonResultPropertiesUnionAsAddonHcxPropertiesResponse(item),
+    AddonSrmPropertiesResponse item =>
+      GetAddonResultPropertiesUnionAsAddonSrmPropertiesResponse(item),
+    AddonVrPropertiesResponse item =>
+      GetAddonResultPropertiesUnionAsAddonVrPropertiesResponse(item),
+    Map map => pulumi.decodeObject(map, GetAddonResultPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid GetAddonResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['addonType']) {
     'Arc' => GetAddonResultPropertiesUnionAsAddonArcPropertiesResponse(

@@ -44,6 +44,19 @@ class const SalesforceV2LinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<SalesforceV2LinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SalesforceV2LinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SalesforceV2LinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -132,6 +145,23 @@ sealed class SalesforceV2LinkedServiceClientSecretUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SalesforceV2LinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SalesforceV2LinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SalesforceV2LinkedServiceClientSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SalesforceV2LinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SalesforceV2LinkedServiceClientSecretUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -40,6 +40,13 @@ class const ListTaskRunDetailsResult({
   /// The type of the resource.
   final String? type,
 }) {
+  /// Typed view of [runRequest].
+  ListTaskRunDetailsResultRunRequestUnion? get runRequestValue =>
+      pulumi.decodeOptional(
+        runRequest,
+        ListTaskRunDetailsResultRunRequestUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forceUpdateTag': ?forceUpdateTag,
@@ -96,6 +103,27 @@ sealed class ListTaskRunDetailsResultRunRequestUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ListTaskRunDetailsResultRunRequestUnion item => item,
+    DockerBuildRequestResponse item =>
+      ListTaskRunDetailsResultRunRequestUnionAsDockerBuildRequestResponse(item),
+    EncodedTaskRunRequestResponse item =>
+      ListTaskRunDetailsResultRunRequestUnionAsEncodedTaskRunRequestResponse(
+        item,
+      ),
+    FileTaskRunRequestResponse item =>
+      ListTaskRunDetailsResultRunRequestUnionAsFileTaskRunRequestResponse(item),
+    TaskRunRequestResponse item =>
+      ListTaskRunDetailsResultRunRequestUnionAsTaskRunRequestResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ListTaskRunDetailsResultRunRequestUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ListTaskRunDetailsResultRunRequestUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'DockerBuildRequest' =>

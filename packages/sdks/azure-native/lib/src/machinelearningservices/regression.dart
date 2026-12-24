@@ -99,6 +99,18 @@ class Regression {
            primaryMetric ??
            pulumi.Input.fromValue('NormalizedRootMeanSquaredError');
 
+  /// Typed view of [nCrossValidations].
+  pulumi.Output<RegressionNCrossValidationsUnion?>?
+  get nCrossValidationsValue => switch (nCrossValidations) {
+    null => null,
+    final input => pulumi.decodeUnionInput<RegressionNCrossValidationsUnion?>(
+      input,
+      (value) => value == null
+          ? null
+          : RegressionNCrossValidationsUnion.fromValue(value),
+    ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cvSplitColumnNames': ?cvSplitColumnNames,
@@ -216,6 +228,21 @@ sealed class RegressionNCrossValidationsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RegressionNCrossValidationsUnion item => item,
+    AutoNCrossValidations item =>
+      RegressionNCrossValidationsUnionAsAutoNCrossValidations(item),
+    CustomNCrossValidations item =>
+      RegressionNCrossValidationsUnionAsCustomNCrossValidations(item),
+    Map map => pulumi.decodeObject(
+      map,
+      RegressionNCrossValidationsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RegressionNCrossValidationsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mode']) {
     'Auto' => RegressionNCrossValidationsUnionAsAutoNCrossValidations(

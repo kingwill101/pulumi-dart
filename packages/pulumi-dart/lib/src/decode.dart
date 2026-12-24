@@ -1,4 +1,5 @@
 import 'input.dart';
+import 'output.dart';
 
 /// Strongly typed decoders for Pulumi wire payloads.
 ///
@@ -112,3 +113,24 @@ Input<T>? decodeOptionalObjectInput<T>(
   dynamic value,
   T Function(Map<String, dynamic> map) fromMap,
 ) => value == null ? null : decodeObjectInput(value, fromMap);
+
+/// Decodes a sealed variant without flattening its [Input] back into a map.
+///
+/// Unlike [Output.apply], this retains the decoded object itself. A companion
+/// supplied directly already carries the typed fields, including nested inputs.
+Output<T> decodeUnionInput<T>(
+  Input<dynamic> input,
+  T Function(dynamic) decode,
+) {
+  if (input is T) return Output.create<T>(input as T);
+  return Output<T>(
+    input.toOutput().getData().then(
+      (data) => OutputData<T>(
+        value: data.isKnown ? decode(data.value) : null,
+        isKnown: data.isKnown,
+        isSecret: data.isSecret,
+        resources: data.resources,
+      ),
+    ),
+  );
+}

@@ -18,6 +18,19 @@ class const ScalarFunctionProperties({
   /// Expected value is 'Scalar'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [binding].
+  pulumi.Output<ScalarFunctionPropertiesBindingUnion?>? get bindingValue =>
+      switch (binding) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ScalarFunctionPropertiesBindingUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ScalarFunctionPropertiesBindingUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'binding': ?binding,
@@ -68,6 +81,23 @@ sealed class ScalarFunctionPropertiesBindingUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ScalarFunctionPropertiesBindingUnion item => item,
+    AzureMachineLearningWebServiceFunctionBinding item =>
+      ScalarFunctionPropertiesBindingUnionAsAzureMachineLearningWebServiceFunctionBinding(
+        item,
+      ),
+    JavaScriptFunctionBinding item =>
+      ScalarFunctionPropertiesBindingUnionAsJavaScriptFunctionBinding(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ScalarFunctionPropertiesBindingUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ScalarFunctionPropertiesBindingUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Microsoft.MachineLearning/WebService' =>

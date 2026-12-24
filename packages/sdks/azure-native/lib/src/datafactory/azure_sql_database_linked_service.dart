@@ -124,6 +124,40 @@ class const AzureSqlDatabaseLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion?>?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alwaysEncryptedSettings':
@@ -340,6 +374,25 @@ sealed class AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AzureSqlDatabaseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
@@ -382,6 +435,23 @@ sealed class AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureSqlDatabaseLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

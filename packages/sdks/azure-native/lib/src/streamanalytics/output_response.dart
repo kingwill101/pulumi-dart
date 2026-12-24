@@ -48,6 +48,31 @@ class const OutputResponse({
   /// Resource type
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [datasource].
+  pulumi.Output<OutputResponseDatasourceUnion?>? get datasourceValue =>
+      switch (datasource) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OutputResponseDatasourceUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : OutputResponseDatasourceUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [serialization].
+  pulumi.Output<OutputResponseSerializationUnion?>? get serializationValue =>
+      switch (serialization) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<OutputResponseSerializationUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : OutputResponseSerializationUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasource': ?datasource,
@@ -106,6 +131,50 @@ sealed class OutputResponseDatasourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutputResponseDatasourceUnion item => item,
+    GatewayMessageBusOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsGatewayMessageBusOutputDataSourceResponse(
+        item,
+      ),
+    AzureFunctionOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsAzureFunctionOutputDataSourceResponse(
+        item,
+      ),
+    AzureDataLakeStoreOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsAzureDataLakeStoreOutputDataSourceResponse(
+        item,
+      ),
+    EventHubV2OutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsEventHubV2OutputDataSourceResponse(item),
+    EventHubOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsEventHubOutputDataSourceResponse(item),
+    ServiceBusQueueOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsServiceBusQueueOutputDataSourceResponse(
+        item,
+      ),
+    ServiceBusTopicOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsServiceBusTopicOutputDataSourceResponse(
+        item,
+      ),
+    AzureSynapseOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsAzureSynapseOutputDataSourceResponse(item),
+    AzureSqlDatabaseOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsAzureSqlDatabaseOutputDataSourceResponse(
+        item,
+      ),
+    BlobOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsBlobOutputDataSourceResponse(item),
+    DocumentDbOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsDocumentDbOutputDataSourceResponse(item),
+    AzureTableOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsAzureTableOutputDataSourceResponse(item),
+    PowerBIOutputDataSourceResponse item =>
+      OutputResponseDatasourceUnionAsPowerBIOutputDataSourceResponse(item),
+    Map map => pulumi.decodeObject(map, OutputResponseDatasourceUnion.fromMap),
+    _ => throw FormatException('Invalid OutputResponseDatasourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'GatewayMessageBus' =>
@@ -302,6 +371,25 @@ sealed class OutputResponseSerializationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutputResponseSerializationUnion item => item,
+    AvroSerializationResponse item =>
+      OutputResponseSerializationUnionAsAvroSerializationResponse(item),
+    CsvSerializationResponse item =>
+      OutputResponseSerializationUnionAsCsvSerializationResponse(item),
+    JsonSerializationResponse item =>
+      OutputResponseSerializationUnionAsJsonSerializationResponse(item),
+    ParquetSerializationResponse item =>
+      OutputResponseSerializationUnionAsParquetSerializationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OutputResponseSerializationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OutputResponseSerializationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Avro' => OutputResponseSerializationUnionAsAvroSerializationResponse(

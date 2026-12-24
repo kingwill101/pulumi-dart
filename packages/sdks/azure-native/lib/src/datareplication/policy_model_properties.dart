@@ -8,6 +8,14 @@ class const PolicyModelProperties({
   /// Policy model custom properties.
   required final pulumi.Input<dynamic> customProperties,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<PolicyModelPropertiesCustomPropertiesUnion>
+  get customPropertiesValue =>
+      pulumi.decodeUnionInput<PolicyModelPropertiesCustomPropertiesUnion>(
+        customProperties,
+        PolicyModelPropertiesCustomPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'customProperties': customProperties};
   }
@@ -32,6 +40,25 @@ sealed class PolicyModelPropertiesCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PolicyModelPropertiesCustomPropertiesUnion item => item,
+    HyperVToAzStackHCIPolicyModelCustomProperties item =>
+      PolicyModelPropertiesCustomPropertiesUnionAsHyperVToAzStackHCIPolicyModelCustomProperties(
+        item,
+      ),
+    VMwareToAzStackHCIPolicyModelCustomProperties item =>
+      PolicyModelPropertiesCustomPropertiesUnionAsVMwareToAzStackHCIPolicyModelCustomProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      PolicyModelPropertiesCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PolicyModelPropertiesCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'HyperVToAzStackHCI' =>

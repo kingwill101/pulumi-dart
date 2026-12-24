@@ -26,6 +26,13 @@ class const GetEdgeMachineJobResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetEdgeMachineJobResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetEdgeMachineJobResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,6 +72,33 @@ sealed class GetEdgeMachineJobResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetEdgeMachineJobResultPropertiesUnion item => item,
+    EdgeMachineCollectLogJobPropertiesResponse item =>
+      GetEdgeMachineJobResultPropertiesUnionAsEdgeMachineCollectLogJobPropertiesResponse(
+        item,
+      ),
+    DownloadOsJobPropertiesResponse item =>
+      GetEdgeMachineJobResultPropertiesUnionAsDownloadOsJobPropertiesResponse(
+        item,
+      ),
+    ProvisionOsJobPropertiesResponse item =>
+      GetEdgeMachineJobResultPropertiesUnionAsProvisionOsJobPropertiesResponse(
+        item,
+      ),
+    EdgeMachineRemoteSupportJobPropertiesResponse item =>
+      GetEdgeMachineJobResultPropertiesUnionAsEdgeMachineRemoteSupportJobPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetEdgeMachineJobResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetEdgeMachineJobResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'CollectLog' =>

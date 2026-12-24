@@ -39,6 +39,18 @@ class const OrcSource({
   /// Expected value is 'OrcSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<OrcSourceStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OrcSourceStoreSettingsUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : OrcSourceStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -92,6 +104,42 @@ sealed class OrcSourceStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OrcSourceStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAmazonS3CompatibleReadSettings(item),
+    AmazonS3ReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAzureDataLakeStoreReadSettings(item),
+    AzureFileStorageReadSettings item =>
+      OrcSourceStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      OrcSourceStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item => OrcSourceStoreSettingsUnionAsFtpReadSettings(item),
+    GoogleCloudStorageReadSettings item =>
+      OrcSourceStoreSettingsUnionAsGoogleCloudStorageReadSettings(item),
+    HdfsReadSettings item => OrcSourceStoreSettingsUnionAsHdfsReadSettings(
+      item,
+    ),
+    HttpReadSettings item => OrcSourceStoreSettingsUnionAsHttpReadSettings(
+      item,
+    ),
+    LakeHouseReadSettings item =>
+      OrcSourceStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      OrcSourceStoreSettingsUnionAsOracleCloudStorageReadSettings(item),
+    SftpReadSettings item => OrcSourceStoreSettingsUnionAsSftpReadSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, OrcSourceStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid OrcSourceStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

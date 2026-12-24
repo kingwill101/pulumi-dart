@@ -20,6 +20,18 @@ class const ClusterJobArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ClusterJobArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ClusterJobArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ClusterJobArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -58,6 +70,18 @@ sealed class ClusterJobArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ClusterJobArgsPropertiesUnion item => item,
+    HciConfigureCvmJobProperties item =>
+      ClusterJobArgsPropertiesUnionAsHciConfigureCvmJobProperties(item),
+    HciConfigureSdnIntegrationJobProperties item =>
+      ClusterJobArgsPropertiesUnionAsHciConfigureSdnIntegrationJobProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(map, ClusterJobArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ClusterJobArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'ConfigureCVM' =>

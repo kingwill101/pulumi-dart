@@ -60,6 +60,36 @@ class const WarehouseLinkedService({
   /// The ID of Microsoft Fabric workspace. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? workspaceId,
 }) {
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<WarehouseLinkedServiceServicePrincipalCredentialUnion?>?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        WarehouseLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : WarehouseLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<WarehouseLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<WarehouseLinkedServiceServicePrincipalKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : WarehouseLinkedServiceServicePrincipalKeyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -172,6 +202,23 @@ sealed class WarehouseLinkedServiceServicePrincipalCredentialUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    WarehouseLinkedServiceServicePrincipalCredentialUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      WarehouseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      WarehouseLinkedServiceServicePrincipalCredentialUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      WarehouseLinkedServiceServicePrincipalCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WarehouseLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       WarehouseLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
@@ -214,6 +261,23 @@ sealed class WarehouseLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WarehouseLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      WarehouseLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      WarehouseLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      WarehouseLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WarehouseLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

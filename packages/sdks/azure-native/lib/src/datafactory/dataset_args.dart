@@ -123,6 +123,13 @@ class const DatasetArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DatasetArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<DatasetArgsPropertiesUnion>(
+        properties,
+        DatasetArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetName': ?datasetName,
@@ -158,6 +165,227 @@ sealed class DatasetArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DatasetArgsPropertiesUnion item => item,
+    AmazonMWSObjectDataset item =>
+      DatasetArgsPropertiesUnionAsAmazonMWSObjectDataset(item),
+    AmazonRdsForOracleTableDataset item =>
+      DatasetArgsPropertiesUnionAsAmazonRdsForOracleTableDataset(item),
+    AmazonRdsForSqlServerTableDataset item =>
+      DatasetArgsPropertiesUnionAsAmazonRdsForSqlServerTableDataset(item),
+    AmazonRedshiftTableDataset item =>
+      DatasetArgsPropertiesUnionAsAmazonRedshiftTableDataset(item),
+    AmazonS3Dataset item => DatasetArgsPropertiesUnionAsAmazonS3Dataset(item),
+    AvroDataset item => DatasetArgsPropertiesUnionAsAvroDataset(item),
+    AzureBlobDataset item => DatasetArgsPropertiesUnionAsAzureBlobDataset(item),
+    AzureBlobFSDataset item => DatasetArgsPropertiesUnionAsAzureBlobFSDataset(
+      item,
+    ),
+    AzureDataExplorerTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureDataExplorerTableDataset(item),
+    AzureDataLakeStoreDataset item =>
+      DatasetArgsPropertiesUnionAsAzureDataLakeStoreDataset(item),
+    AzureDatabricksDeltaLakeDataset item =>
+      DatasetArgsPropertiesUnionAsAzureDatabricksDeltaLakeDataset(item),
+    AzureMariaDBTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureMariaDBTableDataset(item),
+    AzureMySqlTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureMySqlTableDataset(item),
+    AzurePostgreSqlTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzurePostgreSqlTableDataset(item),
+    AzureSearchIndexDataset item =>
+      DatasetArgsPropertiesUnionAsAzureSearchIndexDataset(item),
+    AzureSqlDWTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureSqlDWTableDataset(item),
+    AzureSqlMITableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureSqlMITableDataset(item),
+    AzureSqlTableDataset item =>
+      DatasetArgsPropertiesUnionAsAzureSqlTableDataset(item),
+    AzureTableDataset item => DatasetArgsPropertiesUnionAsAzureTableDataset(
+      item,
+    ),
+    BinaryDataset item => DatasetArgsPropertiesUnionAsBinaryDataset(item),
+    CassandraTableDataset item =>
+      DatasetArgsPropertiesUnionAsCassandraTableDataset(item),
+    CommonDataServiceForAppsEntityDataset item =>
+      DatasetArgsPropertiesUnionAsCommonDataServiceForAppsEntityDataset(item),
+    ConcurObjectDataset item => DatasetArgsPropertiesUnionAsConcurObjectDataset(
+      item,
+    ),
+    CosmosDbMongoDbApiCollectionDataset item =>
+      DatasetArgsPropertiesUnionAsCosmosDbMongoDbApiCollectionDataset(item),
+    CosmosDbSqlApiCollectionDataset item =>
+      DatasetArgsPropertiesUnionAsCosmosDbSqlApiCollectionDataset(item),
+    CouchbaseTableDataset item =>
+      DatasetArgsPropertiesUnionAsCouchbaseTableDataset(item),
+    CustomDataset item => DatasetArgsPropertiesUnionAsCustomDataset(item),
+    Db2TableDataset item => DatasetArgsPropertiesUnionAsDb2TableDataset(item),
+    DelimitedTextDataset item =>
+      DatasetArgsPropertiesUnionAsDelimitedTextDataset(item),
+    DocumentDbCollectionDataset item =>
+      DatasetArgsPropertiesUnionAsDocumentDbCollectionDataset(item),
+    DrillTableDataset item => DatasetArgsPropertiesUnionAsDrillTableDataset(
+      item,
+    ),
+    DynamicsAXResourceDataset item =>
+      DatasetArgsPropertiesUnionAsDynamicsAXResourceDataset(item),
+    DynamicsCrmEntityDataset item =>
+      DatasetArgsPropertiesUnionAsDynamicsCrmEntityDataset(item),
+    DynamicsEntityDataset item =>
+      DatasetArgsPropertiesUnionAsDynamicsEntityDataset(item),
+    EloquaObjectDataset item => DatasetArgsPropertiesUnionAsEloquaObjectDataset(
+      item,
+    ),
+    ExcelDataset item => DatasetArgsPropertiesUnionAsExcelDataset(item),
+    FileShareDataset item => DatasetArgsPropertiesUnionAsFileShareDataset(item),
+    GoogleAdWordsObjectDataset item =>
+      DatasetArgsPropertiesUnionAsGoogleAdWordsObjectDataset(item),
+    GoogleBigQueryObjectDataset item =>
+      DatasetArgsPropertiesUnionAsGoogleBigQueryObjectDataset(item),
+    GoogleBigQueryV2ObjectDataset item =>
+      DatasetArgsPropertiesUnionAsGoogleBigQueryV2ObjectDataset(item),
+    GreenplumTableDataset item =>
+      DatasetArgsPropertiesUnionAsGreenplumTableDataset(item),
+    HBaseObjectDataset item => DatasetArgsPropertiesUnionAsHBaseObjectDataset(
+      item,
+    ),
+    HiveObjectDataset item => DatasetArgsPropertiesUnionAsHiveObjectDataset(
+      item,
+    ),
+    HttpDataset item => DatasetArgsPropertiesUnionAsHttpDataset(item),
+    HubspotObjectDataset item =>
+      DatasetArgsPropertiesUnionAsHubspotObjectDataset(item),
+    IcebergDataset item => DatasetArgsPropertiesUnionAsIcebergDataset(item),
+    ImpalaObjectDataset item => DatasetArgsPropertiesUnionAsImpalaObjectDataset(
+      item,
+    ),
+    InformixTableDataset item =>
+      DatasetArgsPropertiesUnionAsInformixTableDataset(item),
+    JiraObjectDataset item => DatasetArgsPropertiesUnionAsJiraObjectDataset(
+      item,
+    ),
+    JsonDataset item => DatasetArgsPropertiesUnionAsJsonDataset(item),
+    LakeHouseTableDataset item =>
+      DatasetArgsPropertiesUnionAsLakeHouseTableDataset(item),
+    MagentoObjectDataset item =>
+      DatasetArgsPropertiesUnionAsMagentoObjectDataset(item),
+    MariaDBTableDataset item => DatasetArgsPropertiesUnionAsMariaDBTableDataset(
+      item,
+    ),
+    MarketoObjectDataset item =>
+      DatasetArgsPropertiesUnionAsMarketoObjectDataset(item),
+    MicrosoftAccessTableDataset item =>
+      DatasetArgsPropertiesUnionAsMicrosoftAccessTableDataset(item),
+    MongoDbAtlasCollectionDataset item =>
+      DatasetArgsPropertiesUnionAsMongoDbAtlasCollectionDataset(item),
+    MongoDbCollectionDataset item =>
+      DatasetArgsPropertiesUnionAsMongoDbCollectionDataset(item),
+    MongoDbV2CollectionDataset item =>
+      DatasetArgsPropertiesUnionAsMongoDbV2CollectionDataset(item),
+    MySqlTableDataset item => DatasetArgsPropertiesUnionAsMySqlTableDataset(
+      item,
+    ),
+    NetezzaTableDataset item => DatasetArgsPropertiesUnionAsNetezzaTableDataset(
+      item,
+    ),
+    ODataResourceDataset item =>
+      DatasetArgsPropertiesUnionAsODataResourceDataset(item),
+    OdbcTableDataset item => DatasetArgsPropertiesUnionAsOdbcTableDataset(item),
+    Office365Dataset item => DatasetArgsPropertiesUnionAsOffice365Dataset(item),
+    OracleServiceCloudObjectDataset item =>
+      DatasetArgsPropertiesUnionAsOracleServiceCloudObjectDataset(item),
+    OracleTableDataset item => DatasetArgsPropertiesUnionAsOracleTableDataset(
+      item,
+    ),
+    OrcDataset item => DatasetArgsPropertiesUnionAsOrcDataset(item),
+    ParquetDataset item => DatasetArgsPropertiesUnionAsParquetDataset(item),
+    PaypalObjectDataset item => DatasetArgsPropertiesUnionAsPaypalObjectDataset(
+      item,
+    ),
+    PhoenixObjectDataset item =>
+      DatasetArgsPropertiesUnionAsPhoenixObjectDataset(item),
+    PostgreSqlTableDataset item =>
+      DatasetArgsPropertiesUnionAsPostgreSqlTableDataset(item),
+    PostgreSqlV2TableDataset item =>
+      DatasetArgsPropertiesUnionAsPostgreSqlV2TableDataset(item),
+    PrestoObjectDataset item => DatasetArgsPropertiesUnionAsPrestoObjectDataset(
+      item,
+    ),
+    QuickBooksObjectDataset item =>
+      DatasetArgsPropertiesUnionAsQuickBooksObjectDataset(item),
+    RelationalTableDataset item =>
+      DatasetArgsPropertiesUnionAsRelationalTableDataset(item),
+    ResponsysObjectDataset item =>
+      DatasetArgsPropertiesUnionAsResponsysObjectDataset(item),
+    RestResourceDataset item => DatasetArgsPropertiesUnionAsRestResourceDataset(
+      item,
+    ),
+    SalesforceMarketingCloudObjectDataset item =>
+      DatasetArgsPropertiesUnionAsSalesforceMarketingCloudObjectDataset(item),
+    SalesforceObjectDataset item =>
+      DatasetArgsPropertiesUnionAsSalesforceObjectDataset(item),
+    SalesforceServiceCloudObjectDataset item =>
+      DatasetArgsPropertiesUnionAsSalesforceServiceCloudObjectDataset(item),
+    SalesforceServiceCloudV2ObjectDataset item =>
+      DatasetArgsPropertiesUnionAsSalesforceServiceCloudV2ObjectDataset(item),
+    SalesforceV2ObjectDataset item =>
+      DatasetArgsPropertiesUnionAsSalesforceV2ObjectDataset(item),
+    SapBwCubeDataset item => DatasetArgsPropertiesUnionAsSapBwCubeDataset(item),
+    SapCloudForCustomerResourceDataset item =>
+      DatasetArgsPropertiesUnionAsSapCloudForCustomerResourceDataset(item),
+    SapEccResourceDataset item =>
+      DatasetArgsPropertiesUnionAsSapEccResourceDataset(item),
+    SapHanaTableDataset item => DatasetArgsPropertiesUnionAsSapHanaTableDataset(
+      item,
+    ),
+    SapOdpResourceDataset item =>
+      DatasetArgsPropertiesUnionAsSapOdpResourceDataset(item),
+    SapOpenHubTableDataset item =>
+      DatasetArgsPropertiesUnionAsSapOpenHubTableDataset(item),
+    SapTableResourceDataset item =>
+      DatasetArgsPropertiesUnionAsSapTableResourceDataset(item),
+    ServiceNowObjectDataset item =>
+      DatasetArgsPropertiesUnionAsServiceNowObjectDataset(item),
+    ServiceNowV2ObjectDataset item =>
+      DatasetArgsPropertiesUnionAsServiceNowV2ObjectDataset(item),
+    SharePointOnlineListResourceDataset item =>
+      DatasetArgsPropertiesUnionAsSharePointOnlineListResourceDataset(item),
+    ShopifyObjectDataset item =>
+      DatasetArgsPropertiesUnionAsShopifyObjectDataset(item),
+    SnowflakeDataset item => DatasetArgsPropertiesUnionAsSnowflakeDataset(item),
+    SnowflakeV2Dataset item => DatasetArgsPropertiesUnionAsSnowflakeV2Dataset(
+      item,
+    ),
+    SparkObjectDataset item => DatasetArgsPropertiesUnionAsSparkObjectDataset(
+      item,
+    ),
+    SqlServerTableDataset item =>
+      DatasetArgsPropertiesUnionAsSqlServerTableDataset(item),
+    SquareObjectDataset item => DatasetArgsPropertiesUnionAsSquareObjectDataset(
+      item,
+    ),
+    SybaseTableDataset item => DatasetArgsPropertiesUnionAsSybaseTableDataset(
+      item,
+    ),
+    TeradataTableDataset item =>
+      DatasetArgsPropertiesUnionAsTeradataTableDataset(item),
+    VerticaTableDataset item => DatasetArgsPropertiesUnionAsVerticaTableDataset(
+      item,
+    ),
+    WarehouseTableDataset item =>
+      DatasetArgsPropertiesUnionAsWarehouseTableDataset(item),
+    WebTableDataset item => DatasetArgsPropertiesUnionAsWebTableDataset(item),
+    XeroObjectDataset item => DatasetArgsPropertiesUnionAsXeroObjectDataset(
+      item,
+    ),
+    XmlDataset item => DatasetArgsPropertiesUnionAsXmlDataset(item),
+    ZohoObjectDataset item => DatasetArgsPropertiesUnionAsZohoObjectDataset(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, DatasetArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DatasetArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSObject' => DatasetArgsPropertiesUnionAsAmazonMWSObjectDataset(

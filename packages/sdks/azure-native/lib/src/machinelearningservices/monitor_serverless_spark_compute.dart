@@ -18,6 +18,14 @@ class const MonitorServerlessSparkCompute({
   /// [Required] The Spark runtime version.
   required final pulumi.Input<String> runtimeVersion,
 }) {
+  /// Typed view of [computeIdentity].
+  pulumi.Output<MonitorServerlessSparkComputeComputeIdentityUnion>
+  get computeIdentityValue => pulumi
+      .decodeUnionInput<MonitorServerlessSparkComputeComputeIdentityUnion>(
+        computeIdentity,
+        MonitorServerlessSparkComputeComputeIdentityUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeIdentity': computeIdentity,
@@ -56,6 +64,25 @@ sealed class MonitorServerlessSparkComputeComputeIdentityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MonitorServerlessSparkComputeComputeIdentityUnion item => item,
+    AmlTokenComputeIdentity item =>
+      MonitorServerlessSparkComputeComputeIdentityUnionAsAmlTokenComputeIdentity(
+        item,
+      ),
+    ManagedComputeIdentity item =>
+      MonitorServerlessSparkComputeComputeIdentityUnionAsManagedComputeIdentity(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MonitorServerlessSparkComputeComputeIdentityUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MonitorServerlessSparkComputeComputeIdentityUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

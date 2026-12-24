@@ -36,6 +36,23 @@ class const AgenticApplicationProperties({
   /// Gets or sets the traffic routing policy for the application's deployments.
   final pulumi.Input<ApplicationTrafficRoutingPolicy?>? trafficRoutingPolicy,
 }) {
+  /// Typed view of [authorizationPolicy].
+  pulumi.Output<AgenticApplicationPropertiesAuthorizationPolicyUnion?>?
+  get authorizationPolicyValue => switch (authorizationPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AgenticApplicationPropertiesAuthorizationPolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AgenticApplicationPropertiesAuthorizationPolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentIdentityBlueprint':
@@ -123,6 +140,29 @@ sealed class AgenticApplicationPropertiesAuthorizationPolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AgenticApplicationPropertiesAuthorizationPolicyUnion item => item,
+    ChannelsBuiltInAuthorizationPolicy item =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicy(
+        item,
+      ),
+    RoleBasedBuiltInAuthorizationPolicy item =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicy(
+        item,
+      ),
+    OrganizationSharedBuiltInAuthorizationPolicy item =>
+      AgenticApplicationPropertiesAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicy(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AgenticApplicationPropertiesAuthorizationPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AgenticApplicationPropertiesAuthorizationPolicyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Channels' =>

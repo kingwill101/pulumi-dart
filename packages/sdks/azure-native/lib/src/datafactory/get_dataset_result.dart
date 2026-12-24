@@ -130,6 +130,12 @@ class const GetDatasetResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDatasetResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetDatasetResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -171,6 +177,263 @@ sealed class GetDatasetResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDatasetResultPropertiesUnion item => item,
+    AmazonMWSObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAmazonMWSObjectDatasetResponse(item),
+    AmazonRdsForOracleTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAmazonRdsForOracleTableDatasetResponse(
+        item,
+      ),
+    AmazonRdsForSqlServerTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAmazonRdsForSqlServerTableDatasetResponse(
+        item,
+      ),
+    AmazonRedshiftTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAmazonRedshiftTableDatasetResponse(item),
+    AmazonS3DatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAmazonS3DatasetResponse(item),
+    AvroDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAvroDatasetResponse(item),
+    AzureBlobDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureBlobDatasetResponse(item),
+    AzureBlobFSDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureBlobFSDatasetResponse(item),
+    AzureDataExplorerTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureDataExplorerTableDatasetResponse(
+        item,
+      ),
+    AzureDataLakeStoreDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureDataLakeStoreDatasetResponse(item),
+    AzureDatabricksDeltaLakeDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureDatabricksDeltaLakeDatasetResponse(
+        item,
+      ),
+    AzureMariaDBTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureMariaDBTableDatasetResponse(item),
+    AzureMySqlTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureMySqlTableDatasetResponse(item),
+    AzurePostgreSqlTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzurePostgreSqlTableDatasetResponse(
+        item,
+      ),
+    AzureSearchIndexDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureSearchIndexDatasetResponse(item),
+    AzureSqlDWTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureSqlDWTableDatasetResponse(item),
+    AzureSqlMITableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureSqlMITableDatasetResponse(item),
+    AzureSqlTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureSqlTableDatasetResponse(item),
+    AzureTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsAzureTableDatasetResponse(item),
+    BinaryDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsBinaryDatasetResponse(item),
+    CassandraTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCassandraTableDatasetResponse(item),
+    CommonDataServiceForAppsEntityDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCommonDataServiceForAppsEntityDatasetResponse(
+        item,
+      ),
+    ConcurObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsConcurObjectDatasetResponse(item),
+    CosmosDbMongoDbApiCollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCosmosDbMongoDbApiCollectionDatasetResponse(
+        item,
+      ),
+    CosmosDbSqlApiCollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCosmosDbSqlApiCollectionDatasetResponse(
+        item,
+      ),
+    CouchbaseTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCouchbaseTableDatasetResponse(item),
+    CustomDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsCustomDatasetResponse(item),
+    Db2TableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDb2TableDatasetResponse(item),
+    DelimitedTextDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDelimitedTextDatasetResponse(item),
+    DocumentDbCollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDocumentDbCollectionDatasetResponse(
+        item,
+      ),
+    DrillTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDrillTableDatasetResponse(item),
+    DynamicsAXResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDynamicsAXResourceDatasetResponse(item),
+    DynamicsCrmEntityDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDynamicsCrmEntityDatasetResponse(item),
+    DynamicsEntityDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsDynamicsEntityDatasetResponse(item),
+    EloquaObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsEloquaObjectDatasetResponse(item),
+    ExcelDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsExcelDatasetResponse(item),
+    FileShareDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsFileShareDatasetResponse(item),
+    GoogleAdWordsObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsGoogleAdWordsObjectDatasetResponse(item),
+    GoogleBigQueryObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsGoogleBigQueryObjectDatasetResponse(
+        item,
+      ),
+    GoogleBigQueryV2ObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsGoogleBigQueryV2ObjectDatasetResponse(
+        item,
+      ),
+    GreenplumTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsGreenplumTableDatasetResponse(item),
+    HBaseObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsHBaseObjectDatasetResponse(item),
+    HiveObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsHiveObjectDatasetResponse(item),
+    HttpDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsHttpDatasetResponse(item),
+    HubspotObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsHubspotObjectDatasetResponse(item),
+    IcebergDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsIcebergDatasetResponse(item),
+    ImpalaObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsImpalaObjectDatasetResponse(item),
+    InformixTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsInformixTableDatasetResponse(item),
+    JiraObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsJiraObjectDatasetResponse(item),
+    JsonDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsJsonDatasetResponse(item),
+    LakeHouseTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsLakeHouseTableDatasetResponse(item),
+    MagentoObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMagentoObjectDatasetResponse(item),
+    MariaDBTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMariaDBTableDatasetResponse(item),
+    MarketoObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMarketoObjectDatasetResponse(item),
+    MicrosoftAccessTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMicrosoftAccessTableDatasetResponse(
+        item,
+      ),
+    MongoDbAtlasCollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMongoDbAtlasCollectionDatasetResponse(
+        item,
+      ),
+    MongoDbCollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMongoDbCollectionDatasetResponse(item),
+    MongoDbV2CollectionDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMongoDbV2CollectionDatasetResponse(item),
+    MySqlTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsMySqlTableDatasetResponse(item),
+    NetezzaTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsNetezzaTableDatasetResponse(item),
+    ODataResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsODataResourceDatasetResponse(item),
+    OdbcTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsOdbcTableDatasetResponse(item),
+    Office365DatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsOffice365DatasetResponse(item),
+    OracleServiceCloudObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsOracleServiceCloudObjectDatasetResponse(
+        item,
+      ),
+    OracleTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsOracleTableDatasetResponse(item),
+    OrcDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsOrcDatasetResponse(item),
+    ParquetDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsParquetDatasetResponse(item),
+    PaypalObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsPaypalObjectDatasetResponse(item),
+    PhoenixObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsPhoenixObjectDatasetResponse(item),
+    PostgreSqlTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsPostgreSqlTableDatasetResponse(item),
+    PostgreSqlV2TableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsPostgreSqlV2TableDatasetResponse(item),
+    PrestoObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsPrestoObjectDatasetResponse(item),
+    QuickBooksObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsQuickBooksObjectDatasetResponse(item),
+    RelationalTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsRelationalTableDatasetResponse(item),
+    ResponsysObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsResponsysObjectDatasetResponse(item),
+    RestResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsRestResourceDatasetResponse(item),
+    SalesforceMarketingCloudObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSalesforceMarketingCloudObjectDatasetResponse(
+        item,
+      ),
+    SalesforceObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSalesforceObjectDatasetResponse(item),
+    SalesforceServiceCloudObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSalesforceServiceCloudObjectDatasetResponse(
+        item,
+      ),
+    SalesforceServiceCloudV2ObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSalesforceServiceCloudV2ObjectDatasetResponse(
+        item,
+      ),
+    SalesforceV2ObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSalesforceV2ObjectDatasetResponse(item),
+    SapBwCubeDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapBwCubeDatasetResponse(item),
+    SapCloudForCustomerResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapCloudForCustomerResourceDatasetResponse(
+        item,
+      ),
+    SapEccResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapEccResourceDatasetResponse(item),
+    SapHanaTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapHanaTableDatasetResponse(item),
+    SapOdpResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapOdpResourceDatasetResponse(item),
+    SapOpenHubTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapOpenHubTableDatasetResponse(item),
+    SapTableResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSapTableResourceDatasetResponse(item),
+    ServiceNowObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsServiceNowObjectDatasetResponse(item),
+    ServiceNowV2ObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsServiceNowV2ObjectDatasetResponse(item),
+    SharePointOnlineListResourceDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSharePointOnlineListResourceDatasetResponse(
+        item,
+      ),
+    ShopifyObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsShopifyObjectDatasetResponse(item),
+    SnowflakeDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSnowflakeDatasetResponse(item),
+    SnowflakeV2DatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSnowflakeV2DatasetResponse(item),
+    SparkObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSparkObjectDatasetResponse(item),
+    SqlServerTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSqlServerTableDatasetResponse(item),
+    SquareObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSquareObjectDatasetResponse(item),
+    SybaseTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsSybaseTableDatasetResponse(item),
+    TeradataTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsTeradataTableDatasetResponse(item),
+    VerticaTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsVerticaTableDatasetResponse(item),
+    WarehouseTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsWarehouseTableDatasetResponse(item),
+    WebTableDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsWebTableDatasetResponse(item),
+    XeroObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsXeroObjectDatasetResponse(item),
+    XmlDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsXmlDatasetResponse(item),
+    ZohoObjectDatasetResponse item =>
+      GetDatasetResultPropertiesUnionAsZohoObjectDatasetResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetDatasetResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetDatasetResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSObject' =>

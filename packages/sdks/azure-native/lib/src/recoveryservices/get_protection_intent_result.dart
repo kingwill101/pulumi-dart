@@ -32,6 +32,13 @@ class const GetProtectionIntentResult({
   /// Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetProtectionIntentResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetProtectionIntentResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -75,6 +82,37 @@ sealed class GetProtectionIntentResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProtectionIntentResultPropertiesUnion item => item,
+    AzureResourceProtectionIntentResponse item =>
+      GetProtectionIntentResultPropertiesUnionAsAzureResourceProtectionIntentResponse(
+        item,
+      ),
+    AzureWorkloadAutoProtectionIntentResponse item =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadAutoProtectionIntentResponse(
+        item,
+      ),
+    AzureWorkloadContainerAutoProtectionIntentResponse item =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntentResponse(
+        item,
+      ),
+    AzureWorkloadSQLAutoProtectionIntentResponse item =>
+      GetProtectionIntentResultPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntentResponse(
+        item,
+      ),
+    AzureRecoveryServiceVaultProtectionIntentResponse item =>
+      GetProtectionIntentResultPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntentResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProtectionIntentResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProtectionIntentResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

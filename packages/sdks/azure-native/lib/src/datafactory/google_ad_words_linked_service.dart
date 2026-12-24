@@ -74,6 +74,58 @@ class const GoogleAdWordsLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<GoogleAdWordsLinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GoogleAdWordsLinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleAdWordsLinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [developerToken].
+  pulumi.Output<GoogleAdWordsLinkedServiceDeveloperTokenUnion?>?
+  get developerTokenValue => switch (developerToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GoogleAdWordsLinkedServiceDeveloperTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleAdWordsLinkedServiceDeveloperTokenUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [privateKey].
+  pulumi.Output<GoogleAdWordsLinkedServicePrivateKeyUnion?>?
+  get privateKeyValue => switch (privateKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GoogleAdWordsLinkedServicePrivateKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleAdWordsLinkedServicePrivateKeyUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [refreshToken].
+  pulumi.Output<GoogleAdWordsLinkedServiceRefreshTokenUnion?>?
+  get refreshTokenValue => switch (refreshToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<GoogleAdWordsLinkedServiceRefreshTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleAdWordsLinkedServiceRefreshTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -210,6 +262,23 @@ sealed class GoogleAdWordsLinkedServiceClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleAdWordsLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      GoogleAdWordsLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      GoogleAdWordsLinkedServiceClientSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleAdWordsLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleAdWordsLinkedServiceClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       GoogleAdWordsLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
@@ -251,6 +320,23 @@ sealed class GoogleAdWordsLinkedServiceDeveloperTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleAdWordsLinkedServiceDeveloperTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      GoogleAdWordsLinkedServiceDeveloperTokenUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      GoogleAdWordsLinkedServiceDeveloperTokenUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleAdWordsLinkedServiceDeveloperTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleAdWordsLinkedServiceDeveloperTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -295,6 +381,23 @@ sealed class GoogleAdWordsLinkedServicePrivateKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleAdWordsLinkedServicePrivateKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      GoogleAdWordsLinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      GoogleAdWordsLinkedServicePrivateKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleAdWordsLinkedServicePrivateKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleAdWordsLinkedServicePrivateKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       GoogleAdWordsLinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(
@@ -336,6 +439,23 @@ sealed class GoogleAdWordsLinkedServiceRefreshTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleAdWordsLinkedServiceRefreshTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      GoogleAdWordsLinkedServiceRefreshTokenUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      GoogleAdWordsLinkedServiceRefreshTokenUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleAdWordsLinkedServiceRefreshTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleAdWordsLinkedServiceRefreshTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

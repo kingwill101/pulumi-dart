@@ -93,6 +93,60 @@ class const AzurePostgreSqlLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalEmbeddedCert].
+  pulumi.Output<AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion?>?
+  get servicePrincipalEmbeddedCertValue => switch (servicePrincipalEmbeddedCert) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalEmbeddedCertPassword].
+  pulumi.Output<
+    AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+  >?
+  get servicePrincipalEmbeddedCertPasswordValue =>
+      switch (servicePrincipalEmbeddedCertPassword) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -247,6 +301,25 @@ sealed class AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
@@ -289,6 +362,28 @@ sealed class AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUni
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
+    item =>
+      item,
+    AzureKeyVaultSecretReference item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzurePostgreSqlLinkedServiceServicePrincipalEmbeddedCertPasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -334,6 +429,23 @@ sealed class AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzurePostgreSqlLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzurePostgreSqlLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -21,6 +21,14 @@ class const ManagedNetworkSettingsRuleArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ManagedNetworkSettingsRuleArgsPropertiesUnion>
+  get propertiesValue =>
+      pulumi.decodeUnionInput<ManagedNetworkSettingsRuleArgsPropertiesUnion>(
+        properties,
+        ManagedNetworkSettingsRuleArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'properties': properties,
@@ -59,6 +67,27 @@ sealed class ManagedNetworkSettingsRuleArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ManagedNetworkSettingsRuleArgsPropertiesUnion item => item,
+    FqdnOutboundRule item =>
+      ManagedNetworkSettingsRuleArgsPropertiesUnionAsFqdnOutboundRule(item),
+    PrivateEndpointOutboundRule item =>
+      ManagedNetworkSettingsRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(
+        item,
+      ),
+    ServiceTagOutboundRule item =>
+      ManagedNetworkSettingsRuleArgsPropertiesUnionAsServiceTagOutboundRule(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ManagedNetworkSettingsRuleArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ManagedNetworkSettingsRuleArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FQDN' => ManagedNetworkSettingsRuleArgsPropertiesUnionAsFqdnOutboundRule(

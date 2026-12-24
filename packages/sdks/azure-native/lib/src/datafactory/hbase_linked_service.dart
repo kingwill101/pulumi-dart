@@ -59,6 +59,19 @@ class const HBaseLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<HBaseLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<HBaseLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : HBaseLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
@@ -157,6 +170,18 @@ sealed class HBaseLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HBaseLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HBaseLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HBaseLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HBaseLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid HBaseLinkedServicePasswordUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -43,6 +43,19 @@ class const XmlSourceResponse({
   /// Expected value is 'XmlSource'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<XmlSourceResponseStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<XmlSourceResponseStoreSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : XmlSourceResponseStoreSettingsUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalColumns': ?additionalColumns,
@@ -105,6 +118,59 @@ sealed class XmlSourceResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    XmlSourceResponseStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAmazonS3CompatibleReadSettingsResponse(
+        item,
+      ),
+    AmazonS3ReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAmazonS3ReadSettingsResponse(item),
+    AzureBlobFSReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAzureBlobFSReadSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAzureBlobStorageReadSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAzureDataLakeStoreReadSettingsResponse(
+        item,
+      ),
+    AzureFileStorageReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsAzureFileStorageReadSettingsResponse(
+        item,
+      ),
+    FileServerReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsFileServerReadSettingsResponse(item),
+    FtpReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsFtpReadSettingsResponse(item),
+    GoogleCloudStorageReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsGoogleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    HdfsReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsHdfsReadSettingsResponse(item),
+    HttpReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsHttpReadSettingsResponse(item),
+    LakeHouseReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsLakeHouseReadSettingsResponse(item),
+    OracleCloudStorageReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsOracleCloudStorageReadSettingsResponse(
+        item,
+      ),
+    SftpReadSettingsResponse item =>
+      XmlSourceResponseStoreSettingsUnionAsSftpReadSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      XmlSourceResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid XmlSourceResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

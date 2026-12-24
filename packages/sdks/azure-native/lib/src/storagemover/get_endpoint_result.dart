@@ -26,6 +26,10 @@ class const GetEndpointResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetEndpointResultPropertiesUnion? get propertiesValue => pulumi
+      .decodeOptional(properties, GetEndpointResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,6 +69,33 @@ sealed class GetEndpointResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetEndpointResultPropertiesUnion item => item,
+    AzureStorageBlobContainerEndpointPropertiesResponse item =>
+      GetEndpointResultPropertiesUnionAsAzureStorageBlobContainerEndpointPropertiesResponse(
+        item,
+      ),
+    AzureStorageSmbFileShareEndpointPropertiesResponse item =>
+      GetEndpointResultPropertiesUnionAsAzureStorageSmbFileShareEndpointPropertiesResponse(
+        item,
+      ),
+    NfsMountEndpointPropertiesResponse item =>
+      GetEndpointResultPropertiesUnionAsNfsMountEndpointPropertiesResponse(
+        item,
+      ),
+    SmbMountEndpointPropertiesResponse item =>
+      GetEndpointResultPropertiesUnionAsSmbMountEndpointPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetEndpointResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetEndpointResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
     'AzureStorageBlobContainer' =>

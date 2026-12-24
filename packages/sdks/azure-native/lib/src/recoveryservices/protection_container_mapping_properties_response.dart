@@ -40,6 +40,25 @@ class const ProtectionContainerMappingPropertiesResponse({
   /// Paired protection container ARM ID.
   final pulumi.Input<String?>? targetProtectionContainerId,
 }) {
+  /// Typed view of [providerSpecificDetails].
+  pulumi.Output<
+    ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion?
+  >?
+  get providerSpecificDetailsValue => switch (providerSpecificDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'health': ?health,
@@ -123,6 +142,32 @@ sealed class ProtectionContainerMappingPropertiesResponseProviderSpecificDetails
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion
+    item =>
+      item,
+    A2AProtectionContainerMappingDetailsResponse item =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsA2AProtectionContainerMappingDetailsResponse(
+        item,
+      ),
+    InMageRcmProtectionContainerMappingDetailsResponse item =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmProtectionContainerMappingDetailsResponse(
+        item,
+      ),
+    VMwareCbtProtectionContainerMappingDetailsResponse item =>
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnionAsVMwareCbtProtectionContainerMappingDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectionContainerMappingPropertiesResponseProviderSpecificDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

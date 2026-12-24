@@ -44,6 +44,32 @@ class const ZendeskLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<ZendeskLinkedServiceApiTokenUnion?>? get apiTokenValue =>
+      switch (apiToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ZendeskLinkedServiceApiTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ZendeskLinkedServiceApiTokenUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [password].
+  pulumi.Output<ZendeskLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ZendeskLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ZendeskLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -124,6 +150,20 @@ sealed class ZendeskLinkedServiceApiTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    ZendeskLinkedServiceApiTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ZendeskLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => ZendeskLinkedServiceApiTokenUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ZendeskLinkedServiceApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ZendeskLinkedServiceApiTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       ZendeskLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(
@@ -165,6 +205,20 @@ sealed class ZendeskLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ZendeskLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ZendeskLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => ZendeskLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ZendeskLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ZendeskLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

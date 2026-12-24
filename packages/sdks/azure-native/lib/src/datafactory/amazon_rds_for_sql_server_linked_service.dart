@@ -102,6 +102,19 @@ class const AmazonRdsForSqlServerLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<AmazonRdsForSqlServerLinkedServicePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AmazonRdsForSqlServerLinkedServicePasswordUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonRdsForSqlServerLinkedServicePasswordUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alwaysEncryptedSettings':
@@ -274,6 +287,23 @@ sealed class AmazonRdsForSqlServerLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonRdsForSqlServerLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AmazonRdsForSqlServerLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AmazonRdsForSqlServerLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonRdsForSqlServerLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonRdsForSqlServerLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

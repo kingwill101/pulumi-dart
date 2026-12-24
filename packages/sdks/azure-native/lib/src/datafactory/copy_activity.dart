@@ -243,6 +243,20 @@ class const CopyActivity({
   /// Whether to enable Data Consistency validation. Type: boolean (or Expression with resultType boolean).
   final pulumi.Input<dynamic>? validateDataConsistency,
 }) {
+  /// Typed view of [sink].
+  pulumi.Output<CopyActivitySinkUnion> get sinkValue =>
+      pulumi.decodeUnionInput<CopyActivitySinkUnion>(
+        sink,
+        CopyActivitySinkUnion.fromValue,
+      );
+
+  /// Typed view of [source].
+  pulumi.Output<CopyActivitySourceUnion> get sourceValue =>
+      pulumi.decodeUnionInput<CopyActivitySourceUnion>(
+        source,
+        CopyActivitySourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataIntegrationUnits': ?dataIntegrationUnits,
@@ -451,6 +465,74 @@ sealed class CopyActivitySinkUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CopyActivitySinkUnion item => item,
+    AvroSink item => CopyActivitySinkUnionAsAvroSink(item),
+    AzureBlobFSSink item => CopyActivitySinkUnionAsAzureBlobFSSink(item),
+    AzureDataExplorerSink item => CopyActivitySinkUnionAsAzureDataExplorerSink(
+      item,
+    ),
+    AzureDataLakeStoreSink item =>
+      CopyActivitySinkUnionAsAzureDataLakeStoreSink(item),
+    AzureDatabricksDeltaLakeSink item =>
+      CopyActivitySinkUnionAsAzureDatabricksDeltaLakeSink(item),
+    AzureMySqlSink item => CopyActivitySinkUnionAsAzureMySqlSink(item),
+    AzurePostgreSqlSink item => CopyActivitySinkUnionAsAzurePostgreSqlSink(
+      item,
+    ),
+    AzureQueueSink item => CopyActivitySinkUnionAsAzureQueueSink(item),
+    AzureSearchIndexSink item => CopyActivitySinkUnionAsAzureSearchIndexSink(
+      item,
+    ),
+    AzureSqlSink item => CopyActivitySinkUnionAsAzureSqlSink(item),
+    AzureTableSink item => CopyActivitySinkUnionAsAzureTableSink(item),
+    BinarySink item => CopyActivitySinkUnionAsBinarySink(item),
+    BlobSink item => CopyActivitySinkUnionAsBlobSink(item),
+    CommonDataServiceForAppsSink item =>
+      CopyActivitySinkUnionAsCommonDataServiceForAppsSink(item),
+    CosmosDbMongoDbApiSink item =>
+      CopyActivitySinkUnionAsCosmosDbMongoDbApiSink(item),
+    CosmosDbSqlApiSink item => CopyActivitySinkUnionAsCosmosDbSqlApiSink(item),
+    DelimitedTextSink item => CopyActivitySinkUnionAsDelimitedTextSink(item),
+    DocumentDbCollectionSink item =>
+      CopyActivitySinkUnionAsDocumentDbCollectionSink(item),
+    DynamicsCrmSink item => CopyActivitySinkUnionAsDynamicsCrmSink(item),
+    DynamicsSink item => CopyActivitySinkUnionAsDynamicsSink(item),
+    FileSystemSink item => CopyActivitySinkUnionAsFileSystemSink(item),
+    IcebergSink item => CopyActivitySinkUnionAsIcebergSink(item),
+    InformixSink item => CopyActivitySinkUnionAsInformixSink(item),
+    JsonSink item => CopyActivitySinkUnionAsJsonSink(item),
+    LakeHouseTableSink item => CopyActivitySinkUnionAsLakeHouseTableSink(item),
+    MicrosoftAccessSink item => CopyActivitySinkUnionAsMicrosoftAccessSink(
+      item,
+    ),
+    MongoDbAtlasSink item => CopyActivitySinkUnionAsMongoDbAtlasSink(item),
+    MongoDbV2Sink item => CopyActivitySinkUnionAsMongoDbV2Sink(item),
+    OdbcSink item => CopyActivitySinkUnionAsOdbcSink(item),
+    OracleSink item => CopyActivitySinkUnionAsOracleSink(item),
+    OrcSink item => CopyActivitySinkUnionAsOrcSink(item),
+    ParquetSink item => CopyActivitySinkUnionAsParquetSink(item),
+    RestSink item => CopyActivitySinkUnionAsRestSink(item),
+    SalesforceServiceCloudSink item =>
+      CopyActivitySinkUnionAsSalesforceServiceCloudSink(item),
+    SalesforceServiceCloudV2Sink item =>
+      CopyActivitySinkUnionAsSalesforceServiceCloudV2Sink(item),
+    SalesforceSink item => CopyActivitySinkUnionAsSalesforceSink(item),
+    SalesforceV2Sink item => CopyActivitySinkUnionAsSalesforceV2Sink(item),
+    SapCloudForCustomerSink item =>
+      CopyActivitySinkUnionAsSapCloudForCustomerSink(item),
+    SnowflakeSink item => CopyActivitySinkUnionAsSnowflakeSink(item),
+    SnowflakeV2Sink item => CopyActivitySinkUnionAsSnowflakeV2Sink(item),
+    SqlDWSink item => CopyActivitySinkUnionAsSqlDWSink(item),
+    SqlMISink item => CopyActivitySinkUnionAsSqlMISink(item),
+    SqlServerSink item => CopyActivitySinkUnionAsSqlServerSink(item),
+    SqlSink item => CopyActivitySinkUnionAsSqlSink(item),
+    TeradataSink item => CopyActivitySinkUnionAsTeradataSink(item),
+    WarehouseSink item => CopyActivitySinkUnionAsWarehouseSink(item),
+    Map map => pulumi.decodeObject(map, CopyActivitySinkUnion.fromMap),
+    _ => throw FormatException('Invalid CopyActivitySinkUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroSink' => CopyActivitySinkUnionAsAvroSink(AvroSink.fromMap(map)),
@@ -944,6 +1026,155 @@ sealed class CopyActivitySourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CopyActivitySourceUnion item => item,
+    AmazonMWSSource item => CopyActivitySourceUnionAsAmazonMWSSource(item),
+    AmazonRdsForOracleSource item =>
+      CopyActivitySourceUnionAsAmazonRdsForOracleSource(item),
+    AmazonRdsForSqlServerSource item =>
+      CopyActivitySourceUnionAsAmazonRdsForSqlServerSource(item),
+    AmazonRedshiftSource item => CopyActivitySourceUnionAsAmazonRedshiftSource(
+      item,
+    ),
+    AvroSource item => CopyActivitySourceUnionAsAvroSource(item),
+    AzureBlobFSSource item => CopyActivitySourceUnionAsAzureBlobFSSource(item),
+    AzureDataExplorerSource item =>
+      CopyActivitySourceUnionAsAzureDataExplorerSource(item),
+    AzureDataLakeStoreSource item =>
+      CopyActivitySourceUnionAsAzureDataLakeStoreSource(item),
+    AzureDatabricksDeltaLakeSource item =>
+      CopyActivitySourceUnionAsAzureDatabricksDeltaLakeSource(item),
+    AzureMariaDBSource item => CopyActivitySourceUnionAsAzureMariaDBSource(
+      item,
+    ),
+    AzureMySqlSource item => CopyActivitySourceUnionAsAzureMySqlSource(item),
+    AzurePostgreSqlSource item =>
+      CopyActivitySourceUnionAsAzurePostgreSqlSource(item),
+    AzureSqlSource item => CopyActivitySourceUnionAsAzureSqlSource(item),
+    AzureTableSource item => CopyActivitySourceUnionAsAzureTableSource(item),
+    BinarySource item => CopyActivitySourceUnionAsBinarySource(item),
+    BlobSource item => CopyActivitySourceUnionAsBlobSource(item),
+    CassandraSource item => CopyActivitySourceUnionAsCassandraSource(item),
+    CommonDataServiceForAppsSource item =>
+      CopyActivitySourceUnionAsCommonDataServiceForAppsSource(item),
+    ConcurSource item => CopyActivitySourceUnionAsConcurSource(item),
+    CosmosDbMongoDbApiSource item =>
+      CopyActivitySourceUnionAsCosmosDbMongoDbApiSource(item),
+    CosmosDbSqlApiSource item => CopyActivitySourceUnionAsCosmosDbSqlApiSource(
+      item,
+    ),
+    CouchbaseSource item => CopyActivitySourceUnionAsCouchbaseSource(item),
+    Db2Source item => CopyActivitySourceUnionAsDb2Source(item),
+    DelimitedTextSource item => CopyActivitySourceUnionAsDelimitedTextSource(
+      item,
+    ),
+    DocumentDbCollectionSource item =>
+      CopyActivitySourceUnionAsDocumentDbCollectionSource(item),
+    DrillSource item => CopyActivitySourceUnionAsDrillSource(item),
+    DynamicsAXSource item => CopyActivitySourceUnionAsDynamicsAXSource(item),
+    DynamicsCrmSource item => CopyActivitySourceUnionAsDynamicsCrmSource(item),
+    DynamicsSource item => CopyActivitySourceUnionAsDynamicsSource(item),
+    EloquaSource item => CopyActivitySourceUnionAsEloquaSource(item),
+    ExcelSource item => CopyActivitySourceUnionAsExcelSource(item),
+    FileSystemSource item => CopyActivitySourceUnionAsFileSystemSource(item),
+    GoogleAdWordsSource item => CopyActivitySourceUnionAsGoogleAdWordsSource(
+      item,
+    ),
+    GoogleBigQuerySource item => CopyActivitySourceUnionAsGoogleBigQuerySource(
+      item,
+    ),
+    GoogleBigQueryV2Source item =>
+      CopyActivitySourceUnionAsGoogleBigQueryV2Source(item),
+    GreenplumSource item => CopyActivitySourceUnionAsGreenplumSource(item),
+    HBaseSource item => CopyActivitySourceUnionAsHBaseSource(item),
+    HdfsSource item => CopyActivitySourceUnionAsHdfsSource(item),
+    HiveSource item => CopyActivitySourceUnionAsHiveSource(item),
+    HttpSource item => CopyActivitySourceUnionAsHttpSource(item),
+    HubspotSource item => CopyActivitySourceUnionAsHubspotSource(item),
+    ImpalaSource item => CopyActivitySourceUnionAsImpalaSource(item),
+    InformixSource item => CopyActivitySourceUnionAsInformixSource(item),
+    JiraSource item => CopyActivitySourceUnionAsJiraSource(item),
+    JsonSource item => CopyActivitySourceUnionAsJsonSource(item),
+    LakeHouseTableSource item => CopyActivitySourceUnionAsLakeHouseTableSource(
+      item,
+    ),
+    MagentoSource item => CopyActivitySourceUnionAsMagentoSource(item),
+    MariaDBSource item => CopyActivitySourceUnionAsMariaDBSource(item),
+    MarketoSource item => CopyActivitySourceUnionAsMarketoSource(item),
+    MicrosoftAccessSource item =>
+      CopyActivitySourceUnionAsMicrosoftAccessSource(item),
+    MongoDbAtlasSource item => CopyActivitySourceUnionAsMongoDbAtlasSource(
+      item,
+    ),
+    MongoDbSource item => CopyActivitySourceUnionAsMongoDbSource(item),
+    MongoDbV2Source item => CopyActivitySourceUnionAsMongoDbV2Source(item),
+    MySqlSource item => CopyActivitySourceUnionAsMySqlSource(item),
+    NetezzaSource item => CopyActivitySourceUnionAsNetezzaSource(item),
+    ODataSource item => CopyActivitySourceUnionAsODataSource(item),
+    OdbcSource item => CopyActivitySourceUnionAsOdbcSource(item),
+    Office365Source item => CopyActivitySourceUnionAsOffice365Source(item),
+    OracleServiceCloudSource item =>
+      CopyActivitySourceUnionAsOracleServiceCloudSource(item),
+    OracleSource item => CopyActivitySourceUnionAsOracleSource(item),
+    OrcSource item => CopyActivitySourceUnionAsOrcSource(item),
+    ParquetSource item => CopyActivitySourceUnionAsParquetSource(item),
+    PaypalSource item => CopyActivitySourceUnionAsPaypalSource(item),
+    PhoenixSource item => CopyActivitySourceUnionAsPhoenixSource(item),
+    PostgreSqlSource item => CopyActivitySourceUnionAsPostgreSqlSource(item),
+    PostgreSqlV2Source item => CopyActivitySourceUnionAsPostgreSqlV2Source(
+      item,
+    ),
+    PrestoSource item => CopyActivitySourceUnionAsPrestoSource(item),
+    QuickBooksSource item => CopyActivitySourceUnionAsQuickBooksSource(item),
+    RelationalSource item => CopyActivitySourceUnionAsRelationalSource(item),
+    ResponsysSource item => CopyActivitySourceUnionAsResponsysSource(item),
+    RestSource item => CopyActivitySourceUnionAsRestSource(item),
+    SalesforceMarketingCloudSource item =>
+      CopyActivitySourceUnionAsSalesforceMarketingCloudSource(item),
+    SalesforceServiceCloudSource item =>
+      CopyActivitySourceUnionAsSalesforceServiceCloudSource(item),
+    SalesforceServiceCloudV2Source item =>
+      CopyActivitySourceUnionAsSalesforceServiceCloudV2Source(item),
+    SalesforceSource item => CopyActivitySourceUnionAsSalesforceSource(item),
+    SalesforceV2Source item => CopyActivitySourceUnionAsSalesforceV2Source(
+      item,
+    ),
+    SapBwSource item => CopyActivitySourceUnionAsSapBwSource(item),
+    SapCloudForCustomerSource item =>
+      CopyActivitySourceUnionAsSapCloudForCustomerSource(item),
+    SapEccSource item => CopyActivitySourceUnionAsSapEccSource(item),
+    SapHanaSource item => CopyActivitySourceUnionAsSapHanaSource(item),
+    SapOdpSource item => CopyActivitySourceUnionAsSapOdpSource(item),
+    SapOpenHubSource item => CopyActivitySourceUnionAsSapOpenHubSource(item),
+    SapTableSource item => CopyActivitySourceUnionAsSapTableSource(item),
+    ServiceNowSource item => CopyActivitySourceUnionAsServiceNowSource(item),
+    ServiceNowV2Source item => CopyActivitySourceUnionAsServiceNowV2Source(
+      item,
+    ),
+    SharePointOnlineListSource item =>
+      CopyActivitySourceUnionAsSharePointOnlineListSource(item),
+    ShopifySource item => CopyActivitySourceUnionAsShopifySource(item),
+    SnowflakeSource item => CopyActivitySourceUnionAsSnowflakeSource(item),
+    SnowflakeV2Source item => CopyActivitySourceUnionAsSnowflakeV2Source(item),
+    SparkSource item => CopyActivitySourceUnionAsSparkSource(item),
+    SqlDWSource item => CopyActivitySourceUnionAsSqlDWSource(item),
+    SqlMISource item => CopyActivitySourceUnionAsSqlMISource(item),
+    SqlServerSource item => CopyActivitySourceUnionAsSqlServerSource(item),
+    SqlSource item => CopyActivitySourceUnionAsSqlSource(item),
+    SquareSource item => CopyActivitySourceUnionAsSquareSource(item),
+    SybaseSource item => CopyActivitySourceUnionAsSybaseSource(item),
+    TabularSource item => CopyActivitySourceUnionAsTabularSource(item),
+    TeradataSource item => CopyActivitySourceUnionAsTeradataSource(item),
+    VerticaSource item => CopyActivitySourceUnionAsVerticaSource(item),
+    WarehouseSource item => CopyActivitySourceUnionAsWarehouseSource(item),
+    WebSource item => CopyActivitySourceUnionAsWebSource(item),
+    XeroSource item => CopyActivitySourceUnionAsXeroSource(item),
+    XmlSource item => CopyActivitySourceUnionAsXmlSource(item),
+    ZohoSource item => CopyActivitySourceUnionAsZohoSource(item),
+    Map map => pulumi.decodeObject(map, CopyActivitySourceUnion.fromMap),
+    _ => throw FormatException('Invalid CopyActivitySourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSSource' => CopyActivitySourceUnionAsAmazonMWSSource(

@@ -142,6 +142,32 @@ class CommandJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [distribution].
+  pulumi.Output<CommandJobResponseDistributionUnion?>? get distributionValue =>
+      switch (distribution) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<CommandJobResponseDistributionUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : CommandJobResponseDistributionUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [identity].
+  pulumi.Output<CommandJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<CommandJobResponseIdentityUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : CommandJobResponseIdentityUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codeId': ?codeId,
@@ -293,6 +319,22 @@ sealed class CommandJobResponseDistributionUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobResponseDistributionUnion item => item,
+    MpiResponse item => CommandJobResponseDistributionUnionAsMpiResponse(item),
+    PyTorchResponse item =>
+      CommandJobResponseDistributionUnionAsPyTorchResponse(item),
+    TensorFlowResponse item =>
+      CommandJobResponseDistributionUnionAsTensorFlowResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CommandJobResponseDistributionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CommandJobResponseDistributionUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['distributionType']) {
         'Mpi' => CommandJobResponseDistributionUnionAsMpiResponse(
@@ -347,6 +389,22 @@ sealed class CommandJobResponseIdentityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => CommandJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      CommandJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      CommandJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CommandJobResponseIdentityUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid CommandJobResponseIdentityUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => CommandJobResponseIdentityUnionAsAmlTokenResponse(

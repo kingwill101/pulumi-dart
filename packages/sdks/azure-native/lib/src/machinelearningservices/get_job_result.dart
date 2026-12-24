@@ -27,6 +27,10 @@ class const GetJobResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetJobResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(properties, GetJobResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -66,6 +70,26 @@ sealed class GetJobResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetJobResultPropertiesUnion item => item,
+    AutoMLJobResponse item => GetJobResultPropertiesUnionAsAutoMLJobResponse(
+      item,
+    ),
+    CommandJobResponse item => GetJobResultPropertiesUnionAsCommandJobResponse(
+      item,
+    ),
+    PipelineJobResponse item =>
+      GetJobResultPropertiesUnionAsPipelineJobResponse(item),
+    SparkJobResponse item => GetJobResultPropertiesUnionAsSparkJobResponse(
+      item,
+    ),
+    SweepJobResponse item => GetJobResultPropertiesUnionAsSweepJobResponse(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, GetJobResultPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid GetJobResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'AutoML' => GetJobResultPropertiesUnionAsAutoMLJobResponse(

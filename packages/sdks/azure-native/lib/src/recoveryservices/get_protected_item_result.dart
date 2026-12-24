@@ -40,6 +40,13 @@ class const GetProtectedItemResult({
   /// Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetProtectedItemResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetProtectedItemResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -83,6 +90,65 @@ sealed class GetProtectedItemResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProtectedItemResultPropertiesUnion item => item,
+    AzureFileshareProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureFileshareProtectedItemResponse(
+        item,
+      ),
+    AzureIaaSVMProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureIaaSVMProtectedItemResponse(
+        item,
+      ),
+    AzureVmWorkloadProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureVmWorkloadProtectedItemResponse(
+        item,
+      ),
+    AzureVmWorkloadSAPAseDatabaseProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureVmWorkloadSAPAseDatabaseProtectedItemResponse(
+        item,
+      ),
+    AzureVmWorkloadSAPHanaDBInstanceProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureVmWorkloadSAPHanaDBInstanceProtectedItemResponse(
+        item,
+      ),
+    AzureVmWorkloadSAPHanaDatabaseProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureVmWorkloadSAPHanaDatabaseProtectedItemResponse(
+        item,
+      ),
+    AzureVmWorkloadSQLDatabaseProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureVmWorkloadSQLDatabaseProtectedItemResponse(
+        item,
+      ),
+    DPMProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsDPMProtectedItemResponse(item),
+    GenericProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsGenericProtectedItemResponse(item),
+    MabFileFolderProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsMabFileFolderProtectedItemResponse(
+        item,
+      ),
+    AzureIaaSClassicComputeVMProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureIaaSClassicComputeVMProtectedItemResponse(
+        item,
+      ),
+    AzureIaaSComputeVMProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureIaaSComputeVMProtectedItemResponse(
+        item,
+      ),
+    AzureSqlProtectedItemResponse item =>
+      GetProtectedItemResultPropertiesUnionAsAzureSqlProtectedItemResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProtectedItemResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProtectedItemResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

@@ -58,6 +58,19 @@ class const HDInsightLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<HDInsightLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<HDInsightLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : HDInsightLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -172,6 +185,22 @@ sealed class HDInsightLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HDInsightLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HDInsightLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HDInsightLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      HDInsightLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HDInsightLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

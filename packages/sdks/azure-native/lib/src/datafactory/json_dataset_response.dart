@@ -55,6 +55,13 @@ class const JsonDatasetResponse({
   /// Expected value is 'Json'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<JsonDatasetResponseLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<JsonDatasetResponseLocationUnion>(
+        location,
+        JsonDatasetResponseLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -145,6 +152,53 @@ sealed class JsonDatasetResponseLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JsonDatasetResponseLocationUnion item => item,
+    AmazonS3CompatibleLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(
+        item,
+      ),
+    AmazonS3LocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAmazonS3LocationResponse(item),
+    AzureBlobFSLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(item),
+    AzureBlobStorageLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(item),
+    AzureDataLakeStoreLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(
+        item,
+      ),
+    AzureFileStorageLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(item),
+    FileServerLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsFileServerLocationResponse(item),
+    FtpServerLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsFtpServerLocationResponse(item),
+    GoogleCloudStorageLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(
+        item,
+      ),
+    HdfsLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsHdfsLocationResponse(item),
+    HttpServerLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsHttpServerLocationResponse(item),
+    LakeHouseLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsLakeHouseLocationResponse(item),
+    OracleCloudStorageLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(
+        item,
+      ),
+    SftpLocationResponse item =>
+      JsonDatasetResponseLocationUnionAsSftpLocationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      JsonDatasetResponseLocationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JsonDatasetResponseLocationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

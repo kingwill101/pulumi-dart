@@ -20,6 +20,18 @@ class const InputArgsType({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<InputArgsTypePropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<InputArgsTypePropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : InputArgsTypePropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inputName': ?inputName,
@@ -60,6 +72,16 @@ sealed class InputArgsTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    InputArgsTypePropertiesUnion item => item,
+    ReferenceInputProperties item =>
+      InputArgsTypePropertiesUnionAsReferenceInputProperties(item),
+    StreamInputProperties item =>
+      InputArgsTypePropertiesUnionAsStreamInputProperties(item),
+    Map map => pulumi.decodeObject(map, InputArgsTypePropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid InputArgsTypePropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Reference' => InputArgsTypePropertiesUnionAsReferenceInputProperties(

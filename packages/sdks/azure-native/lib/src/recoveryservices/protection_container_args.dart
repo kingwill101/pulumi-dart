@@ -42,6 +42,19 @@ class const ProtectionContainerArgs({
   /// The name of the recovery services vault.
   required final pulumi.Input<String> vaultName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ProtectionContainerArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ProtectionContainerArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ProtectionContainerArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -94,6 +107,49 @@ sealed class ProtectionContainerArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectionContainerArgsPropertiesUnion item => item,
+    AzureBackupServerContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureBackupServerContainer(item),
+    AzureSqlContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureSqlContainer(item),
+    AzureWorkloadContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureWorkloadContainer(item),
+    DpmContainer item => ProtectionContainerArgsPropertiesUnionAsDpmContainer(
+      item,
+    ),
+    GenericContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsGenericContainer(item),
+    IaaSVMContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsIaaSVMContainer(item),
+    AzureIaaSClassicComputeVMContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureIaaSClassicComputeVMContainer(
+        item,
+      ),
+    AzureIaaSComputeVMContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureIaaSComputeVMContainer(item),
+    AzureSQLAGWorkloadContainerProtectionContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainer(
+        item,
+      ),
+    AzureStorageContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureStorageContainer(item),
+    AzureVMAppContainerProtectionContainer item =>
+      ProtectionContainerArgsPropertiesUnionAsAzureVMAppContainerProtectionContainer(
+        item,
+      ),
+    MabContainer item => ProtectionContainerArgsPropertiesUnionAsMabContainer(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectionContainerArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectionContainerArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['containerType']) {
     'AzureBackupServerContainer' =>

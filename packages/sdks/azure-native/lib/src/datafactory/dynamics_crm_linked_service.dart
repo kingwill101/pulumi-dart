@@ -69,6 +69,36 @@ class const DynamicsCrmLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<DynamicsCrmLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DynamicsCrmLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DynamicsCrmLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<DynamicsCrmLinkedServiceServicePrincipalCredentialUnion?>?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        DynamicsCrmLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : DynamicsCrmLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -190,6 +220,22 @@ sealed class DynamicsCrmLinkedServicePasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    DynamicsCrmLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      DynamicsCrmLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => DynamicsCrmLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      DynamicsCrmLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DynamicsCrmLinkedServicePasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       DynamicsCrmLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
@@ -231,6 +277,25 @@ sealed class DynamicsCrmLinkedServiceServicePrincipalCredentialUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DynamicsCrmLinkedServiceServicePrincipalCredentialUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      DynamicsCrmLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      DynamicsCrmLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DynamicsCrmLinkedServiceServicePrincipalCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DynamicsCrmLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

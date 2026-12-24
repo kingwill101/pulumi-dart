@@ -44,6 +44,32 @@ class const TeamDeskLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<TeamDeskLinkedServiceApiTokenUnion?>? get apiTokenValue =>
+      switch (apiToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<TeamDeskLinkedServiceApiTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : TeamDeskLinkedServiceApiTokenUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [password].
+  pulumi.Output<TeamDeskLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<TeamDeskLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : TeamDeskLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -124,6 +150,20 @@ sealed class TeamDeskLinkedServiceApiTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    TeamDeskLinkedServiceApiTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      TeamDeskLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => TeamDeskLinkedServiceApiTokenUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      TeamDeskLinkedServiceApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TeamDeskLinkedServiceApiTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       TeamDeskLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(
@@ -165,6 +205,20 @@ sealed class TeamDeskLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TeamDeskLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      TeamDeskLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => TeamDeskLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      TeamDeskLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TeamDeskLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

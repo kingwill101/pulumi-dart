@@ -74,6 +74,14 @@ class AzureDataLakeGen2Datastore {
   }) : serviceDataAccessAuthIdentity =
            serviceDataAccessAuthIdentity ?? pulumi.Input.fromValue('None');
 
+  /// Typed view of [credentials].
+  pulumi.Output<AzureDataLakeGen2DatastoreCredentialsUnion>
+  get credentialsValue =>
+      pulumi.decodeUnionInput<AzureDataLakeGen2DatastoreCredentialsUnion>(
+        credentials,
+        AzureDataLakeGen2DatastoreCredentialsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -146,6 +154,35 @@ sealed class AzureDataLakeGen2DatastoreCredentialsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureDataLakeGen2DatastoreCredentialsUnion item => item,
+    AccountKeyDatastoreCredentials item =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(
+        item,
+      ),
+    CertificateDatastoreCredentials item =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsCertificateDatastoreCredentials(
+        item,
+      ),
+    NoneDatastoreCredentials item =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsNoneDatastoreCredentials(
+        item,
+      ),
+    SasDatastoreCredentials item =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsSasDatastoreCredentials(item),
+    ServicePrincipalDatastoreCredentials item =>
+      AzureDataLakeGen2DatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureDataLakeGen2DatastoreCredentialsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureDataLakeGen2DatastoreCredentialsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
     'AccountKey' =>

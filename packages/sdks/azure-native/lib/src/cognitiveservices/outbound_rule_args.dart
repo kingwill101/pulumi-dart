@@ -24,6 +24,13 @@ class const OutboundRuleArgs({
   /// Name of the cognitive services account managed network outbound rule
   final pulumi.Input<String?>? ruleName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<OutboundRuleArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<OutboundRuleArgsPropertiesUnion>(
+        properties,
+        OutboundRuleArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -64,6 +71,22 @@ sealed class OutboundRuleArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutboundRuleArgsPropertiesUnion item => item,
+    FqdnOutboundRule item => OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(
+      item,
+    ),
+    PrivateEndpointOutboundRule item =>
+      OutboundRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(item),
+    ServiceTagOutboundRule item =>
+      OutboundRuleArgsPropertiesUnionAsServiceTagOutboundRule(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OutboundRuleArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid OutboundRuleArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FQDN' => OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(

@@ -22,6 +22,19 @@ class const EdgeMachineJobArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<EdgeMachineJobArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<EdgeMachineJobArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : EdgeMachineJobArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeMachineName': edgeMachineName,
@@ -63,6 +76,29 @@ sealed class EdgeMachineJobArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EdgeMachineJobArgsPropertiesUnion item => item,
+    EdgeMachineCollectLogJobProperties item =>
+      EdgeMachineJobArgsPropertiesUnionAsEdgeMachineCollectLogJobProperties(
+        item,
+      ),
+    DownloadOsJobProperties item =>
+      EdgeMachineJobArgsPropertiesUnionAsDownloadOsJobProperties(item),
+    ProvisionOsJobProperties item =>
+      EdgeMachineJobArgsPropertiesUnionAsProvisionOsJobProperties(item),
+    EdgeMachineRemoteSupportJobProperties item =>
+      EdgeMachineJobArgsPropertiesUnionAsEdgeMachineRemoteSupportJobProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EdgeMachineJobArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EdgeMachineJobArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'CollectLog' =>

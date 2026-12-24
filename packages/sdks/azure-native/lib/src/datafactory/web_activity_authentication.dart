@@ -27,6 +27,32 @@ class const WebActivityAuthentication({
   /// Web activity authentication user name for basic authentication or ClientID when used for ServicePrincipal. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? username,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<WebActivityAuthenticationPasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<WebActivityAuthenticationPasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : WebActivityAuthenticationPasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [pfx].
+  pulumi.Output<WebActivityAuthenticationPfxUnion?>? get pfxValue =>
+      switch (pfx) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<WebActivityAuthenticationPfxUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : WebActivityAuthenticationPfxUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credential':
@@ -73,6 +99,24 @@ sealed class WebActivityAuthenticationPasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    WebActivityAuthenticationPasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      WebActivityAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item => WebActivityAuthenticationPasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebActivityAuthenticationPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebActivityAuthenticationPasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       WebActivityAuthenticationPasswordUnionAsAzureKeyVaultSecretReference(
@@ -114,6 +158,20 @@ sealed class WebActivityAuthenticationPfxUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebActivityAuthenticationPfxUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      WebActivityAuthenticationPfxUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => WebActivityAuthenticationPfxUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      WebActivityAuthenticationPfxUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebActivityAuthenticationPfxUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

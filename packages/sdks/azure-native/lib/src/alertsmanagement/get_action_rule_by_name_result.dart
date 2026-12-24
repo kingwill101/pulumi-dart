@@ -27,6 +27,13 @@ class const GetActionRuleByNameResult({
   /// Azure resource type
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetActionRuleByNameResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetActionRuleByNameResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -68,6 +75,23 @@ sealed class GetActionRuleByNameResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetActionRuleByNameResultPropertiesUnion item => item,
+    ActionGroupResponse item =>
+      GetActionRuleByNameResultPropertiesUnionAsActionGroupResponse(item),
+    DiagnosticsResponse item =>
+      GetActionRuleByNameResultPropertiesUnionAsDiagnosticsResponse(item),
+    SuppressionResponse item =>
+      GetActionRuleByNameResultPropertiesUnionAsSuppressionResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetActionRuleByNameResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetActionRuleByNameResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ActionGroup' =>

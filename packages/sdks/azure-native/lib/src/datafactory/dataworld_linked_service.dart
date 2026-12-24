@@ -32,6 +32,13 @@ class const DataworldLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<DataworldLinkedServiceApiTokenUnion> get apiTokenValue =>
+      pulumi.decodeUnionInput<DataworldLinkedServiceApiTokenUnion>(
+        apiToken,
+        DataworldLinkedServiceApiTokenUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -100,6 +107,22 @@ sealed class DataworldLinkedServiceApiTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataworldLinkedServiceApiTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      DataworldLinkedServiceApiTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => DataworldLinkedServiceApiTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataworldLinkedServiceApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataworldLinkedServiceApiTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

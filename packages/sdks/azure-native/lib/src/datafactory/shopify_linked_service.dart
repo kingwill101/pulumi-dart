@@ -44,6 +44,19 @@ class const ShopifyLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<ShopifyLinkedServiceAccessTokenUnion?>? get accessTokenValue =>
+      switch (accessToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ShopifyLinkedServiceAccessTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ShopifyLinkedServiceAccessTokenUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -132,6 +145,22 @@ sealed class ShopifyLinkedServiceAccessTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ShopifyLinkedServiceAccessTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      ShopifyLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => ShopifyLinkedServiceAccessTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      ShopifyLinkedServiceAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ShopifyLinkedServiceAccessTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

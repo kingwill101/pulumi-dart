@@ -30,6 +30,13 @@ class const GetConfigurationGroupValueResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetConfigurationGroupValueResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetConfigurationGroupValueResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -76,6 +83,25 @@ sealed class GetConfigurationGroupValueResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConfigurationGroupValueResultPropertiesUnion item => item,
+    ConfigurationValueWithoutSecretsResponse item =>
+      GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithoutSecretsResponse(
+        item,
+      ),
+    ConfigurationValueWithSecretsResponse item =>
+      GetConfigurationGroupValueResultPropertiesUnionAsConfigurationValueWithSecretsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConfigurationGroupValueResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetConfigurationGroupValueResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

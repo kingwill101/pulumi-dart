@@ -47,6 +47,14 @@ class const OracleServiceCloudLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<OracleServiceCloudLinkedServicePasswordUnion>
+  get passwordValue =>
+      pulumi.decodeUnionInput<OracleServiceCloudLinkedServicePasswordUnion>(
+        password,
+        OracleServiceCloudLinkedServicePasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -134,6 +142,23 @@ sealed class OracleServiceCloudLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OracleServiceCloudLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      OracleServiceCloudLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      OracleServiceCloudLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OracleServiceCloudLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OracleServiceCloudLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

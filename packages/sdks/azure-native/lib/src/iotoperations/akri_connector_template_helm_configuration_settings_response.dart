@@ -26,6 +26,25 @@ class const AkriConnectorTemplateHelmConfigurationSettingsResponse({
   /// The version of the Helm chart.
   required final pulumi.Input<String> version,
 }) {
+  /// Typed view of [registrySettings].
+  pulumi.Output<
+    AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion?
+  >?
+  get registrySettingsValue => switch (registrySettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advancedConfiguration':
@@ -75,6 +94,28 @@ sealed class AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySetti
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion
+    item =>
+      item,
+    AkriConnectorTemplateHelmContainerRegistryResponse item =>
+      AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistryResponse(
+        item,
+      ),
+    AkriConnectorTemplateHelmRegistryEndpointRefResponse item =>
+      AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRefResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateHelmConfigurationSettingsResponseRegistrySettingsUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

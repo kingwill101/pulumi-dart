@@ -43,6 +43,23 @@ class const AgenticApplicationPropertiesResponse({
   final pulumi.Input<ApplicationTrafficRoutingPolicyResponse?>?
   trafficRoutingPolicy,
 }) {
+  /// Typed view of [authorizationPolicy].
+  pulumi.Output<AgenticApplicationPropertiesResponseAuthorizationPolicyUnion?>?
+  get authorizationPolicyValue => switch (authorizationPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AgenticApplicationPropertiesResponseAuthorizationPolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AgenticApplicationPropertiesResponseAuthorizationPolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentIdentityBlueprint':
@@ -139,6 +156,29 @@ sealed class AgenticApplicationPropertiesResponseAuthorizationPolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AgenticApplicationPropertiesResponseAuthorizationPolicyUnion item => item,
+    ChannelsBuiltInAuthorizationPolicyResponse item =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsChannelsBuiltInAuthorizationPolicyResponse(
+        item,
+      ),
+    RoleBasedBuiltInAuthorizationPolicyResponse item =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsRoleBasedBuiltInAuthorizationPolicyResponse(
+        item,
+      ),
+    OrganizationSharedBuiltInAuthorizationPolicyResponse item =>
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnionAsOrganizationSharedBuiltInAuthorizationPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AgenticApplicationPropertiesResponseAuthorizationPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AgenticApplicationPropertiesResponseAuthorizationPolicyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Channels' =>

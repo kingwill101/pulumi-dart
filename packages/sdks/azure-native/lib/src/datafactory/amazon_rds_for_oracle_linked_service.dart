@@ -77,6 +77,19 @@ class const AmazonRdsForOracleLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<AmazonRdsForOracleLinkedServicePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AmazonRdsForOracleLinkedServicePasswordUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonRdsForOracleLinkedServicePasswordUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -211,6 +224,23 @@ sealed class AmazonRdsForOracleLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonRdsForOracleLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AmazonRdsForOracleLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AmazonRdsForOracleLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonRdsForOracleLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonRdsForOracleLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -27,6 +27,19 @@ class const SolutionPropertiesResponse({
   /// Gets or sets the tool being used in the solution.
   final pulumi.Input<String?>? tool,
 }) {
+  /// Typed view of [summary].
+  pulumi.Output<SolutionPropertiesResponseSummaryUnion?>? get summaryValue =>
+      switch (summary) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SolutionPropertiesResponseSummaryUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SolutionPropertiesResponseSummaryUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cleanupState': ?cleanupState,
@@ -72,6 +85,25 @@ sealed class SolutionPropertiesResponseSummaryUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SolutionPropertiesResponseSummaryUnion item => item,
+    DatabasesSolutionSummaryResponse item =>
+      SolutionPropertiesResponseSummaryUnionAsDatabasesSolutionSummaryResponse(
+        item,
+      ),
+    ServersSolutionSummaryResponse item =>
+      SolutionPropertiesResponseSummaryUnionAsServersSolutionSummaryResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SolutionPropertiesResponseSummaryUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SolutionPropertiesResponseSummaryUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'Databases' =>

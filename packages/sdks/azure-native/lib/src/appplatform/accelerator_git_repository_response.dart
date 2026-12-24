@@ -26,6 +26,14 @@ class const AcceleratorGitRepositoryResponse({
   /// Git repository URL for the accelerator.
   required final pulumi.Input<String> url,
 }) {
+  /// Typed view of [authSetting].
+  pulumi.Output<AcceleratorGitRepositoryResponseAuthSettingUnion>
+  get authSettingValue =>
+      pulumi.decodeUnionInput<AcceleratorGitRepositoryResponseAuthSettingUnion>(
+        authSetting,
+        AcceleratorGitRepositoryResponseAuthSettingUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authSetting': authSetting,
@@ -64,6 +72,29 @@ sealed class AcceleratorGitRepositoryResponseAuthSettingUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AcceleratorGitRepositoryResponseAuthSettingUnion item => item,
+    AcceleratorBasicAuthSettingResponse item =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorBasicAuthSettingResponse(
+        item,
+      ),
+    AcceleratorPublicSettingResponse item =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorPublicSettingResponse(
+        item,
+      ),
+    AcceleratorSshSettingResponse item =>
+      AcceleratorGitRepositoryResponseAuthSettingUnionAsAcceleratorSshSettingResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AcceleratorGitRepositoryResponseAuthSettingUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AcceleratorGitRepositoryResponseAuthSettingUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'BasicAuth' =>

@@ -50,6 +50,62 @@ class const SharePointOnlineListLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalEmbeddedCert].
+  pulumi.Output<
+    SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion?
+  >?
+  get servicePrincipalEmbeddedCertValue => switch (servicePrincipalEmbeddedCert) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalEmbeddedCertPassword].
+  pulumi.Output<
+    SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+  >?
+  get servicePrincipalEmbeddedCertPasswordValue =>
+      switch (servicePrincipalEmbeddedCertPassword) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<SharePointOnlineListLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        SharePointOnlineListLinkedServiceServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : SharePointOnlineListLinkedServiceServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -147,6 +203,27 @@ sealed class SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion item =>
+      item,
+    AzureKeyVaultSecretReference item =>
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
@@ -189,6 +266,28 @@ sealed class SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswo
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
+    item =>
+      item,
+    AzureKeyVaultSecretReference item =>
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SharePointOnlineListLinkedServiceServicePrincipalEmbeddedCertPasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -234,6 +333,25 @@ sealed class SharePointOnlineListLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SharePointOnlineListLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SharePointOnlineListLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SharePointOnlineListLinkedServiceServicePrincipalKeyUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SharePointOnlineListLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SharePointOnlineListLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

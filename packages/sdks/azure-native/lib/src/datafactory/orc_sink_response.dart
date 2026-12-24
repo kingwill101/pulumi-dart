@@ -39,6 +39,19 @@ class const OrcSinkResponse({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<OrcSinkResponseStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<OrcSinkResponseStoreSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : OrcSinkResponseStoreSettingsUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +119,37 @@ sealed class OrcSinkResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OrcSinkResponseStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(item),
+    AzureBlobStorageWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        item,
+      ),
+    AzureFileStorageWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        item,
+      ),
+    FileServerWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(item),
+    LakeHouseWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(item),
+    SftpWriteSettingsResponse item =>
+      OrcSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OrcSinkResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OrcSinkResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

@@ -15,6 +15,19 @@ class const ComponentSetupResponse({
   /// Expected value is 'ComponentSetup'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [licenseKey].
+  pulumi.Output<ComponentSetupResponseLicenseKeyUnion?>? get licenseKeyValue =>
+      switch (licenseKey) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ComponentSetupResponseLicenseKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ComponentSetupResponseLicenseKeyUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentName': componentName,
@@ -48,6 +61,23 @@ sealed class ComponentSetupResponseLicenseKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ComponentSetupResponseLicenseKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      ComponentSetupResponseLicenseKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      ComponentSetupResponseLicenseKeyUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ComponentSetupResponseLicenseKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ComponentSetupResponseLicenseKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -217,8 +217,9 @@ For a direct property with a complete discriminator mapping to local object
 types, the SDK also generates a sealed union alongside its argument class.
 For example, Azure Native's `DataConnectorPropertiesCredentialsUnion.fromMap`
 selects a credentials variant by the `kind` field. Pass the resulting value
-directly to `DataConnectorProperties(credentials: value)` or use an exhaustive
-`switch` to inspect it. The typed factory throws `FormatException` for an
+directly to `DataConnectorProperties(credentials: value)`. Read the typed
+variant with `await properties.credentialsValue.getValue()` and use an
+exhaustive `switch` to inspect it. The typed factory throws `FormatException` for an
 unknown tag. The original input field still accepts a wire map through
 `.input(...)` for variants introduced by newer providers.
 

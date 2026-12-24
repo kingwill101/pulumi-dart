@@ -50,6 +50,53 @@ class const Office365LinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [servicePrincipalEmbeddedCert].
+  pulumi.Output<
+    Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion?
+  >?
+  get servicePrincipalEmbeddedCertValue => switch (servicePrincipalEmbeddedCert) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalEmbeddedCertPassword].
+  pulumi.Output<
+    Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion?
+  >?
+  get servicePrincipalEmbeddedCertPasswordValue =>
+      switch (servicePrincipalEmbeddedCertPassword) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<Office365LinkedServiceResponseServicePrincipalKeyUnion>
+  get servicePrincipalKeyValue => pulumi
+      .decodeUnionInput<Office365LinkedServiceResponseServicePrincipalKeyUnion>(
+        servicePrincipalKey,
+        Office365LinkedServiceResponseServicePrincipalKeyUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -155,6 +202,26 @@ sealed class Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion item =>
+      item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       Office365LinkedServiceResponseServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -197,6 +264,28 @@ sealed class Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordU
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion
+    item =>
+      item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid Office365LinkedServiceResponseServicePrincipalEmbeddedCertPasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -242,6 +331,25 @@ sealed class Office365LinkedServiceResponseServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    Office365LinkedServiceResponseServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      Office365LinkedServiceResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      Office365LinkedServiceResponseServicePrincipalKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      Office365LinkedServiceResponseServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid Office365LinkedServiceResponseServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

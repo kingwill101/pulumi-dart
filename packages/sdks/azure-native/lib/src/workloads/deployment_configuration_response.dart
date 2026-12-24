@@ -21,6 +21,42 @@ class const DeploymentConfigurationResponse({
   /// The software configuration.
   final pulumi.Input<dynamic>? softwareConfiguration,
 }) {
+  /// Typed view of [infrastructureConfiguration].
+  pulumi.Output<
+    DeploymentConfigurationResponseInfrastructureConfigurationUnion?
+  >?
+  get infrastructureConfigurationValue => switch (infrastructureConfiguration) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        DeploymentConfigurationResponseInfrastructureConfigurationUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : DeploymentConfigurationResponseInfrastructureConfigurationUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [softwareConfiguration].
+  pulumi.Output<DeploymentConfigurationResponseSoftwareConfigurationUnion?>?
+  get softwareConfigurationValue => switch (softwareConfiguration) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        DeploymentConfigurationResponseSoftwareConfigurationUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : DeploymentConfigurationResponseSoftwareConfigurationUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appLocation': ?appLocation,
@@ -62,6 +98,26 @@ sealed class DeploymentConfigurationResponseInfrastructureConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeploymentConfigurationResponseInfrastructureConfigurationUnion item =>
+      item,
+    SingleServerConfigurationResponse item =>
+      DeploymentConfigurationResponseInfrastructureConfigurationUnionAsSingleServerConfigurationResponse(
+        item,
+      ),
+    ThreeTierConfigurationResponse item =>
+      DeploymentConfigurationResponseInfrastructureConfigurationUnionAsThreeTierConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DeploymentConfigurationResponseInfrastructureConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeploymentConfigurationResponseInfrastructureConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['deploymentType']) {
     'SingleServer' =>
@@ -108,6 +164,29 @@ sealed class DeploymentConfigurationResponseSoftwareConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeploymentConfigurationResponseSoftwareConfigurationUnion item => item,
+    ExternalInstallationSoftwareConfigurationResponse item =>
+      DeploymentConfigurationResponseSoftwareConfigurationUnionAsExternalInstallationSoftwareConfigurationResponse(
+        item,
+      ),
+    SAPInstallWithoutOSConfigSoftwareConfigurationResponse item =>
+      DeploymentConfigurationResponseSoftwareConfigurationUnionAsSAPInstallWithoutOSConfigSoftwareConfigurationResponse(
+        item,
+      ),
+    ServiceInitiatedSoftwareConfigurationResponse item =>
+      DeploymentConfigurationResponseSoftwareConfigurationUnionAsServiceInitiatedSoftwareConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DeploymentConfigurationResponseSoftwareConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeploymentConfigurationResponseSoftwareConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

@@ -22,6 +22,17 @@ class const SecretArgs({
   /// Name of the Secret under the profile.
   final pulumi.Input<String?>? secretName,
 }) {
+  /// Typed view of [parameters].
+  pulumi.Output<SecretArgsParametersUnion?>? get parametersValue =>
+      switch (parameters) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SecretArgsParametersUnion?>(
+          input,
+          (value) =>
+              value == null ? null : SecretArgsParametersUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
@@ -60,6 +71,22 @@ sealed class SecretArgsParametersUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SecretArgsParametersUnion item => item,
+    AzureFirstPartyManagedCertificateParameters item =>
+      SecretArgsParametersUnionAsAzureFirstPartyManagedCertificateParameters(
+        item,
+      ),
+    CustomerCertificateParameters item =>
+      SecretArgsParametersUnionAsCustomerCertificateParameters(item),
+    ManagedCertificateParameters item =>
+      SecretArgsParametersUnionAsManagedCertificateParameters(item),
+    UrlSigningKeyParameters item =>
+      SecretArgsParametersUnionAsUrlSigningKeyParameters(item),
+    Map map => pulumi.decodeObject(map, SecretArgsParametersUnion.fromMap),
+    _ => throw FormatException('Invalid SecretArgsParametersUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureFirstPartyManagedCertificate' =>

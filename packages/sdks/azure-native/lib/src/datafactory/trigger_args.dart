@@ -26,6 +26,13 @@ class const TriggerArgs({
   /// The trigger name.
   final pulumi.Input<String?>? triggerName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<TriggerArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<TriggerArgsPropertiesUnion>(
+        properties,
+        TriggerArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'factoryName': factoryName,
@@ -61,6 +68,27 @@ sealed class TriggerArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TriggerArgsPropertiesUnion item => item,
+    BlobEventsTrigger item => TriggerArgsPropertiesUnionAsBlobEventsTrigger(
+      item,
+    ),
+    BlobTrigger item => TriggerArgsPropertiesUnionAsBlobTrigger(item),
+    ChainingTrigger item => TriggerArgsPropertiesUnionAsChainingTrigger(item),
+    CustomEventsTrigger item => TriggerArgsPropertiesUnionAsCustomEventsTrigger(
+      item,
+    ),
+    MultiplePipelineTrigger item =>
+      TriggerArgsPropertiesUnionAsMultiplePipelineTrigger(item),
+    RerunTumblingWindowTrigger item =>
+      TriggerArgsPropertiesUnionAsRerunTumblingWindowTrigger(item),
+    ScheduleTrigger item => TriggerArgsPropertiesUnionAsScheduleTrigger(item),
+    TumblingWindowTrigger item =>
+      TriggerArgsPropertiesUnionAsTumblingWindowTrigger(item),
+    Map map => pulumi.decodeObject(map, TriggerArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid TriggerArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BlobEventsTrigger' => TriggerArgsPropertiesUnionAsBlobEventsTrigger(

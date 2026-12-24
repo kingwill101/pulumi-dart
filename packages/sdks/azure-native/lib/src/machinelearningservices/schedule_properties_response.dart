@@ -52,6 +52,20 @@ class SchedulePropertiesResponse {
     required this.trigger,
   }) : isEnabled = isEnabled ?? pulumi.Input.fromValue(true);
 
+  /// Typed view of [action].
+  pulumi.Output<SchedulePropertiesResponseActionUnion> get actionValue =>
+      pulumi.decodeUnionInput<SchedulePropertiesResponseActionUnion>(
+        action,
+        SchedulePropertiesResponseActionUnion.fromValue,
+      );
+
+  /// Typed view of [trigger].
+  pulumi.Output<SchedulePropertiesResponseTriggerUnion> get triggerValue =>
+      pulumi.decodeUnionInput<SchedulePropertiesResponseTriggerUnion>(
+        trigger,
+        SchedulePropertiesResponseTriggerUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -107,6 +121,25 @@ sealed class SchedulePropertiesResponseActionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SchedulePropertiesResponseActionUnion item => item,
+    JobScheduleActionResponse item =>
+      SchedulePropertiesResponseActionUnionAsJobScheduleActionResponse(item),
+    CreateMonitorActionResponse item =>
+      SchedulePropertiesResponseActionUnionAsCreateMonitorActionResponse(item),
+    EndpointScheduleActionResponse item =>
+      SchedulePropertiesResponseActionUnionAsEndpointScheduleActionResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SchedulePropertiesResponseActionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SchedulePropertiesResponseActionUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['actionType']) {
     'CreateJob' =>
@@ -164,6 +197,21 @@ sealed class SchedulePropertiesResponseTriggerUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SchedulePropertiesResponseTriggerUnion item => item,
+    CronTriggerResponse item =>
+      SchedulePropertiesResponseTriggerUnionAsCronTriggerResponse(item),
+    RecurrenceTriggerResponse item =>
+      SchedulePropertiesResponseTriggerUnionAsRecurrenceTriggerResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SchedulePropertiesResponseTriggerUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SchedulePropertiesResponseTriggerUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['triggerType']) {
     'Cron' => SchedulePropertiesResponseTriggerUnionAsCronTriggerResponse(

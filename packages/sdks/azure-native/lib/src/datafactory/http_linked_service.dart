@@ -53,6 +53,18 @@ class const HttpLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<HttpLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input => pulumi.decodeUnionInput<HttpLinkedServicePasswordUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : HttpLinkedServicePasswordUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -150,6 +162,15 @@ sealed class HttpLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HttpLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HttpLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HttpLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(map, HttpLinkedServicePasswordUnion.fromMap),
+    _ => throw FormatException('Invalid HttpLinkedServicePasswordUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

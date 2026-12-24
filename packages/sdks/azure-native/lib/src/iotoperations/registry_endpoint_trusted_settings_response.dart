@@ -8,6 +8,17 @@ class const RegistryEndpointTrustedSettingsResponse({
   /// The trust properties for the registry endpoint.
   required final pulumi.Input<dynamic> trustedSigningKeys,
 }) {
+  /// Typed view of [trustedSigningKeys].
+  pulumi.Output<RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion>
+  get trustedSigningKeysValue =>
+      pulumi.decodeUnionInput<
+        RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion
+      >(
+        trustedSigningKeys,
+        RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion
+            .fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'trustedSigningKeys': trustedSigningKeys};
   }
@@ -32,6 +43,25 @@ sealed class RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion item => item,
+    RegistryEndpointTrustedSigningKeyConfigMapResponse item =>
+      RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeyConfigMapResponse(
+        item,
+      ),
+    RegistryEndpointTrustedSigningKeySecretResponse item =>
+      RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnionAsRegistryEndpointTrustedSigningKeySecretResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RegistryEndpointTrustedSettingsResponseTrustedSigningKeysUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ConfigMap' =>

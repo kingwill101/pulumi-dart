@@ -13,6 +13,13 @@ class const JobScheduleAction({
   /// [Required] Defines Schedule action definition details.
   required final pulumi.Input<dynamic> jobDefinition,
 }) {
+  /// Typed view of [jobDefinition].
+  pulumi.Output<JobScheduleActionJobDefinitionUnion> get jobDefinitionValue =>
+      pulumi.decodeUnionInput<JobScheduleActionJobDefinitionUnion>(
+        jobDefinition,
+        JobScheduleActionJobDefinitionUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': actionType,
@@ -38,6 +45,22 @@ sealed class JobScheduleActionJobDefinitionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JobScheduleActionJobDefinitionUnion item => item,
+    AutoMLJob item => JobScheduleActionJobDefinitionUnionAsAutoMLJob(item),
+    CommandJob item => JobScheduleActionJobDefinitionUnionAsCommandJob(item),
+    PipelineJob item => JobScheduleActionJobDefinitionUnionAsPipelineJob(item),
+    SparkJob item => JobScheduleActionJobDefinitionUnionAsSparkJob(item),
+    SweepJob item => JobScheduleActionJobDefinitionUnionAsSweepJob(item),
+    Map map => pulumi.decodeObject(
+      map,
+      JobScheduleActionJobDefinitionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JobScheduleActionJobDefinitionUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'AutoML' => JobScheduleActionJobDefinitionUnionAsAutoMLJob(

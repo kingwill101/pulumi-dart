@@ -47,6 +47,40 @@ class const VMBackupPolicyPropertiesResponse({
   /// Time zone optional input as string. For example: "Pacific Standard Time".
   final pulumi.Input<String?>? timeZone,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<VMBackupPolicyPropertiesResponseRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        VMBackupPolicyPropertiesResponseRetentionPolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : VMBackupPolicyPropertiesResponseRetentionPolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [schedulePolicy].
+  pulumi.Output<VMBackupPolicyPropertiesResponseSchedulePolicyUnion?>?
+  get schedulePolicyValue => switch (schedulePolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        VMBackupPolicyPropertiesResponseSchedulePolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : VMBackupPolicyPropertiesResponseSchedulePolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -136,6 +170,25 @@ sealed class VMBackupPolicyPropertiesResponseRetentionPolicyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    VMBackupPolicyPropertiesResponseRetentionPolicyUnion item => item,
+    LongTermRetentionPolicyResponse item =>
+      VMBackupPolicyPropertiesResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        item,
+      ),
+    SimpleRetentionPolicyResponse item =>
+      VMBackupPolicyPropertiesResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      VMBackupPolicyPropertiesResponseRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VMBackupPolicyPropertiesResponseRetentionPolicyUnion value',
+    ),
+  };
+
   factory fromMap(
     Map<String, dynamic> map,
   ) => switch (map['retentionPolicyType']) {
@@ -183,6 +236,33 @@ sealed class VMBackupPolicyPropertiesResponseSchedulePolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    VMBackupPolicyPropertiesResponseSchedulePolicyUnion item => item,
+    LogSchedulePolicyResponse item =>
+      VMBackupPolicyPropertiesResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+        item,
+      ),
+    LongTermSchedulePolicyResponse item =>
+      VMBackupPolicyPropertiesResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+        item,
+      ),
+    SimpleSchedulePolicyResponse item =>
+      VMBackupPolicyPropertiesResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+        item,
+      ),
+    SimpleSchedulePolicyV2Response item =>
+      VMBackupPolicyPropertiesResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      VMBackupPolicyPropertiesResponseSchedulePolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VMBackupPolicyPropertiesResponseSchedulePolicyUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

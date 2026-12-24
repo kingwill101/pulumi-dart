@@ -152,6 +152,13 @@ class const LookupActivity({
   /// Activity user properties.
   final pulumi.Input<List<UserProperty>?>? userProperties,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<LookupActivitySourceUnion> get sourceValue =>
+      pulumi.decodeUnionInput<LookupActivitySourceUnion>(
+        source,
+        LookupActivitySourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset':
@@ -260,6 +267,157 @@ sealed class LookupActivitySourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    LookupActivitySourceUnion item => item,
+    AmazonMWSSource item => LookupActivitySourceUnionAsAmazonMWSSource(item),
+    AmazonRdsForOracleSource item =>
+      LookupActivitySourceUnionAsAmazonRdsForOracleSource(item),
+    AmazonRdsForSqlServerSource item =>
+      LookupActivitySourceUnionAsAmazonRdsForSqlServerSource(item),
+    AmazonRedshiftSource item =>
+      LookupActivitySourceUnionAsAmazonRedshiftSource(item),
+    AvroSource item => LookupActivitySourceUnionAsAvroSource(item),
+    AzureBlobFSSource item => LookupActivitySourceUnionAsAzureBlobFSSource(
+      item,
+    ),
+    AzureDataExplorerSource item =>
+      LookupActivitySourceUnionAsAzureDataExplorerSource(item),
+    AzureDataLakeStoreSource item =>
+      LookupActivitySourceUnionAsAzureDataLakeStoreSource(item),
+    AzureDatabricksDeltaLakeSource item =>
+      LookupActivitySourceUnionAsAzureDatabricksDeltaLakeSource(item),
+    AzureMariaDBSource item => LookupActivitySourceUnionAsAzureMariaDBSource(
+      item,
+    ),
+    AzureMySqlSource item => LookupActivitySourceUnionAsAzureMySqlSource(item),
+    AzurePostgreSqlSource item =>
+      LookupActivitySourceUnionAsAzurePostgreSqlSource(item),
+    AzureSqlSource item => LookupActivitySourceUnionAsAzureSqlSource(item),
+    AzureTableSource item => LookupActivitySourceUnionAsAzureTableSource(item),
+    BinarySource item => LookupActivitySourceUnionAsBinarySource(item),
+    BlobSource item => LookupActivitySourceUnionAsBlobSource(item),
+    CassandraSource item => LookupActivitySourceUnionAsCassandraSource(item),
+    CommonDataServiceForAppsSource item =>
+      LookupActivitySourceUnionAsCommonDataServiceForAppsSource(item),
+    ConcurSource item => LookupActivitySourceUnionAsConcurSource(item),
+    CosmosDbMongoDbApiSource item =>
+      LookupActivitySourceUnionAsCosmosDbMongoDbApiSource(item),
+    CosmosDbSqlApiSource item =>
+      LookupActivitySourceUnionAsCosmosDbSqlApiSource(item),
+    CouchbaseSource item => LookupActivitySourceUnionAsCouchbaseSource(item),
+    Db2Source item => LookupActivitySourceUnionAsDb2Source(item),
+    DelimitedTextSource item => LookupActivitySourceUnionAsDelimitedTextSource(
+      item,
+    ),
+    DocumentDbCollectionSource item =>
+      LookupActivitySourceUnionAsDocumentDbCollectionSource(item),
+    DrillSource item => LookupActivitySourceUnionAsDrillSource(item),
+    DynamicsAXSource item => LookupActivitySourceUnionAsDynamicsAXSource(item),
+    DynamicsCrmSource item => LookupActivitySourceUnionAsDynamicsCrmSource(
+      item,
+    ),
+    DynamicsSource item => LookupActivitySourceUnionAsDynamicsSource(item),
+    EloquaSource item => LookupActivitySourceUnionAsEloquaSource(item),
+    ExcelSource item => LookupActivitySourceUnionAsExcelSource(item),
+    FileSystemSource item => LookupActivitySourceUnionAsFileSystemSource(item),
+    GoogleAdWordsSource item => LookupActivitySourceUnionAsGoogleAdWordsSource(
+      item,
+    ),
+    GoogleBigQuerySource item =>
+      LookupActivitySourceUnionAsGoogleBigQuerySource(item),
+    GoogleBigQueryV2Source item =>
+      LookupActivitySourceUnionAsGoogleBigQueryV2Source(item),
+    GreenplumSource item => LookupActivitySourceUnionAsGreenplumSource(item),
+    HBaseSource item => LookupActivitySourceUnionAsHBaseSource(item),
+    HdfsSource item => LookupActivitySourceUnionAsHdfsSource(item),
+    HiveSource item => LookupActivitySourceUnionAsHiveSource(item),
+    HttpSource item => LookupActivitySourceUnionAsHttpSource(item),
+    HubspotSource item => LookupActivitySourceUnionAsHubspotSource(item),
+    ImpalaSource item => LookupActivitySourceUnionAsImpalaSource(item),
+    InformixSource item => LookupActivitySourceUnionAsInformixSource(item),
+    JiraSource item => LookupActivitySourceUnionAsJiraSource(item),
+    JsonSource item => LookupActivitySourceUnionAsJsonSource(item),
+    LakeHouseTableSource item =>
+      LookupActivitySourceUnionAsLakeHouseTableSource(item),
+    MagentoSource item => LookupActivitySourceUnionAsMagentoSource(item),
+    MariaDBSource item => LookupActivitySourceUnionAsMariaDBSource(item),
+    MarketoSource item => LookupActivitySourceUnionAsMarketoSource(item),
+    MicrosoftAccessSource item =>
+      LookupActivitySourceUnionAsMicrosoftAccessSource(item),
+    MongoDbAtlasSource item => LookupActivitySourceUnionAsMongoDbAtlasSource(
+      item,
+    ),
+    MongoDbSource item => LookupActivitySourceUnionAsMongoDbSource(item),
+    MongoDbV2Source item => LookupActivitySourceUnionAsMongoDbV2Source(item),
+    MySqlSource item => LookupActivitySourceUnionAsMySqlSource(item),
+    NetezzaSource item => LookupActivitySourceUnionAsNetezzaSource(item),
+    ODataSource item => LookupActivitySourceUnionAsODataSource(item),
+    OdbcSource item => LookupActivitySourceUnionAsOdbcSource(item),
+    Office365Source item => LookupActivitySourceUnionAsOffice365Source(item),
+    OracleServiceCloudSource item =>
+      LookupActivitySourceUnionAsOracleServiceCloudSource(item),
+    OracleSource item => LookupActivitySourceUnionAsOracleSource(item),
+    OrcSource item => LookupActivitySourceUnionAsOrcSource(item),
+    ParquetSource item => LookupActivitySourceUnionAsParquetSource(item),
+    PaypalSource item => LookupActivitySourceUnionAsPaypalSource(item),
+    PhoenixSource item => LookupActivitySourceUnionAsPhoenixSource(item),
+    PostgreSqlSource item => LookupActivitySourceUnionAsPostgreSqlSource(item),
+    PostgreSqlV2Source item => LookupActivitySourceUnionAsPostgreSqlV2Source(
+      item,
+    ),
+    PrestoSource item => LookupActivitySourceUnionAsPrestoSource(item),
+    QuickBooksSource item => LookupActivitySourceUnionAsQuickBooksSource(item),
+    RelationalSource item => LookupActivitySourceUnionAsRelationalSource(item),
+    ResponsysSource item => LookupActivitySourceUnionAsResponsysSource(item),
+    RestSource item => LookupActivitySourceUnionAsRestSource(item),
+    SalesforceMarketingCloudSource item =>
+      LookupActivitySourceUnionAsSalesforceMarketingCloudSource(item),
+    SalesforceServiceCloudSource item =>
+      LookupActivitySourceUnionAsSalesforceServiceCloudSource(item),
+    SalesforceServiceCloudV2Source item =>
+      LookupActivitySourceUnionAsSalesforceServiceCloudV2Source(item),
+    SalesforceSource item => LookupActivitySourceUnionAsSalesforceSource(item),
+    SalesforceV2Source item => LookupActivitySourceUnionAsSalesforceV2Source(
+      item,
+    ),
+    SapBwSource item => LookupActivitySourceUnionAsSapBwSource(item),
+    SapCloudForCustomerSource item =>
+      LookupActivitySourceUnionAsSapCloudForCustomerSource(item),
+    SapEccSource item => LookupActivitySourceUnionAsSapEccSource(item),
+    SapHanaSource item => LookupActivitySourceUnionAsSapHanaSource(item),
+    SapOdpSource item => LookupActivitySourceUnionAsSapOdpSource(item),
+    SapOpenHubSource item => LookupActivitySourceUnionAsSapOpenHubSource(item),
+    SapTableSource item => LookupActivitySourceUnionAsSapTableSource(item),
+    ServiceNowSource item => LookupActivitySourceUnionAsServiceNowSource(item),
+    ServiceNowV2Source item => LookupActivitySourceUnionAsServiceNowV2Source(
+      item,
+    ),
+    SharePointOnlineListSource item =>
+      LookupActivitySourceUnionAsSharePointOnlineListSource(item),
+    ShopifySource item => LookupActivitySourceUnionAsShopifySource(item),
+    SnowflakeSource item => LookupActivitySourceUnionAsSnowflakeSource(item),
+    SnowflakeV2Source item => LookupActivitySourceUnionAsSnowflakeV2Source(
+      item,
+    ),
+    SparkSource item => LookupActivitySourceUnionAsSparkSource(item),
+    SqlDWSource item => LookupActivitySourceUnionAsSqlDWSource(item),
+    SqlMISource item => LookupActivitySourceUnionAsSqlMISource(item),
+    SqlServerSource item => LookupActivitySourceUnionAsSqlServerSource(item),
+    SqlSource item => LookupActivitySourceUnionAsSqlSource(item),
+    SquareSource item => LookupActivitySourceUnionAsSquareSource(item),
+    SybaseSource item => LookupActivitySourceUnionAsSybaseSource(item),
+    TabularSource item => LookupActivitySourceUnionAsTabularSource(item),
+    TeradataSource item => LookupActivitySourceUnionAsTeradataSource(item),
+    VerticaSource item => LookupActivitySourceUnionAsVerticaSource(item),
+    WarehouseSource item => LookupActivitySourceUnionAsWarehouseSource(item),
+    WebSource item => LookupActivitySourceUnionAsWebSource(item),
+    XeroSource item => LookupActivitySourceUnionAsXeroSource(item),
+    XmlSource item => LookupActivitySourceUnionAsXmlSource(item),
+    ZohoSource item => LookupActivitySourceUnionAsZohoSource(item),
+    Map map => pulumi.decodeObject(map, LookupActivitySourceUnion.fromMap),
+    _ => throw FormatException('Invalid LookupActivitySourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSSource' => LookupActivitySourceUnionAsAmazonMWSSource(

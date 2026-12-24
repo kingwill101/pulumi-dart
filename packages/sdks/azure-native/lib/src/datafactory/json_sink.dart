@@ -39,6 +39,18 @@ class const JsonSink({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<JsonSinkStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input => pulumi.decodeUnionInput<JsonSinkStoreSettingsUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : JsonSinkStoreSettingsUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +118,27 @@ sealed class JsonSinkStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JsonSinkStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsAzureBlobFSWriteSettings(item),
+    AzureBlobStorageWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsAzureBlobStorageWriteSettings(item),
+    AzureDataLakeStoreWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsAzureDataLakeStoreWriteSettings(item),
+    AzureFileStorageWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsAzureFileStorageWriteSettings(item),
+    FileServerWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsFileServerWriteSettings(item),
+    LakeHouseWriteSettings item =>
+      JsonSinkStoreSettingsUnionAsLakeHouseWriteSettings(item),
+    SftpWriteSettings item => JsonSinkStoreSettingsUnionAsSftpWriteSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, JsonSinkStoreSettingsUnion.fromMap),
+    _ => throw FormatException('Invalid JsonSinkStoreSettingsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

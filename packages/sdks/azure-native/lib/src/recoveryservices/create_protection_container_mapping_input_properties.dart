@@ -14,6 +14,25 @@ class const CreateProtectionContainerMappingInputProperties({
   /// The target unique protection container name.
   final pulumi.Input<String?>? targetProtectionContainerId,
 }) {
+  /// Typed view of [providerSpecificInput].
+  pulumi.Output<
+    CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion?
+  >?
+  get providerSpecificInputValue => switch (providerSpecificInput) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyId': ?policyId,
@@ -50,6 +69,28 @@ sealed class CreateProtectionContainerMappingInputPropertiesProviderSpecificInpu
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion
+    item =>
+      item,
+    A2AContainerMappingInput item =>
+      CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnionAsA2AContainerMappingInput(
+        item,
+      ),
+    VMwareCbtContainerMappingInput item =>
+      CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnionAsVMwareCbtContainerMappingInput(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CreateProtectionContainerMappingInputPropertiesProviderSpecificInputUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

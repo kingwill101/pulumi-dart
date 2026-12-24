@@ -19,6 +19,18 @@ class const SecretAuthInfo({
   /// Password or key vault secret for secret auth.
   final pulumi.Input<dynamic>? secretInfo,
 }) {
+  /// Typed view of [secretInfo].
+  pulumi.Output<SecretAuthInfoSecretInfoUnion?>? get secretInfoValue =>
+      switch (secretInfo) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SecretAuthInfoSecretInfoUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : SecretAuthInfoSecretInfoUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authMode': ?authMode,
@@ -51,6 +63,19 @@ sealed class SecretAuthInfoSecretInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SecretAuthInfoSecretInfoUnion item => item,
+    KeyVaultSecretReferenceSecretInfo item =>
+      SecretAuthInfoSecretInfoUnionAsKeyVaultSecretReferenceSecretInfo(item),
+    KeyVaultSecretUriSecretInfo item =>
+      SecretAuthInfoSecretInfoUnionAsKeyVaultSecretUriSecretInfo(item),
+    ValueSecretInfo item => SecretAuthInfoSecretInfoUnionAsValueSecretInfo(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, SecretAuthInfoSecretInfoUnion.fromMap),
+    _ => throw FormatException('Invalid SecretAuthInfoSecretInfoUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['secretType']) {
     'keyVaultSecretReference' =>

@@ -14,6 +14,18 @@ class const OSProfile({
   /// Specifies Windows operating system settings on the virtual machine.
   final pulumi.Input<dynamic>? osConfiguration,
 }) {
+  /// Typed view of [osConfiguration].
+  pulumi.Output<OSProfileOsConfigurationUnion?>? get osConfigurationValue =>
+      switch (osConfiguration) {
+        null => null,
+        final input => pulumi.decodeUnionInput<OSProfileOsConfigurationUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : OSProfileOsConfigurationUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminPassword': ?adminPassword,
@@ -50,6 +62,16 @@ sealed class OSProfileOsConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OSProfileOsConfigurationUnion item => item,
+    LinuxConfiguration item =>
+      OSProfileOsConfigurationUnionAsLinuxConfiguration(item),
+    WindowsConfiguration item =>
+      OSProfileOsConfigurationUnionAsWindowsConfiguration(item),
+    Map map => pulumi.decodeObject(map, OSProfileOsConfigurationUnion.fromMap),
+    _ => throw FormatException('Invalid OSProfileOsConfigurationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['osType']) {
     'Linux' => OSProfileOsConfigurationUnionAsLinuxConfiguration(

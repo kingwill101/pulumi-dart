@@ -19,6 +19,23 @@ class const WorkloadDeploymentModelProperties({
   final pulumi.Input<WorkloadInstanceModelProperties?>?
   workloadInstanceProperties,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<WorkloadDeploymentModelPropertiesCustomPropertiesUnion?>?
+  get customPropertiesValue => switch (customProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        WorkloadDeploymentModelPropertiesCustomPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : WorkloadDeploymentModelPropertiesCustomPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': ?customProperties,
@@ -64,6 +81,25 @@ sealed class WorkloadDeploymentModelPropertiesCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WorkloadDeploymentModelPropertiesCustomPropertiesUnion item => item,
+    ApacheTomcatAKSWorkloadDeploymentModelCustomProperties item =>
+      WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomProperties(
+        item,
+      ),
+    IISAKSWorkloadDeploymentModelCustomProperties item =>
+      WorkloadDeploymentModelPropertiesCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WorkloadDeploymentModelPropertiesCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WorkloadDeploymentModelPropertiesCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties' =>

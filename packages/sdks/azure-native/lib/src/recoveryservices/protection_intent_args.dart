@@ -35,6 +35,19 @@ class const ProtectionIntentArgs({
   /// The name of the recovery services vault.
   required final pulumi.Input<String> vaultName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ProtectionIntentArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ProtectionIntentArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ProtectionIntentArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eTag': ?eTag,
@@ -87,6 +100,35 @@ sealed class ProtectionIntentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectionIntentArgsPropertiesUnion item => item,
+    AzureResourceProtectionIntent item =>
+      ProtectionIntentArgsPropertiesUnionAsAzureResourceProtectionIntent(item),
+    AzureWorkloadAutoProtectionIntent item =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadAutoProtectionIntent(
+        item,
+      ),
+    AzureWorkloadContainerAutoProtectionIntent item =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadContainerAutoProtectionIntent(
+        item,
+      ),
+    AzureWorkloadSQLAutoProtectionIntent item =>
+      ProtectionIntentArgsPropertiesUnionAsAzureWorkloadSQLAutoProtectionIntent(
+        item,
+      ),
+    AzureRecoveryServiceVaultProtectionIntent item =>
+      ProtectionIntentArgsPropertiesUnionAsAzureRecoveryServiceVaultProtectionIntent(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectionIntentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectionIntentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

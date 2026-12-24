@@ -56,6 +56,58 @@ class const QuickBooksLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<QuickBooksLinkedServiceAccessTokenUnion?>?
+  get accessTokenValue => switch (accessToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<QuickBooksLinkedServiceAccessTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : QuickBooksLinkedServiceAccessTokenUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [accessTokenSecret].
+  pulumi.Output<QuickBooksLinkedServiceAccessTokenSecretUnion?>?
+  get accessTokenSecretValue => switch (accessTokenSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<QuickBooksLinkedServiceAccessTokenSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : QuickBooksLinkedServiceAccessTokenSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [consumerSecret].
+  pulumi.Output<QuickBooksLinkedServiceConsumerSecretUnion?>?
+  get consumerSecretValue => switch (consumerSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<QuickBooksLinkedServiceConsumerSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : QuickBooksLinkedServiceConsumerSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [refreshToken].
+  pulumi.Output<QuickBooksLinkedServiceRefreshTokenUnion?>?
+  get refreshTokenValue => switch (refreshToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<QuickBooksLinkedServiceRefreshTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : QuickBooksLinkedServiceRefreshTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -162,6 +214,24 @@ sealed class QuickBooksLinkedServiceAccessTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    QuickBooksLinkedServiceAccessTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      QuickBooksLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item => QuickBooksLinkedServiceAccessTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      QuickBooksLinkedServiceAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid QuickBooksLinkedServiceAccessTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       QuickBooksLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
@@ -203,6 +273,23 @@ sealed class QuickBooksLinkedServiceAccessTokenSecretUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    QuickBooksLinkedServiceAccessTokenSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      QuickBooksLinkedServiceAccessTokenSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      QuickBooksLinkedServiceAccessTokenSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      QuickBooksLinkedServiceAccessTokenSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid QuickBooksLinkedServiceAccessTokenSecretUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -247,6 +334,23 @@ sealed class QuickBooksLinkedServiceConsumerSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    QuickBooksLinkedServiceConsumerSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      QuickBooksLinkedServiceConsumerSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      QuickBooksLinkedServiceConsumerSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      QuickBooksLinkedServiceConsumerSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid QuickBooksLinkedServiceConsumerSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       QuickBooksLinkedServiceConsumerSecretUnionAsAzureKeyVaultSecretReference(
@@ -288,6 +392,24 @@ sealed class QuickBooksLinkedServiceRefreshTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    QuickBooksLinkedServiceRefreshTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      QuickBooksLinkedServiceRefreshTokenUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item => QuickBooksLinkedServiceRefreshTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      QuickBooksLinkedServiceRefreshTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid QuickBooksLinkedServiceRefreshTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

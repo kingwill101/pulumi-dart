@@ -25,6 +25,19 @@ class const XmlReadSettings({
   /// Indicates what validation method is used when reading the xml files. Allowed values: 'none', 'xsd', or 'dtd'. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? validationMode,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<XmlReadSettingsCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<XmlReadSettingsCompressionPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : XmlReadSettingsCompressionPropertiesUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -73,6 +86,23 @@ sealed class XmlReadSettingsCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    XmlReadSettingsCompressionPropertiesUnion item => item,
+    TarGZipReadSettings item =>
+      XmlReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(item),
+    TarReadSettings item =>
+      XmlReadSettingsCompressionPropertiesUnionAsTarReadSettings(item),
+    ZipDeflateReadSettings item =>
+      XmlReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(item),
+    Map map => pulumi.decodeObject(
+      map,
+      XmlReadSettingsCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid XmlReadSettingsCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

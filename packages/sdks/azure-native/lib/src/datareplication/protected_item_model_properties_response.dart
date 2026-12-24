@@ -99,6 +99,16 @@ class const ProtectedItemModelPropertiesResponse({
   /// Gets or sets the Test failover state description.
   required final pulumi.Input<String> testFailoverStateDescription,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<ProtectedItemModelPropertiesResponseCustomPropertiesUnion>
+  get customPropertiesValue =>
+      pulumi.decodeUnionInput<
+        ProtectedItemModelPropertiesResponseCustomPropertiesUnion
+      >(
+        customProperties,
+        ProtectedItemModelPropertiesResponseCustomPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedJobs': allowedJobs,
@@ -284,6 +294,25 @@ sealed class ProtectedItemModelPropertiesResponseCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectedItemModelPropertiesResponseCustomPropertiesUnion item => item,
+    HyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse item =>
+      ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+        item,
+      ),
+    VMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse item =>
+      ProtectedItemModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIProtectedItemModelCustomPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectedItemModelPropertiesResponseCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectedItemModelPropertiesResponseCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'HyperVToAzStackHCI' =>

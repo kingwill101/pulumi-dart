@@ -42,6 +42,18 @@ class const ComputeArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ComputeArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ComputeArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : ComputeArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeName': ?computeName,
@@ -107,6 +119,24 @@ sealed class ComputeArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ComputeArgsPropertiesUnion item => item,
+    AKS item => ComputeArgsPropertiesUnionAsAKS(item),
+    AmlCompute item => ComputeArgsPropertiesUnionAsAmlCompute(item),
+    ComputeInstance item => ComputeArgsPropertiesUnionAsComputeInstance(item),
+    DataFactory item => ComputeArgsPropertiesUnionAsDataFactory(item),
+    DataLakeAnalytics item => ComputeArgsPropertiesUnionAsDataLakeAnalytics(
+      item,
+    ),
+    Databricks item => ComputeArgsPropertiesUnionAsDatabricks(item),
+    HDInsight item => ComputeArgsPropertiesUnionAsHDInsight(item),
+    Kubernetes item => ComputeArgsPropertiesUnionAsKubernetes(item),
+    SynapseSpark item => ComputeArgsPropertiesUnionAsSynapseSpark(item),
+    VirtualMachine item => ComputeArgsPropertiesUnionAsVirtualMachine(item),
+    Map map => pulumi.decodeObject(map, ComputeArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ComputeArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['computeType']) {
     'AKS' => ComputeArgsPropertiesUnionAsAKS(AKS.fromMap(map)),

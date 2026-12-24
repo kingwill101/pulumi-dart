@@ -26,6 +26,22 @@ class const PredictionDriftMonitoringSignal({
   /// Expected value is 'PredictionDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [productionData].
+  pulumi.Output<PredictionDriftMonitoringSignalProductionDataUnion>
+  get productionDataValue => pulumi
+      .decodeUnionInput<PredictionDriftMonitoringSignalProductionDataUnion>(
+        productionData,
+        PredictionDriftMonitoringSignalProductionDataUnion.fromValue,
+      );
+
+  /// Typed view of [referenceData].
+  pulumi.Output<PredictionDriftMonitoringSignalReferenceDataUnion>
+  get referenceDataValue => pulumi
+      .decodeUnionInput<PredictionDriftMonitoringSignalReferenceDataUnion>(
+        referenceData,
+        PredictionDriftMonitoringSignalReferenceDataUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureDataTypeOverride': ?featureDataTypeOverride,
@@ -76,6 +92,25 @@ sealed class PredictionDriftMonitoringSignalProductionDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PredictionDriftMonitoringSignalProductionDataUnion item => item,
+    FixedInputData item =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsFixedInputData(item),
+    RollingInputData item =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsRollingInputData(
+        item,
+      ),
+    StaticInputData item =>
+      PredictionDriftMonitoringSignalProductionDataUnionAsStaticInputData(item),
+    Map map => pulumi.decodeObject(
+      map,
+      PredictionDriftMonitoringSignalProductionDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PredictionDriftMonitoringSignalProductionDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
     'Fixed' =>
@@ -130,6 +165,23 @@ sealed class PredictionDriftMonitoringSignalReferenceDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PredictionDriftMonitoringSignalReferenceDataUnion item => item,
+    FixedInputData item =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsFixedInputData(item),
+    RollingInputData item =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsRollingInputData(item),
+    StaticInputData item =>
+      PredictionDriftMonitoringSignalReferenceDataUnionAsStaticInputData(item),
+    Map map => pulumi.decodeObject(
+      map,
+      PredictionDriftMonitoringSignalReferenceDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PredictionDriftMonitoringSignalReferenceDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
     'Fixed' =>

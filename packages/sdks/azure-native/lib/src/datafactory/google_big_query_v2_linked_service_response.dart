@@ -47,6 +47,57 @@ class const GoogleBigQueryV2LinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<GoogleBigQueryV2LinkedServiceResponseClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        GoogleBigQueryV2LinkedServiceResponseClientSecretUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleBigQueryV2LinkedServiceResponseClientSecretUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [keyFileContent].
+  pulumi.Output<GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion?>?
+  get keyFileContentValue => switch (keyFileContent) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [refreshToken].
+  pulumi.Output<GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion?>?
+  get refreshTokenValue => switch (refreshToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -140,6 +191,25 @@ sealed class GoogleBigQueryV2LinkedServiceResponseClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleBigQueryV2LinkedServiceResponseClientSecretUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseClientSecretUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleBigQueryV2LinkedServiceResponseClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleBigQueryV2LinkedServiceResponseClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       GoogleBigQueryV2LinkedServiceResponseClientSecretUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -183,6 +253,25 @@ sealed class GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       GoogleBigQueryV2LinkedServiceResponseKeyFileContentUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -225,6 +314,25 @@ sealed class GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleBigQueryV2LinkedServiceResponseRefreshTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

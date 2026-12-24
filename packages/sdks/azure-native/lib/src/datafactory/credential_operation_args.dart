@@ -20,6 +20,13 @@ class const CredentialOperationArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<CredentialOperationArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<CredentialOperationArgsPropertiesUnion>(
+        properties,
+        CredentialOperationArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialName': ?credentialName,
@@ -55,6 +62,21 @@ sealed class CredentialOperationArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CredentialOperationArgsPropertiesUnion item => item,
+    ManagedIdentityCredential item =>
+      CredentialOperationArgsPropertiesUnionAsManagedIdentityCredential(item),
+    ServicePrincipalCredential item =>
+      CredentialOperationArgsPropertiesUnionAsServicePrincipalCredential(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CredentialOperationArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CredentialOperationArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ManagedIdentity' =>

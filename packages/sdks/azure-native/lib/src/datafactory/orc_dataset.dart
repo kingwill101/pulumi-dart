@@ -51,6 +51,13 @@ class const OrcDataset({
   /// Expected value is 'Orc'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<OrcDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<OrcDatasetLocationUnion>(
+        location,
+        OrcDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -130,6 +137,38 @@ sealed class OrcDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OrcDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      OrcDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => OrcDatasetLocationUnionAsAmazonS3Location(item),
+    AzureBlobFSLocation item => OrcDatasetLocationUnionAsAzureBlobFSLocation(
+      item,
+    ),
+    AzureBlobStorageLocation item =>
+      OrcDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      OrcDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      OrcDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => OrcDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => OrcDatasetLocationUnionAsFtpServerLocation(item),
+    GoogleCloudStorageLocation item =>
+      OrcDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => OrcDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => OrcDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => OrcDatasetLocationUnionAsLakeHouseLocation(item),
+    OracleCloudStorageLocation item =>
+      OrcDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => OrcDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, OrcDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid OrcDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

@@ -22,6 +22,13 @@ class const EndpointArgs({
   /// The name of the Storage Mover resource.
   required final pulumi.Input<String> storageMoverName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<EndpointArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<EndpointArgsPropertiesUnion>(
+        properties,
+        EndpointArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': ?endpointName,
@@ -60,6 +67,24 @@ sealed class EndpointArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EndpointArgsPropertiesUnion item => item,
+    AzureStorageBlobContainerEndpointProperties item =>
+      EndpointArgsPropertiesUnionAsAzureStorageBlobContainerEndpointProperties(
+        item,
+      ),
+    AzureStorageSmbFileShareEndpointProperties item =>
+      EndpointArgsPropertiesUnionAsAzureStorageSmbFileShareEndpointProperties(
+        item,
+      ),
+    NfsMountEndpointProperties item =>
+      EndpointArgsPropertiesUnionAsNfsMountEndpointProperties(item),
+    SmbMountEndpointProperties item =>
+      EndpointArgsPropertiesUnionAsSmbMountEndpointProperties(item),
+    Map map => pulumi.decodeObject(map, EndpointArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid EndpointArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
     'AzureStorageBlobContainer' =>

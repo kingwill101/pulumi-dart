@@ -13,6 +13,23 @@ class const BinaryReadSettingsResponse({
   /// Expected value is 'BinaryReadSettings'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<BinaryReadSettingsResponseCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        BinaryReadSettingsResponseCompressionPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : BinaryReadSettingsResponseCompressionPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -41,6 +58,29 @@ sealed class BinaryReadSettingsResponseCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BinaryReadSettingsResponseCompressionPropertiesUnion item => item,
+    TarGZipReadSettingsResponse item =>
+      BinaryReadSettingsResponseCompressionPropertiesUnionAsTarGZipReadSettingsResponse(
+        item,
+      ),
+    TarReadSettingsResponse item =>
+      BinaryReadSettingsResponseCompressionPropertiesUnionAsTarReadSettingsResponse(
+        item,
+      ),
+    ZipDeflateReadSettingsResponse item =>
+      BinaryReadSettingsResponseCompressionPropertiesUnionAsZipDeflateReadSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      BinaryReadSettingsResponseCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BinaryReadSettingsResponseCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

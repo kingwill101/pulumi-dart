@@ -38,6 +38,23 @@ class const OracleCloudStorageLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [secretAccessKey].
+  pulumi.Output<OracleCloudStorageLinkedServiceSecretAccessKeyUnion?>?
+  get secretAccessKeyValue => switch (secretAccessKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        OracleCloudStorageLinkedServiceSecretAccessKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : OracleCloudStorageLinkedServiceSecretAccessKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -119,6 +136,23 @@ sealed class OracleCloudStorageLinkedServiceSecretAccessKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OracleCloudStorageLinkedServiceSecretAccessKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      OracleCloudStorageLinkedServiceSecretAccessKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      OracleCloudStorageLinkedServiceSecretAccessKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OracleCloudStorageLinkedServiceSecretAccessKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OracleCloudStorageLinkedServiceSecretAccessKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -30,6 +30,13 @@ class const GetManagedClusterServiceResult({
   /// Azure resource type.
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetManagedClusterServiceResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetManagedClusterServiceResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -76,6 +83,25 @@ sealed class GetManagedClusterServiceResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetManagedClusterServiceResultPropertiesUnion item => item,
+    StatefulServicePropertiesResponse item =>
+      GetManagedClusterServiceResultPropertiesUnionAsStatefulServicePropertiesResponse(
+        item,
+      ),
+    StatelessServicePropertiesResponse item =>
+      GetManagedClusterServiceResultPropertiesUnionAsStatelessServicePropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetManagedClusterServiceResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetManagedClusterServiceResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['serviceKind']) {
     'Stateful' =>

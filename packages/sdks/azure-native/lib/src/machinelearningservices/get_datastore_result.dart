@@ -27,6 +27,10 @@ class const GetDatastoreResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDatastoreResultPropertiesUnion? get propertiesValue => pulumi
+      .decodeOptional(properties, GetDatastoreResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -66,6 +70,31 @@ sealed class GetDatastoreResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDatastoreResultPropertiesUnion item => item,
+    AzureBlobDatastoreResponse item =>
+      GetDatastoreResultPropertiesUnionAsAzureBlobDatastoreResponse(item),
+    AzureDataLakeGen1DatastoreResponse item =>
+      GetDatastoreResultPropertiesUnionAsAzureDataLakeGen1DatastoreResponse(
+        item,
+      ),
+    AzureDataLakeGen2DatastoreResponse item =>
+      GetDatastoreResultPropertiesUnionAsAzureDataLakeGen2DatastoreResponse(
+        item,
+      ),
+    AzureFileDatastoreResponse item =>
+      GetDatastoreResultPropertiesUnionAsAzureFileDatastoreResponse(item),
+    OneLakeDatastoreResponse item =>
+      GetDatastoreResultPropertiesUnionAsOneLakeDatastoreResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetDatastoreResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetDatastoreResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['datastoreType']) {
     'AzureBlob' =>

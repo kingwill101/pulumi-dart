@@ -51,6 +51,13 @@ class const OrcDatasetResponse({
   /// Expected value is 'Orc'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<OrcDatasetResponseLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<OrcDatasetResponseLocationUnion>(
+        location,
+        OrcDatasetResponseLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -132,6 +139,43 @@ sealed class OrcDatasetResponseLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OrcDatasetResponseLocationUnion item => item,
+    AmazonS3CompatibleLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(item),
+    AmazonS3LocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAmazonS3LocationResponse(item),
+    AzureBlobFSLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(item),
+    AzureBlobStorageLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(item),
+    AzureDataLakeStoreLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(item),
+    AzureFileStorageLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(item),
+    FileServerLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsFileServerLocationResponse(item),
+    FtpServerLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsFtpServerLocationResponse(item),
+    GoogleCloudStorageLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(item),
+    HdfsLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsHdfsLocationResponse(item),
+    HttpServerLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsHttpServerLocationResponse(item),
+    LakeHouseLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsLakeHouseLocationResponse(item),
+    OracleCloudStorageLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(item),
+    SftpLocationResponse item =>
+      OrcDatasetResponseLocationUnionAsSftpLocationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OrcDatasetResponseLocationUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid OrcDatasetResponseLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

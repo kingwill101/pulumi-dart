@@ -29,6 +29,23 @@ class const NetworkFunctionDefinitionVersionArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<NetworkFunctionDefinitionVersionArgsPropertiesUnion?>?
+  get propertiesValue => switch (properties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        NetworkFunctionDefinitionVersionArgsPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : NetworkFunctionDefinitionVersionArgsPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -86,6 +103,25 @@ sealed class NetworkFunctionDefinitionVersionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NetworkFunctionDefinitionVersionArgsPropertiesUnion item => item,
+    ContainerizedNetworkFunctionDefinitionVersion item =>
+      NetworkFunctionDefinitionVersionArgsPropertiesUnionAsContainerizedNetworkFunctionDefinitionVersion(
+        item,
+      ),
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersion item =>
+      NetworkFunctionDefinitionVersionArgsPropertiesUnionAsVirtualNetworkFunctionNetworkFunctionDefinitionVersion(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      NetworkFunctionDefinitionVersionArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NetworkFunctionDefinitionVersionArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

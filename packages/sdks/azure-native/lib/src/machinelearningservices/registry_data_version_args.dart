@@ -24,6 +24,13 @@ class const RegistryDataVersionArgs({
   /// Version identifier.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<RegistryDataVersionArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<RegistryDataVersionArgsPropertiesUnion>(
+        properties,
+        RegistryDataVersionArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -61,6 +68,24 @@ sealed class RegistryDataVersionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RegistryDataVersionArgsPropertiesUnion item => item,
+    MLTableData item => RegistryDataVersionArgsPropertiesUnionAsMLTableData(
+      item,
+    ),
+    UriFileDataVersion item =>
+      RegistryDataVersionArgsPropertiesUnionAsUriFileDataVersion(item),
+    UriFolderDataVersion item =>
+      RegistryDataVersionArgsPropertiesUnionAsUriFolderDataVersion(item),
+    Map map => pulumi.decodeObject(
+      map,
+      RegistryDataVersionArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RegistryDataVersionArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
     'mltable' => RegistryDataVersionArgsPropertiesUnionAsMLTableData(

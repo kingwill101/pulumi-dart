@@ -24,6 +24,13 @@ class const OutboundRuleArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<OutboundRuleArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<OutboundRuleArgsPropertiesUnion>(
+        properties,
+        OutboundRuleArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedNetworkName': managedNetworkName,
@@ -67,6 +74,22 @@ sealed class OutboundRuleArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OutboundRuleArgsPropertiesUnion item => item,
+    FqdnOutboundRule item => OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(
+      item,
+    ),
+    PrivateEndpointOutboundRule item =>
+      OutboundRuleArgsPropertiesUnionAsPrivateEndpointOutboundRule(item),
+    ServiceTagOutboundRule item =>
+      OutboundRuleArgsPropertiesUnionAsServiceTagOutboundRule(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OutboundRuleArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid OutboundRuleArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FQDN' => OutboundRuleArgsPropertiesUnionAsFqdnOutboundRule(

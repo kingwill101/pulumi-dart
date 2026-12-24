@@ -20,6 +20,18 @@ class const CertificateArgs({
   /// The name of the Service resource.
   required final pulumi.Input<String> serviceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<CertificateArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<CertificateArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : CertificateArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': ?certificateName,
@@ -58,6 +70,16 @@ sealed class CertificateArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CertificateArgsPropertiesUnion item => item,
+    ContentCertificateProperties item =>
+      CertificateArgsPropertiesUnionAsContentCertificateProperties(item),
+    KeyVaultCertificateProperties item =>
+      CertificateArgsPropertiesUnionAsKeyVaultCertificateProperties(item),
+    Map map => pulumi.decodeObject(map, CertificateArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid CertificateArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ContentCertificate' =>

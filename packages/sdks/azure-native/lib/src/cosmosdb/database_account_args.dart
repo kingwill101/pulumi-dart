@@ -227,6 +227,19 @@ class DatabaseAccountArgs {
   }) : createMode = createMode ?? pulumi.Input.fromValue('Default'),
        kind = kind ?? pulumi.Input.fromValue('GlobalDocumentDB');
 
+  /// Typed view of [backupPolicy].
+  pulumi.Output<DatabaseAccountArgsBackupPolicyUnion?>? get backupPolicyValue =>
+      switch (backupPolicy) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DatabaseAccountArgsBackupPolicyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DatabaseAccountArgsBackupPolicyUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': ?accountName,
@@ -530,6 +543,21 @@ sealed class DatabaseAccountArgsBackupPolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DatabaseAccountArgsBackupPolicyUnion item => item,
+    ContinuousModeBackupPolicy item =>
+      DatabaseAccountArgsBackupPolicyUnionAsContinuousModeBackupPolicy(item),
+    PeriodicModeBackupPolicy item =>
+      DatabaseAccountArgsBackupPolicyUnionAsPeriodicModeBackupPolicy(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DatabaseAccountArgsBackupPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DatabaseAccountArgsBackupPolicyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Continuous' =>

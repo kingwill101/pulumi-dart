@@ -243,6 +243,20 @@ class const CopyActivityResponse({
   /// Whether to enable Data Consistency validation. Type: boolean (or Expression with resultType boolean).
   final pulumi.Input<dynamic>? validateDataConsistency,
 }) {
+  /// Typed view of [sink].
+  pulumi.Output<CopyActivityResponseSinkUnion> get sinkValue =>
+      pulumi.decodeUnionInput<CopyActivityResponseSinkUnion>(
+        sink,
+        CopyActivityResponseSinkUnion.fromValue,
+      );
+
+  /// Typed view of [source].
+  pulumi.Output<CopyActivityResponseSourceUnion> get sourceValue =>
+      pulumi.decodeUnionInput<CopyActivityResponseSourceUnion>(
+        source,
+        CopyActivityResponseSourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataIntegrationUnits': ?dataIntegrationUnits,
@@ -454,6 +468,113 @@ sealed class CopyActivityResponseSinkUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CopyActivityResponseSinkUnion item => item,
+    AvroSinkResponse item => CopyActivityResponseSinkUnionAsAvroSinkResponse(
+      item,
+    ),
+    AzureBlobFSSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureBlobFSSinkResponse(item),
+    AzureDataExplorerSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureDataExplorerSinkResponse(item),
+    AzureDataLakeStoreSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureDataLakeStoreSinkResponse(item),
+    AzureDatabricksDeltaLakeSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureDatabricksDeltaLakeSinkResponse(item),
+    AzureMySqlSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureMySqlSinkResponse(item),
+    AzurePostgreSqlSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzurePostgreSqlSinkResponse(item),
+    AzureQueueSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureQueueSinkResponse(item),
+    AzureSearchIndexSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureSearchIndexSinkResponse(item),
+    AzureSqlSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureSqlSinkResponse(item),
+    AzureTableSinkResponse item =>
+      CopyActivityResponseSinkUnionAsAzureTableSinkResponse(item),
+    BinarySinkResponse item =>
+      CopyActivityResponseSinkUnionAsBinarySinkResponse(item),
+    BlobSinkResponse item => CopyActivityResponseSinkUnionAsBlobSinkResponse(
+      item,
+    ),
+    CommonDataServiceForAppsSinkResponse item =>
+      CopyActivityResponseSinkUnionAsCommonDataServiceForAppsSinkResponse(item),
+    CosmosDbMongoDbApiSinkResponse item =>
+      CopyActivityResponseSinkUnionAsCosmosDbMongoDbApiSinkResponse(item),
+    CosmosDbSqlApiSinkResponse item =>
+      CopyActivityResponseSinkUnionAsCosmosDbSqlApiSinkResponse(item),
+    DelimitedTextSinkResponse item =>
+      CopyActivityResponseSinkUnionAsDelimitedTextSinkResponse(item),
+    DocumentDbCollectionSinkResponse item =>
+      CopyActivityResponseSinkUnionAsDocumentDbCollectionSinkResponse(item),
+    DynamicsCrmSinkResponse item =>
+      CopyActivityResponseSinkUnionAsDynamicsCrmSinkResponse(item),
+    DynamicsSinkResponse item =>
+      CopyActivityResponseSinkUnionAsDynamicsSinkResponse(item),
+    FileSystemSinkResponse item =>
+      CopyActivityResponseSinkUnionAsFileSystemSinkResponse(item),
+    IcebergSinkResponse item =>
+      CopyActivityResponseSinkUnionAsIcebergSinkResponse(item),
+    InformixSinkResponse item =>
+      CopyActivityResponseSinkUnionAsInformixSinkResponse(item),
+    JsonSinkResponse item => CopyActivityResponseSinkUnionAsJsonSinkResponse(
+      item,
+    ),
+    LakeHouseTableSinkResponse item =>
+      CopyActivityResponseSinkUnionAsLakeHouseTableSinkResponse(item),
+    MicrosoftAccessSinkResponse item =>
+      CopyActivityResponseSinkUnionAsMicrosoftAccessSinkResponse(item),
+    MongoDbAtlasSinkResponse item =>
+      CopyActivityResponseSinkUnionAsMongoDbAtlasSinkResponse(item),
+    MongoDbV2SinkResponse item =>
+      CopyActivityResponseSinkUnionAsMongoDbV2SinkResponse(item),
+    OdbcSinkResponse item => CopyActivityResponseSinkUnionAsOdbcSinkResponse(
+      item,
+    ),
+    OracleSinkResponse item =>
+      CopyActivityResponseSinkUnionAsOracleSinkResponse(item),
+    OrcSinkResponse item => CopyActivityResponseSinkUnionAsOrcSinkResponse(
+      item,
+    ),
+    ParquetSinkResponse item =>
+      CopyActivityResponseSinkUnionAsParquetSinkResponse(item),
+    RestSinkResponse item => CopyActivityResponseSinkUnionAsRestSinkResponse(
+      item,
+    ),
+    SalesforceServiceCloudSinkResponse item =>
+      CopyActivityResponseSinkUnionAsSalesforceServiceCloudSinkResponse(item),
+    SalesforceServiceCloudV2SinkResponse item =>
+      CopyActivityResponseSinkUnionAsSalesforceServiceCloudV2SinkResponse(item),
+    SalesforceSinkResponse item =>
+      CopyActivityResponseSinkUnionAsSalesforceSinkResponse(item),
+    SalesforceV2SinkResponse item =>
+      CopyActivityResponseSinkUnionAsSalesforceV2SinkResponse(item),
+    SapCloudForCustomerSinkResponse item =>
+      CopyActivityResponseSinkUnionAsSapCloudForCustomerSinkResponse(item),
+    SnowflakeSinkResponse item =>
+      CopyActivityResponseSinkUnionAsSnowflakeSinkResponse(item),
+    SnowflakeV2SinkResponse item =>
+      CopyActivityResponseSinkUnionAsSnowflakeV2SinkResponse(item),
+    SqlDWSinkResponse item => CopyActivityResponseSinkUnionAsSqlDWSinkResponse(
+      item,
+    ),
+    SqlMISinkResponse item => CopyActivityResponseSinkUnionAsSqlMISinkResponse(
+      item,
+    ),
+    SqlServerSinkResponse item =>
+      CopyActivityResponseSinkUnionAsSqlServerSinkResponse(item),
+    SqlSinkResponse item => CopyActivityResponseSinkUnionAsSqlSinkResponse(
+      item,
+    ),
+    TeradataSinkResponse item =>
+      CopyActivityResponseSinkUnionAsTeradataSinkResponse(item),
+    WarehouseSinkResponse item =>
+      CopyActivityResponseSinkUnionAsWarehouseSinkResponse(item),
+    Map map => pulumi.decodeObject(map, CopyActivityResponseSinkUnion.fromMap),
+    _ => throw FormatException('Invalid CopyActivityResponseSinkUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroSink' => CopyActivityResponseSinkUnionAsAvroSinkResponse(
@@ -1000,6 +1121,235 @@ sealed class CopyActivityResponseSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CopyActivityResponseSourceUnion item => item,
+    AmazonMWSSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAmazonMWSSourceResponse(item),
+    AmazonRdsForOracleSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAmazonRdsForOracleSourceResponse(item),
+    AmazonRdsForSqlServerSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAmazonRdsForSqlServerSourceResponse(
+        item,
+      ),
+    AmazonRedshiftSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAmazonRedshiftSourceResponse(item),
+    AvroSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAvroSourceResponse(item),
+    AzureBlobFSSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureBlobFSSourceResponse(item),
+    AzureDataExplorerSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureDataExplorerSourceResponse(item),
+    AzureDataLakeStoreSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureDataLakeStoreSourceResponse(item),
+    AzureDatabricksDeltaLakeSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureDatabricksDeltaLakeSourceResponse(
+        item,
+      ),
+    AzureMariaDBSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureMariaDBSourceResponse(item),
+    AzureMySqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureMySqlSourceResponse(item),
+    AzurePostgreSqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzurePostgreSqlSourceResponse(item),
+    AzureSqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureSqlSourceResponse(item),
+    AzureTableSourceResponse item =>
+      CopyActivityResponseSourceUnionAsAzureTableSourceResponse(item),
+    BinarySourceResponse item =>
+      CopyActivityResponseSourceUnionAsBinarySourceResponse(item),
+    BlobSourceResponse item =>
+      CopyActivityResponseSourceUnionAsBlobSourceResponse(item),
+    CassandraSourceResponse item =>
+      CopyActivityResponseSourceUnionAsCassandraSourceResponse(item),
+    CommonDataServiceForAppsSourceResponse item =>
+      CopyActivityResponseSourceUnionAsCommonDataServiceForAppsSourceResponse(
+        item,
+      ),
+    ConcurSourceResponse item =>
+      CopyActivityResponseSourceUnionAsConcurSourceResponse(item),
+    CosmosDbMongoDbApiSourceResponse item =>
+      CopyActivityResponseSourceUnionAsCosmosDbMongoDbApiSourceResponse(item),
+    CosmosDbSqlApiSourceResponse item =>
+      CopyActivityResponseSourceUnionAsCosmosDbSqlApiSourceResponse(item),
+    CouchbaseSourceResponse item =>
+      CopyActivityResponseSourceUnionAsCouchbaseSourceResponse(item),
+    Db2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsDb2SourceResponse(item),
+    DelimitedTextSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDelimitedTextSourceResponse(item),
+    DocumentDbCollectionSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDocumentDbCollectionSourceResponse(item),
+    DrillSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDrillSourceResponse(item),
+    DynamicsAXSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDynamicsAXSourceResponse(item),
+    DynamicsCrmSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDynamicsCrmSourceResponse(item),
+    DynamicsSourceResponse item =>
+      CopyActivityResponseSourceUnionAsDynamicsSourceResponse(item),
+    EloquaSourceResponse item =>
+      CopyActivityResponseSourceUnionAsEloquaSourceResponse(item),
+    ExcelSourceResponse item =>
+      CopyActivityResponseSourceUnionAsExcelSourceResponse(item),
+    FileSystemSourceResponse item =>
+      CopyActivityResponseSourceUnionAsFileSystemSourceResponse(item),
+    GoogleAdWordsSourceResponse item =>
+      CopyActivityResponseSourceUnionAsGoogleAdWordsSourceResponse(item),
+    GoogleBigQuerySourceResponse item =>
+      CopyActivityResponseSourceUnionAsGoogleBigQuerySourceResponse(item),
+    GoogleBigQueryV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsGoogleBigQueryV2SourceResponse(item),
+    GreenplumSourceResponse item =>
+      CopyActivityResponseSourceUnionAsGreenplumSourceResponse(item),
+    HBaseSourceResponse item =>
+      CopyActivityResponseSourceUnionAsHBaseSourceResponse(item),
+    HdfsSourceResponse item =>
+      CopyActivityResponseSourceUnionAsHdfsSourceResponse(item),
+    HiveSourceResponse item =>
+      CopyActivityResponseSourceUnionAsHiveSourceResponse(item),
+    HttpSourceResponse item =>
+      CopyActivityResponseSourceUnionAsHttpSourceResponse(item),
+    HubspotSourceResponse item =>
+      CopyActivityResponseSourceUnionAsHubspotSourceResponse(item),
+    ImpalaSourceResponse item =>
+      CopyActivityResponseSourceUnionAsImpalaSourceResponse(item),
+    InformixSourceResponse item =>
+      CopyActivityResponseSourceUnionAsInformixSourceResponse(item),
+    JiraSourceResponse item =>
+      CopyActivityResponseSourceUnionAsJiraSourceResponse(item),
+    JsonSourceResponse item =>
+      CopyActivityResponseSourceUnionAsJsonSourceResponse(item),
+    LakeHouseTableSourceResponse item =>
+      CopyActivityResponseSourceUnionAsLakeHouseTableSourceResponse(item),
+    MagentoSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMagentoSourceResponse(item),
+    MariaDBSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMariaDBSourceResponse(item),
+    MarketoSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMarketoSourceResponse(item),
+    MicrosoftAccessSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMicrosoftAccessSourceResponse(item),
+    MongoDbAtlasSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMongoDbAtlasSourceResponse(item),
+    MongoDbSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMongoDbSourceResponse(item),
+    MongoDbV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsMongoDbV2SourceResponse(item),
+    MySqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsMySqlSourceResponse(item),
+    NetezzaSourceResponse item =>
+      CopyActivityResponseSourceUnionAsNetezzaSourceResponse(item),
+    ODataSourceResponse item =>
+      CopyActivityResponseSourceUnionAsODataSourceResponse(item),
+    OdbcSourceResponse item =>
+      CopyActivityResponseSourceUnionAsOdbcSourceResponse(item),
+    Office365SourceResponse item =>
+      CopyActivityResponseSourceUnionAsOffice365SourceResponse(item),
+    OracleServiceCloudSourceResponse item =>
+      CopyActivityResponseSourceUnionAsOracleServiceCloudSourceResponse(item),
+    OracleSourceResponse item =>
+      CopyActivityResponseSourceUnionAsOracleSourceResponse(item),
+    OrcSourceResponse item =>
+      CopyActivityResponseSourceUnionAsOrcSourceResponse(item),
+    ParquetSourceResponse item =>
+      CopyActivityResponseSourceUnionAsParquetSourceResponse(item),
+    PaypalSourceResponse item =>
+      CopyActivityResponseSourceUnionAsPaypalSourceResponse(item),
+    PhoenixSourceResponse item =>
+      CopyActivityResponseSourceUnionAsPhoenixSourceResponse(item),
+    PostgreSqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsPostgreSqlSourceResponse(item),
+    PostgreSqlV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsPostgreSqlV2SourceResponse(item),
+    PrestoSourceResponse item =>
+      CopyActivityResponseSourceUnionAsPrestoSourceResponse(item),
+    QuickBooksSourceResponse item =>
+      CopyActivityResponseSourceUnionAsQuickBooksSourceResponse(item),
+    RelationalSourceResponse item =>
+      CopyActivityResponseSourceUnionAsRelationalSourceResponse(item),
+    ResponsysSourceResponse item =>
+      CopyActivityResponseSourceUnionAsResponsysSourceResponse(item),
+    RestSourceResponse item =>
+      CopyActivityResponseSourceUnionAsRestSourceResponse(item),
+    SalesforceMarketingCloudSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSalesforceMarketingCloudSourceResponse(
+        item,
+      ),
+    SalesforceServiceCloudSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSalesforceServiceCloudSourceResponse(
+        item,
+      ),
+    SalesforceServiceCloudV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsSalesforceServiceCloudV2SourceResponse(
+        item,
+      ),
+    SalesforceSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSalesforceSourceResponse(item),
+    SalesforceV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsSalesforceV2SourceResponse(item),
+    SapBwSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapBwSourceResponse(item),
+    SapCloudForCustomerSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapCloudForCustomerSourceResponse(item),
+    SapEccSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapEccSourceResponse(item),
+    SapHanaSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapHanaSourceResponse(item),
+    SapOdpSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapOdpSourceResponse(item),
+    SapOpenHubSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapOpenHubSourceResponse(item),
+    SapTableSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSapTableSourceResponse(item),
+    ServiceNowSourceResponse item =>
+      CopyActivityResponseSourceUnionAsServiceNowSourceResponse(item),
+    ServiceNowV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsServiceNowV2SourceResponse(item),
+    SharePointOnlineListSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSharePointOnlineListSourceResponse(item),
+    ShopifySourceResponse item =>
+      CopyActivityResponseSourceUnionAsShopifySourceResponse(item),
+    SnowflakeSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSnowflakeSourceResponse(item),
+    SnowflakeV2SourceResponse item =>
+      CopyActivityResponseSourceUnionAsSnowflakeV2SourceResponse(item),
+    SparkSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSparkSourceResponse(item),
+    SqlDWSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSqlDWSourceResponse(item),
+    SqlMISourceResponse item =>
+      CopyActivityResponseSourceUnionAsSqlMISourceResponse(item),
+    SqlServerSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSqlServerSourceResponse(item),
+    SqlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSqlSourceResponse(item),
+    SquareSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSquareSourceResponse(item),
+    SybaseSourceResponse item =>
+      CopyActivityResponseSourceUnionAsSybaseSourceResponse(item),
+    TabularSourceResponse item =>
+      CopyActivityResponseSourceUnionAsTabularSourceResponse(item),
+    TeradataSourceResponse item =>
+      CopyActivityResponseSourceUnionAsTeradataSourceResponse(item),
+    VerticaSourceResponse item =>
+      CopyActivityResponseSourceUnionAsVerticaSourceResponse(item),
+    WarehouseSourceResponse item =>
+      CopyActivityResponseSourceUnionAsWarehouseSourceResponse(item),
+    WebSourceResponse item =>
+      CopyActivityResponseSourceUnionAsWebSourceResponse(item),
+    XeroSourceResponse item =>
+      CopyActivityResponseSourceUnionAsXeroSourceResponse(item),
+    XmlSourceResponse item =>
+      CopyActivityResponseSourceUnionAsXmlSourceResponse(item),
+    ZohoSourceResponse item =>
+      CopyActivityResponseSourceUnionAsZohoSourceResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CopyActivityResponseSourceUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid CopyActivityResponseSourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWSSource' =>

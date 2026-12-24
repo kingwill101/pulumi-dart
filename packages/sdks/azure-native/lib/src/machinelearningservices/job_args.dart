@@ -23,6 +23,13 @@ class const JobArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<JobArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<JobArgsPropertiesUnion>(
+        properties,
+        JobArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -58,6 +65,17 @@ sealed class JobArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JobArgsPropertiesUnion item => item,
+    AutoMLJob item => JobArgsPropertiesUnionAsAutoMLJob(item),
+    CommandJob item => JobArgsPropertiesUnionAsCommandJob(item),
+    PipelineJob item => JobArgsPropertiesUnionAsPipelineJob(item),
+    SparkJob item => JobArgsPropertiesUnionAsSparkJob(item),
+    SweepJob item => JobArgsPropertiesUnionAsSweepJob(item),
+    Map map => pulumi.decodeObject(map, JobArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid JobArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'AutoML' => JobArgsPropertiesUnionAsAutoMLJob(AutoMLJob.fromMap(map)),

@@ -80,6 +80,19 @@ class const SapOdpLinkedService({
   /// SNC X509 certificate file path. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? x509CertificatePath,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<SapOdpLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SapOdpLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SapOdpLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -204,6 +217,20 @@ sealed class SapOdpLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SapOdpLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SapOdpLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SapOdpLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SapOdpLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SapOdpLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

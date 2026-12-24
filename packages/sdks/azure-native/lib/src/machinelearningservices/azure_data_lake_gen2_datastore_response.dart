@@ -79,6 +79,14 @@ class AzureDataLakeGen2DatastoreResponse {
   }) : serviceDataAccessAuthIdentity =
            serviceDataAccessAuthIdentity ?? pulumi.Input.fromValue('None');
 
+  /// Typed view of [credentials].
+  pulumi.Output<AzureDataLakeGen2DatastoreResponseCredentialsUnion>
+  get credentialsValue => pulumi
+      .decodeUnionInput<AzureDataLakeGen2DatastoreResponseCredentialsUnion>(
+        credentials,
+        AzureDataLakeGen2DatastoreResponseCredentialsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -153,6 +161,37 @@ sealed class AzureDataLakeGen2DatastoreResponseCredentialsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureDataLakeGen2DatastoreResponseCredentialsUnion item => item,
+    AccountKeyDatastoreCredentialsResponse item =>
+      AzureDataLakeGen2DatastoreResponseCredentialsUnionAsAccountKeyDatastoreCredentialsResponse(
+        item,
+      ),
+    CertificateDatastoreCredentialsResponse item =>
+      AzureDataLakeGen2DatastoreResponseCredentialsUnionAsCertificateDatastoreCredentialsResponse(
+        item,
+      ),
+    NoneDatastoreCredentialsResponse item =>
+      AzureDataLakeGen2DatastoreResponseCredentialsUnionAsNoneDatastoreCredentialsResponse(
+        item,
+      ),
+    SasDatastoreCredentialsResponse item =>
+      AzureDataLakeGen2DatastoreResponseCredentialsUnionAsSasDatastoreCredentialsResponse(
+        item,
+      ),
+    ServicePrincipalDatastoreCredentialsResponse item =>
+      AzureDataLakeGen2DatastoreResponseCredentialsUnionAsServicePrincipalDatastoreCredentialsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureDataLakeGen2DatastoreResponseCredentialsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureDataLakeGen2DatastoreResponseCredentialsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
     'AccountKey' =>

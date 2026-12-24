@@ -49,6 +49,19 @@ class const AzureBatchLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessKey].
+  pulumi.Output<AzureBatchLinkedServiceAccessKeyUnion?>? get accessKeyValue =>
+      switch (accessKey) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<AzureBatchLinkedServiceAccessKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AzureBatchLinkedServiceAccessKeyUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKey': ?accessKey,
@@ -141,6 +154,22 @@ sealed class AzureBatchLinkedServiceAccessKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBatchLinkedServiceAccessKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureBatchLinkedServiceAccessKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => AzureBatchLinkedServiceAccessKeyUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBatchLinkedServiceAccessKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBatchLinkedServiceAccessKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

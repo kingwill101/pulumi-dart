@@ -53,6 +53,13 @@ class const GetServerInstanceResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [performanceData].
+  GetServerInstanceResultPerformanceDataUnion? get performanceDataValue =>
+      pulumi.decodeOptional(
+        performanceData,
+        GetServerInstanceResultPerformanceDataUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -134,6 +141,25 @@ sealed class GetServerInstanceResultPerformanceDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetServerInstanceResultPerformanceDataUnion item => item,
+    ExcelPerformanceDataResponse item =>
+      GetServerInstanceResultPerformanceDataUnionAsExcelPerformanceDataResponse(
+        item,
+      ),
+    NativePerformanceDataResponse item =>
+      GetServerInstanceResultPerformanceDataUnionAsNativePerformanceDataResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetServerInstanceResultPerformanceDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetServerInstanceResultPerformanceDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dataSource']) {
     'Excel' =>

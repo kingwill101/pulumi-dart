@@ -35,6 +35,19 @@ class const FabricPropertiesResponse({
   /// Rollover encryption details for the fabric.
   final pulumi.Input<EncryptionDetailsResponse?>? rolloverEncryptionDetails,
 }) {
+  /// Typed view of [customDetails].
+  pulumi.Output<FabricPropertiesResponseCustomDetailsUnion?>?
+  get customDetailsValue => switch (customDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<FabricPropertiesResponseCustomDetailsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : FabricPropertiesResponseCustomDetailsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bcdrState': ?bcdrState,
@@ -112,6 +125,37 @@ sealed class FabricPropertiesResponseCustomDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FabricPropertiesResponseCustomDetailsUnion item => item,
+    AzureFabricSpecificDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsAzureFabricSpecificDetailsResponse(
+        item,
+      ),
+    HyperVSiteDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsHyperVSiteDetailsResponse(
+        item,
+      ),
+    InMageRcmFabricSpecificDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsInMageRcmFabricSpecificDetailsResponse(
+        item,
+      ),
+    VmmDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsVmmDetailsResponse(item),
+    VMwareDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsVMwareDetailsResponse(item),
+    VMwareV2FabricSpecificDetailsResponse item =>
+      FabricPropertiesResponseCustomDetailsUnionAsVMwareV2FabricSpecificDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FabricPropertiesResponseCustomDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FabricPropertiesResponseCustomDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'Azure' =>

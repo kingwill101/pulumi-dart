@@ -16,20 +16,21 @@ func ObjectClass(spec schemair.ObjectClass, imports []dartir.Import, docsMacro s
 		if spec.AllowMissingProperties {
 			property.Required = false
 		}
+		var taggedName string
 		if tagged := property.TypeSpec.TaggedUnion; tagged != nil {
 			field := []rune(property.FieldName)
 			if len(field) > 0 {
 				field[0] = unicode.ToUpper(field[0])
 			}
-			name := spec.ClassName + string(field) + "Union"
-			union := dartir.TaggedUnion{Name: name, KeyLiteral: darttext.StringLiteral(tagged.Key)}
+			taggedName = spec.ClassName + string(field) + "Union"
+			union := dartir.TaggedUnion{Name: taggedName, KeyLiteral: darttext.StringLiteral(tagged.Key)}
 			for _, v := range tagged.Variants {
 				union.Variants = append(union.Variants, dartir.TaggedVariant{TagLiteral: darttext.StringLiteral(v.Tag), TypeName: v.TypeName})
 			}
 			unions = append(unions, union)
 		}
 		properties[index] = dartir.ObjectProperty{
-			UnionGetter:       unionGetter(spec, property),
+			UnionGetter:       typedGetter(spec, property, taggedName),
 			NameLiteral:       darttext.StringLiteral(property.Name),
 			FieldName:         property.FieldName,
 			Docs:              property.Comment,

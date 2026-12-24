@@ -18,6 +18,14 @@ class const WebBasicAuthenticationResponse({
   /// User name for Basic authentication. Type: string (or Expression with resultType string).
   required final pulumi.Input<dynamic> username,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<WebBasicAuthenticationResponsePasswordUnion>
+  get passwordValue =>
+      pulumi.decodeUnionInput<WebBasicAuthenticationResponsePasswordUnion>(
+        password,
+        WebBasicAuthenticationResponsePasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': authenticationType,
@@ -50,6 +58,23 @@ sealed class WebBasicAuthenticationResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebBasicAuthenticationResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      WebBasicAuthenticationResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      WebBasicAuthenticationResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      WebBasicAuthenticationResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebBasicAuthenticationResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

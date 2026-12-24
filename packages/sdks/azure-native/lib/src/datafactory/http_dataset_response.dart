@@ -57,6 +57,18 @@ class const HttpDatasetResponse({
   /// Expected value is 'HttpFile'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<HttpDatasetResponseFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input => pulumi.decodeUnionInput<HttpDatasetResponseFormatUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : HttpDatasetResponseFormatUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalHeaders': ?additionalHeaders,
@@ -162,6 +174,23 @@ sealed class HttpDatasetResponseFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HttpDatasetResponseFormatUnion item => item,
+    AvroFormatResponse item =>
+      HttpDatasetResponseFormatUnionAsAvroFormatResponse(item),
+    JsonFormatResponse item =>
+      HttpDatasetResponseFormatUnionAsJsonFormatResponse(item),
+    OrcFormatResponse item => HttpDatasetResponseFormatUnionAsOrcFormatResponse(
+      item,
+    ),
+    ParquetFormatResponse item =>
+      HttpDatasetResponseFormatUnionAsParquetFormatResponse(item),
+    TextFormatResponse item =>
+      HttpDatasetResponseFormatUnionAsTextFormatResponse(item),
+    Map map => pulumi.decodeObject(map, HttpDatasetResponseFormatUnion.fromMap),
+    _ => throw FormatException('Invalid HttpDatasetResponseFormatUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => HttpDatasetResponseFormatUnionAsAvroFormatResponse(

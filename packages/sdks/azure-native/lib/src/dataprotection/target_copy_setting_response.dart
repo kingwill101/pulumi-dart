@@ -13,6 +13,13 @@ class const TargetCopySettingResponse({
   /// Info of target datastore
   required final pulumi.Input<DataStoreInfoBaseResponse> dataStore,
 }) {
+  /// Typed view of [copyAfter].
+  pulumi.Output<TargetCopySettingResponseCopyAfterUnion> get copyAfterValue =>
+      pulumi.decodeUnionInput<TargetCopySettingResponseCopyAfterUnion>(
+        copyAfter,
+        TargetCopySettingResponseCopyAfterUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'copyAfter': copyAfter,
@@ -45,6 +52,25 @@ sealed class TargetCopySettingResponseCopyAfterUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TargetCopySettingResponseCopyAfterUnion item => item,
+    CopyOnExpiryOptionResponse item =>
+      TargetCopySettingResponseCopyAfterUnionAsCopyOnExpiryOptionResponse(item),
+    CustomCopyOptionResponse item =>
+      TargetCopySettingResponseCopyAfterUnionAsCustomCopyOptionResponse(item),
+    ImmediateCopyOptionResponse item =>
+      TargetCopySettingResponseCopyAfterUnionAsImmediateCopyOptionResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      TargetCopySettingResponseCopyAfterUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TargetCopySettingResponseCopyAfterUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
     'CopyOnExpiryOption' =>

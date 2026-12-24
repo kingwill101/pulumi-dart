@@ -25,6 +25,32 @@ class const MabProtectionPolicy({
   /// Backup schedule of backup policy.
   final pulumi.Input<dynamic>? schedulePolicy,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<MabProtectionPolicyRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<MabProtectionPolicyRetentionPolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : MabProtectionPolicyRetentionPolicyUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [schedulePolicy].
+  pulumi.Output<MabProtectionPolicySchedulePolicyUnion?>?
+  get schedulePolicyValue => switch (schedulePolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<MabProtectionPolicySchedulePolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : MabProtectionPolicySchedulePolicyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -72,6 +98,21 @@ sealed class MabProtectionPolicyRetentionPolicyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    MabProtectionPolicyRetentionPolicyUnion item => item,
+    LongTermRetentionPolicy item =>
+      MabProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(item),
+    SimpleRetentionPolicy item =>
+      MabProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(item),
+    Map map => pulumi.decodeObject(
+      map,
+      MabProtectionPolicyRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MabProtectionPolicyRetentionPolicyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['retentionPolicyType']) {
         'LongTermRetentionPolicy' =>
@@ -118,6 +159,25 @@ sealed class MabProtectionPolicySchedulePolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MabProtectionPolicySchedulePolicyUnion item => item,
+    LogSchedulePolicy item =>
+      MabProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(item),
+    LongTermSchedulePolicy item =>
+      MabProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(item),
+    SimpleSchedulePolicy item =>
+      MabProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(item),
+    SimpleSchedulePolicyV2 item =>
+      MabProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(item),
+    Map map => pulumi.decodeObject(
+      map,
+      MabProtectionPolicySchedulePolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MabProtectionPolicySchedulePolicyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['schedulePolicyType']) {

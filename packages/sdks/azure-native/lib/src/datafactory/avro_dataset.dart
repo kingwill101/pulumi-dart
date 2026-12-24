@@ -52,6 +52,13 @@ class const AvroDataset({
   /// Expected value is 'Avro'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<AvroDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<AvroDatasetLocationUnion>(
+        location,
+        AvroDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -136,6 +143,38 @@ sealed class AvroDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AvroDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      AvroDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => AvroDatasetLocationUnionAsAmazonS3Location(item),
+    AzureBlobFSLocation item => AvroDatasetLocationUnionAsAzureBlobFSLocation(
+      item,
+    ),
+    AzureBlobStorageLocation item =>
+      AvroDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      AvroDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      AvroDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => AvroDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => AvroDatasetLocationUnionAsFtpServerLocation(item),
+    GoogleCloudStorageLocation item =>
+      AvroDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => AvroDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => AvroDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => AvroDatasetLocationUnionAsLakeHouseLocation(item),
+    OracleCloudStorageLocation item =>
+      AvroDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => AvroDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, AvroDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid AvroDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

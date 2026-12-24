@@ -73,6 +73,20 @@ class const ListChannelWithKeysResult({
   /// Entity zones
   final List<String>? zones,
 }) {
+  /// Typed view of [properties].
+  ListChannelWithKeysResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        ListChannelWithKeysResultPropertiesUnion.fromValue,
+      );
+
+  /// Typed view of [resource].
+  ListChannelWithKeysResultResourceUnion? get resourceValue =>
+      pulumi.decodeOptional(
+        resource,
+        ListChannelWithKeysResultResourceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'changedTime': ?changedTime,
@@ -144,6 +158,57 @@ sealed class ListChannelWithKeysResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ListChannelWithKeysResultPropertiesUnion item => item,
+    AcsChatChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsAcsChatChannelResponse(item),
+    AlexaChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsAlexaChannelResponse(item),
+    DirectLineChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsDirectLineChannelResponse(item),
+    DirectLineSpeechChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsDirectLineSpeechChannelResponse(
+        item,
+      ),
+    EmailChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsEmailChannelResponse(item),
+    FacebookChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsFacebookChannelResponse(item),
+    KikChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsKikChannelResponse(item),
+    LineChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsLineChannelResponse(item),
+    M365ExtensionsResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsM365ExtensionsResponse(item),
+    MsTeamsChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsMsTeamsChannelResponse(item),
+    OmnichannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsOmnichannelResponse(item),
+    OutlookChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsOutlookChannelResponse(item),
+    SearchAssistantResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsSearchAssistantResponse(item),
+    SkypeChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsSkypeChannelResponse(item),
+    SlackChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsSlackChannelResponse(item),
+    SmsChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsSmsChannelResponse(item),
+    TelegramChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsTelegramChannelResponse(item),
+    TelephonyChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsTelephonyChannelResponse(item),
+    WebChatChannelResponse item =>
+      ListChannelWithKeysResultPropertiesUnionAsWebChatChannelResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ListChannelWithKeysResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ListChannelWithKeysResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['channelName']) {
     'AcsChatChannel' =>
@@ -428,6 +493,57 @@ sealed class ListChannelWithKeysResultResourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ListChannelWithKeysResultResourceUnion item => item,
+    AcsChatChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsAcsChatChannelResponse(item),
+    AlexaChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsAlexaChannelResponse(item),
+    DirectLineChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsDirectLineChannelResponse(item),
+    DirectLineSpeechChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsDirectLineSpeechChannelResponse(
+        item,
+      ),
+    EmailChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsEmailChannelResponse(item),
+    FacebookChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsFacebookChannelResponse(item),
+    KikChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsKikChannelResponse(item),
+    LineChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsLineChannelResponse(item),
+    M365ExtensionsResponse item =>
+      ListChannelWithKeysResultResourceUnionAsM365ExtensionsResponse(item),
+    MsTeamsChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsMsTeamsChannelResponse(item),
+    OmnichannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsOmnichannelResponse(item),
+    OutlookChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsOutlookChannelResponse(item),
+    SearchAssistantResponse item =>
+      ListChannelWithKeysResultResourceUnionAsSearchAssistantResponse(item),
+    SkypeChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsSkypeChannelResponse(item),
+    SlackChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsSlackChannelResponse(item),
+    SmsChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsSmsChannelResponse(item),
+    TelegramChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsTelegramChannelResponse(item),
+    TelephonyChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsTelephonyChannelResponse(item),
+    WebChatChannelResponse item =>
+      ListChannelWithKeysResultResourceUnionAsWebChatChannelResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ListChannelWithKeysResultResourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ListChannelWithKeysResultResourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['channelName']) {
     'AcsChatChannel' =>

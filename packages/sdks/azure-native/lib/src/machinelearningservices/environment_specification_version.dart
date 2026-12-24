@@ -30,6 +30,19 @@ class const EnvironmentSpecificationVersion({
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [docker].
+  pulumi.Output<EnvironmentSpecificationVersionDockerUnion?>? get dockerValue =>
+      switch (docker) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<EnvironmentSpecificationVersionDockerUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : EnvironmentSpecificationVersionDockerUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'condaFile': ?condaFile,
@@ -87,6 +100,23 @@ sealed class EnvironmentSpecificationVersionDockerUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EnvironmentSpecificationVersionDockerUnion item => item,
+    DockerBuild item => EnvironmentSpecificationVersionDockerUnionAsDockerBuild(
+      item,
+    ),
+    DockerImage item => EnvironmentSpecificationVersionDockerUnionAsDockerImage(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      EnvironmentSpecificationVersionDockerUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EnvironmentSpecificationVersionDockerUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['dockerSpecificationType']) {

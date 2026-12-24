@@ -21,6 +21,22 @@ class const AwsEnvironmentDataResponse({
   /// Scan interval in hours (value should be between 1-hour to 24-hours)
   final pulumi.Input<double?>? scanInterval,
 }) {
+  /// Typed view of [organizationalData].
+  pulumi.Output<AwsEnvironmentDataResponseOrganizationalDataUnion?>?
+  get organizationalDataValue => switch (organizationalData) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<AwsEnvironmentDataResponseOrganizationalDataUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AwsEnvironmentDataResponseOrganizationalDataUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -64,6 +80,25 @@ sealed class AwsEnvironmentDataResponseOrganizationalDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AwsEnvironmentDataResponseOrganizationalDataUnion item => item,
+    AwsOrganizationalDataMemberResponse item =>
+      AwsEnvironmentDataResponseOrganizationalDataUnionAsAwsOrganizationalDataMemberResponse(
+        item,
+      ),
+    AwsOrganizationalDataMasterResponse item =>
+      AwsEnvironmentDataResponseOrganizationalDataUnionAsAwsOrganizationalDataMasterResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AwsEnvironmentDataResponseOrganizationalDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AwsEnvironmentDataResponseOrganizationalDataUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

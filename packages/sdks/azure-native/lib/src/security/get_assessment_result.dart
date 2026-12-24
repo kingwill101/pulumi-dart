@@ -43,6 +43,13 @@ class const GetAssessmentResult({
   /// Resource type
   final String? type,
 }) {
+  /// Typed view of [resourceDetails].
+  GetAssessmentResultResourceDetailsUnion? get resourceDetailsValue =>
+      pulumi.decodeOptional(
+        resourceDetails,
+        GetAssessmentResultResourceDetailsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalData': ?additionalData,
@@ -110,6 +117,29 @@ sealed class GetAssessmentResultResourceDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetAssessmentResultResourceDetailsUnion item => item,
+    AzureResourceDetailsResponse item =>
+      GetAssessmentResultResourceDetailsUnionAsAzureResourceDetailsResponse(
+        item,
+      ),
+    OnPremiseResourceDetailsResponse item =>
+      GetAssessmentResultResourceDetailsUnionAsOnPremiseResourceDetailsResponse(
+        item,
+      ),
+    OnPremiseSqlResourceDetailsResponse item =>
+      GetAssessmentResultResourceDetailsUnionAsOnPremiseSqlResourceDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetAssessmentResultResourceDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetAssessmentResultResourceDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['source']) {
     'Azure' =>

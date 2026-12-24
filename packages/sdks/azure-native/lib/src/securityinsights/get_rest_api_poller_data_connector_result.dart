@@ -68,6 +68,13 @@ class const GetRestApiPollerDataConnectorResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [auth].
+  GetRestApiPollerDataConnectorResultAuthUnion? get authValue =>
+      pulumi.decodeOptional(
+        auth,
+        GetRestApiPollerDataConnectorResultAuthUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addOnAttributes': ?addOnAttributes,
@@ -145,6 +152,51 @@ sealed class GetRestApiPollerDataConnectorResultAuthUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetRestApiPollerDataConnectorResultAuthUnion item => item,
+    ApiKeyAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsApiKeyAuthModelResponse(
+        item,
+      ),
+    AWSAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsAWSAuthModelResponse(item),
+    BasicAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsBasicAuthModelResponse(
+        item,
+      ),
+    GCPAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsGCPAuthModelResponse(item),
+    GitHubAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsGitHubAuthModelResponse(
+        item,
+      ),
+    JwtAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsJwtAuthModelResponse(item),
+    NoneAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsNoneAuthModelResponse(item),
+    OAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsOAuthModelResponse(item),
+    OracleAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsOracleAuthModelResponse(
+        item,
+      ),
+    GenericBlobSbsAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsGenericBlobSbsAuthModelResponse(
+        item,
+      ),
+    SessionAuthModelResponse item =>
+      GetRestApiPollerDataConnectorResultAuthUnionAsSessionAuthModelResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetRestApiPollerDataConnectorResultAuthUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetRestApiPollerDataConnectorResultAuthUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'APIKey' =>

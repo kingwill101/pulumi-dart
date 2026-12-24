@@ -44,6 +44,32 @@ class const OdbcLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [credential].
+  pulumi.Output<OdbcLinkedServiceResponseCredentialUnion?>?
+  get credentialValue => switch (credential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<OdbcLinkedServiceResponseCredentialUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : OdbcLinkedServiceResponseCredentialUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<OdbcLinkedServiceResponsePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<OdbcLinkedServiceResponsePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : OdbcLinkedServiceResponsePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -132,6 +158,23 @@ sealed class OdbcLinkedServiceResponseCredentialUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    OdbcLinkedServiceResponseCredentialUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      OdbcLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      OdbcLinkedServiceResponseCredentialUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OdbcLinkedServiceResponseCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OdbcLinkedServiceResponseCredentialUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       OdbcLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -174,6 +217,23 @@ sealed class OdbcLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OdbcLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      OdbcLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      OdbcLinkedServiceResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OdbcLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OdbcLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

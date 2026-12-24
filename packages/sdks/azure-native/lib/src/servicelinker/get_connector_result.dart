@@ -62,6 +62,19 @@ class const GetConnectorResult({
   /// The VNet solution.
   final VNetSolutionResponse? vNetSolution,
 }) {
+  /// Typed view of [authInfo].
+  GetConnectorResultAuthInfoUnion? get authInfoValue => pulumi.decodeOptional(
+    authInfo,
+    GetConnectorResultAuthInfoUnion.fromValue,
+  );
+
+  /// Typed view of [targetService].
+  GetConnectorResultTargetServiceUnion? get targetServiceValue =>
+      pulumi.decodeOptional(
+        targetService,
+        GetConnectorResultTargetServiceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authInfo': ?authInfo,
@@ -135,6 +148,41 @@ sealed class GetConnectorResultAuthInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConnectorResultAuthInfoUnion item => item,
+    AccessKeyInfoBaseResponse item =>
+      GetConnectorResultAuthInfoUnionAsAccessKeyInfoBaseResponse(item),
+    EasyAuthMicrosoftEntraIDAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfoResponse(
+        item,
+      ),
+    SecretAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsSecretAuthInfoResponse(item),
+    ServicePrincipalCertificateAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsServicePrincipalCertificateAuthInfoResponse(
+        item,
+      ),
+    ServicePrincipalSecretAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsServicePrincipalSecretAuthInfoResponse(
+        item,
+      ),
+    SystemAssignedIdentityAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsSystemAssignedIdentityAuthInfoResponse(
+        item,
+      ),
+    UserAccountAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsUserAccountAuthInfoResponse(item),
+    UserAssignedIdentityAuthInfoResponse item =>
+      GetConnectorResultAuthInfoUnionAsUserAssignedIdentityAuthInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConnectorResultAuthInfoUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetConnectorResultAuthInfoUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'accessKey' => GetConnectorResultAuthInfoUnionAsAccessKeyInfoBaseResponse(
@@ -254,6 +302,29 @@ sealed class GetConnectorResultTargetServiceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConnectorResultTargetServiceUnion item => item,
+    AzureResourceResponse item =>
+      GetConnectorResultTargetServiceUnionAsAzureResourceResponse(item),
+    ConfluentBootstrapServerResponse item =>
+      GetConnectorResultTargetServiceUnionAsConfluentBootstrapServerResponse(
+        item,
+      ),
+    ConfluentSchemaRegistryResponse item =>
+      GetConnectorResultTargetServiceUnionAsConfluentSchemaRegistryResponse(
+        item,
+      ),
+    SelfHostedServerResponse item =>
+      GetConnectorResultTargetServiceUnionAsSelfHostedServerResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConnectorResultTargetServiceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetConnectorResultTargetServiceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureResource' =>

@@ -32,6 +32,13 @@ class const AsanaLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<AsanaLinkedServiceResponseApiTokenUnion> get apiTokenValue =>
+      pulumi.decodeUnionInput<AsanaLinkedServiceResponseApiTokenUnion>(
+        apiToken,
+        AsanaLinkedServiceResponseApiTokenUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -102,6 +109,23 @@ sealed class AsanaLinkedServiceResponseApiTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AsanaLinkedServiceResponseApiTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AsanaLinkedServiceResponseApiTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AsanaLinkedServiceResponseApiTokenUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AsanaLinkedServiceResponseApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AsanaLinkedServiceResponseApiTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

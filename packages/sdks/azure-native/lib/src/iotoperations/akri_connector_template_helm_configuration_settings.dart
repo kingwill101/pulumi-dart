@@ -26,6 +26,25 @@ class const AkriConnectorTemplateHelmConfigurationSettings({
   /// The version of the Helm chart.
   required final pulumi.Input<String> version,
 }) {
+  /// Typed view of [registrySettings].
+  pulumi.Output<
+    AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion?
+  >?
+  get registrySettingsValue => switch (registrySettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advancedConfiguration':
@@ -75,6 +94,27 @@ sealed class AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion item =>
+      item,
+    AkriConnectorTemplateHelmContainerRegistry item =>
+      AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmContainerRegistry(
+        item,
+      ),
+    AkriConnectorTemplateHelmRegistryEndpointRef item =>
+      AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnionAsAkriConnectorTemplateHelmRegistryEndpointRef(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateHelmConfigurationSettingsRegistrySettingsUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

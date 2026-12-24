@@ -52,6 +52,17 @@ class const GetPoolResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [agentProfile].
+  GetPoolResultAgentProfileUnion? get agentProfileValue => pulumi
+      .decodeOptional(agentProfile, GetPoolResultAgentProfileUnion.fromValue);
+
+  /// Typed view of [organizationProfile].
+  GetPoolResultOrganizationProfileUnion? get organizationProfileValue =>
+      pulumi.decodeOptional(
+        organizationProfile,
+        GetPoolResultOrganizationProfileUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentProfile': ?agentProfile,
@@ -132,6 +143,17 @@ sealed class GetPoolResultAgentProfileUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    GetPoolResultAgentProfileUnion item => item,
+    StatefulResponse item => GetPoolResultAgentProfileUnionAsStatefulResponse(
+      item,
+    ),
+    StatelessAgentProfileResponse item =>
+      GetPoolResultAgentProfileUnionAsStatelessAgentProfileResponse(item),
+    Map map => pulumi.decodeObject(map, GetPoolResultAgentProfileUnion.fromMap),
+    _ => throw FormatException('Invalid GetPoolResultAgentProfileUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'Stateful' => GetPoolResultAgentProfileUnionAsStatefulResponse(
       StatefulResponse.fromMap(map),
@@ -170,6 +192,25 @@ sealed class GetPoolResultOrganizationProfileUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetPoolResultOrganizationProfileUnion item => item,
+    AzureDevOpsOrganizationProfileResponse item =>
+      GetPoolResultOrganizationProfileUnionAsAzureDevOpsOrganizationProfileResponse(
+        item,
+      ),
+    GitHubOrganizationProfileResponse item =>
+      GetPoolResultOrganizationProfileUnionAsGitHubOrganizationProfileResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetPoolResultOrganizationProfileUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetPoolResultOrganizationProfileUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'AzureDevOps' =>

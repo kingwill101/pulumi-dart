@@ -38,6 +38,23 @@ class const GoogleCloudStorageLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [secretAccessKey].
+  pulumi.Output<GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion?>?
+  get secretAccessKeyValue => switch (secretAccessKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -121,6 +138,25 @@ sealed class GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleCloudStorageLinkedServiceResponseSecretAccessKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

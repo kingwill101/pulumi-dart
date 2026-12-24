@@ -61,6 +61,13 @@ class const GetFactoryResult({
   /// Version of the factory.
   final String? version,
 }) {
+  /// Typed view of [repoConfiguration].
+  GetFactoryResultRepoConfigurationUnion? get repoConfigurationValue =>
+      pulumi.decodeOptional(
+        repoConfiguration,
+        GetFactoryResultRepoConfigurationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -156,6 +163,25 @@ sealed class GetFactoryResultRepoConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetFactoryResultRepoConfigurationUnion item => item,
+    FactoryGitHubConfigurationResponse item =>
+      GetFactoryResultRepoConfigurationUnionAsFactoryGitHubConfigurationResponse(
+        item,
+      ),
+    FactoryVSTSConfigurationResponse item =>
+      GetFactoryResultRepoConfigurationUnionAsFactoryVSTSConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetFactoryResultRepoConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetFactoryResultRepoConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FactoryGitHubConfiguration' =>

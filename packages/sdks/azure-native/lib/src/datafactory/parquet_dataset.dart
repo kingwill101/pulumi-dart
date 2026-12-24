@@ -51,6 +51,13 @@ class const ParquetDataset({
   /// Expected value is 'Parquet'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<ParquetDatasetLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<ParquetDatasetLocationUnion>(
+        location,
+        ParquetDatasetLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -130,6 +137,43 @@ sealed class ParquetDatasetLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ParquetDatasetLocationUnion item => item,
+    AmazonS3CompatibleLocation item =>
+      ParquetDatasetLocationUnionAsAmazonS3CompatibleLocation(item),
+    AmazonS3Location item => ParquetDatasetLocationUnionAsAmazonS3Location(
+      item,
+    ),
+    AzureBlobFSLocation item =>
+      ParquetDatasetLocationUnionAsAzureBlobFSLocation(item),
+    AzureBlobStorageLocation item =>
+      ParquetDatasetLocationUnionAsAzureBlobStorageLocation(item),
+    AzureDataLakeStoreLocation item =>
+      ParquetDatasetLocationUnionAsAzureDataLakeStoreLocation(item),
+    AzureFileStorageLocation item =>
+      ParquetDatasetLocationUnionAsAzureFileStorageLocation(item),
+    FileServerLocation item => ParquetDatasetLocationUnionAsFileServerLocation(
+      item,
+    ),
+    FtpServerLocation item => ParquetDatasetLocationUnionAsFtpServerLocation(
+      item,
+    ),
+    GoogleCloudStorageLocation item =>
+      ParquetDatasetLocationUnionAsGoogleCloudStorageLocation(item),
+    HdfsLocation item => ParquetDatasetLocationUnionAsHdfsLocation(item),
+    HttpServerLocation item => ParquetDatasetLocationUnionAsHttpServerLocation(
+      item,
+    ),
+    LakeHouseLocation item => ParquetDatasetLocationUnionAsLakeHouseLocation(
+      item,
+    ),
+    OracleCloudStorageLocation item =>
+      ParquetDatasetLocationUnionAsOracleCloudStorageLocation(item),
+    SftpLocation item => ParquetDatasetLocationUnionAsSftpLocation(item),
+    Map map => pulumi.decodeObject(map, ParquetDatasetLocationUnion.fromMap),
+    _ => throw FormatException('Invalid ParquetDatasetLocationUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

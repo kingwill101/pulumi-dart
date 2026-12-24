@@ -48,6 +48,20 @@ class const GetProjectResult({
   final String? targetPlatform,
   final String? type,
 }) {
+  /// Typed view of [sourceConnectionInfo].
+  GetProjectResultSourceConnectionInfoUnion? get sourceConnectionInfoValue =>
+      pulumi.decodeOptional(
+        sourceConnectionInfo,
+        GetProjectResultSourceConnectionInfoUnion.fromValue,
+      );
+
+  /// Typed view of [targetConnectionInfo].
+  GetProjectResultTargetConnectionInfoUnion? get targetConnectionInfoValue =>
+      pulumi.decodeOptional(
+        targetConnectionInfo,
+        GetProjectResultTargetConnectionInfoUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -141,6 +155,41 @@ sealed class GetProjectResultSourceConnectionInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProjectResultSourceConnectionInfoUnion item => item,
+    MiSqlConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+        item,
+      ),
+    MongoDbConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+        item,
+      ),
+    MySqlConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsMySqlConnectionInfoResponse(
+        item,
+      ),
+    OracleConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsOracleConnectionInfoResponse(
+        item,
+      ),
+    PostgreSqlConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+        item,
+      ),
+    SqlConnectionInfoResponse item =>
+      GetProjectResultSourceConnectionInfoUnionAsSqlConnectionInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProjectResultSourceConnectionInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProjectResultSourceConnectionInfoUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'MiSqlConnectionInfo' =>
@@ -243,6 +292,41 @@ sealed class GetProjectResultTargetConnectionInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProjectResultTargetConnectionInfoUnion item => item,
+    MiSqlConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsMiSqlConnectionInfoResponse(
+        item,
+      ),
+    MongoDbConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsMongoDbConnectionInfoResponse(
+        item,
+      ),
+    MySqlConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsMySqlConnectionInfoResponse(
+        item,
+      ),
+    OracleConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsOracleConnectionInfoResponse(
+        item,
+      ),
+    PostgreSqlConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsPostgreSqlConnectionInfoResponse(
+        item,
+      ),
+    SqlConnectionInfoResponse item =>
+      GetProjectResultTargetConnectionInfoUnionAsSqlConnectionInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProjectResultTargetConnectionInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProjectResultTargetConnectionInfoUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'MiSqlConnectionInfo' =>

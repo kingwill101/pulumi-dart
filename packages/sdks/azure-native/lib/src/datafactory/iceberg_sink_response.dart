@@ -39,6 +39,19 @@ class const IcebergSinkResponse({
   /// Write batch timeout. Type: string (or Expression with resultType string), pattern: ((\d+)\.)?(\d\d):(60|([0-5][0-9])):(60|([0-5][0-9])).
   final pulumi.Input<dynamic>? writeBatchTimeout,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<IcebergSinkResponseStoreSettingsUnion?>?
+  get storeSettingsValue => switch (storeSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<IcebergSinkResponseStoreSettingsUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : IcebergSinkResponseStoreSettingsUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableMetricsCollection': ?disableMetricsCollection,
@@ -106,6 +119,43 @@ sealed class IcebergSinkResponseStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    IcebergSinkResponseStoreSettingsUnion item => item,
+    AzureBlobFSWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureBlobFSWriteSettingsResponse(
+        item,
+      ),
+    AzureBlobStorageWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureBlobStorageWriteSettingsResponse(
+        item,
+      ),
+    AzureDataLakeStoreWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureDataLakeStoreWriteSettingsResponse(
+        item,
+      ),
+    AzureFileStorageWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsAzureFileStorageWriteSettingsResponse(
+        item,
+      ),
+    FileServerWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsFileServerWriteSettingsResponse(
+        item,
+      ),
+    LakeHouseWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsLakeHouseWriteSettingsResponse(
+        item,
+      ),
+    SftpWriteSettingsResponse item =>
+      IcebergSinkResponseStoreSettingsUnionAsSftpWriteSettingsResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      IcebergSinkResponseStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid IcebergSinkResponseStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureBlobFSWriteSettings' =>

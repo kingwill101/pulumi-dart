@@ -39,6 +39,13 @@ class const GetProtectionContainerResult({
   /// Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetProtectionContainerResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetProtectionContainerResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -82,6 +89,61 @@ sealed class GetProtectionContainerResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProtectionContainerResultPropertiesUnion item => item,
+    AzureBackupServerContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureBackupServerContainerResponse(
+        item,
+      ),
+    AzureSqlContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureSqlContainerResponse(
+        item,
+      ),
+    AzureWorkloadContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureWorkloadContainerResponse(
+        item,
+      ),
+    DpmContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsDpmContainerResponse(item),
+    GenericContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsGenericContainerResponse(
+        item,
+      ),
+    IaaSVMContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsIaaSVMContainerResponse(
+        item,
+      ),
+    AzureIaaSClassicComputeVMContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureIaaSClassicComputeVMContainerResponse(
+        item,
+      ),
+    AzureIaaSComputeVMContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureIaaSComputeVMContainerResponse(
+        item,
+      ),
+    AzureSQLAGWorkloadContainerProtectionContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureSQLAGWorkloadContainerProtectionContainerResponse(
+        item,
+      ),
+    AzureStorageContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureStorageContainerResponse(
+        item,
+      ),
+    AzureVMAppContainerProtectionContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsAzureVMAppContainerProtectionContainerResponse(
+        item,
+      ),
+    MabContainerResponse item =>
+      GetProtectionContainerResultPropertiesUnionAsMabContainerResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProtectionContainerResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProtectionContainerResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['containerType']) {
     'AzureBackupServerContainer' =>

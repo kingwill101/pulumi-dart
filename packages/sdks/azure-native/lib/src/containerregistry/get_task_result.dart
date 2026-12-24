@@ -117,6 +117,10 @@ class GetTaskResult {
   }) : isSystemTask = isSystemTask ?? false,
        timeout = timeout ?? 3600;
 
+  /// Typed view of [step].
+  GetTaskResultStepUnion? get stepValue =>
+      pulumi.decodeOptional(step, GetTaskResultStepUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentConfiguration': ?agentConfiguration?.toMap(),
@@ -217,6 +221,19 @@ sealed class GetTaskResultStepUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetTaskResultStepUnion item => item,
+    DockerBuildStepResponse item =>
+      GetTaskResultStepUnionAsDockerBuildStepResponse(item),
+    EncodedTaskStepResponse item =>
+      GetTaskResultStepUnionAsEncodedTaskStepResponse(item),
+    FileTaskStepResponse item => GetTaskResultStepUnionAsFileTaskStepResponse(
+      item,
+    ),
+    Map map => pulumi.decodeObject(map, GetTaskResultStepUnion.fromMap),
+    _ => throw FormatException('Invalid GetTaskResultStepUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Docker' => GetTaskResultStepUnionAsDockerBuildStepResponse(

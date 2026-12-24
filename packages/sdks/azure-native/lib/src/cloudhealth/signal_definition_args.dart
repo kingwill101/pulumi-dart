@@ -21,6 +21,19 @@ class const SignalDefinitionArgs({
   /// Name of the signal definition. Must be unique within a health model.
   final pulumi.Input<String?>? signalDefinitionName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<SignalDefinitionArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SignalDefinitionArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SignalDefinitionArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthModelName': healthModelName,
@@ -62,6 +75,29 @@ sealed class SignalDefinitionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SignalDefinitionArgsPropertiesUnion item => item,
+    ResourceMetricSignalDefinitionProperties item =>
+      SignalDefinitionArgsPropertiesUnionAsResourceMetricSignalDefinitionProperties(
+        item,
+      ),
+    LogAnalyticsQuerySignalDefinitionProperties item =>
+      SignalDefinitionArgsPropertiesUnionAsLogAnalyticsQuerySignalDefinitionProperties(
+        item,
+      ),
+    PrometheusMetricsSignalDefinitionProperties item =>
+      SignalDefinitionArgsPropertiesUnionAsPrometheusMetricsSignalDefinitionProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SignalDefinitionArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SignalDefinitionArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['signalKind']) {
     'AzureResourceMetric' =>

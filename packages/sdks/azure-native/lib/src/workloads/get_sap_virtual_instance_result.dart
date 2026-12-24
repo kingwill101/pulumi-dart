@@ -64,6 +64,13 @@ class const GetSapVirtualInstanceResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [configuration].
+  GetSapVirtualInstanceResultConfigurationUnion? get configurationValue =>
+      pulumi.decodeOptional(
+        configuration,
+        GetSapVirtualInstanceResultConfigurationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -152,6 +159,29 @@ sealed class GetSapVirtualInstanceResultConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetSapVirtualInstanceResultConfigurationUnion item => item,
+    DeploymentConfigurationResponse item =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDeploymentConfigurationResponse(
+        item,
+      ),
+    DeploymentWithOSConfigurationResponse item =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDeploymentWithOSConfigurationResponse(
+        item,
+      ),
+    DiscoveryConfigurationResponse item =>
+      GetSapVirtualInstanceResultConfigurationUnionAsDiscoveryConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetSapVirtualInstanceResultConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetSapVirtualInstanceResultConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

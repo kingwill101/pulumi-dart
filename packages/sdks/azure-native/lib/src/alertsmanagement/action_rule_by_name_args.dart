@@ -24,6 +24,19 @@ class const ActionRuleByNameArgs({
   /// Resource tags
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ActionRuleByNameArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ActionRuleByNameArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ActionRuleByNameArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionRuleName': ?actionRuleName,
@@ -70,6 +83,20 @@ sealed class ActionRuleByNameArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ActionRuleByNameArgsPropertiesUnion item => item,
+    ActionGroup item => ActionRuleByNameArgsPropertiesUnionAsActionGroup(item),
+    Diagnostics item => ActionRuleByNameArgsPropertiesUnionAsDiagnostics(item),
+    Suppression item => ActionRuleByNameArgsPropertiesUnionAsSuppression(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ActionRuleByNameArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ActionRuleByNameArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ActionGroup' => ActionRuleByNameArgsPropertiesUnionAsActionGroup(

@@ -47,6 +47,35 @@ class const CreateOrUpdateDryrunParameters({
   /// The VNet solution.
   final pulumi.Input<VNetSolution?>? vNetSolution,
 }) {
+  /// Typed view of [authInfo].
+  pulumi.Output<CreateOrUpdateDryrunParametersAuthInfoUnion?>?
+  get authInfoValue => switch (authInfo) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<CreateOrUpdateDryrunParametersAuthInfoUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : CreateOrUpdateDryrunParametersAuthInfoUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [targetService].
+  pulumi.Output<CreateOrUpdateDryrunParametersTargetServiceUnion?>?
+  get targetServiceValue => switch (targetService) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<CreateOrUpdateDryrunParametersTargetServiceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : CreateOrUpdateDryrunParametersTargetServiceUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionName': actionName,
@@ -120,6 +149,43 @@ sealed class CreateOrUpdateDryrunParametersAuthInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CreateOrUpdateDryrunParametersAuthInfoUnion item => item,
+    AccessKeyInfoBase item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsAccessKeyInfoBase(item),
+    EasyAuthMicrosoftEntraIDAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfo(
+        item,
+      ),
+    SecretAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsSecretAuthInfo(item),
+    ServicePrincipalCertificateAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalCertificateAuthInfo(
+        item,
+      ),
+    ServicePrincipalSecretAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsServicePrincipalSecretAuthInfo(
+        item,
+      ),
+    SystemAssignedIdentityAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsSystemAssignedIdentityAuthInfo(
+        item,
+      ),
+    UserAccountAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAccountAuthInfo(item),
+    UserAssignedIdentityAuthInfo item =>
+      CreateOrUpdateDryrunParametersAuthInfoUnionAsUserAssignedIdentityAuthInfo(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CreateOrUpdateDryrunParametersAuthInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CreateOrUpdateDryrunParametersAuthInfoUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'accessKey' =>
@@ -240,6 +306,29 @@ sealed class CreateOrUpdateDryrunParametersTargetServiceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CreateOrUpdateDryrunParametersTargetServiceUnion item => item,
+    AzureResource item =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsAzureResource(item),
+    ConfluentBootstrapServer item =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentBootstrapServer(
+        item,
+      ),
+    ConfluentSchemaRegistry item =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsConfluentSchemaRegistry(
+        item,
+      ),
+    SelfHostedServer item =>
+      CreateOrUpdateDryrunParametersTargetServiceUnionAsSelfHostedServer(item),
+    Map map => pulumi.decodeObject(
+      map,
+      CreateOrUpdateDryrunParametersTargetServiceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CreateOrUpdateDryrunParametersTargetServiceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureResource' =>

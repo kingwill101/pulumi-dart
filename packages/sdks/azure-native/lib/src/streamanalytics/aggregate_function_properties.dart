@@ -18,6 +18,19 @@ class const AggregateFunctionProperties({
   /// Expected value is 'Aggregate'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [binding].
+  pulumi.Output<AggregateFunctionPropertiesBindingUnion?>? get bindingValue =>
+      switch (binding) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<AggregateFunctionPropertiesBindingUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AggregateFunctionPropertiesBindingUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'binding': ?binding,
@@ -68,6 +81,23 @@ sealed class AggregateFunctionPropertiesBindingUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AggregateFunctionPropertiesBindingUnion item => item,
+    AzureMachineLearningWebServiceFunctionBinding item =>
+      AggregateFunctionPropertiesBindingUnionAsAzureMachineLearningWebServiceFunctionBinding(
+        item,
+      ),
+    JavaScriptFunctionBinding item =>
+      AggregateFunctionPropertiesBindingUnionAsJavaScriptFunctionBinding(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AggregateFunctionPropertiesBindingUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AggregateFunctionPropertiesBindingUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Microsoft.MachineLearning/WebService' =>

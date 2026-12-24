@@ -40,6 +40,13 @@ class const OnlineDeploymentArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<OnlineDeploymentArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<OnlineDeploymentArgsPropertiesUnion>(
+        properties,
+        OnlineDeploymentArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentName': ?deploymentName,
@@ -109,6 +116,21 @@ sealed class OnlineDeploymentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OnlineDeploymentArgsPropertiesUnion item => item,
+    KubernetesOnlineDeployment item =>
+      OnlineDeploymentArgsPropertiesUnionAsKubernetesOnlineDeployment(item),
+    ManagedOnlineDeployment item =>
+      OnlineDeploymentArgsPropertiesUnionAsManagedOnlineDeployment(item),
+    Map map => pulumi.decodeObject(
+      map,
+      OnlineDeploymentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OnlineDeploymentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['endpointComputeType']) {

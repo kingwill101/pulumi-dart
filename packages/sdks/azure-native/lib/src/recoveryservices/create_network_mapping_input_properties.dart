@@ -15,6 +15,23 @@ class const CreateNetworkMappingInputProperties({
   /// Recovery network Id.
   required final pulumi.Input<String> recoveryNetworkId,
 }) {
+  /// Typed view of [fabricSpecificDetails].
+  pulumi.Output<CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion?>?
+  get fabricSpecificDetailsValue => switch (fabricSpecificDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricSpecificDetails': ?fabricSpecificDetails,
@@ -51,6 +68,29 @@ sealed class CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion item => item,
+    AzureToAzureCreateNetworkMappingInput item =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsAzureToAzureCreateNetworkMappingInput(
+        item,
+      ),
+    VmmToAzureCreateNetworkMappingInput item =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToAzureCreateNetworkMappingInput(
+        item,
+      ),
+    VmmToVmmCreateNetworkMappingInput item =>
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnionAsVmmToVmmCreateNetworkMappingInput(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid CreateNetworkMappingInputPropertiesFabricSpecificDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'AzureToAzure' =>

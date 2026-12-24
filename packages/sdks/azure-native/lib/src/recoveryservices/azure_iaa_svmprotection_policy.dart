@@ -41,6 +41,32 @@ class const AzureIaaSVMProtectionPolicy({
   /// TimeZone optional input as string. For example: TimeZone = "Pacific Standard Time".
   final pulumi.Input<String?>? timeZone,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<AzureIaaSVMProtectionPolicyRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AzureIaaSVMProtectionPolicyRetentionPolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AzureIaaSVMProtectionPolicyRetentionPolicyUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [schedulePolicy].
+  pulumi.Output<AzureIaaSVMProtectionPolicySchedulePolicyUnion?>?
+  get schedulePolicyValue => switch (schedulePolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AzureIaaSVMProtectionPolicySchedulePolicyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AzureIaaSVMProtectionPolicySchedulePolicyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -133,6 +159,25 @@ sealed class AzureIaaSVMProtectionPolicyRetentionPolicyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzureIaaSVMProtectionPolicyRetentionPolicyUnion item => item,
+    LongTermRetentionPolicy item =>
+      AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsLongTermRetentionPolicy(
+        item,
+      ),
+    SimpleRetentionPolicy item =>
+      AzureIaaSVMProtectionPolicyRetentionPolicyUnionAsSimpleRetentionPolicy(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureIaaSVMProtectionPolicyRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureIaaSVMProtectionPolicyRetentionPolicyUnion value',
+    ),
+  };
+
   factory fromMap(
     Map<String, dynamic> map,
   ) => switch (map['retentionPolicyType']) {
@@ -180,6 +225,31 @@ sealed class AzureIaaSVMProtectionPolicySchedulePolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureIaaSVMProtectionPolicySchedulePolicyUnion item => item,
+    LogSchedulePolicy item =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLogSchedulePolicy(item),
+    LongTermSchedulePolicy item =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsLongTermSchedulePolicy(
+        item,
+      ),
+    SimpleSchedulePolicy item =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicy(
+        item,
+      ),
+    SimpleSchedulePolicyV2 item =>
+      AzureIaaSVMProtectionPolicySchedulePolicyUnionAsSimpleSchedulePolicyV2(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureIaaSVMProtectionPolicySchedulePolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureIaaSVMProtectionPolicySchedulePolicyUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

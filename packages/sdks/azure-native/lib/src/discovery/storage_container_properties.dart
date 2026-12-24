@@ -8,6 +8,14 @@ class const StorageContainerProperties({
   /// Storage store properties
   required final pulumi.Input<dynamic> storageStore,
 }) {
+  /// Typed view of [storageStore].
+  pulumi.Output<StorageContainerPropertiesStorageStoreUnion>
+  get storageStoreValue =>
+      pulumi.decodeUnionInput<StorageContainerPropertiesStorageStoreUnion>(
+        storageStore,
+        StorageContainerPropertiesStorageStoreUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'storageStore': storageStore};
   }
@@ -29,6 +37,21 @@ sealed class StorageContainerPropertiesStorageStoreUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StorageContainerPropertiesStorageStoreUnion item => item,
+    AzureNetAppFilesStore item =>
+      StorageContainerPropertiesStorageStoreUnionAsAzureNetAppFilesStore(item),
+    AzureStorageBlobStore item =>
+      StorageContainerPropertiesStorageStoreUnionAsAzureStorageBlobStore(item),
+    Map map => pulumi.decodeObject(
+      map,
+      StorageContainerPropertiesStorageStoreUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StorageContainerPropertiesStorageStoreUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'AzureNetAppFiles' =>

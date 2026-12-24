@@ -17,6 +17,14 @@ class const RegistryEndpointProperties({
   /// Trust settings for the registry endpoint
   final pulumi.Input<RegistryEndpointTrustedSettings?>? trustSettings,
 }) {
+  /// Typed view of [authentication].
+  pulumi.Output<RegistryEndpointPropertiesAuthenticationUnion>
+  get authenticationValue =>
+      pulumi.decodeUnionInput<RegistryEndpointPropertiesAuthenticationUnion>(
+        authentication,
+        RegistryEndpointPropertiesAuthenticationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': authentication,
@@ -54,6 +62,33 @@ sealed class RegistryEndpointPropertiesAuthenticationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RegistryEndpointPropertiesAuthenticationUnion item => item,
+    RegistryEndpointAnonymousAuthentication item =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointAnonymousAuthentication(
+        item,
+      ),
+    RegistryEndpointArtifactPullSecretAuthentication item =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointArtifactPullSecretAuthentication(
+        item,
+      ),
+    RegistryEndpointSystemAssignedIdentityAuthentication item =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointSystemAssignedIdentityAuthentication(
+        item,
+      ),
+    RegistryEndpointUserAssignedIdentityAuthentication item =>
+      RegistryEndpointPropertiesAuthenticationUnionAsRegistryEndpointUserAssignedIdentityAuthentication(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RegistryEndpointPropertiesAuthenticationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RegistryEndpointPropertiesAuthenticationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['method']) {
     'Anonymous' =>

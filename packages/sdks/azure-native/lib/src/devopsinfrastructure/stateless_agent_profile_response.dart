@@ -15,6 +15,23 @@ class const StatelessAgentProfileResponse({
   /// Defines how the pool buffer/stand-by agents is provided.
   final pulumi.Input<dynamic>? resourcePredictionsProfile,
 }) {
+  /// Typed view of [resourcePredictionsProfile].
+  pulumi.Output<StatelessAgentProfileResponseResourcePredictionsProfileUnion?>?
+  get resourcePredictionsProfileValue => switch (resourcePredictionsProfile) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        StatelessAgentProfileResponseResourcePredictionsProfileUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : StatelessAgentProfileResponseResourcePredictionsProfileUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -48,6 +65,25 @@ sealed class StatelessAgentProfileResponseResourcePredictionsProfileUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StatelessAgentProfileResponseResourcePredictionsProfileUnion item => item,
+    AutomaticResourcePredictionsProfileResponse item =>
+      StatelessAgentProfileResponseResourcePredictionsProfileUnionAsAutomaticResourcePredictionsProfileResponse(
+        item,
+      ),
+    ManualResourcePredictionsProfileResponse item =>
+      StatelessAgentProfileResponseResourcePredictionsProfileUnionAsManualResourcePredictionsProfileResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      StatelessAgentProfileResponseResourcePredictionsProfileUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StatelessAgentProfileResponseResourcePredictionsProfileUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'Automatic' =>

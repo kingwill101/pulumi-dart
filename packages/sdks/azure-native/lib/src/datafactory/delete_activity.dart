@@ -69,6 +69,19 @@ class const DeleteActivity({
   /// Activity user properties.
   final pulumi.Input<List<UserProperty>?>? userProperties,
 }) {
+  /// Typed view of [storeSettings].
+  pulumi.Output<DeleteActivityStoreSettingsUnion?>? get storeSettingsValue =>
+      switch (storeSettings) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DeleteActivityStoreSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DeleteActivityStoreSettingsUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset':
@@ -191,6 +204,49 @@ sealed class DeleteActivityStoreSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeleteActivityStoreSettingsUnion item => item,
+    AmazonS3CompatibleReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAmazonS3CompatibleReadSettings(item),
+    AmazonS3ReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAmazonS3ReadSettings(item),
+    AzureBlobFSReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAzureBlobFSReadSettings(item),
+    AzureBlobStorageReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAzureBlobStorageReadSettings(item),
+    AzureDataLakeStoreReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAzureDataLakeStoreReadSettings(item),
+    AzureFileStorageReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsAzureFileStorageReadSettings(item),
+    FileServerReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsFileServerReadSettings(item),
+    FtpReadSettings item => DeleteActivityStoreSettingsUnionAsFtpReadSettings(
+      item,
+    ),
+    GoogleCloudStorageReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsGoogleCloudStorageReadSettings(item),
+    HdfsReadSettings item => DeleteActivityStoreSettingsUnionAsHdfsReadSettings(
+      item,
+    ),
+    HttpReadSettings item => DeleteActivityStoreSettingsUnionAsHttpReadSettings(
+      item,
+    ),
+    LakeHouseReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsLakeHouseReadSettings(item),
+    OracleCloudStorageReadSettings item =>
+      DeleteActivityStoreSettingsUnionAsOracleCloudStorageReadSettings(item),
+    SftpReadSettings item => DeleteActivityStoreSettingsUnionAsSftpReadSettings(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      DeleteActivityStoreSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeleteActivityStoreSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleReadSettings' =>

@@ -49,6 +49,19 @@ class const AzureDataLakeStoreDataset({
   /// Expected value is 'AzureDataLakeStoreFile'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<AzureDataLakeStoreDatasetFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<AzureDataLakeStoreDatasetFormatUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AzureDataLakeStoreDatasetFormatUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -139,6 +152,24 @@ sealed class AzureDataLakeStoreDatasetFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureDataLakeStoreDatasetFormatUnion item => item,
+    AvroFormat item => AzureDataLakeStoreDatasetFormatUnionAsAvroFormat(item),
+    JsonFormat item => AzureDataLakeStoreDatasetFormatUnionAsJsonFormat(item),
+    OrcFormat item => AzureDataLakeStoreDatasetFormatUnionAsOrcFormat(item),
+    ParquetFormat item => AzureDataLakeStoreDatasetFormatUnionAsParquetFormat(
+      item,
+    ),
+    TextFormat item => AzureDataLakeStoreDatasetFormatUnionAsTextFormat(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureDataLakeStoreDatasetFormatUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureDataLakeStoreDatasetFormatUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => AzureDataLakeStoreDatasetFormatUnionAsAvroFormat(

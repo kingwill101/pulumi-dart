@@ -132,6 +132,29 @@ class CommandJob {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [distribution].
+  pulumi.Output<CommandJobDistributionUnion?>? get distributionValue =>
+      switch (distribution) {
+        null => null,
+        final input => pulumi.decodeUnionInput<CommandJobDistributionUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : CommandJobDistributionUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [identity].
+  pulumi.Output<CommandJobIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<CommandJobIdentityUnion?>(
+          input,
+          (value) =>
+              value == null ? null : CommandJobIdentityUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codeId': ?codeId,
@@ -279,6 +302,15 @@ sealed class CommandJobDistributionUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobDistributionUnion item => item,
+    Mpi item => CommandJobDistributionUnionAsMpi(item),
+    PyTorch item => CommandJobDistributionUnionAsPyTorch(item),
+    TensorFlow item => CommandJobDistributionUnionAsTensorFlow(item),
+    Map map => pulumi.decodeObject(map, CommandJobDistributionUnion.fromMap),
+    _ => throw FormatException('Invalid CommandJobDistributionUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['distributionType']) {
         'Mpi' => CommandJobDistributionUnionAsMpi(Mpi.fromMap(map)),
@@ -327,6 +359,15 @@ sealed class CommandJobIdentityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    CommandJobIdentityUnion item => item,
+    AmlToken item => CommandJobIdentityUnionAsAmlToken(item),
+    ManagedIdentity item => CommandJobIdentityUnionAsManagedIdentity(item),
+    UserIdentity item => CommandJobIdentityUnionAsUserIdentity(item),
+    Map map => pulumi.decodeObject(map, CommandJobIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid CommandJobIdentityUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => CommandJobIdentityUnionAsAmlToken(AmlToken.fromMap(map)),

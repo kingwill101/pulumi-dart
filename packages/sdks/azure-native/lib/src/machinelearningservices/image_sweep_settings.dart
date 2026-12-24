@@ -12,6 +12,19 @@ class const ImageSweepSettings({
   /// [Required] Type of the hyperparameter sampling algorithms.
   required final pulumi.Input<dynamic> samplingAlgorithm,
 }) {
+  /// Typed view of [earlyTermination].
+  pulumi.Output<ImageSweepSettingsEarlyTerminationUnion?>?
+  get earlyTerminationValue => switch (earlyTermination) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ImageSweepSettingsEarlyTerminationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ImageSweepSettingsEarlyTerminationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'earlyTermination': ?earlyTermination,
@@ -43,6 +56,24 @@ sealed class ImageSweepSettingsEarlyTerminationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ImageSweepSettingsEarlyTerminationUnion item => item,
+    BanditPolicy item => ImageSweepSettingsEarlyTerminationUnionAsBanditPolicy(
+      item,
+    ),
+    MedianStoppingPolicy item =>
+      ImageSweepSettingsEarlyTerminationUnionAsMedianStoppingPolicy(item),
+    TruncationSelectionPolicy item =>
+      ImageSweepSettingsEarlyTerminationUnionAsTruncationSelectionPolicy(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ImageSweepSettingsEarlyTerminationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ImageSweepSettingsEarlyTerminationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['policyType']) {
     'Bandit' => ImageSweepSettingsEarlyTerminationUnionAsBanditPolicy(

@@ -25,6 +25,13 @@ class const GetOutboundRuleResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetOutboundRuleResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetOutboundRuleResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -64,6 +71,27 @@ sealed class GetOutboundRuleResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetOutboundRuleResultPropertiesUnion item => item,
+    FqdnOutboundRuleResponse item =>
+      GetOutboundRuleResultPropertiesUnionAsFqdnOutboundRuleResponse(item),
+    PrivateEndpointOutboundRuleResponse item =>
+      GetOutboundRuleResultPropertiesUnionAsPrivateEndpointOutboundRuleResponse(
+        item,
+      ),
+    ServiceTagOutboundRuleResponse item =>
+      GetOutboundRuleResultPropertiesUnionAsServiceTagOutboundRuleResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetOutboundRuleResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetOutboundRuleResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'FQDN' => GetOutboundRuleResultPropertiesUnionAsFqdnOutboundRuleResponse(

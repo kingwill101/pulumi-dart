@@ -25,6 +25,14 @@ class const FabricModelPropertiesResponse({
   /// Gets or sets the service resource Id.
   required final pulumi.Input<String> serviceResourceId,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<FabricModelPropertiesResponseCustomPropertiesUnion>
+  get customPropertiesValue => pulumi
+      .decodeUnionInput<FabricModelPropertiesResponseCustomPropertiesUnion>(
+        customProperties,
+        FabricModelPropertiesResponseCustomPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': customProperties,
@@ -85,6 +93,29 @@ sealed class FabricModelPropertiesResponseCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FabricModelPropertiesResponseCustomPropertiesUnion item => item,
+    AzStackHCIFabricModelCustomPropertiesResponse item =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsAzStackHCIFabricModelCustomPropertiesResponse(
+        item,
+      ),
+    HyperVMigrateFabricModelCustomPropertiesResponse item =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsHyperVMigrateFabricModelCustomPropertiesResponse(
+        item,
+      ),
+    VMwareMigrateFabricModelCustomPropertiesResponse item =>
+      FabricModelPropertiesResponseCustomPropertiesUnionAsVMwareMigrateFabricModelCustomPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      FabricModelPropertiesResponseCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FabricModelPropertiesResponseCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'AzStackHCI' =>

@@ -36,6 +36,35 @@ class const DataDriftMonitoringSignal({
   /// Expected value is 'DataDrift'.
   required final pulumi.Input<String> signalType,
 }) {
+  /// Typed view of [features].
+  pulumi.Output<DataDriftMonitoringSignalFeaturesUnion?>? get featuresValue =>
+      switch (features) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<DataDriftMonitoringSignalFeaturesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : DataDriftMonitoringSignalFeaturesUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [productionData].
+  pulumi.Output<DataDriftMonitoringSignalProductionDataUnion>
+  get productionDataValue =>
+      pulumi.decodeUnionInput<DataDriftMonitoringSignalProductionDataUnion>(
+        productionData,
+        DataDriftMonitoringSignalProductionDataUnion.fromValue,
+      );
+
+  /// Typed view of [referenceData].
+  pulumi.Output<DataDriftMonitoringSignalReferenceDataUnion>
+  get referenceDataValue =>
+      pulumi.decodeUnionInput<DataDriftMonitoringSignalReferenceDataUnion>(
+        referenceData,
+        DataDriftMonitoringSignalReferenceDataUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureDataTypeOverride': ?featureDataTypeOverride,
@@ -98,6 +127,25 @@ sealed class DataDriftMonitoringSignalFeaturesUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    DataDriftMonitoringSignalFeaturesUnion item => item,
+    AllFeatures item => DataDriftMonitoringSignalFeaturesUnionAsAllFeatures(
+      item,
+    ),
+    FeatureSubset item => DataDriftMonitoringSignalFeaturesUnionAsFeatureSubset(
+      item,
+    ),
+    TopNFeaturesByAttribution item =>
+      DataDriftMonitoringSignalFeaturesUnionAsTopNFeaturesByAttribution(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DataDriftMonitoringSignalFeaturesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataDriftMonitoringSignalFeaturesUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['filterType']) {
     'AllFeatures' => DataDriftMonitoringSignalFeaturesUnionAsAllFeatures(
       AllFeatures.fromMap(map),
@@ -156,6 +204,23 @@ sealed class DataDriftMonitoringSignalProductionDataUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    DataDriftMonitoringSignalProductionDataUnion item => item,
+    FixedInputData item =>
+      DataDriftMonitoringSignalProductionDataUnionAsFixedInputData(item),
+    RollingInputData item =>
+      DataDriftMonitoringSignalProductionDataUnionAsRollingInputData(item),
+    StaticInputData item =>
+      DataDriftMonitoringSignalProductionDataUnionAsStaticInputData(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DataDriftMonitoringSignalProductionDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataDriftMonitoringSignalProductionDataUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
     'Fixed' => DataDriftMonitoringSignalProductionDataUnionAsFixedInputData(
       FixedInputData.fromMap(map),
@@ -206,6 +271,23 @@ sealed class DataDriftMonitoringSignalReferenceDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataDriftMonitoringSignalReferenceDataUnion item => item,
+    FixedInputData item =>
+      DataDriftMonitoringSignalReferenceDataUnionAsFixedInputData(item),
+    RollingInputData item =>
+      DataDriftMonitoringSignalReferenceDataUnionAsRollingInputData(item),
+    StaticInputData item =>
+      DataDriftMonitoringSignalReferenceDataUnionAsStaticInputData(item),
+    Map map => pulumi.decodeObject(
+      map,
+      DataDriftMonitoringSignalReferenceDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataDriftMonitoringSignalReferenceDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['inputDataType']) {
     'Fixed' => DataDriftMonitoringSignalReferenceDataUnionAsFixedInputData(

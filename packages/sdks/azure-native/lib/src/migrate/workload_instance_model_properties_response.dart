@@ -51,6 +51,23 @@ class const WorkloadInstanceModelPropertiesResponse({
   /// Gets or sets the source platform.
   final pulumi.Input<String?>? sourcePlatform,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion?>?
+  get customPropertiesValue => switch (customProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOperations': allowedOperations,
@@ -160,6 +177,25 @@ sealed class WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion item => item,
+    ApacheTomcatWorkloadInstanceModelCustomPropertiesResponse item =>
+      WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatWorkloadInstanceModelCustomPropertiesResponse(
+        item,
+      ),
+    IISWorkloadInstanceModelCustomPropertiesResponse item =>
+      WorkloadInstanceModelPropertiesResponseCustomPropertiesUnionAsIISWorkloadInstanceModelCustomPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WorkloadInstanceModelPropertiesResponseCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'ApacheTomcatWorkloadInstanceModelCustomProperties' =>

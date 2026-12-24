@@ -21,6 +21,19 @@ class const Stateful({
   /// Defines how the pool buffer/stand-by agents is provided.
   final pulumi.Input<dynamic>? resourcePredictionsProfile,
 }) {
+  /// Typed view of [resourcePredictionsProfile].
+  pulumi.Output<StatefulResourcePredictionsProfileUnion?>?
+  get resourcePredictionsProfileValue => switch (resourcePredictionsProfile) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<StatefulResourcePredictionsProfileUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : StatefulResourcePredictionsProfileUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gracePeriodTimeSpan': ?gracePeriodTimeSpan,
@@ -64,6 +77,25 @@ sealed class StatefulResourcePredictionsProfileUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StatefulResourcePredictionsProfileUnion item => item,
+    AutomaticResourcePredictionsProfile item =>
+      StatefulResourcePredictionsProfileUnionAsAutomaticResourcePredictionsProfile(
+        item,
+      ),
+    ManualResourcePredictionsProfile item =>
+      StatefulResourcePredictionsProfileUnionAsManualResourcePredictionsProfile(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      StatefulResourcePredictionsProfileUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StatefulResourcePredictionsProfileUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'Automatic' =>

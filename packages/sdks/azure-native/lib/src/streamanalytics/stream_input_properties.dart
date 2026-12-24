@@ -29,6 +29,32 @@ class const StreamInputProperties({
   /// Expected value is 'Stream'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [datasource].
+  pulumi.Output<StreamInputPropertiesDatasourceUnion?>? get datasourceValue =>
+      switch (datasource) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<StreamInputPropertiesDatasourceUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : StreamInputPropertiesDatasourceUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [serialization].
+  pulumi.Output<StreamInputPropertiesSerializationUnion?>?
+  get serializationValue => switch (serialization) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<StreamInputPropertiesSerializationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : StreamInputPropertiesSerializationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compression':
@@ -76,6 +102,31 @@ sealed class StreamInputPropertiesDatasourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StreamInputPropertiesDatasourceUnion item => item,
+    GatewayMessageBusStreamInputDataSource item =>
+      StreamInputPropertiesDatasourceUnionAsGatewayMessageBusStreamInputDataSource(
+        item,
+      ),
+    IoTHubStreamInputDataSource item =>
+      StreamInputPropertiesDatasourceUnionAsIoTHubStreamInputDataSource(item),
+    EventHubV2StreamInputDataSource item =>
+      StreamInputPropertiesDatasourceUnionAsEventHubV2StreamInputDataSource(
+        item,
+      ),
+    EventHubStreamInputDataSource item =>
+      StreamInputPropertiesDatasourceUnionAsEventHubStreamInputDataSource(item),
+    BlobStreamInputDataSource item =>
+      StreamInputPropertiesDatasourceUnionAsBlobStreamInputDataSource(item),
+    Map map => pulumi.decodeObject(
+      map,
+      StreamInputPropertiesDatasourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StreamInputPropertiesDatasourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'GatewayMessageBus' =>
@@ -164,6 +215,25 @@ sealed class StreamInputPropertiesSerializationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StreamInputPropertiesSerializationUnion item => item,
+    AvroSerialization item =>
+      StreamInputPropertiesSerializationUnionAsAvroSerialization(item),
+    CsvSerialization item =>
+      StreamInputPropertiesSerializationUnionAsCsvSerialization(item),
+    JsonSerialization item =>
+      StreamInputPropertiesSerializationUnionAsJsonSerialization(item),
+    ParquetSerialization item =>
+      StreamInputPropertiesSerializationUnionAsParquetSerialization(item),
+    Map map => pulumi.decodeObject(
+      map,
+      StreamInputPropertiesSerializationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StreamInputPropertiesSerializationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Avro' => StreamInputPropertiesSerializationUnionAsAvroSerialization(

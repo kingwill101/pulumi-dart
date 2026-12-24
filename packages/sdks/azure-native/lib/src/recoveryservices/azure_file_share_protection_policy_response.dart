@@ -35,6 +35,40 @@ class const AzureFileShareProtectionPolicyResponse({
   /// Type of workload for the backup management
   final pulumi.Input<String?>? workLoadType,
 }) {
+  /// Typed view of [retentionPolicy].
+  pulumi.Output<AzureFileShareProtectionPolicyResponseRetentionPolicyUnion?>?
+  get retentionPolicyValue => switch (retentionPolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureFileShareProtectionPolicyResponseRetentionPolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureFileShareProtectionPolicyResponseRetentionPolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [schedulePolicy].
+  pulumi.Output<AzureFileShareProtectionPolicyResponseSchedulePolicyUnion?>?
+  get schedulePolicyValue => switch (schedulePolicy) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureFileShareProtectionPolicyResponseSchedulePolicyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureFileShareProtectionPolicyResponseSchedulePolicyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': backupManagementType,
@@ -101,6 +135,25 @@ sealed class AzureFileShareProtectionPolicyResponseRetentionPolicyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzureFileShareProtectionPolicyResponseRetentionPolicyUnion item => item,
+    LongTermRetentionPolicyResponse item =>
+      AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsLongTermRetentionPolicyResponse(
+        item,
+      ),
+    SimpleRetentionPolicyResponse item =>
+      AzureFileShareProtectionPolicyResponseRetentionPolicyUnionAsSimpleRetentionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureFileShareProtectionPolicyResponseRetentionPolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureFileShareProtectionPolicyResponseRetentionPolicyUnion value',
+    ),
+  };
+
   factory fromMap(
     Map<String, dynamic> map,
   ) => switch (map['retentionPolicyType']) {
@@ -148,6 +201,33 @@ sealed class AzureFileShareProtectionPolicyResponseSchedulePolicyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureFileShareProtectionPolicyResponseSchedulePolicyUnion item => item,
+    LogSchedulePolicyResponse item =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLogSchedulePolicyResponse(
+        item,
+      ),
+    LongTermSchedulePolicyResponse item =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsLongTermSchedulePolicyResponse(
+        item,
+      ),
+    SimpleSchedulePolicyResponse item =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyResponse(
+        item,
+      ),
+    SimpleSchedulePolicyV2Response item =>
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnionAsSimpleSchedulePolicyV2Response(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureFileShareProtectionPolicyResponseSchedulePolicyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureFileShareProtectionPolicyResponseSchedulePolicyUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

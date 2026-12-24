@@ -23,6 +23,13 @@ class const EndpointDeploymentArgs({
   /// Azure Machine Learning Workspace Name
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<EndpointDeploymentArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<EndpointDeploymentArgsPropertiesUnion>(
+        properties,
+        EndpointDeploymentArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentName': ?deploymentName,
@@ -66,6 +73,33 @@ sealed class EndpointDeploymentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EndpointDeploymentArgsPropertiesUnion item => item,
+    ContentSafetyEndpointDeploymentResourceProperties item =>
+      EndpointDeploymentArgsPropertiesUnionAsContentSafetyEndpointDeploymentResourceProperties(
+        item,
+      ),
+    OpenAIEndpointDeploymentResourceProperties item =>
+      EndpointDeploymentArgsPropertiesUnionAsOpenAIEndpointDeploymentResourceProperties(
+        item,
+      ),
+    SpeechEndpointDeploymentResourceProperties item =>
+      EndpointDeploymentArgsPropertiesUnionAsSpeechEndpointDeploymentResourceProperties(
+        item,
+      ),
+    ManagedOnlineEndpointDeploymentResourceProperties item =>
+      EndpointDeploymentArgsPropertiesUnionAsManagedOnlineEndpointDeploymentResourceProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EndpointDeploymentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EndpointDeploymentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Azure.ContentSafety' =>

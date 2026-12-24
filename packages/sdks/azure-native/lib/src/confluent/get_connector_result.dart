@@ -39,6 +39,20 @@ class const GetConnectorResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [connectorServiceTypeInfo].
+  GetConnectorResultConnectorServiceTypeInfoUnion?
+  get connectorServiceTypeInfoValue => pulumi.decodeOptional(
+    connectorServiceTypeInfo,
+    GetConnectorResultConnectorServiceTypeInfoUnion.fromValue,
+  );
+
+  /// Typed view of [partnerConnectorInfo].
+  GetConnectorResultPartnerConnectorInfoUnion? get partnerConnectorInfoValue =>
+      pulumi.decodeOptional(
+        partnerConnectorInfo,
+        GetConnectorResultPartnerConnectorInfoUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -91,6 +105,37 @@ sealed class GetConnectorResultConnectorServiceTypeInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConnectorResultConnectorServiceTypeInfoUnion item => item,
+    AzureBlobStorageSinkConnectorServiceInfoResponse item =>
+      GetConnectorResultConnectorServiceTypeInfoUnionAsAzureBlobStorageSinkConnectorServiceInfoResponse(
+        item,
+      ),
+    AzureBlobStorageSourceConnectorServiceInfoResponse item =>
+      GetConnectorResultConnectorServiceTypeInfoUnionAsAzureBlobStorageSourceConnectorServiceInfoResponse(
+        item,
+      ),
+    AzureCosmosDBSinkConnectorServiceInfoResponse item =>
+      GetConnectorResultConnectorServiceTypeInfoUnionAsAzureCosmosDBSinkConnectorServiceInfoResponse(
+        item,
+      ),
+    AzureCosmosDBSourceConnectorServiceInfoResponse item =>
+      GetConnectorResultConnectorServiceTypeInfoUnionAsAzureCosmosDBSourceConnectorServiceInfoResponse(
+        item,
+      ),
+    AzureSynapseAnalyticsSinkConnectorServiceInfoResponse item =>
+      GetConnectorResultConnectorServiceTypeInfoUnionAsAzureSynapseAnalyticsSinkConnectorServiceInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConnectorResultConnectorServiceTypeInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetConnectorResultConnectorServiceTypeInfoUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,
@@ -181,6 +226,37 @@ sealed class GetConnectorResultPartnerConnectorInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetConnectorResultPartnerConnectorInfoUnion item => item,
+    KafkaAzureBlobStorageSinkConnectorInfoResponse item =>
+      GetConnectorResultPartnerConnectorInfoUnionAsKafkaAzureBlobStorageSinkConnectorInfoResponse(
+        item,
+      ),
+    KafkaAzureBlobStorageSourceConnectorInfoResponse item =>
+      GetConnectorResultPartnerConnectorInfoUnionAsKafkaAzureBlobStorageSourceConnectorInfoResponse(
+        item,
+      ),
+    KafkaAzureCosmosDBSinkConnectorInfoResponse item =>
+      GetConnectorResultPartnerConnectorInfoUnionAsKafkaAzureCosmosDBSinkConnectorInfoResponse(
+        item,
+      ),
+    KafkaAzureCosmosDBSourceConnectorInfoResponse item =>
+      GetConnectorResultPartnerConnectorInfoUnionAsKafkaAzureCosmosDBSourceConnectorInfoResponse(
+        item,
+      ),
+    KafkaAzureSynapseAnalyticsSinkConnectorInfoResponse item =>
+      GetConnectorResultPartnerConnectorInfoUnionAsKafkaAzureSynapseAnalyticsSinkConnectorInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetConnectorResultPartnerConnectorInfoUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetConnectorResultPartnerConnectorInfoUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

@@ -54,6 +54,14 @@ class const StatelessServiceProperties({
   /// The name of the service type
   required final pulumi.Input<String> serviceTypeName,
 }) {
+  /// Typed view of [partitionDescription].
+  pulumi.Output<StatelessServicePropertiesPartitionDescriptionUnion>
+  get partitionDescriptionValue => pulumi
+      .decodeUnionInput<StatelessServicePropertiesPartitionDescriptionUnion>(
+        partitionDescription,
+        StatelessServicePropertiesPartitionDescriptionUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'correlationScheme':
@@ -172,6 +180,29 @@ sealed class StatelessServicePropertiesPartitionDescriptionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StatelessServicePropertiesPartitionDescriptionUnion item => item,
+    NamedPartitionScheme item =>
+      StatelessServicePropertiesPartitionDescriptionUnionAsNamedPartitionScheme(
+        item,
+      ),
+    SingletonPartitionScheme item =>
+      StatelessServicePropertiesPartitionDescriptionUnionAsSingletonPartitionScheme(
+        item,
+      ),
+    UniformInt64RangePartitionScheme item =>
+      StatelessServicePropertiesPartitionDescriptionUnionAsUniformInt64RangePartitionScheme(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      StatelessServicePropertiesPartitionDescriptionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StatelessServicePropertiesPartitionDescriptionUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['partitionScheme']) {
     'Named' =>

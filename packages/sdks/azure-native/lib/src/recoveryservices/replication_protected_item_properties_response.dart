@@ -105,6 +105,25 @@ class const ReplicationProtectedItemPropertiesResponse({
   /// The Test failover state description.
   final pulumi.Input<String?>? testFailoverStateDescription,
 }) {
+  /// Typed view of [providerSpecificDetails].
+  pulumi.Output<
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion?
+  >?
+  get providerSpecificDetailsValue => switch (providerSpecificDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activeLocation': ?activeLocation,
@@ -293,6 +312,60 @@ sealed class ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUn
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion
+    item =>
+      item,
+    A2AReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2AReplicationDetailsResponse(
+        item,
+      ),
+    A2ACrossClusterMigrationReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsA2ACrossClusterMigrationReplicationDetailsResponse(
+        item,
+      ),
+    HyperVReplicaReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaReplicationDetailsResponse(
+        item,
+      ),
+    HyperVReplicaBlueReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBlueReplicationDetailsResponse(
+        item,
+      ),
+    HyperVReplicaAzureReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaAzureReplicationDetailsResponse(
+        item,
+      ),
+    HyperVReplicaBaseReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsHyperVReplicaBaseReplicationDetailsResponse(
+        item,
+      ),
+    InMageReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageReplicationDetailsResponse(
+        item,
+      ),
+    InMageAzureV2ReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageAzureV2ReplicationDetailsResponse(
+        item,
+      ),
+    InMageRcmReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmReplicationDetailsResponse(
+        item,
+      ),
+    InMageRcmFailbackReplicationDetailsResponse item =>
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnionAsInMageRcmFailbackReplicationDetailsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ReplicationProtectedItemPropertiesResponseProviderSpecificDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

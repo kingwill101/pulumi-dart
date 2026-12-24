@@ -110,6 +110,22 @@ class ManagedOnlineDeploymentResponse {
            egressPublicNetworkAccess ?? pulumi.Input.fromValue('Enabled'),
        instanceType = instanceType ?? pulumi.Input.fromValue('Standard_F4s_v2');
 
+  /// Typed view of [scaleSettings].
+  pulumi.Output<ManagedOnlineDeploymentResponseScaleSettingsUnion?>?
+  get scaleSettingsValue => switch (scaleSettings) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<ManagedOnlineDeploymentResponseScaleSettingsUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ManagedOnlineDeploymentResponseScaleSettingsUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appInsightsEnabled': ?appInsightsEnabled,
@@ -242,6 +258,25 @@ sealed class ManagedOnlineDeploymentResponseScaleSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ManagedOnlineDeploymentResponseScaleSettingsUnion item => item,
+    DefaultScaleSettingsResponse item =>
+      ManagedOnlineDeploymentResponseScaleSettingsUnionAsDefaultScaleSettingsResponse(
+        item,
+      ),
+    TargetUtilizationScaleSettingsResponse item =>
+      ManagedOnlineDeploymentResponseScaleSettingsUnionAsTargetUtilizationScaleSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ManagedOnlineDeploymentResponseScaleSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ManagedOnlineDeploymentResponseScaleSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['scaleType']) {
     'Default' =>

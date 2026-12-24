@@ -44,6 +44,32 @@ class const InformixLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [credential].
+  pulumi.Output<InformixLinkedServiceResponseCredentialUnion?>?
+  get credentialValue => switch (credential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<InformixLinkedServiceResponseCredentialUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : InformixLinkedServiceResponseCredentialUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<InformixLinkedServiceResponsePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<InformixLinkedServiceResponsePasswordUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : InformixLinkedServiceResponsePasswordUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -132,6 +158,23 @@ sealed class InformixLinkedServiceResponseCredentialUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    InformixLinkedServiceResponseCredentialUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      InformixLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      InformixLinkedServiceResponseCredentialUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      InformixLinkedServiceResponseCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid InformixLinkedServiceResponseCredentialUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       InformixLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -174,6 +217,23 @@ sealed class InformixLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    InformixLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      InformixLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      InformixLinkedServiceResponsePasswordUnionAsSecureStringResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      InformixLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid InformixLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

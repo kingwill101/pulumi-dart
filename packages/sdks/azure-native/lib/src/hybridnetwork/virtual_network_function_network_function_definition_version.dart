@@ -18,6 +18,25 @@ class const VirtualNetworkFunctionNetworkFunctionDefinitionVersion({
   /// Expected value is 'VirtualNetworkFunction'.
   required final pulumi.Input<String> networkFunctionType,
 }) {
+  /// Typed view of [networkFunctionTemplate].
+  pulumi.Output<
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion?
+  >?
+  get networkFunctionTemplateValue => switch (networkFunctionTemplate) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deployParameters': ?deployParameters,
@@ -59,6 +78,28 @@ sealed class VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFuncti
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion
+    item =>
+      item,
+    AzureCoreNetworkFunctionTemplate item =>
+      VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureCoreNetworkFunctionTemplate(
+        item,
+      ),
+    AzureOperatorNexusNetworkFunctionTemplate item =>
+      VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnionAsAzureOperatorNexusNetworkFunctionTemplate(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VirtualNetworkFunctionNetworkFunctionDefinitionVersionNetworkFunctionTemplateUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['nfviType']) {
     'AzureCore' =>

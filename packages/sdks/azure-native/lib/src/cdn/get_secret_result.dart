@@ -33,6 +33,12 @@ class const GetSecretResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [parameters].
+  GetSecretResultParametersUnion? get parametersValue => pulumi.decodeOptional(
+    parameters,
+    GetSecretResultParametersUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -87,6 +93,26 @@ sealed class GetSecretResultParametersUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetSecretResultParametersUnion item => item,
+    AzureFirstPartyManagedCertificateParametersResponse item =>
+      GetSecretResultParametersUnionAsAzureFirstPartyManagedCertificateParametersResponse(
+        item,
+      ),
+    CustomerCertificateParametersResponse item =>
+      GetSecretResultParametersUnionAsCustomerCertificateParametersResponse(
+        item,
+      ),
+    ManagedCertificateParametersResponse item =>
+      GetSecretResultParametersUnionAsManagedCertificateParametersResponse(
+        item,
+      ),
+    UrlSigningKeyParametersResponse item =>
+      GetSecretResultParametersUnionAsUrlSigningKeyParametersResponse(item),
+    Map map => pulumi.decodeObject(map, GetSecretResultParametersUnion.fromMap),
+    _ => throw FormatException('Invalid GetSecretResultParametersUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureFirstPartyManagedCertificate' =>

@@ -18,6 +18,23 @@ class const EnableProtectionInputProperties({
   /// The ReplicationProviderInput. For HyperVReplicaAzure provider, it will be AzureEnableProtectionInput object. For San provider, it will be SanEnableProtectionInput object. For HyperVReplicaAzure provider, it can be null.
   final pulumi.Input<dynamic>? providerSpecificDetails,
 }) {
+  /// Typed view of [providerSpecificDetails].
+  pulumi.Output<EnableProtectionInputPropertiesProviderSpecificDetailsUnion?>?
+  get providerSpecificDetailsValue => switch (providerSpecificDetails) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        EnableProtectionInputPropertiesProviderSpecificDetailsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : EnableProtectionInputPropertiesProviderSpecificDetailsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyId': ?policyId,
@@ -54,6 +71,41 @@ sealed class EnableProtectionInputPropertiesProviderSpecificDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    EnableProtectionInputPropertiesProviderSpecificDetailsUnion item => item,
+    A2AEnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2AEnableProtectionInput(
+        item,
+      ),
+    A2ACrossClusterMigrationEnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsA2ACrossClusterMigrationEnableProtectionInput(
+        item,
+      ),
+    HyperVReplicaAzureEnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsHyperVReplicaAzureEnableProtectionInput(
+        item,
+      ),
+    InMageEnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageEnableProtectionInput(
+        item,
+      ),
+    InMageAzureV2EnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageAzureV2EnableProtectionInput(
+        item,
+      ),
+    InMageRcmEnableProtectionInput item =>
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnionAsInMageRcmEnableProtectionInput(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      EnableProtectionInputPropertiesProviderSpecificDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid EnableProtectionInputPropertiesProviderSpecificDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'A2A' =>

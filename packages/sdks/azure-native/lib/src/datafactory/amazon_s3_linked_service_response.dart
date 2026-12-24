@@ -44,6 +44,35 @@ class const AmazonS3LinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [secretAccessKey].
+  pulumi.Output<AmazonS3LinkedServiceResponseSecretAccessKeyUnion?>?
+  get secretAccessKeyValue => switch (secretAccessKey) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<AmazonS3LinkedServiceResponseSecretAccessKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AmazonS3LinkedServiceResponseSecretAccessKeyUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
+  /// Typed view of [sessionToken].
+  pulumi.Output<AmazonS3LinkedServiceResponseSessionTokenUnion?>?
+  get sessionTokenValue => switch (sessionToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AmazonS3LinkedServiceResponseSessionTokenUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonS3LinkedServiceResponseSessionTokenUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -138,6 +167,25 @@ sealed class AmazonS3LinkedServiceResponseSecretAccessKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonS3LinkedServiceResponseSecretAccessKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AmazonS3LinkedServiceResponseSecretAccessKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AmazonS3LinkedServiceResponseSecretAccessKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonS3LinkedServiceResponseSecretAccessKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonS3LinkedServiceResponseSecretAccessKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AmazonS3LinkedServiceResponseSecretAccessKeyUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -180,6 +228,25 @@ sealed class AmazonS3LinkedServiceResponseSessionTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonS3LinkedServiceResponseSessionTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AmazonS3LinkedServiceResponseSessionTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AmazonS3LinkedServiceResponseSessionTokenUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonS3LinkedServiceResponseSessionTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonS3LinkedServiceResponseSessionTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

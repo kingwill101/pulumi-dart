@@ -43,6 +43,26 @@ class const NetworkFunctionValueWithoutSecrets({
   /// The role configuration override values from the user.
   final pulumi.Input<List<String>?>? roleOverrideValues,
 }) {
+  /// Typed view of [networkFunctionDefinitionVersionResourceReference].
+  pulumi.Output<
+    NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion?
+  >?
+  get networkFunctionDefinitionVersionResourceReferenceValue =>
+      switch (networkFunctionDefinitionVersionResourceReference) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowSoftwareUpdate': ?allowSoftwareUpdate,
@@ -121,6 +141,28 @@ sealed class NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionR
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion
+    item =>
+      item,
+    OpenDeploymentResourceReference item =>
+      NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+        item,
+      ),
+    SecretDeploymentResourceReference item =>
+      NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NetworkFunctionValueWithoutSecretsNetworkFunctionDefinitionVersionResourceReferenceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
     'Open' =>

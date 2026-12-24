@@ -38,6 +38,19 @@ class const SSISPackageLocationResponse({
   /// The type of SSIS package location.
   final pulumi.Input<String?>? type,
 }) {
+  /// Typed view of [packagePassword].
+  pulumi.Output<SSISPackageLocationResponsePackagePasswordUnion?>?
+  get packagePasswordValue => switch (packagePassword) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SSISPackageLocationResponsePackagePasswordUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SSISPackageLocationResponsePackagePasswordUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessCredential':
@@ -126,6 +139,25 @@ sealed class SSISPackageLocationResponsePackagePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SSISPackageLocationResponsePackagePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      SSISPackageLocationResponsePackagePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      SSISPackageLocationResponsePackagePasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SSISPackageLocationResponsePackagePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SSISPackageLocationResponsePackagePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

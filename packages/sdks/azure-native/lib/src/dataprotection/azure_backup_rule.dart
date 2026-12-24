@@ -20,6 +20,13 @@ class const AzureBackupRule({
   /// Trigger context
   required final pulumi.Input<dynamic> trigger,
 }) {
+  /// Typed view of [trigger].
+  pulumi.Output<AzureBackupRuleTriggerUnion> get triggerValue =>
+      pulumi.decodeUnionInput<AzureBackupRuleTriggerUnion>(
+        trigger,
+        AzureBackupRuleTriggerUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupParameters':
@@ -65,6 +72,16 @@ sealed class AzureBackupRuleTriggerUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBackupRuleTriggerUnion item => item,
+    AdhocBasedTriggerContext item =>
+      AzureBackupRuleTriggerUnionAsAdhocBasedTriggerContext(item),
+    ScheduleBasedTriggerContext item =>
+      AzureBackupRuleTriggerUnionAsScheduleBasedTriggerContext(item),
+    Map map => pulumi.decodeObject(map, AzureBackupRuleTriggerUnion.fromMap),
+    _ => throw FormatException('Invalid AzureBackupRuleTriggerUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['objectType']) {
     'AdhocBasedTriggerContext' =>

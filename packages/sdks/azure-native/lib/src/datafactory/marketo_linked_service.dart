@@ -47,6 +47,19 @@ class const MarketoLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<MarketoLinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<MarketoLinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : MarketoLinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -137,6 +150,22 @@ sealed class MarketoLinkedServiceClientSecretUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MarketoLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      MarketoLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => MarketoLinkedServiceClientSecretUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      MarketoLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MarketoLinkedServiceClientSecretUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

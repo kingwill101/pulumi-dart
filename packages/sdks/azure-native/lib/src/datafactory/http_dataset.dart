@@ -57,6 +57,15 @@ class const HttpDataset({
   /// Expected value is 'HttpFile'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<HttpDatasetFormatUnion?>? get formatValue => switch (format) {
+    null => null,
+    final input => pulumi.decodeUnionInput<HttpDatasetFormatUnion?>(
+      input,
+      (value) => value == null ? null : HttpDatasetFormatUnion.fromValue(value),
+    ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalHeaders': ?additionalHeaders,
@@ -160,6 +169,17 @@ sealed class HttpDatasetFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HttpDatasetFormatUnion item => item,
+    AvroFormat item => HttpDatasetFormatUnionAsAvroFormat(item),
+    JsonFormat item => HttpDatasetFormatUnionAsJsonFormat(item),
+    OrcFormat item => HttpDatasetFormatUnionAsOrcFormat(item),
+    ParquetFormat item => HttpDatasetFormatUnionAsParquetFormat(item),
+    TextFormat item => HttpDatasetFormatUnionAsTextFormat(item),
+    Map map => pulumi.decodeObject(map, HttpDatasetFormatUnion.fromMap),
+    _ => throw FormatException('Invalid HttpDatasetFormatUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => HttpDatasetFormatUnionAsAvroFormat(AvroFormat.fromMap(map)),

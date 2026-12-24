@@ -44,6 +44,19 @@ class const MagentoLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<MagentoLinkedServiceAccessTokenUnion?>? get accessTokenValue =>
+      switch (accessToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<MagentoLinkedServiceAccessTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : MagentoLinkedServiceAccessTokenUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -132,6 +145,22 @@ sealed class MagentoLinkedServiceAccessTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MagentoLinkedServiceAccessTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      MagentoLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => MagentoLinkedServiceAccessTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      MagentoLinkedServiceAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MagentoLinkedServiceAccessTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

@@ -50,6 +50,18 @@ class const JiraLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<JiraLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input => pulumi.decodeUnionInput<JiraLinkedServicePasswordUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : JiraLinkedServicePasswordUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -139,6 +151,15 @@ sealed class JiraLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JiraLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      JiraLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => JiraLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(map, JiraLinkedServicePasswordUnion.fromMap),
+    _ => throw FormatException('Invalid JiraLinkedServicePasswordUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

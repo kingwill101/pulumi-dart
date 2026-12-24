@@ -20,6 +20,13 @@ class const IntegrationRuntimeArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<IntegrationRuntimeArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<IntegrationRuntimeArgsPropertiesUnion>(
+        properties,
+        IntegrationRuntimeArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'factoryName': factoryName,
@@ -55,6 +62,21 @@ sealed class IntegrationRuntimeArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    IntegrationRuntimeArgsPropertiesUnion item => item,
+    ManagedIntegrationRuntime item =>
+      IntegrationRuntimeArgsPropertiesUnionAsManagedIntegrationRuntime(item),
+    SelfHostedIntegrationRuntime item =>
+      IntegrationRuntimeArgsPropertiesUnionAsSelfHostedIntegrationRuntime(item),
+    Map map => pulumi.decodeObject(
+      map,
+      IntegrationRuntimeArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid IntegrationRuntimeArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Managed' =>

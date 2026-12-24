@@ -41,6 +41,18 @@ class const DiscountArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DiscountArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<DiscountArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : DiscountArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discountName': ?discountName,
@@ -113,6 +125,16 @@ sealed class DiscountArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DiscountArgsPropertiesUnion item => item,
+    EntityTypeAffiliateDiscount item =>
+      DiscountArgsPropertiesUnionAsEntityTypeAffiliateDiscount(item),
+    EntityTypePrimaryDiscount item =>
+      DiscountArgsPropertiesUnionAsEntityTypePrimaryDiscount(item),
+    Map map => pulumi.decodeObject(map, DiscountArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DiscountArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
     'Affiliate' => DiscountArgsPropertiesUnionAsEntityTypeAffiliateDiscount(

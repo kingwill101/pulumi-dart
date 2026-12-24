@@ -24,6 +24,13 @@ class const DataVersionArgs({
   /// Name of Azure Machine Learning workspace.
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DataVersionArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<DataVersionArgsPropertiesUnion>(
+        properties,
+        DataVersionArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -61,6 +68,17 @@ sealed class DataVersionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataVersionArgsPropertiesUnion item => item,
+    MLTableData item => DataVersionArgsPropertiesUnionAsMLTableData(item),
+    UriFileDataVersion item =>
+      DataVersionArgsPropertiesUnionAsUriFileDataVersion(item),
+    UriFolderDataVersion item =>
+      DataVersionArgsPropertiesUnionAsUriFolderDataVersion(item),
+    Map map => pulumi.decodeObject(map, DataVersionArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid DataVersionArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
     'mltable' => DataVersionArgsPropertiesUnionAsMLTableData(

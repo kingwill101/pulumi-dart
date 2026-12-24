@@ -58,6 +58,19 @@ class const FileShareDatasetResponse({
   /// Expected value is 'FileShare'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<FileShareDatasetResponseFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<FileShareDatasetResponseFormatUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : FileShareDatasetResponseFormatUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -165,6 +178,27 @@ sealed class FileShareDatasetResponseFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FileShareDatasetResponseFormatUnion item => item,
+    AvroFormatResponse item =>
+      FileShareDatasetResponseFormatUnionAsAvroFormatResponse(item),
+    JsonFormatResponse item =>
+      FileShareDatasetResponseFormatUnionAsJsonFormatResponse(item),
+    OrcFormatResponse item =>
+      FileShareDatasetResponseFormatUnionAsOrcFormatResponse(item),
+    ParquetFormatResponse item =>
+      FileShareDatasetResponseFormatUnionAsParquetFormatResponse(item),
+    TextFormatResponse item =>
+      FileShareDatasetResponseFormatUnionAsTextFormatResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      FileShareDatasetResponseFormatUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FileShareDatasetResponseFormatUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => FileShareDatasetResponseFormatUnionAsAvroFormatResponse(

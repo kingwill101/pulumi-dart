@@ -10,6 +10,14 @@ class const VaultRetentionPolicyResponse({
   /// Base class for retention policy.
   required final pulumi.Input<dynamic> vaultRetention,
 }) {
+  /// Typed view of [vaultRetention].
+  pulumi.Output<VaultRetentionPolicyResponseVaultRetentionUnion>
+  get vaultRetentionValue =>
+      pulumi.decodeUnionInput<VaultRetentionPolicyResponseVaultRetentionUnion>(
+        vaultRetention,
+        VaultRetentionPolicyResponseVaultRetentionUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'snapshotRetentionInDays': snapshotRetentionInDays,
@@ -41,6 +49,25 @@ sealed class VaultRetentionPolicyResponseVaultRetentionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    VaultRetentionPolicyResponseVaultRetentionUnion item => item,
+    LongTermRetentionPolicyResponse item =>
+      VaultRetentionPolicyResponseVaultRetentionUnionAsLongTermRetentionPolicyResponse(
+        item,
+      ),
+    SimpleRetentionPolicyResponse item =>
+      VaultRetentionPolicyResponseVaultRetentionUnionAsSimpleRetentionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      VaultRetentionPolicyResponseVaultRetentionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VaultRetentionPolicyResponseVaultRetentionUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

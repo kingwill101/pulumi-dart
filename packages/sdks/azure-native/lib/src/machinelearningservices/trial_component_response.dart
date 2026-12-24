@@ -25,6 +25,19 @@ class const TrialComponentResponse({
   /// Compute Resource configuration for the job.
   final pulumi.Input<JobResourceConfigurationResponse?>? resources,
 }) {
+  /// Typed view of [distribution].
+  pulumi.Output<TrialComponentResponseDistributionUnion?>?
+  get distributionValue => switch (distribution) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<TrialComponentResponseDistributionUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : TrialComponentResponseDistributionUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'codeId': ?codeId,
@@ -74,6 +87,24 @@ sealed class TrialComponentResponseDistributionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TrialComponentResponseDistributionUnion item => item,
+    MpiResponse item => TrialComponentResponseDistributionUnionAsMpiResponse(
+      item,
+    ),
+    PyTorchResponse item =>
+      TrialComponentResponseDistributionUnionAsPyTorchResponse(item),
+    TensorFlowResponse item =>
+      TrialComponentResponseDistributionUnionAsTensorFlowResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      TrialComponentResponseDistributionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TrialComponentResponseDistributionUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['distributionType']) {

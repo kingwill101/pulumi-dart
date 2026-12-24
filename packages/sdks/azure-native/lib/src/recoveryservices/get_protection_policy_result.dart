@@ -33,6 +33,13 @@ class const GetProtectionPolicyResult({
   /// Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetProtectionPolicyResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetProtectionPolicyResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -76,6 +83,41 @@ sealed class GetProtectionPolicyResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetProtectionPolicyResultPropertiesUnion item => item,
+    AzureIaaSVMProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureIaaSVMProtectionPolicyResponse(
+        item,
+      ),
+    AzureSqlProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureSqlProtectionPolicyResponse(
+        item,
+      ),
+    AzureFileShareProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureFileShareProtectionPolicyResponse(
+        item,
+      ),
+    AzureVmWorkloadProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsAzureVmWorkloadProtectionPolicyResponse(
+        item,
+      ),
+    GenericProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsGenericProtectionPolicyResponse(
+        item,
+      ),
+    MabProtectionPolicyResponse item =>
+      GetProtectionPolicyResultPropertiesUnionAsMabProtectionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetProtectionPolicyResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetProtectionPolicyResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

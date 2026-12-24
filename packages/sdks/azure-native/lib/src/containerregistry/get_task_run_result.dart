@@ -43,6 +43,12 @@ class const GetTaskRunResult({
   /// The type of the resource.
   final String? type,
 }) {
+  /// Typed view of [runRequest].
+  GetTaskRunResultRunRequestUnion? get runRequestValue => pulumi.decodeOptional(
+    runRequest,
+    GetTaskRunResultRunRequestUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -104,6 +110,23 @@ sealed class GetTaskRunResultRunRequestUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetTaskRunResultRunRequestUnion item => item,
+    DockerBuildRequestResponse item =>
+      GetTaskRunResultRunRequestUnionAsDockerBuildRequestResponse(item),
+    EncodedTaskRunRequestResponse item =>
+      GetTaskRunResultRunRequestUnionAsEncodedTaskRunRequestResponse(item),
+    FileTaskRunRequestResponse item =>
+      GetTaskRunResultRunRequestUnionAsFileTaskRunRequestResponse(item),
+    TaskRunRequestResponse item =>
+      GetTaskRunResultRunRequestUnionAsTaskRunRequestResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetTaskRunResultRunRequestUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid GetTaskRunResultRunRequestUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'DockerBuildRequest' =>

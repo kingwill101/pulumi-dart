@@ -155,6 +155,25 @@ class SparkJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [entry].
+  pulumi.Output<SparkJobResponseEntryUnion> get entryValue =>
+      pulumi.decodeUnionInput<SparkJobResponseEntryUnion>(
+        entry,
+        SparkJobResponseEntryUnion.fromValue,
+      );
+
+  /// Typed view of [identity].
+  pulumi.Output<SparkJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SparkJobResponseIdentityUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : SparkJobResponseIdentityUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'archives': ?archives,
@@ -317,6 +336,16 @@ sealed class SparkJobResponseEntryUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SparkJobResponseEntryUnion item => item,
+    SparkJobPythonEntryResponse item =>
+      SparkJobResponseEntryUnionAsSparkJobPythonEntryResponse(item),
+    SparkJobScalaEntryResponse item =>
+      SparkJobResponseEntryUnionAsSparkJobScalaEntryResponse(item),
+    Map map => pulumi.decodeObject(map, SparkJobResponseEntryUnion.fromMap),
+    _ => throw FormatException('Invalid SparkJobResponseEntryUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['sparkJobEntryType']) {
         'SparkJobPythonEntry' =>
@@ -363,6 +392,19 @@ sealed class SparkJobResponseIdentityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SparkJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => SparkJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      SparkJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      SparkJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(map, SparkJobResponseIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid SparkJobResponseIdentityUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => SparkJobResponseIdentityUnionAsAmlTokenResponse(

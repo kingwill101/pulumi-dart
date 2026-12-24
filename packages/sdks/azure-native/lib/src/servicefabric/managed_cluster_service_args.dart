@@ -29,6 +29,19 @@ class const ManagedClusterServiceArgs({
   /// Azure resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ManagedClusterServiceArgsPropertiesUnion?>?
+  get propertiesValue => switch (properties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ManagedClusterServiceArgsPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ManagedClusterServiceArgsPropertiesUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': applicationName,
@@ -82,6 +95,23 @@ sealed class ManagedClusterServiceArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ManagedClusterServiceArgsPropertiesUnion item => item,
+    StatefulServiceProperties item =>
+      ManagedClusterServiceArgsPropertiesUnionAsStatefulServiceProperties(item),
+    StatelessServiceProperties item =>
+      ManagedClusterServiceArgsPropertiesUnionAsStatelessServiceProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ManagedClusterServiceArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ManagedClusterServiceArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['serviceKind']) {
     'Stateful' =>

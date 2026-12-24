@@ -15,6 +15,26 @@ class const ConfigurationValueWithSecrets({
   /// Name and value pairs that define the configuration value secrets. It can be a well formed escaped JSON string.
   final pulumi.Input<String?>? secretConfigurationValue,
 }) {
+  /// Typed view of [configurationGroupSchemaResourceReference].
+  pulumi.Output<
+    ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion?
+  >?
+  get configurationGroupSchemaResourceReferenceValue =>
+      switch (configurationGroupSchemaResourceReference) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupSchemaResourceReference':
@@ -52,6 +72,28 @@ sealed class ConfigurationValueWithSecretsConfigurationGroupSchemaResourceRefere
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion
+    item =>
+      item,
+    OpenDeploymentResourceReference item =>
+      ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsOpenDeploymentResourceReference(
+        item,
+      ),
+    SecretDeploymentResourceReference item =>
+      ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnionAsSecretDeploymentResourceReference(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConfigurationValueWithSecretsConfigurationGroupSchemaResourceReferenceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
     'Open' =>

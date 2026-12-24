@@ -61,6 +61,13 @@ class const RestApiPollerDataConnectorArgs({
   /// The name of the workspace.
   required final pulumi.Input<String> workspaceName,
 }) {
+  /// Typed view of [auth].
+  pulumi.Output<RestApiPollerDataConnectorArgsAuthUnion> get authValue =>
+      pulumi.decodeUnionInput<RestApiPollerDataConnectorArgsAuthUnion>(
+        auth,
+        RestApiPollerDataConnectorArgsAuthUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addOnAttributes': ?addOnAttributes,
@@ -154,6 +161,43 @@ sealed class RestApiPollerDataConnectorArgsAuthUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RestApiPollerDataConnectorArgsAuthUnion item => item,
+    ApiKeyAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsApiKeyAuthModel(item),
+    AWSAuthModel item => RestApiPollerDataConnectorArgsAuthUnionAsAWSAuthModel(
+      item,
+    ),
+    BasicAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsBasicAuthModel(item),
+    GCPAuthModel item => RestApiPollerDataConnectorArgsAuthUnionAsGCPAuthModel(
+      item,
+    ),
+    GitHubAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsGitHubAuthModel(item),
+    JwtAuthModel item => RestApiPollerDataConnectorArgsAuthUnionAsJwtAuthModel(
+      item,
+    ),
+    NoneAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsNoneAuthModel(item),
+    OAuthModel item => RestApiPollerDataConnectorArgsAuthUnionAsOAuthModel(
+      item,
+    ),
+    OracleAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsOracleAuthModel(item),
+    GenericBlobSbsAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsGenericBlobSbsAuthModel(item),
+    SessionAuthModel item =>
+      RestApiPollerDataConnectorArgsAuthUnionAsSessionAuthModel(item),
+    Map map => pulumi.decodeObject(
+      map,
+      RestApiPollerDataConnectorArgsAuthUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestApiPollerDataConnectorArgsAuthUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'APIKey' => RestApiPollerDataConnectorArgsAuthUnionAsApiKeyAuthModel(

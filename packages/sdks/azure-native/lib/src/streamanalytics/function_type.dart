@@ -11,6 +11,18 @@ class const FunctionType({
   /// The properties that are associated with a function.
   final pulumi.Input<dynamic>? properties,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<FunctionTypePropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<FunctionTypePropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : FunctionTypePropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'name': ?name, 'properties': ?properties};
   }
@@ -36,6 +48,16 @@ sealed class FunctionTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FunctionTypePropertiesUnion item => item,
+    AggregateFunctionProperties item =>
+      FunctionTypePropertiesUnionAsAggregateFunctionProperties(item),
+    ScalarFunctionProperties item =>
+      FunctionTypePropertiesUnionAsScalarFunctionProperties(item),
+    Map map => pulumi.decodeObject(map, FunctionTypePropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid FunctionTypePropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Aggregate' => FunctionTypePropertiesUnionAsAggregateFunctionProperties(

@@ -41,6 +41,23 @@ class const AmazonS3CompatibleLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [secretAccessKey].
+  pulumi.Output<AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion?>?
+  get secretAccessKeyValue => switch (secretAccessKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKeyId': ?accessKeyId,
@@ -129,6 +146,25 @@ sealed class AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AmazonS3CompatibleLinkedServiceResponseSecretAccessKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

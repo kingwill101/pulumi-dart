@@ -147,6 +147,49 @@ class LabelingJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [identity].
+  pulumi.Output<LabelingJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<LabelingJobResponseIdentityUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : LabelingJobResponseIdentityUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [labelingJobMediaProperties].
+  pulumi.Output<LabelingJobResponseLabelingJobMediaPropertiesUnion?>?
+  get labelingJobMediaPropertiesValue => switch (labelingJobMediaProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        LabelingJobResponseLabelingJobMediaPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : LabelingJobResponseLabelingJobMediaPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [mlAssistConfiguration].
+  pulumi.Output<LabelingJobResponseMlAssistConfigurationUnion?>?
+  get mlAssistConfigurationValue => switch (mlAssistConfiguration) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<LabelingJobResponseMlAssistConfigurationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : LabelingJobResponseMlAssistConfigurationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -339,6 +382,24 @@ sealed class LabelingJobResponseIdentityUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => LabelingJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      LabelingJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      LabelingJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      LabelingJobResponseIdentityUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LabelingJobResponseIdentityUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => LabelingJobResponseIdentityUnionAsAmlTokenResponse(
       AmlTokenResponse.fromMap(map),
@@ -393,6 +454,25 @@ sealed class LabelingJobResponseLabelingJobMediaPropertiesUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobResponseLabelingJobMediaPropertiesUnion item => item,
+    LabelingJobImagePropertiesResponse item =>
+      LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobImagePropertiesResponse(
+        item,
+      ),
+    LabelingJobTextPropertiesResponse item =>
+      LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobTextPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      LabelingJobResponseLabelingJobMediaPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LabelingJobResponseLabelingJobMediaPropertiesUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['mediaType']) {
     'Image' =>
       LabelingJobResponseLabelingJobMediaPropertiesUnionAsLabelingJobImagePropertiesResponse(
@@ -432,6 +512,25 @@ sealed class LabelingJobResponseMlAssistConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    LabelingJobResponseMlAssistConfigurationUnion item => item,
+    MLAssistConfigurationDisabledResponse item =>
+      LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationDisabledResponse(
+        item,
+      ),
+    MLAssistConfigurationEnabledResponse item =>
+      LabelingJobResponseMlAssistConfigurationUnionAsMLAssistConfigurationEnabledResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      LabelingJobResponseMlAssistConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LabelingJobResponseMlAssistConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['mlAssist']) {
     'Disabled' =>

@@ -59,6 +59,45 @@ class const SftpServerLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [passPhrase].
+  pulumi.Output<SftpServerLinkedServicePassPhraseUnion?>? get passPhraseValue =>
+      switch (passPhrase) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SftpServerLinkedServicePassPhraseUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SftpServerLinkedServicePassPhraseUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [password].
+  pulumi.Output<SftpServerLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SftpServerLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SftpServerLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [privateKeyContent].
+  pulumi.Output<SftpServerLinkedServicePrivateKeyContentUnion?>?
+  get privateKeyContentValue => switch (privateKeyContent) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SftpServerLinkedServicePrivateKeyContentUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SftpServerLinkedServicePrivateKeyContentUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -164,6 +203,24 @@ sealed class SftpServerLinkedServicePassPhraseUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SftpServerLinkedServicePassPhraseUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SftpServerLinkedServicePassPhraseUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item => SftpServerLinkedServicePassPhraseUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SftpServerLinkedServicePassPhraseUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SftpServerLinkedServicePassPhraseUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       SftpServerLinkedServicePassPhraseUnionAsAzureKeyVaultSecretReference(
@@ -206,6 +263,22 @@ sealed class SftpServerLinkedServicePasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SftpServerLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SftpServerLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SftpServerLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      SftpServerLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SftpServerLinkedServicePasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       SftpServerLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
@@ -247,6 +320,23 @@ sealed class SftpServerLinkedServicePrivateKeyContentUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SftpServerLinkedServicePrivateKeyContentUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SftpServerLinkedServicePrivateKeyContentUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      SftpServerLinkedServicePrivateKeyContentUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SftpServerLinkedServicePrivateKeyContentUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SftpServerLinkedServicePrivateKeyContentUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

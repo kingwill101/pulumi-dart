@@ -42,6 +42,14 @@ class const SapVirtualInstanceArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [configuration].
+  pulumi.Output<SapVirtualInstanceArgsConfigurationUnion>
+  get configurationValue =>
+      pulumi.decodeUnionInput<SapVirtualInstanceArgsConfigurationUnion>(
+        configuration,
+        SapVirtualInstanceArgsConfigurationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configuration': configuration,
@@ -112,6 +120,25 @@ sealed class SapVirtualInstanceArgsConfigurationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SapVirtualInstanceArgsConfigurationUnion item => item,
+    DeploymentConfiguration item =>
+      SapVirtualInstanceArgsConfigurationUnionAsDeploymentConfiguration(item),
+    DeploymentWithOSConfiguration item =>
+      SapVirtualInstanceArgsConfigurationUnionAsDeploymentWithOSConfiguration(
+        item,
+      ),
+    DiscoveryConfiguration item =>
+      SapVirtualInstanceArgsConfigurationUnionAsDiscoveryConfiguration(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SapVirtualInstanceArgsConfigurationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SapVirtualInstanceArgsConfigurationUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

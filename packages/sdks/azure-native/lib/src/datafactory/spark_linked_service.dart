@@ -71,6 +71,19 @@ class const SparkLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<SparkLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<SparkLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : SparkLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
@@ -189,6 +202,18 @@ sealed class SparkLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SparkLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      SparkLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => SparkLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SparkLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid SparkLinkedServicePasswordUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

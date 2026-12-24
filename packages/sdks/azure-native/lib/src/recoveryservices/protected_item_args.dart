@@ -46,6 +46,19 @@ class const ProtectedItemArgs({
   /// The name of the recovery services vault.
   required final pulumi.Input<String> vaultName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ProtectedItemArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<ProtectedItemArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : ProtectedItemArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': containerName,
@@ -103,6 +116,54 @@ sealed class ProtectedItemArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProtectedItemArgsPropertiesUnion item => item,
+    AzureFileshareProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureFileshareProtectedItem(item),
+    AzureIaaSVMProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSVMProtectedItem(item),
+    AzureVmWorkloadProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadProtectedItem(item),
+    AzureVmWorkloadSAPAseDatabaseProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPAseDatabaseProtectedItem(
+        item,
+      ),
+    AzureVmWorkloadSAPHanaDBInstanceProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDBInstanceProtectedItem(
+        item,
+      ),
+    AzureVmWorkloadSAPHanaDatabaseProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSAPHanaDatabaseProtectedItem(
+        item,
+      ),
+    AzureVmWorkloadSQLDatabaseProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureVmWorkloadSQLDatabaseProtectedItem(
+        item,
+      ),
+    DPMProtectedItem item => ProtectedItemArgsPropertiesUnionAsDPMProtectedItem(
+      item,
+    ),
+    GenericProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsGenericProtectedItem(item),
+    MabFileFolderProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsMabFileFolderProtectedItem(item),
+    AzureIaaSClassicComputeVMProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSClassicComputeVMProtectedItem(
+        item,
+      ),
+    AzureIaaSComputeVMProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureIaaSComputeVMProtectedItem(item),
+    AzureSqlProtectedItem item =>
+      ProtectedItemArgsPropertiesUnionAsAzureSqlProtectedItem(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ProtectedItemArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ProtectedItemArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

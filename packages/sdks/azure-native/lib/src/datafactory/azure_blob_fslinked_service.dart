@@ -63,6 +63,52 @@ class const AzureBlobFSLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [sasToken].
+  pulumi.Output<AzureBlobFSLinkedServiceSasTokenUnion?>? get sasTokenValue =>
+      switch (sasToken) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<AzureBlobFSLinkedServiceSasTokenUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AzureBlobFSLinkedServiceSasTokenUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalCredential].
+  pulumi.Output<AzureBlobFSLinkedServiceServicePrincipalCredentialUnion?>?
+  get servicePrincipalCredentialValue => switch (servicePrincipalCredential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureBlobFSLinkedServiceServicePrincipalCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureBlobFSLinkedServiceServicePrincipalCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<AzureBlobFSLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<AzureBlobFSLinkedServiceServicePrincipalKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AzureBlobFSLinkedServiceServicePrincipalKeyUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountKey': ?accountKey,
@@ -177,6 +223,22 @@ sealed class AzureBlobFSLinkedServiceSasTokenUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobFSLinkedServiceSasTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureBlobFSLinkedServiceSasTokenUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => AzureBlobFSLinkedServiceSasTokenUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobFSLinkedServiceSasTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobFSLinkedServiceSasTokenUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AzureBlobFSLinkedServiceSasTokenUnionAsAzureKeyVaultSecretReference(
@@ -218,6 +280,25 @@ sealed class AzureBlobFSLinkedServiceServicePrincipalCredentialUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobFSLinkedServiceServicePrincipalCredentialUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureBlobFSLinkedServiceServicePrincipalCredentialUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureBlobFSLinkedServiceServicePrincipalCredentialUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobFSLinkedServiceServicePrincipalCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobFSLinkedServiceServicePrincipalCredentialUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -261,6 +342,23 @@ sealed class AzureBlobFSLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobFSLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureBlobFSLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureBlobFSLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobFSLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobFSLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

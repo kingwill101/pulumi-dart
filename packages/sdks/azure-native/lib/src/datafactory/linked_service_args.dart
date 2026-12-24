@@ -139,6 +139,13 @@ class const LinkedServiceArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<LinkedServiceArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<LinkedServiceArgsPropertiesUnion>(
+        properties,
+        LinkedServiceArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'factoryName': factoryName,
@@ -174,6 +181,277 @@ sealed class LinkedServiceArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    LinkedServiceArgsPropertiesUnion item => item,
+    AmazonMWSLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonMWSLinkedService(item),
+    AmazonRdsForOracleLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonRdsForOracleLinkedService(item),
+    AmazonRdsForSqlServerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonRdsForSqlServerLinkedService(
+        item,
+      ),
+    AmazonRedshiftLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonRedshiftLinkedService(item),
+    AmazonS3LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonS3LinkedService(item),
+    AmazonS3CompatibleLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAmazonS3CompatibleLinkedService(item),
+    AppFiguresLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAppFiguresLinkedService(item),
+    AsanaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAsanaLinkedService(item),
+    AzureBatchLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureBatchLinkedService(item),
+    AzureBlobFSLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureBlobFSLinkedService(item),
+    AzureBlobStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureBlobStorageLinkedService(item),
+    AzureDataExplorerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureDataExplorerLinkedService(item),
+    AzureDataLakeAnalyticsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureDataLakeAnalyticsLinkedService(
+        item,
+      ),
+    AzureDataLakeStoreLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureDataLakeStoreLinkedService(item),
+    AzureDatabricksLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureDatabricksLinkedService(item),
+    AzureDatabricksDeltaLakeLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureDatabricksDeltaLakeLinkedService(
+        item,
+      ),
+    AzureFileStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureFileStorageLinkedService(item),
+    AzureFunctionLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureFunctionLinkedService(item),
+    AzureKeyVaultLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureKeyVaultLinkedService(item),
+    AzureMLLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureMLLinkedService(item),
+    AzureMLServiceLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureMLServiceLinkedService(item),
+    AzureMariaDBLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureMariaDBLinkedService(item),
+    AzureMySqlLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureMySqlLinkedService(item),
+    AzurePostgreSqlLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzurePostgreSqlLinkedService(item),
+    AzureSearchLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureSearchLinkedService(item),
+    AzureSqlDWLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureSqlDWLinkedService(item),
+    AzureSqlDatabaseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureSqlDatabaseLinkedService(item),
+    AzureSqlMILinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureSqlMILinkedService(item),
+    AzureStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureStorageLinkedService(item),
+    AzureSynapseArtifactsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureSynapseArtifactsLinkedService(
+        item,
+      ),
+    AzureTableStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsAzureTableStorageLinkedService(item),
+    CassandraLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCassandraLinkedService(item),
+    CommonDataServiceForAppsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCommonDataServiceForAppsLinkedService(
+        item,
+      ),
+    ConcurLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsConcurLinkedService(item),
+    CosmosDbLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCosmosDbLinkedService(item),
+    CosmosDbMongoDbApiLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCosmosDbMongoDbApiLinkedService(item),
+    CouchbaseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCouchbaseLinkedService(item),
+    CustomDataSourceLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsCustomDataSourceLinkedService(item),
+    DataworldLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsDataworldLinkedService(item),
+    Db2LinkedService item => LinkedServiceArgsPropertiesUnionAsDb2LinkedService(
+      item,
+    ),
+    DrillLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsDrillLinkedService(item),
+    DynamicsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsDynamicsLinkedService(item),
+    DynamicsAXLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsDynamicsAXLinkedService(item),
+    DynamicsCrmLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsDynamicsCrmLinkedService(item),
+    EloquaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsEloquaLinkedService(item),
+    FileServerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsFileServerLinkedService(item),
+    FtpServerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsFtpServerLinkedService(item),
+    GoogleAdWordsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGoogleAdWordsLinkedService(item),
+    GoogleBigQueryLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGoogleBigQueryLinkedService(item),
+    GoogleBigQueryV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGoogleBigQueryV2LinkedService(item),
+    GoogleCloudStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGoogleCloudStorageLinkedService(item),
+    GoogleSheetsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGoogleSheetsLinkedService(item),
+    GreenplumLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsGreenplumLinkedService(item),
+    HBaseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHBaseLinkedService(item),
+    HDInsightLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHDInsightLinkedService(item),
+    HDInsightOnDemandLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHDInsightOnDemandLinkedService(item),
+    HdfsLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHdfsLinkedService(item),
+    HiveLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHiveLinkedService(item),
+    HttpLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHttpLinkedService(item),
+    HubspotLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsHubspotLinkedService(item),
+    ImpalaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsImpalaLinkedService(item),
+    InformixLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsInformixLinkedService(item),
+    JiraLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsJiraLinkedService(item),
+    LakeHouseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsLakeHouseLinkedService(item),
+    MagentoLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMagentoLinkedService(item),
+    MariaDBLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMariaDBLinkedService(item),
+    MarketoLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMarketoLinkedService(item),
+    MicrosoftAccessLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMicrosoftAccessLinkedService(item),
+    MongoDbLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMongoDbLinkedService(item),
+    MongoDbAtlasLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMongoDbAtlasLinkedService(item),
+    MongoDbV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMongoDbV2LinkedService(item),
+    MySqlLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsMySqlLinkedService(item),
+    NetezzaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsNetezzaLinkedService(item),
+    ODataLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsODataLinkedService(item),
+    OdbcLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsOdbcLinkedService(item),
+    Office365LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsOffice365LinkedService(item),
+    OracleLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsOracleLinkedService(item),
+    OracleCloudStorageLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsOracleCloudStorageLinkedService(item),
+    OracleServiceCloudLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsOracleServiceCloudLinkedService(item),
+    PaypalLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsPaypalLinkedService(item),
+    PhoenixLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsPhoenixLinkedService(item),
+    PostgreSqlLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsPostgreSqlLinkedService(item),
+    PostgreSqlV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsPostgreSqlV2LinkedService(item),
+    PrestoLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsPrestoLinkedService(item),
+    QuickBooksLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsQuickBooksLinkedService(item),
+    QuickbaseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsQuickbaseLinkedService(item),
+    ResponsysLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsResponsysLinkedService(item),
+    RestServiceLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsRestServiceLinkedService(item),
+    SalesforceLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSalesforceLinkedService(item),
+    SalesforceMarketingCloudLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSalesforceMarketingCloudLinkedService(
+        item,
+      ),
+    SalesforceServiceCloudLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSalesforceServiceCloudLinkedService(
+        item,
+      ),
+    SalesforceServiceCloudV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSalesforceServiceCloudV2LinkedService(
+        item,
+      ),
+    SalesforceV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSalesforceV2LinkedService(item),
+    SapBWLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapBWLinkedService(item),
+    SapCloudForCustomerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapCloudForCustomerLinkedService(item),
+    SapEccLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapEccLinkedService(item),
+    SapHanaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapHanaLinkedService(item),
+    SapOdpLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapOdpLinkedService(item),
+    SapOpenHubLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapOpenHubLinkedService(item),
+    SapTableLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSapTableLinkedService(item),
+    ServiceNowLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsServiceNowLinkedService(item),
+    ServiceNowV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsServiceNowV2LinkedService(item),
+    SftpServerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSftpServerLinkedService(item),
+    SharePointOnlineListLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSharePointOnlineListLinkedService(item),
+    ShopifyLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsShopifyLinkedService(item),
+    SmartsheetLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSmartsheetLinkedService(item),
+    SnowflakeLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSnowflakeLinkedService(item),
+    SnowflakeV2LinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSnowflakeV2LinkedService(item),
+    SparkLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSparkLinkedService(item),
+    SqlServerLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSqlServerLinkedService(item),
+    SquareLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSquareLinkedService(item),
+    SybaseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsSybaseLinkedService(item),
+    TeamDeskLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsTeamDeskLinkedService(item),
+    TeradataLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsTeradataLinkedService(item),
+    TwilioLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsTwilioLinkedService(item),
+    VerticaLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsVerticaLinkedService(item),
+    WarehouseLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsWarehouseLinkedService(item),
+    WebLinkedService item => LinkedServiceArgsPropertiesUnionAsWebLinkedService(
+      item,
+    ),
+    XeroLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsXeroLinkedService(item),
+    ZendeskLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsZendeskLinkedService(item),
+    ZohoLinkedService item =>
+      LinkedServiceArgsPropertiesUnionAsZohoLinkedService(item),
+    Map map => pulumi.decodeObject(
+      map,
+      LinkedServiceArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid LinkedServiceArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonMWS' => LinkedServiceArgsPropertiesUnionAsAmazonMWSLinkedService(

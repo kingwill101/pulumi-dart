@@ -40,6 +40,19 @@ class const SecurityConnectorArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [environmentData].
+  pulumi.Output<SecurityConnectorArgsEnvironmentDataUnion?>?
+  get environmentDataValue => switch (environmentData) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SecurityConnectorArgsEnvironmentDataUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SecurityConnectorArgsEnvironmentDataUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentData': ?environmentData,
@@ -103,6 +116,39 @@ sealed class SecurityConnectorArgsEnvironmentDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SecurityConnectorArgsEnvironmentDataUnion item => item,
+    AwsEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsAwsEnvironmentData(item),
+    AzureDevOpsScopeEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsAzureDevOpsScopeEnvironmentData(
+        item,
+      ),
+    DockerHubEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsDockerHubEnvironmentData(item),
+    GcpProjectEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGcpProjectEnvironmentData(
+        item,
+      ),
+    GithubScopeEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGithubScopeEnvironmentData(
+        item,
+      ),
+    GitlabScopeEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsGitlabScopeEnvironmentData(
+        item,
+      ),
+    JFrogEnvironmentData item =>
+      SecurityConnectorArgsEnvironmentDataUnionAsJFrogEnvironmentData(item),
+    Map map => pulumi.decodeObject(
+      map,
+      SecurityConnectorArgsEnvironmentDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SecurityConnectorArgsEnvironmentDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['environmentType']) {
     'AwsAccount' =>

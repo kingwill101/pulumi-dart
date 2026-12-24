@@ -49,6 +49,19 @@ class const AzureDataLakeStoreDatasetResponse({
   /// Expected value is 'AzureDataLakeStoreFile'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<AzureDataLakeStoreDatasetResponseFormatUnion?>?
+  get formatValue => switch (format) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AzureDataLakeStoreDatasetResponseFormatUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AzureDataLakeStoreDatasetResponseFormatUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -141,6 +154,27 @@ sealed class AzureDataLakeStoreDatasetResponseFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureDataLakeStoreDatasetResponseFormatUnion item => item,
+    AvroFormatResponse item =>
+      AzureDataLakeStoreDatasetResponseFormatUnionAsAvroFormatResponse(item),
+    JsonFormatResponse item =>
+      AzureDataLakeStoreDatasetResponseFormatUnionAsJsonFormatResponse(item),
+    OrcFormatResponse item =>
+      AzureDataLakeStoreDatasetResponseFormatUnionAsOrcFormatResponse(item),
+    ParquetFormatResponse item =>
+      AzureDataLakeStoreDatasetResponseFormatUnionAsParquetFormatResponse(item),
+    TextFormatResponse item =>
+      AzureDataLakeStoreDatasetResponseFormatUnionAsTextFormatResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureDataLakeStoreDatasetResponseFormatUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureDataLakeStoreDatasetResponseFormatUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' =>

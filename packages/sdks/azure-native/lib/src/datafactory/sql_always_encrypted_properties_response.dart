@@ -18,6 +18,23 @@ class const SqlAlwaysEncryptedPropertiesResponse({
   /// The key of the service principal used to authenticate against Azure Key Vault.
   final pulumi.Input<dynamic>? servicePrincipalKey,
 }) {
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alwaysEncryptedAkvAuthType': alwaysEncryptedAkvAuthType,
@@ -63,6 +80,25 @@ sealed class SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SqlAlwaysEncryptedPropertiesResponseServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

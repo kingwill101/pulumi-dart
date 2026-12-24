@@ -51,6 +51,19 @@ class const GetOutputResult({
   /// Resource type
   final String? type,
 }) {
+  /// Typed view of [datasource].
+  GetOutputResultDatasourceUnion? get datasourceValue => pulumi.decodeOptional(
+    datasource,
+    GetOutputResultDatasourceUnion.fromValue,
+  );
+
+  /// Typed view of [serialization].
+  GetOutputResultSerializationUnion? get serializationValue =>
+      pulumi.decodeOptional(
+        serialization,
+        GetOutputResultSerializationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -101,6 +114,52 @@ sealed class GetOutputResultDatasourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetOutputResultDatasourceUnion item => item,
+    GatewayMessageBusOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsGatewayMessageBusOutputDataSourceResponse(
+        item,
+      ),
+    AzureFunctionOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsAzureFunctionOutputDataSourceResponse(
+        item,
+      ),
+    AzureDataLakeStoreOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsAzureDataLakeStoreOutputDataSourceResponse(
+        item,
+      ),
+    EventHubV2OutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsEventHubV2OutputDataSourceResponse(item),
+    EventHubOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsEventHubOutputDataSourceResponse(item),
+    ServiceBusQueueOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsServiceBusQueueOutputDataSourceResponse(
+        item,
+      ),
+    ServiceBusTopicOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsServiceBusTopicOutputDataSourceResponse(
+        item,
+      ),
+    AzureSynapseOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsAzureSynapseOutputDataSourceResponse(
+        item,
+      ),
+    AzureSqlDatabaseOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsAzureSqlDatabaseOutputDataSourceResponse(
+        item,
+      ),
+    BlobOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsBlobOutputDataSourceResponse(item),
+    DocumentDbOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsDocumentDbOutputDataSourceResponse(item),
+    AzureTableOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsAzureTableOutputDataSourceResponse(item),
+    PowerBIOutputDataSourceResponse item =>
+      GetOutputResultDatasourceUnionAsPowerBIOutputDataSourceResponse(item),
+    Map map => pulumi.decodeObject(map, GetOutputResultDatasourceUnion.fromMap),
+    _ => throw FormatException('Invalid GetOutputResultDatasourceUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'GatewayMessageBus' =>
@@ -298,6 +357,25 @@ sealed class GetOutputResultSerializationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetOutputResultSerializationUnion item => item,
+    AvroSerializationResponse item =>
+      GetOutputResultSerializationUnionAsAvroSerializationResponse(item),
+    CsvSerializationResponse item =>
+      GetOutputResultSerializationUnionAsCsvSerializationResponse(item),
+    JsonSerializationResponse item =>
+      GetOutputResultSerializationUnionAsJsonSerializationResponse(item),
+    ParquetSerializationResponse item =>
+      GetOutputResultSerializationUnionAsParquetSerializationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetOutputResultSerializationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetOutputResultSerializationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Avro' => GetOutputResultSerializationUnionAsAvroSerializationResponse(

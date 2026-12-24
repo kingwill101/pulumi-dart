@@ -23,6 +23,18 @@ class const FunctionArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<FunctionArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input => pulumi.decodeUnionInput<FunctionArgsPropertiesUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : FunctionArgsPropertiesUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionName': ?functionName,
@@ -63,6 +75,16 @@ sealed class FunctionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FunctionArgsPropertiesUnion item => item,
+    AggregateFunctionProperties item =>
+      FunctionArgsPropertiesUnionAsAggregateFunctionProperties(item),
+    ScalarFunctionProperties item =>
+      FunctionArgsPropertiesUnionAsScalarFunctionProperties(item),
+    Map map => pulumi.decodeObject(map, FunctionArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid FunctionArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Aggregate' => FunctionArgsPropertiesUnionAsAggregateFunctionProperties(

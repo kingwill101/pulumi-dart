@@ -51,6 +51,10 @@ class const GetDiscountResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDiscountResultPropertiesUnion? get propertiesValue => pulumi
+      .decodeOptional(properties, GetDiscountResultPropertiesUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -112,6 +116,23 @@ sealed class GetDiscountResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDiscountResultPropertiesUnion item => item,
+    EntityTypeAffiliateDiscountResponse item =>
+      GetDiscountResultPropertiesUnionAsEntityTypeAffiliateDiscountResponse(
+        item,
+      ),
+    EntityTypePrimaryDiscountResponse item =>
+      GetDiscountResultPropertiesUnionAsEntityTypePrimaryDiscountResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetDiscountResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetDiscountResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['entityType']) {
     'Affiliate' =>

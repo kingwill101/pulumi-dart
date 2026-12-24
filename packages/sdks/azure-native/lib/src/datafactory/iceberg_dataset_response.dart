@@ -48,6 +48,13 @@ class const IcebergDatasetResponse({
   /// Expected value is 'Iceberg'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [location].
+  pulumi.Output<IcebergDatasetResponseLocationUnion> get locationValue =>
+      pulumi.decodeUnionInput<IcebergDatasetResponseLocationUnion>(
+        location,
+        IcebergDatasetResponseLocationUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -124,6 +131,57 @@ sealed class IcebergDatasetResponseLocationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    IcebergDatasetResponseLocationUnion item => item,
+    AmazonS3CompatibleLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAmazonS3CompatibleLocationResponse(
+        item,
+      ),
+    AmazonS3LocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAmazonS3LocationResponse(item),
+    AzureBlobFSLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAzureBlobFSLocationResponse(item),
+    AzureBlobStorageLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAzureBlobStorageLocationResponse(
+        item,
+      ),
+    AzureDataLakeStoreLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAzureDataLakeStoreLocationResponse(
+        item,
+      ),
+    AzureFileStorageLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsAzureFileStorageLocationResponse(
+        item,
+      ),
+    FileServerLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsFileServerLocationResponse(item),
+    FtpServerLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsFtpServerLocationResponse(item),
+    GoogleCloudStorageLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsGoogleCloudStorageLocationResponse(
+        item,
+      ),
+    HdfsLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsHdfsLocationResponse(item),
+    HttpServerLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsHttpServerLocationResponse(item),
+    LakeHouseLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsLakeHouseLocationResponse(item),
+    OracleCloudStorageLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsOracleCloudStorageLocationResponse(
+        item,
+      ),
+    SftpLocationResponse item =>
+      IcebergDatasetResponseLocationUnionAsSftpLocationResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      IcebergDatasetResponseLocationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid IcebergDatasetResponseLocationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AmazonS3CompatibleLocation' =>

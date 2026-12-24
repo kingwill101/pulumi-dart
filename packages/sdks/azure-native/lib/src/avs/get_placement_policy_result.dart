@@ -24,6 +24,13 @@ class const GetPlacementPolicyResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetPlacementPolicyResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetPlacementPolicyResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -63,6 +70,25 @@ sealed class GetPlacementPolicyResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetPlacementPolicyResultPropertiesUnion item => item,
+    VmHostPlacementPolicyPropertiesResponse item =>
+      GetPlacementPolicyResultPropertiesUnionAsVmHostPlacementPolicyPropertiesResponse(
+        item,
+      ),
+    VmVmPlacementPolicyPropertiesResponse item =>
+      GetPlacementPolicyResultPropertiesUnionAsVmVmPlacementPolicyPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetPlacementPolicyResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetPlacementPolicyResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'VmHost' =>

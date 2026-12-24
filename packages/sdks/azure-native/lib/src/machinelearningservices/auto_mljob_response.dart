@@ -126,6 +126,25 @@ class AutoMLJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [identity].
+  pulumi.Output<AutoMLJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<AutoMLJobResponseIdentityUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : AutoMLJobResponseIdentityUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [taskDetails].
+  pulumi.Output<AutoMLJobResponseTaskDetailsUnion> get taskDetailsValue =>
+      pulumi.decodeUnionInput<AutoMLJobResponseTaskDetailsUnion>(
+        taskDetails,
+        AutoMLJobResponseTaskDetailsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -254,6 +273,19 @@ sealed class AutoMLJobResponseIdentityUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AutoMLJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => AutoMLJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      AutoMLJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      AutoMLJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(map, AutoMLJobResponseIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid AutoMLJobResponseIdentityUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => AutoMLJobResponseIdentityUnionAsAmlTokenResponse(
       AmlTokenResponse.fromMap(map),
@@ -307,6 +339,44 @@ sealed class AutoMLJobResponseTaskDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AutoMLJobResponseTaskDetailsUnion item => item,
+    ClassificationResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsClassificationResponse(item),
+    ForecastingResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsForecastingResponse(item),
+    ImageClassificationResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsImageClassificationResponse(item),
+    ImageClassificationMultilabelResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsImageClassificationMultilabelResponse(
+        item,
+      ),
+    ImageInstanceSegmentationResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsImageInstanceSegmentationResponse(
+        item,
+      ),
+    ImageObjectDetectionResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsImageObjectDetectionResponse(item),
+    RegressionResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsRegressionResponse(item),
+    TextClassificationResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsTextClassificationResponse(item),
+    TextClassificationMultilabelResponse item =>
+      AutoMLJobResponseTaskDetailsUnionAsTextClassificationMultilabelResponse(
+        item,
+      ),
+    TextNerResponse item => AutoMLJobResponseTaskDetailsUnionAsTextNerResponse(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      AutoMLJobResponseTaskDetailsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AutoMLJobResponseTaskDetailsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['taskType']) {
     'Classification' =>

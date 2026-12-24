@@ -21,6 +21,13 @@ class const DigitalTwinsEndpointArgs({
   /// The name of the DigitalTwinsInstance.
   required final pulumi.Input<String> resourceName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<DigitalTwinsEndpointArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<DigitalTwinsEndpointArgsPropertiesUnion>(
+        properties,
+        DigitalTwinsEndpointArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': ?endpointName,
@@ -59,6 +66,22 @@ sealed class DigitalTwinsEndpointArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DigitalTwinsEndpointArgsPropertiesUnion item => item,
+    EventGrid item => DigitalTwinsEndpointArgsPropertiesUnionAsEventGrid(item),
+    EventHub item => DigitalTwinsEndpointArgsPropertiesUnionAsEventHub(item),
+    ServiceBus item => DigitalTwinsEndpointArgsPropertiesUnionAsServiceBus(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      DigitalTwinsEndpointArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DigitalTwinsEndpointArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
     'EventGrid' => DigitalTwinsEndpointArgsPropertiesUnionAsEventGrid(

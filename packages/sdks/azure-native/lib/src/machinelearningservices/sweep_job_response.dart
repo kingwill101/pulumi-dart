@@ -136,6 +136,39 @@ class SweepJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [earlyTermination].
+  pulumi.Output<SweepJobResponseEarlyTerminationUnion?>?
+  get earlyTerminationValue => switch (earlyTermination) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<SweepJobResponseEarlyTerminationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : SweepJobResponseEarlyTerminationUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [identity].
+  pulumi.Output<SweepJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input => pulumi.decodeUnionInput<SweepJobResponseIdentityUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : SweepJobResponseIdentityUnion.fromValue(value),
+        ),
+      };
+
+  /// Typed view of [samplingAlgorithm].
+  pulumi.Output<SweepJobResponseSamplingAlgorithmUnion>
+  get samplingAlgorithmValue =>
+      pulumi.decodeUnionInput<SweepJobResponseSamplingAlgorithmUnion>(
+        samplingAlgorithm,
+        SweepJobResponseSamplingAlgorithmUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -287,6 +320,25 @@ sealed class SweepJobResponseEarlyTerminationUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobResponseEarlyTerminationUnion item => item,
+    BanditPolicyResponse item =>
+      SweepJobResponseEarlyTerminationUnionAsBanditPolicyResponse(item),
+    MedianStoppingPolicyResponse item =>
+      SweepJobResponseEarlyTerminationUnionAsMedianStoppingPolicyResponse(item),
+    TruncationSelectionPolicyResponse item =>
+      SweepJobResponseEarlyTerminationUnionAsTruncationSelectionPolicyResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SweepJobResponseEarlyTerminationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SweepJobResponseEarlyTerminationUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['policyType']) {
     'Bandit' => SweepJobResponseEarlyTerminationUnionAsBanditPolicyResponse(
       BanditPolicyResponse.fromMap(map),
@@ -343,6 +395,19 @@ sealed class SweepJobResponseIdentityUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => SweepJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      SweepJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      SweepJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(map, SweepJobResponseIdentityUnion.fromMap),
+    _ => throw FormatException('Invalid SweepJobResponseIdentityUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => SweepJobResponseIdentityUnionAsAmlTokenResponse(
       AmlTokenResponse.fromMap(map),
@@ -396,6 +461,29 @@ sealed class SweepJobResponseSamplingAlgorithmUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SweepJobResponseSamplingAlgorithmUnion item => item,
+    BayesianSamplingAlgorithmResponse item =>
+      SweepJobResponseSamplingAlgorithmUnionAsBayesianSamplingAlgorithmResponse(
+        item,
+      ),
+    GridSamplingAlgorithmResponse item =>
+      SweepJobResponseSamplingAlgorithmUnionAsGridSamplingAlgorithmResponse(
+        item,
+      ),
+    RandomSamplingAlgorithmResponse item =>
+      SweepJobResponseSamplingAlgorithmUnionAsRandomSamplingAlgorithmResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SweepJobResponseSamplingAlgorithmUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SweepJobResponseSamplingAlgorithmUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

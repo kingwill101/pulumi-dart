@@ -44,6 +44,39 @@ class const MicrosoftAccessLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [credential].
+  pulumi.Output<MicrosoftAccessLinkedServiceResponseCredentialUnion?>?
+  get credentialValue => switch (credential) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        MicrosoftAccessLinkedServiceResponseCredentialUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : MicrosoftAccessLinkedServiceResponseCredentialUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<MicrosoftAccessLinkedServiceResponsePasswordUnion?>?
+  get passwordValue => switch (password) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<MicrosoftAccessLinkedServiceResponsePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : MicrosoftAccessLinkedServiceResponsePasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -132,6 +165,25 @@ sealed class MicrosoftAccessLinkedServiceResponseCredentialUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    MicrosoftAccessLinkedServiceResponseCredentialUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      MicrosoftAccessLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      MicrosoftAccessLinkedServiceResponseCredentialUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MicrosoftAccessLinkedServiceResponseCredentialUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MicrosoftAccessLinkedServiceResponseCredentialUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       MicrosoftAccessLinkedServiceResponseCredentialUnionAsAzureKeyVaultSecretReferenceResponse(
@@ -174,6 +226,25 @@ sealed class MicrosoftAccessLinkedServiceResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    MicrosoftAccessLinkedServiceResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      MicrosoftAccessLinkedServiceResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      MicrosoftAccessLinkedServiceResponsePasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      MicrosoftAccessLinkedServiceResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid MicrosoftAccessLinkedServiceResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

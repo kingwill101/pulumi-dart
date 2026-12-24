@@ -30,6 +30,13 @@ class const AccountConnectionArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<AccountConnectionArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<AccountConnectionArgsPropertiesUnion>(
+        properties,
+        AccountConnectionArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -65,6 +72,65 @@ sealed class AccountConnectionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AccountConnectionArgsPropertiesUnion item => item,
+    AADAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsAADAuthTypeConnectionProperties(
+        item,
+      ),
+    AccessKeyAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsAccessKeyAuthTypeConnectionProperties(
+        item,
+      ),
+    AccountKeyAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsAccountKeyAuthTypeConnectionProperties(
+        item,
+      ),
+    ApiKeyAuthConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsApiKeyAuthConnectionProperties(
+        item,
+      ),
+    CustomKeysConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsCustomKeysConnectionProperties(
+        item,
+      ),
+    ManagedIdentityAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsManagedIdentityAuthTypeConnectionProperties(
+        item,
+      ),
+    NoneAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsNoneAuthTypeConnectionProperties(
+        item,
+      ),
+    OAuth2AuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsOAuth2AuthTypeConnectionProperties(
+        item,
+      ),
+    PATAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsPATAuthTypeConnectionProperties(
+        item,
+      ),
+    SASAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsSASAuthTypeConnectionProperties(
+        item,
+      ),
+    ServicePrincipalAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsServicePrincipalAuthTypeConnectionProperties(
+        item,
+      ),
+    UsernamePasswordAuthTypeConnectionProperties item =>
+      AccountConnectionArgsPropertiesUnionAsUsernamePasswordAuthTypeConnectionProperties(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AccountConnectionArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AccountConnectionArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'AAD' =>

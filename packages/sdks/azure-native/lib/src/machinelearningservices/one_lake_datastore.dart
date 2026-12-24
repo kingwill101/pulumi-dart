@@ -60,6 +60,13 @@ class OneLakeDatastore {
   }) : serviceDataAccessAuthIdentity =
            serviceDataAccessAuthIdentity ?? pulumi.Input.fromValue('None');
 
+  /// Typed view of [credentials].
+  pulumi.Output<OneLakeDatastoreCredentialsUnion> get credentialsValue =>
+      pulumi.decodeUnionInput<OneLakeDatastoreCredentialsUnion>(
+        credentials,
+        OneLakeDatastoreCredentialsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifact':
@@ -127,6 +134,29 @@ sealed class OneLakeDatastoreCredentialsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    OneLakeDatastoreCredentialsUnion item => item,
+    AccountKeyDatastoreCredentials item =>
+      OneLakeDatastoreCredentialsUnionAsAccountKeyDatastoreCredentials(item),
+    CertificateDatastoreCredentials item =>
+      OneLakeDatastoreCredentialsUnionAsCertificateDatastoreCredentials(item),
+    NoneDatastoreCredentials item =>
+      OneLakeDatastoreCredentialsUnionAsNoneDatastoreCredentials(item),
+    SasDatastoreCredentials item =>
+      OneLakeDatastoreCredentialsUnionAsSasDatastoreCredentials(item),
+    ServicePrincipalDatastoreCredentials item =>
+      OneLakeDatastoreCredentialsUnionAsServicePrincipalDatastoreCredentials(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      OneLakeDatastoreCredentialsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid OneLakeDatastoreCredentialsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['credentialsType']) {
     'AccountKey' =>

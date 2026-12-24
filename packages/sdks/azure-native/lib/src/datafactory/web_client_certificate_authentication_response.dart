@@ -18,6 +18,24 @@ class const WebClientCertificateAuthenticationResponse({
   /// The URL of the web service endpoint, e.g. https://www.microsoft.com . Type: string (or Expression with resultType string).
   required final pulumi.Input<dynamic> url,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<WebClientCertificateAuthenticationResponsePasswordUnion>
+  get passwordValue =>
+      pulumi.decodeUnionInput<
+        WebClientCertificateAuthenticationResponsePasswordUnion
+      >(
+        password,
+        WebClientCertificateAuthenticationResponsePasswordUnion.fromValue,
+      );
+
+  /// Typed view of [pfx].
+  pulumi.Output<WebClientCertificateAuthenticationResponsePfxUnion>
+  get pfxValue => pulumi
+      .decodeUnionInput<WebClientCertificateAuthenticationResponsePfxUnion>(
+        pfx,
+        WebClientCertificateAuthenticationResponsePfxUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': authenticationType,
@@ -50,6 +68,25 @@ sealed class WebClientCertificateAuthenticationResponsePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebClientCertificateAuthenticationResponsePasswordUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      WebClientCertificateAuthenticationResponsePasswordUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      WebClientCertificateAuthenticationResponsePasswordUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebClientCertificateAuthenticationResponsePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebClientCertificateAuthenticationResponsePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -93,6 +130,25 @@ sealed class WebClientCertificateAuthenticationResponsePfxUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WebClientCertificateAuthenticationResponsePfxUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      WebClientCertificateAuthenticationResponsePfxUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      WebClientCertificateAuthenticationResponsePfxUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WebClientCertificateAuthenticationResponsePfxUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WebClientCertificateAuthenticationResponsePfxUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

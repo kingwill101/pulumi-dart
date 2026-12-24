@@ -86,6 +86,14 @@ class const DataBoxHeavyJobDetailsResponse({
   /// Shipping address of the customer.
   final pulumi.Input<ShippingAddressResponse?>? shippingAddress,
 }) {
+  /// Typed view of [datacenterAddress].
+  pulumi.Output<DataBoxHeavyJobDetailsResponseDatacenterAddressUnion>
+  get datacenterAddressValue => pulumi
+      .decodeUnionInput<DataBoxHeavyJobDetailsResponseDatacenterAddressUnion>(
+        datacenterAddress,
+        DataBoxHeavyJobDetailsResponseDatacenterAddressUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -299,6 +307,25 @@ sealed class DataBoxHeavyJobDetailsResponseDatacenterAddressUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataBoxHeavyJobDetailsResponseDatacenterAddressUnion item => item,
+    DatacenterAddressInstructionResponseResponse item =>
+      DataBoxHeavyJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+        item,
+      ),
+    DatacenterAddressLocationResponseResponse item =>
+      DataBoxHeavyJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataBoxHeavyJobDetailsResponseDatacenterAddressUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataBoxHeavyJobDetailsResponseDatacenterAddressUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

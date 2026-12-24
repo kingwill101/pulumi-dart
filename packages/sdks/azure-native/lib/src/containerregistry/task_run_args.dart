@@ -32,6 +32,18 @@ class const TaskRunArgs({
   /// The name of the task run.
   final pulumi.Input<String?>? taskRunName,
 }) {
+  /// Typed view of [runRequest].
+  pulumi.Output<TaskRunArgsRunRequestUnion?>? get runRequestValue =>
+      switch (runRequest) {
+        null => null,
+        final input => pulumi.decodeUnionInput<TaskRunArgsRunRequestUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : TaskRunArgsRunRequestUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forceUpdateTag': ?forceUpdateTag,
@@ -92,6 +104,21 @@ sealed class TaskRunArgsRunRequestUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TaskRunArgsRunRequestUnion item => item,
+    DockerBuildRequest item => TaskRunArgsRunRequestUnionAsDockerBuildRequest(
+      item,
+    ),
+    EncodedTaskRunRequest item =>
+      TaskRunArgsRunRequestUnionAsEncodedTaskRunRequest(item),
+    FileTaskRunRequest item => TaskRunArgsRunRequestUnionAsFileTaskRunRequest(
+      item,
+    ),
+    TaskRunRequest item => TaskRunArgsRunRequestUnionAsTaskRunRequest(item),
+    Map map => pulumi.decodeObject(map, TaskRunArgsRunRequestUnion.fromMap),
+    _ => throw FormatException('Invalid TaskRunArgsRunRequestUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'DockerBuildRequest' => TaskRunArgsRunRequestUnionAsDockerBuildRequest(

@@ -29,6 +29,19 @@ class const FirewallPolicyNatRule({
   /// The translated port for this NAT rule.
   final pulumi.Input<String?>? translatedPort,
 }) {
+  /// Typed view of [ruleCondition].
+  pulumi.Output<FirewallPolicyNatRuleRuleConditionUnion?>?
+  get ruleConditionValue => switch (ruleCondition) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<FirewallPolicyNatRuleRuleConditionUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : FirewallPolicyNatRuleRuleConditionUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action':
@@ -80,6 +93,23 @@ sealed class FirewallPolicyNatRuleRuleConditionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    FirewallPolicyNatRuleRuleConditionUnion item => item,
+    ApplicationRuleCondition item =>
+      FirewallPolicyNatRuleRuleConditionUnionAsApplicationRuleCondition(item),
+    NatRuleCondition item =>
+      FirewallPolicyNatRuleRuleConditionUnionAsNatRuleCondition(item),
+    NetworkRuleCondition item =>
+      FirewallPolicyNatRuleRuleConditionUnionAsNetworkRuleCondition(item),
+    Map map => pulumi.decodeObject(
+      map,
+      FirewallPolicyNatRuleRuleConditionUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid FirewallPolicyNatRuleRuleConditionUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) =>
       switch (map['ruleConditionType']) {

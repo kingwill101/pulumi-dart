@@ -162,6 +162,16 @@ class DataBoxCustomerDiskJobDetailsResponse {
   }) : enableManifestBackup =
            enableManifestBackup ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [datacenterAddress].
+  pulumi.Output<DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion>
+  get datacenterAddressValue =>
+      pulumi.decodeUnionInput<
+        DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion
+      >(
+        datacenterAddress,
+        DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -430,6 +440,25 @@ sealed class DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion item => item,
+    DatacenterAddressInstructionResponseResponse item =>
+      DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressInstructionResponseResponse(
+        item,
+      ),
+    DatacenterAddressLocationResponseResponse item =>
+      DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnionAsDatacenterAddressLocationResponseResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataBoxCustomerDiskJobDetailsResponseDatacenterAddressUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

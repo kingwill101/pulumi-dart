@@ -19,6 +19,22 @@ class const GcpProjectEnvironmentData({
   /// Scan interval in hours (value should be between 1-hour to 24-hours)
   final pulumi.Input<double?>? scanInterval,
 }) {
+  /// Typed view of [organizationalData].
+  pulumi.Output<GcpProjectEnvironmentDataOrganizationalDataUnion?>?
+  get organizationalDataValue => switch (organizationalData) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<GcpProjectEnvironmentDataOrganizationalDataUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : GcpProjectEnvironmentDataOrganizationalDataUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentType': environmentType,
@@ -64,6 +80,25 @@ sealed class GcpProjectEnvironmentDataOrganizationalDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GcpProjectEnvironmentDataOrganizationalDataUnion item => item,
+    GcpOrganizationalDataMember item =>
+      GcpProjectEnvironmentDataOrganizationalDataUnionAsGcpOrganizationalDataMember(
+        item,
+      ),
+    GcpOrganizationalDataOrganization item =>
+      GcpProjectEnvironmentDataOrganizationalDataUnionAsGcpOrganizationalDataOrganization(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GcpProjectEnvironmentDataOrganizationalDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GcpProjectEnvironmentDataOrganizationalDataUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

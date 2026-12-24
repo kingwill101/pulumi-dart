@@ -21,6 +21,26 @@ class const SiteNetworkServicePropertiesFormat({
   /// The site details
   final pulumi.Input<ReferencedResource?>? siteReference,
 }) {
+  /// Typed view of [networkServiceDesignVersionResourceReference].
+  pulumi.Output<
+    SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion?
+  >?
+  get networkServiceDesignVersionResourceReferenceValue =>
+      switch (networkServiceDesignVersionResourceReference) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'desiredStateConfigurationGroupValueReferences':
@@ -82,6 +102,28 @@ sealed class SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResour
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion
+    item =>
+      item,
+    OpenDeploymentResourceReference item =>
+      SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsOpenDeploymentResourceReference(
+        item,
+      ),
+    SecretDeploymentResourceReference item =>
+      SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnionAsSecretDeploymentResourceReference(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid SiteNetworkServicePropertiesFormatNetworkServiceDesignVersionResourceReferenceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['idType']) {
     'Open' =>

@@ -99,6 +99,15 @@ class TaskArgs {
   }) : isSystemTask = isSystemTask ?? pulumi.Input.fromValue(false),
        timeout = timeout ?? pulumi.Input.fromValue(3600);
 
+  /// Typed view of [step].
+  pulumi.Output<TaskArgsStepUnion?>? get stepValue => switch (step) {
+    null => null,
+    final input => pulumi.decodeUnionInput<TaskArgsStepUnion?>(
+      input,
+      (value) => value == null ? null : TaskArgsStepUnion.fromValue(value),
+    ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentConfiguration':
@@ -210,6 +219,15 @@ sealed class TaskArgsStepUnion implements pulumi.Input<Map<String, dynamic>> {
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TaskArgsStepUnion item => item,
+    DockerBuildStep item => TaskArgsStepUnionAsDockerBuildStep(item),
+    EncodedTaskStep item => TaskArgsStepUnionAsEncodedTaskStep(item),
+    FileTaskStep item => TaskArgsStepUnionAsFileTaskStep(item),
+    Map map => pulumi.decodeObject(map, TaskArgsStepUnion.fromMap),
+    _ => throw FormatException('Invalid TaskArgsStepUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Docker' => TaskArgsStepUnionAsDockerBuildStep(

@@ -61,6 +61,25 @@ class const WorkloadDeploymentModelPropertiesResponse({
   final pulumi.Input<WorkloadInstanceModelPropertiesResponse?>?
   workloadInstanceProperties,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<
+    WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion?
+  >?
+  get customPropertiesValue => switch (customProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOperations': allowedOperations,
@@ -184,6 +203,25 @@ sealed class WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion item => item,
+    ApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse item =>
+      WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsApacheTomcatAKSWorkloadDeploymentModelCustomPropertiesResponse(
+        item,
+      ),
+    IISAKSWorkloadDeploymentModelCustomPropertiesResponse item =>
+      WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnionAsIISAKSWorkloadDeploymentModelCustomPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid WorkloadDeploymentModelPropertiesResponseCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'ApacheTomcatAKSWorkloadDeploymentModelCustomProperties' =>

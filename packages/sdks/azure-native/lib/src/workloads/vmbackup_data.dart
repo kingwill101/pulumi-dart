@@ -20,6 +20,14 @@ class const VMBackupData({
   /// The properties of the recovery services vault used for backup.
   required final pulumi.Input<dynamic> recoveryServicesVault,
 }) {
+  /// Typed view of [recoveryServicesVault].
+  pulumi.Output<VMBackupDataRecoveryServicesVaultUnion>
+  get recoveryServicesVaultValue =>
+      pulumi.decodeUnionInput<VMBackupDataRecoveryServicesVaultUnion>(
+        recoveryServicesVault,
+        VMBackupDataRecoveryServicesVaultUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupPolicy':
@@ -66,6 +74,23 @@ sealed class VMBackupDataRecoveryServicesVaultUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    VMBackupDataRecoveryServicesVaultUnion item => item,
+    ExistingRecoveryServicesVault item =>
+      VMBackupDataRecoveryServicesVaultUnionAsExistingRecoveryServicesVault(
+        item,
+      ),
+    NewRecoveryServicesVault item =>
+      VMBackupDataRecoveryServicesVaultUnionAsNewRecoveryServicesVault(item),
+    Map map => pulumi.decodeObject(
+      map,
+      VMBackupDataRecoveryServicesVaultUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid VMBackupDataRecoveryServicesVaultUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['vaultType']) {
     'Existing' =>

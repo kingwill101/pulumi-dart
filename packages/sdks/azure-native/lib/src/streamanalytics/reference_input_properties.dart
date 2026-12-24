@@ -27,6 +27,32 @@ class const ReferenceInputProperties({
   /// Expected value is 'Reference'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [datasource].
+  pulumi.Output<ReferenceInputPropertiesDatasourceUnion?>?
+  get datasourceValue => switch (datasource) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ReferenceInputPropertiesDatasourceUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ReferenceInputPropertiesDatasourceUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [serialization].
+  pulumi.Output<ReferenceInputPropertiesSerializationUnion?>?
+  get serializationValue => switch (serialization) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ReferenceInputPropertiesSerializationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ReferenceInputPropertiesSerializationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compression':
@@ -74,6 +100,29 @@ sealed class ReferenceInputPropertiesDatasourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ReferenceInputPropertiesDatasourceUnion item => item,
+    FileReferenceInputDataSource item =>
+      ReferenceInputPropertiesDatasourceUnionAsFileReferenceInputDataSource(
+        item,
+      ),
+    AzureSqlReferenceInputDataSource item =>
+      ReferenceInputPropertiesDatasourceUnionAsAzureSqlReferenceInputDataSource(
+        item,
+      ),
+    BlobReferenceInputDataSource item =>
+      ReferenceInputPropertiesDatasourceUnionAsBlobReferenceInputDataSource(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ReferenceInputPropertiesDatasourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ReferenceInputPropertiesDatasourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'File' =>
@@ -131,6 +180,25 @@ sealed class ReferenceInputPropertiesSerializationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ReferenceInputPropertiesSerializationUnion item => item,
+    AvroSerialization item =>
+      ReferenceInputPropertiesSerializationUnionAsAvroSerialization(item),
+    CsvSerialization item =>
+      ReferenceInputPropertiesSerializationUnionAsCsvSerialization(item),
+    JsonSerialization item =>
+      ReferenceInputPropertiesSerializationUnionAsJsonSerialization(item),
+    ParquetSerialization item =>
+      ReferenceInputPropertiesSerializationUnionAsParquetSerialization(item),
+    Map map => pulumi.decodeObject(
+      map,
+      ReferenceInputPropertiesSerializationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ReferenceInputPropertiesSerializationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Avro' => ReferenceInputPropertiesSerializationUnionAsAvroSerialization(

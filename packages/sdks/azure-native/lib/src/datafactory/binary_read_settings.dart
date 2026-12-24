@@ -13,6 +13,19 @@ class const BinaryReadSettings({
   /// Expected value is 'BinaryReadSettings'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [compressionProperties].
+  pulumi.Output<BinaryReadSettingsCompressionPropertiesUnion?>?
+  get compressionPropertiesValue => switch (compressionProperties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<BinaryReadSettingsCompressionPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : BinaryReadSettingsCompressionPropertiesUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -41,6 +54,25 @@ sealed class BinaryReadSettingsCompressionPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    BinaryReadSettingsCompressionPropertiesUnion item => item,
+    TarGZipReadSettings item =>
+      BinaryReadSettingsCompressionPropertiesUnionAsTarGZipReadSettings(item),
+    TarReadSettings item =>
+      BinaryReadSettingsCompressionPropertiesUnionAsTarReadSettings(item),
+    ZipDeflateReadSettings item =>
+      BinaryReadSettingsCompressionPropertiesUnionAsZipDeflateReadSettings(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      BinaryReadSettingsCompressionPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid BinaryReadSettingsCompressionPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'TarGZipReadSettings' =>

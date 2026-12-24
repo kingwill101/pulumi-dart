@@ -25,6 +25,13 @@ class const GetDataVersionResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetDataVersionResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetDataVersionResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -64,6 +71,23 @@ sealed class GetDataVersionResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetDataVersionResultPropertiesUnion item => item,
+    MLTableDataResponse item =>
+      GetDataVersionResultPropertiesUnionAsMLTableDataResponse(item),
+    UriFileDataVersionResponse item =>
+      GetDataVersionResultPropertiesUnionAsUriFileDataVersionResponse(item),
+    UriFolderDataVersionResponse item =>
+      GetDataVersionResultPropertiesUnionAsUriFolderDataVersionResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetDataVersionResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetDataVersionResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['dataType']) {
     'mltable' => GetDataVersionResultPropertiesUnionAsMLTableDataResponse(

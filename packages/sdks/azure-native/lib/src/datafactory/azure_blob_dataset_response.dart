@@ -58,6 +58,19 @@ class const AzureBlobDatasetResponse({
   /// Expected value is 'AzureBlob'.
   required final pulumi.Input<String> type,
 }) {
+  /// Typed view of [format].
+  pulumi.Output<AzureBlobDatasetResponseFormatUnion?>? get formatValue =>
+      switch (format) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<AzureBlobDatasetResponseFormatUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : AzureBlobDatasetResponseFormatUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -165,6 +178,27 @@ sealed class AzureBlobDatasetResponseFormatUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureBlobDatasetResponseFormatUnion item => item,
+    AvroFormatResponse item =>
+      AzureBlobDatasetResponseFormatUnionAsAvroFormatResponse(item),
+    JsonFormatResponse item =>
+      AzureBlobDatasetResponseFormatUnionAsJsonFormatResponse(item),
+    OrcFormatResponse item =>
+      AzureBlobDatasetResponseFormatUnionAsOrcFormatResponse(item),
+    ParquetFormatResponse item =>
+      AzureBlobDatasetResponseFormatUnionAsParquetFormatResponse(item),
+    TextFormatResponse item =>
+      AzureBlobDatasetResponseFormatUnionAsTextFormatResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureBlobDatasetResponseFormatUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureBlobDatasetResponseFormatUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AvroFormat' => AzureBlobDatasetResponseFormatUnionAsAvroFormatResponse(

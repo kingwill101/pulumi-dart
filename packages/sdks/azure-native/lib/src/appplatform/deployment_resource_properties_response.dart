@@ -30,6 +30,19 @@ class const DeploymentResourcePropertiesResponse({
   /// Status of the Deployment
   required final pulumi.Input<String> status,
 }) {
+  /// Typed view of [source].
+  pulumi.Output<DeploymentResourcePropertiesResponseSourceUnion?>?
+  get sourceValue => switch (source) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<DeploymentResourcePropertiesResponseSourceUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : DeploymentResourcePropertiesResponseSourceUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'active': ?active,
@@ -88,6 +101,45 @@ sealed class DeploymentResourcePropertiesResponseSourceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeploymentResourcePropertiesResponseSourceUnion item => item,
+    BuildResultUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsBuildResultUserSourceInfoResponse(
+        item,
+      ),
+    CustomContainerUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsCustomContainerUserSourceInfoResponse(
+        item,
+      ),
+    JarUploadedUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsJarUploadedUserSourceInfoResponse(
+        item,
+      ),
+    NetCoreZipUploadedUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsNetCoreZipUploadedUserSourceInfoResponse(
+        item,
+      ),
+    SourceUploadedUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsSourceUploadedUserSourceInfoResponse(
+        item,
+      ),
+    UploadedUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsUploadedUserSourceInfoResponse(
+        item,
+      ),
+    WarUploadedUserSourceInfoResponse item =>
+      DeploymentResourcePropertiesResponseSourceUnionAsWarUploadedUserSourceInfoResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DeploymentResourcePropertiesResponseSourceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeploymentResourcePropertiesResponseSourceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'BuildResult' =>

@@ -27,6 +27,19 @@ class const ACSSBackupConnectionArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [backupData].
+  pulumi.Output<ACSSBackupConnectionArgsBackupDataUnion?>?
+  get backupDataValue => switch (backupData) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ACSSBackupConnectionArgsBackupDataUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ACSSBackupConnectionArgsBackupDataUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupData': ?backupData,
@@ -78,6 +91,24 @@ sealed class ACSSBackupConnectionArgsBackupDataUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ACSSBackupConnectionArgsBackupDataUnion item => item,
+    HanaBackupData item =>
+      ACSSBackupConnectionArgsBackupDataUnionAsHanaBackupData(item),
+    SqlBackupData item =>
+      ACSSBackupConnectionArgsBackupDataUnionAsSqlBackupData(item),
+    VMBackupData item => ACSSBackupConnectionArgsBackupDataUnionAsVMBackupData(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      ACSSBackupConnectionArgsBackupDataUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ACSSBackupConnectionArgsBackupDataUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['backupType']) {
     'HANA' => ACSSBackupConnectionArgsBackupDataUnionAsHanaBackupData(

@@ -45,6 +45,23 @@ class const AzureDatabricksDeltaLakeLinkedService({
   /// Workspace resource id for databricks REST API. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? workspaceResourceId,
 }) {
+  /// Typed view of [accessToken].
+  pulumi.Output<AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion?>?
+  get accessTokenValue => switch (accessToken) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -134,6 +151,23 @@ sealed class AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureDatabricksDeltaLakeLinkedServiceAccessTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

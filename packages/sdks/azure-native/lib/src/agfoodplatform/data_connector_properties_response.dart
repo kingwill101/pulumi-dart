@@ -8,6 +8,14 @@ class const DataConnectorPropertiesResponse({
   /// AuthCredentials abstract base class for Auth Purpose.
   required final pulumi.Input<dynamic> credentials,
 }) {
+  /// Typed view of [credentials].
+  pulumi.Output<DataConnectorPropertiesResponseCredentialsUnion>
+  get credentialsValue =>
+      pulumi.decodeUnionInput<DataConnectorPropertiesResponseCredentialsUnion>(
+        credentials,
+        DataConnectorPropertiesResponseCredentialsUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'credentials': credentials};
   }
@@ -29,6 +37,25 @@ sealed class DataConnectorPropertiesResponseCredentialsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DataConnectorPropertiesResponseCredentialsUnion item => item,
+    ApiKeyAuthCredentialsResponse item =>
+      DataConnectorPropertiesResponseCredentialsUnionAsApiKeyAuthCredentialsResponse(
+        item,
+      ),
+    OAuthClientCredentialsResponse item =>
+      DataConnectorPropertiesResponseCredentialsUnionAsOAuthClientCredentialsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DataConnectorPropertiesResponseCredentialsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DataConnectorPropertiesResponseCredentialsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['kind']) {
     'ApiKeyAuthCredentials' =>

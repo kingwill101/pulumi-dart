@@ -27,6 +27,19 @@ class const NetworkFunctionArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<NetworkFunctionArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<NetworkFunctionArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : NetworkFunctionArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identity':
@@ -82,6 +95,23 @@ sealed class NetworkFunctionArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NetworkFunctionArgsPropertiesUnion item => item,
+    NetworkFunctionValueWithoutSecrets item =>
+      NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithoutSecrets(
+        item,
+      ),
+    NetworkFunctionValueWithSecrets item =>
+      NetworkFunctionArgsPropertiesUnionAsNetworkFunctionValueWithSecrets(item),
+    Map map => pulumi.decodeObject(
+      map,
+      NetworkFunctionArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NetworkFunctionArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

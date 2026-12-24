@@ -50,6 +50,13 @@ class const StorageClassArgs({
   /// Binding mode of volumes: Immediate, WaitForFirstConsumer
   final pulumi.Input<dynamic>? volumeBindingMode,
 }) {
+  /// Typed view of [typeProperties].
+  pulumi.Output<StorageClassArgsTypePropertiesUnion> get typePropertiesValue =>
+      pulumi.decodeUnionInput<StorageClassArgsTypePropertiesUnion>(
+        typeProperties,
+        StorageClassArgsTypePropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessModes': ?accessModes,
@@ -133,6 +140,29 @@ sealed class StorageClassArgsTypePropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    StorageClassArgsTypePropertiesUnion item => item,
+    BlobStorageClassTypeProperties item =>
+      StorageClassArgsTypePropertiesUnionAsBlobStorageClassTypeProperties(item),
+    NfsStorageClassTypeProperties item =>
+      StorageClassArgsTypePropertiesUnionAsNfsStorageClassTypeProperties(item),
+    NativeStorageClassTypeProperties item =>
+      StorageClassArgsTypePropertiesUnionAsNativeStorageClassTypeProperties(
+        item,
+      ),
+    RwxStorageClassTypeProperties item =>
+      StorageClassArgsTypePropertiesUnionAsRwxStorageClassTypeProperties(item),
+    SmbStorageClassTypeProperties item =>
+      StorageClassArgsTypePropertiesUnionAsSmbStorageClassTypeProperties(item),
+    Map map => pulumi.decodeObject(
+      map,
+      StorageClassArgsTypePropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid StorageClassArgsTypePropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Blob' =>

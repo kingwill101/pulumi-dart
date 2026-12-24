@@ -27,6 +27,13 @@ class const GetCredentialOperationResult({
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetCredentialOperationResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetCredentialOperationResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -68,6 +75,25 @@ sealed class GetCredentialOperationResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetCredentialOperationResultPropertiesUnion item => item,
+    ManagedIdentityCredentialResponse item =>
+      GetCredentialOperationResultPropertiesUnionAsManagedIdentityCredentialResponse(
+        item,
+      ),
+    ServicePrincipalCredentialResponse item =>
+      GetCredentialOperationResultPropertiesUnionAsServicePrincipalCredentialResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetCredentialOperationResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetCredentialOperationResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ManagedIdentity' =>

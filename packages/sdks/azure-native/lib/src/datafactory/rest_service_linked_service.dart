@@ -90,6 +90,85 @@ class const RestServiceLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [clientSecret].
+  pulumi.Output<RestServiceLinkedServiceClientSecretUnion?>?
+  get clientSecretValue => switch (clientSecret) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<RestServiceLinkedServiceClientSecretUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : RestServiceLinkedServiceClientSecretUnion.fromValue(value),
+      ),
+  };
+
+  /// Typed view of [password].
+  pulumi.Output<RestServiceLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<RestServiceLinkedServicePasswordUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : RestServiceLinkedServicePasswordUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalEmbeddedCert].
+  pulumi.Output<RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion?>?
+  get servicePrincipalEmbeddedCertValue => switch (servicePrincipalEmbeddedCert) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
+  /// Typed view of [servicePrincipalEmbeddedCertPassword].
+  pulumi.Output<
+    RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+  >?
+  get servicePrincipalEmbeddedCertPasswordValue =>
+      switch (servicePrincipalEmbeddedCertPassword) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<
+            RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion?
+          >(
+            input,
+            (value) => value == null
+                ? null
+                : RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromValue(
+                    value,
+                  ),
+          ),
+      };
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<RestServiceLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi
+          .decodeUnionInput<RestServiceLinkedServiceServicePrincipalKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : RestServiceLinkedServiceServicePrincipalKeyUnion.fromValue(
+                    value,
+                  ),
+          ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadResourceId': ?aadResourceId,
@@ -241,6 +320,23 @@ sealed class RestServiceLinkedServiceClientSecretUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    RestServiceLinkedServiceClientSecretUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      RestServiceLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      RestServiceLinkedServiceClientSecretUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      RestServiceLinkedServiceClientSecretUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestServiceLinkedServiceClientSecretUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       RestServiceLinkedServiceClientSecretUnionAsAzureKeyVaultSecretReference(
@@ -283,6 +379,22 @@ sealed class RestServiceLinkedServicePasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    RestServiceLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      RestServiceLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => RestServiceLinkedServicePasswordUnionAsSecureString(
+      item,
+    ),
+    Map map => pulumi.decodeObject(
+      map,
+      RestServiceLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestServiceLinkedServicePasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       RestServiceLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(
@@ -324,6 +436,25 @@ sealed class RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestServiceLinkedServiceServicePrincipalEmbeddedCertUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
@@ -368,6 +499,26 @@ sealed class RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion item =>
+      item,
+    AzureKeyVaultSecretReference item =>
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsSecureString(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       RestServiceLinkedServiceServicePrincipalEmbeddedCertPasswordUnionAsAzureKeyVaultSecretReference(
@@ -410,6 +561,23 @@ sealed class RestServiceLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    RestServiceLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      RestServiceLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      RestServiceLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      RestServiceLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid RestServiceLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

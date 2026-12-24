@@ -20,6 +20,12 @@ class const GetInputResult({
   /// Resource type
   final String? type,
 }) {
+  /// Typed view of [properties].
+  GetInputResultPropertiesUnion? get propertiesValue => pulumi.decodeOptional(
+    properties,
+    GetInputResultPropertiesUnion.fromValue,
+  );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -54,6 +60,16 @@ sealed class GetInputResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetInputResultPropertiesUnion item => item,
+    ReferenceInputPropertiesResponse item =>
+      GetInputResultPropertiesUnionAsReferenceInputPropertiesResponse(item),
+    StreamInputPropertiesResponse item =>
+      GetInputResultPropertiesUnionAsStreamInputPropertiesResponse(item),
+    Map map => pulumi.decodeObject(map, GetInputResultPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid GetInputResultPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Reference' =>

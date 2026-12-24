@@ -45,6 +45,17 @@ class Probe {
     this.timeoutSeconds,
   }) : disableProbe = disableProbe ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [probeAction].
+  pulumi.Output<ProbeProbeActionUnion?>? get probeActionValue =>
+      switch (probeAction) {
+        null => null,
+        final input => pulumi.decodeUnionInput<ProbeProbeActionUnion?>(
+          input,
+          (value) =>
+              value == null ? null : ProbeProbeActionUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disableProbe': disableProbe,
@@ -98,6 +109,15 @@ sealed class ProbeProbeActionUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ProbeProbeActionUnion item => item,
+    ExecAction item => ProbeProbeActionUnionAsExecAction(item),
+    HTTPGetAction item => ProbeProbeActionUnionAsHTTPGetAction(item),
+    TCPSocketAction item => ProbeProbeActionUnionAsTCPSocketAction(item),
+    Map map => pulumi.decodeObject(map, ProbeProbeActionUnion.fromMap),
+    _ => throw FormatException('Invalid ProbeProbeActionUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'ExecAction' => ProbeProbeActionUnionAsExecAction(ExecAction.fromMap(map)),

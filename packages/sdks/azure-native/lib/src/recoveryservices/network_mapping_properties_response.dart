@@ -33,6 +33,23 @@ class const NetworkMappingPropertiesResponse({
   /// The pairing state for network mapping.
   final pulumi.Input<String?>? state,
 }) {
+  /// Typed view of [fabricSpecificSettings].
+  pulumi.Output<NetworkMappingPropertiesResponseFabricSpecificSettingsUnion?>?
+  get fabricSpecificSettingsValue => switch (fabricSpecificSettings) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<
+        NetworkMappingPropertiesResponseFabricSpecificSettingsUnion?
+      >(
+        input,
+        (value) => value == null
+            ? null
+            : NetworkMappingPropertiesResponseFabricSpecificSettingsUnion.fromValue(
+                value,
+              ),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricSpecificSettings': ?fabricSpecificSettings,
@@ -96,6 +113,29 @@ sealed class NetworkMappingPropertiesResponseFabricSpecificSettingsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    NetworkMappingPropertiesResponseFabricSpecificSettingsUnion item => item,
+    AzureToAzureNetworkMappingSettingsResponse item =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsAzureToAzureNetworkMappingSettingsResponse(
+        item,
+      ),
+    VmmToAzureNetworkMappingSettingsResponse item =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToAzureNetworkMappingSettingsResponse(
+        item,
+      ),
+    VmmToVmmNetworkMappingSettingsResponse item =>
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnionAsVmmToVmmNetworkMappingSettingsResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      NetworkMappingPropertiesResponseFabricSpecificSettingsUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid NetworkMappingPropertiesResponseFabricSpecificSettingsUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'AzureToAzure' =>

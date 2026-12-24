@@ -32,6 +32,14 @@ class const GoogleSheetsLinkedServiceResponse({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiToken].
+  pulumi.Output<GoogleSheetsLinkedServiceResponseApiTokenUnion>
+  get apiTokenValue =>
+      pulumi.decodeUnionInput<GoogleSheetsLinkedServiceResponseApiTokenUnion>(
+        apiToken,
+        GoogleSheetsLinkedServiceResponseApiTokenUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -102,6 +110,25 @@ sealed class GoogleSheetsLinkedServiceResponseApiTokenUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GoogleSheetsLinkedServiceResponseApiTokenUnion item => item,
+    AzureKeyVaultSecretReferenceResponse item =>
+      GoogleSheetsLinkedServiceResponseApiTokenUnionAsAzureKeyVaultSecretReferenceResponse(
+        item,
+      ),
+    SecureStringResponse item =>
+      GoogleSheetsLinkedServiceResponseApiTokenUnionAsSecureStringResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GoogleSheetsLinkedServiceResponseApiTokenUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GoogleSheetsLinkedServiceResponseApiTokenUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

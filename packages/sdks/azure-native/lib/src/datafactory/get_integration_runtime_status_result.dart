@@ -11,6 +11,13 @@ class const GetIntegrationRuntimeStatusResult({
   /// Integration runtime properties.
   final dynamic properties,
 }) {
+  /// Typed view of [properties].
+  GetIntegrationRuntimeStatusResultPropertiesUnion? get propertiesValue =>
+      pulumi.decodeOptional(
+        properties,
+        GetIntegrationRuntimeStatusResultPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{'name': ?name, 'properties': ?properties};
   }
@@ -33,6 +40,25 @@ sealed class GetIntegrationRuntimeStatusResultPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetIntegrationRuntimeStatusResultPropertiesUnion item => item,
+    ManagedIntegrationRuntimeStatusResponse item =>
+      GetIntegrationRuntimeStatusResultPropertiesUnionAsManagedIntegrationRuntimeStatusResponse(
+        item,
+      ),
+    SelfHostedIntegrationRuntimeStatusResponse item =>
+      GetIntegrationRuntimeStatusResultPropertiesUnionAsSelfHostedIntegrationRuntimeStatusResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      GetIntegrationRuntimeStatusResultPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetIntegrationRuntimeStatusResultPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'Managed' =>

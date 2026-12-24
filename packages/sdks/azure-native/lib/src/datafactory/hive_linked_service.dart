@@ -80,6 +80,18 @@ class const HiveLinkedService({
   /// The namespace on ZooKeeper under which Hive Server 2 nodes are added.
   final pulumi.Input<dynamic>? zooKeeperNameSpace,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<HiveLinkedServicePasswordUnion?>? get passwordValue =>
+      switch (password) {
+        null => null,
+        final input => pulumi.decodeUnionInput<HiveLinkedServicePasswordUnion?>(
+          input,
+          (value) => value == null
+              ? null
+              : HiveLinkedServicePasswordUnion.fromValue(value),
+        ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
@@ -213,6 +225,15 @@ sealed class HiveLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HiveLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      HiveLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => HiveLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(map, HiveLinkedServicePasswordUnion.fromMap),
+    _ => throw FormatException('Invalid HiveLinkedServicePasswordUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

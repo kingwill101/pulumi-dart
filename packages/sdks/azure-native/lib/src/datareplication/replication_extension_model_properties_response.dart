@@ -11,6 +11,19 @@ class const ReplicationExtensionModelPropertiesResponse({
   /// Gets or sets the provisioning state of the replication extension.
   required final pulumi.Input<String> provisioningState,
 }) {
+  /// Typed view of [customProperties].
+  pulumi.Output<
+    ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion
+  >
+  get customPropertiesValue =>
+      pulumi.decodeUnionInput<
+        ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion
+      >(
+        customProperties,
+        ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion
+            .fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': customProperties,
@@ -42,6 +55,26 @@ sealed class ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion item =>
+      item,
+    HyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse item =>
+      ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsHyperVToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+        item,
+      ),
+    VMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse item =>
+      ReplicationExtensionModelPropertiesResponseCustomPropertiesUnionAsVMwareToAzStackHCIReplicationExtensionModelCustomPropertiesResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ReplicationExtensionModelPropertiesResponseCustomPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['instanceType']) {
     'HyperVToAzStackHCI' =>

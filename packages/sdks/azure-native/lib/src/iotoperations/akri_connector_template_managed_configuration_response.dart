@@ -12,6 +12,19 @@ class const AkriConnectorTemplateManagedConfigurationResponse({
   /// Expected value is 'ManagedConfiguration'.
   required final pulumi.Input<String> runtimeConfigurationType,
 }) {
+  /// Typed view of [managedConfigurationSettings].
+  pulumi.Output<
+    AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion
+  >
+  get managedConfigurationSettingsValue =>
+      pulumi.decodeUnionInput<
+        AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion
+      >(
+        managedConfigurationSettings,
+        AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion
+            .fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedConfigurationSettings': managedConfigurationSettings,
@@ -43,6 +56,28 @@ sealed class AkriConnectorTemplateManagedConfigurationResponseManagedConfigurati
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion
+    item =>
+      item,
+    AkriConnectorTemplateRuntimeImageConfigurationResponse item =>
+      AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeImageConfigurationResponse(
+        item,
+      ),
+    AkriConnectorTemplateRuntimeStatefulSetConfigurationResponse item =>
+      AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnionAsAkriConnectorTemplateRuntimeStatefulSetConfigurationResponse(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion
+          .fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AkriConnectorTemplateManagedConfigurationResponseManagedConfigurationSettingsUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

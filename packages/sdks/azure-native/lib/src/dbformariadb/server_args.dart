@@ -29,6 +29,13 @@ class const ServerArgs({
   /// Application-specific metadata in the form of key-value pairs.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ServerArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<ServerArgsPropertiesUnion>(
+        properties,
+        ServerArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -77,6 +84,20 @@ sealed class ServerArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ServerArgsPropertiesUnion item => item,
+    ServerPropertiesForDefaultCreate item =>
+      ServerArgsPropertiesUnionAsServerPropertiesForDefaultCreate(item),
+    ServerPropertiesForGeoRestore item =>
+      ServerArgsPropertiesUnionAsServerPropertiesForGeoRestore(item),
+    ServerPropertiesForRestore item =>
+      ServerArgsPropertiesUnionAsServerPropertiesForRestore(item),
+    ServerPropertiesForReplica item =>
+      ServerArgsPropertiesUnionAsServerPropertiesForReplica(item),
+    Map map => pulumi.decodeObject(map, ServerArgsPropertiesUnion.fromMap),
+    _ => throw FormatException('Invalid ServerArgsPropertiesUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['createMode']) {
     'Default' => ServerArgsPropertiesUnionAsServerPropertiesForDefaultCreate(

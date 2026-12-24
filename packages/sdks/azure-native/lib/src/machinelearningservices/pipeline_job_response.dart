@@ -106,6 +106,19 @@ class PipelineJobResponse {
   }) : experimentName = experimentName ?? pulumi.Input.fromValue('Default'),
        isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
+  /// Typed view of [identity].
+  pulumi.Output<PipelineJobResponseIdentityUnion?>? get identityValue =>
+      switch (identity) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<PipelineJobResponseIdentityUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : PipelineJobResponseIdentityUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentId': ?componentId,
@@ -220,6 +233,24 @@ sealed class PipelineJobResponseIdentityUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    PipelineJobResponseIdentityUnion item => item,
+    AmlTokenResponse item => PipelineJobResponseIdentityUnionAsAmlTokenResponse(
+      item,
+    ),
+    ManagedIdentityResponse item =>
+      PipelineJobResponseIdentityUnionAsManagedIdentityResponse(item),
+    UserIdentityResponse item =>
+      PipelineJobResponseIdentityUnionAsUserIdentityResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      PipelineJobResponseIdentityUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid PipelineJobResponseIdentityUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['identityType']) {
     'AMLToken' => PipelineJobResponseIdentityUnionAsAmlTokenResponse(

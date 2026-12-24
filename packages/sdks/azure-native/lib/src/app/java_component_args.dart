@@ -23,6 +23,19 @@ class const JavaComponentArgs({
   /// The name of the resource group. The name is case insensitive.
   required final pulumi.Input<String> resourceGroupName,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<JavaComponentArgsPropertiesUnion?>? get propertiesValue =>
+      switch (properties) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<JavaComponentArgsPropertiesUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : JavaComponentArgsPropertiesUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -61,6 +74,28 @@ sealed class JavaComponentArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    JavaComponentArgsPropertiesUnion item => item,
+    NacosComponent item => JavaComponentArgsPropertiesUnionAsNacosComponent(
+      item,
+    ),
+    SpringBootAdminComponent item =>
+      JavaComponentArgsPropertiesUnionAsSpringBootAdminComponent(item),
+    SpringCloudConfigComponent item =>
+      JavaComponentArgsPropertiesUnionAsSpringCloudConfigComponent(item),
+    SpringCloudEurekaComponent item =>
+      JavaComponentArgsPropertiesUnionAsSpringCloudEurekaComponent(item),
+    SpringCloudGatewayComponent item =>
+      JavaComponentArgsPropertiesUnionAsSpringCloudGatewayComponent(item),
+    Map map => pulumi.decodeObject(
+      map,
+      JavaComponentArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid JavaComponentArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['componentType']) {
     'Nacos' => JavaComponentArgsPropertiesUnionAsNacosComponent(

@@ -50,6 +50,26 @@ class const AzureMLLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [apiKey].
+  pulumi.Output<AzureMLLinkedServiceApiKeyUnion> get apiKeyValue =>
+      pulumi.decodeUnionInput<AzureMLLinkedServiceApiKeyUnion>(
+        apiKey,
+        AzureMLLinkedServiceApiKeyUnion.fromValue,
+      );
+
+  /// Typed view of [servicePrincipalKey].
+  pulumi.Output<AzureMLLinkedServiceServicePrincipalKeyUnion?>?
+  get servicePrincipalKeyValue => switch (servicePrincipalKey) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<AzureMLLinkedServiceServicePrincipalKeyUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : AzureMLLinkedServiceServicePrincipalKeyUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -143,6 +163,18 @@ sealed class AzureMLLinkedServiceApiKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    AzureMLLinkedServiceApiKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureMLLinkedServiceApiKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => AzureMLLinkedServiceApiKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureMLLinkedServiceApiKeyUnion.fromMap,
+    ),
+    _ => throw FormatException('Invalid AzureMLLinkedServiceApiKeyUnion value'),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       AzureMLLinkedServiceApiKeyUnionAsAzureKeyVaultSecretReference(
@@ -184,6 +216,23 @@ sealed class AzureMLLinkedServiceServicePrincipalKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    AzureMLLinkedServiceServicePrincipalKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      AzureMLLinkedServiceServicePrincipalKeyUnionAsAzureKeyVaultSecretReference(
+        item,
+      ),
+    SecureString item =>
+      AzureMLLinkedServiceServicePrincipalKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      AzureMLLinkedServiceServicePrincipalKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid AzureMLLinkedServiceServicePrincipalKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

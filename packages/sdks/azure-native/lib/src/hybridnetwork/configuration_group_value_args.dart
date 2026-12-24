@@ -23,6 +23,19 @@ class const ConfigurationGroupValueArgs({
   /// Resource tags.
   final pulumi.Input<Map<String, String>?>? tags,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<ConfigurationGroupValueArgsPropertiesUnion?>?
+  get propertiesValue => switch (properties) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<ConfigurationGroupValueArgsPropertiesUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : ConfigurationGroupValueArgsPropertiesUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationGroupValueName': ?configurationGroupValueName,
@@ -69,6 +82,25 @@ sealed class ConfigurationGroupValueArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    ConfigurationGroupValueArgsPropertiesUnion item => item,
+    ConfigurationValueWithoutSecrets item =>
+      ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithoutSecrets(
+        item,
+      ),
+    ConfigurationValueWithSecrets item =>
+      ConfigurationGroupValueArgsPropertiesUnionAsConfigurationValueWithSecrets(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      ConfigurationGroupValueArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid ConfigurationGroupValueArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(
     Map<String, dynamic> map,

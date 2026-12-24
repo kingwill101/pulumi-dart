@@ -146,6 +146,10 @@ class GetJobResult {
     this.type,
   }) : deliveryType = deliveryType ?? 'NonScheduled';
 
+  /// Typed view of [details].
+  GetJobResultDetailsUnion? get detailsValue =>
+      pulumi.decodeOptional(details, GetJobResultDetailsUnion.fromValue);
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allDevicesLost': ?allDevicesLost,
@@ -270,6 +274,20 @@ sealed class GetJobResultDetailsUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetJobResultDetailsUnion item => item,
+    DataBoxJobDetailsResponse item =>
+      GetJobResultDetailsUnionAsDataBoxJobDetailsResponse(item),
+    DataBoxCustomerDiskJobDetailsResponse item =>
+      GetJobResultDetailsUnionAsDataBoxCustomerDiskJobDetailsResponse(item),
+    DataBoxDiskJobDetailsResponse item =>
+      GetJobResultDetailsUnionAsDataBoxDiskJobDetailsResponse(item),
+    DataBoxHeavyJobDetailsResponse item =>
+      GetJobResultDetailsUnionAsDataBoxHeavyJobDetailsResponse(item),
+    Map map => pulumi.decodeObject(map, GetJobResultDetailsUnion.fromMap),
+    _ => throw FormatException('Invalid GetJobResultDetailsUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobDetailsType']) {
     'DataBox' => GetJobResultDetailsUnionAsDataBoxJobDetailsResponse(

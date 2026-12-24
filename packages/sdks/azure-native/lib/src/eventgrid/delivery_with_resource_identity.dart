@@ -20,6 +20,19 @@ class const DeliveryWithResourceIdentity({
   /// The identity to use when delivering events.
   final pulumi.Input<EventSubscriptionIdentity?>? identity,
 }) {
+  /// Typed view of [destination].
+  pulumi.Output<DeliveryWithResourceIdentityDestinationUnion?>?
+  get destinationValue => switch (destination) {
+    null => null,
+    final input =>
+      pulumi.decodeUnionInput<DeliveryWithResourceIdentityDestinationUnion?>(
+        input,
+        (value) => value == null
+            ? null
+            : DeliveryWithResourceIdentityDestinationUnion.fromValue(value),
+      ),
+  };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destination': ?destination,
@@ -55,6 +68,53 @@ sealed class DeliveryWithResourceIdentityDestinationUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    DeliveryWithResourceIdentityDestinationUnion item => item,
+    AzureFunctionEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsAzureFunctionEventSubscriptionDestination(
+        item,
+      ),
+    EventHubEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsEventHubEventSubscriptionDestination(
+        item,
+      ),
+    HybridConnectionEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsHybridConnectionEventSubscriptionDestination(
+        item,
+      ),
+    MonitorAlertEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsMonitorAlertEventSubscriptionDestination(
+        item,
+      ),
+    NamespaceTopicEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsNamespaceTopicEventSubscriptionDestination(
+        item,
+      ),
+    ServiceBusQueueEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsServiceBusQueueEventSubscriptionDestination(
+        item,
+      ),
+    ServiceBusTopicEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsServiceBusTopicEventSubscriptionDestination(
+        item,
+      ),
+    StorageQueueEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsStorageQueueEventSubscriptionDestination(
+        item,
+      ),
+    WebHookEventSubscriptionDestination item =>
+      DeliveryWithResourceIdentityDestinationUnionAsWebHookEventSubscriptionDestination(
+        item,
+      ),
+    Map map => pulumi.decodeObject(
+      map,
+      DeliveryWithResourceIdentityDestinationUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid DeliveryWithResourceIdentityDestinationUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['endpointType']) {
     'AzureFunction' =>

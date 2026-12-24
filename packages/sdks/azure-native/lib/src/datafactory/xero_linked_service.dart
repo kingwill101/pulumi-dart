@@ -51,6 +51,32 @@ class const XeroLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [consumerKey].
+  pulumi.Output<XeroLinkedServiceConsumerKeyUnion?>? get consumerKeyValue =>
+      switch (consumerKey) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<XeroLinkedServiceConsumerKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : XeroLinkedServiceConsumerKeyUnion.fromValue(value),
+          ),
+      };
+
+  /// Typed view of [privateKey].
+  pulumi.Output<XeroLinkedServicePrivateKeyUnion?>? get privateKeyValue =>
+      switch (privateKey) {
+        null => null,
+        final input =>
+          pulumi.decodeUnionInput<XeroLinkedServicePrivateKeyUnion?>(
+            input,
+            (value) => value == null
+                ? null
+                : XeroLinkedServicePrivateKeyUnion.fromValue(value),
+          ),
+      };
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -150,6 +176,20 @@ sealed class XeroLinkedServiceConsumerKeyUnion
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
 
+  factory fromValue(dynamic value) => switch (value) {
+    XeroLinkedServiceConsumerKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      XeroLinkedServiceConsumerKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => XeroLinkedServiceConsumerKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      XeroLinkedServiceConsumerKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid XeroLinkedServiceConsumerKeyUnion value',
+    ),
+  };
+
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
       XeroLinkedServiceConsumerKeyUnionAsAzureKeyVaultSecretReference(
@@ -191,6 +231,20 @@ sealed class XeroLinkedServicePrivateKeyUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    XeroLinkedServicePrivateKeyUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      XeroLinkedServicePrivateKeyUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => XeroLinkedServicePrivateKeyUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      XeroLinkedServicePrivateKeyUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid XeroLinkedServicePrivateKeyUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>

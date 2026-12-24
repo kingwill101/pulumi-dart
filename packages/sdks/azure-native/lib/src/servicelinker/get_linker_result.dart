@@ -62,6 +62,17 @@ class const GetLinkerResult({
   /// The VNet solution.
   final VNetSolutionResponse? vNetSolution,
 }) {
+  /// Typed view of [authInfo].
+  GetLinkerResultAuthInfoUnion? get authInfoValue =>
+      pulumi.decodeOptional(authInfo, GetLinkerResultAuthInfoUnion.fromValue);
+
+  /// Typed view of [targetService].
+  GetLinkerResultTargetServiceUnion? get targetServiceValue =>
+      pulumi.decodeOptional(
+        targetService,
+        GetLinkerResultTargetServiceUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authInfo': ?authInfo,
@@ -135,6 +146,36 @@ sealed class GetLinkerResultAuthInfoUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetLinkerResultAuthInfoUnion item => item,
+    AccessKeyInfoBaseResponse item =>
+      GetLinkerResultAuthInfoUnionAsAccessKeyInfoBaseResponse(item),
+    EasyAuthMicrosoftEntraIDAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsEasyAuthMicrosoftEntraIDAuthInfoResponse(
+        item,
+      ),
+    SecretAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsSecretAuthInfoResponse(item),
+    ServicePrincipalCertificateAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsServicePrincipalCertificateAuthInfoResponse(
+        item,
+      ),
+    ServicePrincipalSecretAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsServicePrincipalSecretAuthInfoResponse(
+        item,
+      ),
+    SystemAssignedIdentityAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsSystemAssignedIdentityAuthInfoResponse(
+        item,
+      ),
+    UserAccountAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsUserAccountAuthInfoResponse(item),
+    UserAssignedIdentityAuthInfoResponse item =>
+      GetLinkerResultAuthInfoUnionAsUserAssignedIdentityAuthInfoResponse(item),
+    Map map => pulumi.decodeObject(map, GetLinkerResultAuthInfoUnion.fromMap),
+    _ => throw FormatException('Invalid GetLinkerResultAuthInfoUnion value'),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['authType']) {
     'accessKey' => GetLinkerResultAuthInfoUnionAsAccessKeyInfoBaseResponse(
@@ -253,6 +294,25 @@ sealed class GetLinkerResultTargetServiceUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    GetLinkerResultTargetServiceUnion item => item,
+    AzureResourceResponse item =>
+      GetLinkerResultTargetServiceUnionAsAzureResourceResponse(item),
+    ConfluentBootstrapServerResponse item =>
+      GetLinkerResultTargetServiceUnionAsConfluentBootstrapServerResponse(item),
+    ConfluentSchemaRegistryResponse item =>
+      GetLinkerResultTargetServiceUnionAsConfluentSchemaRegistryResponse(item),
+    SelfHostedServerResponse item =>
+      GetLinkerResultTargetServiceUnionAsSelfHostedServerResponse(item),
+    Map map => pulumi.decodeObject(
+      map,
+      GetLinkerResultTargetServiceUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid GetLinkerResultTargetServiceUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureResource' => GetLinkerResultTargetServiceUnionAsAzureResourceResponse(

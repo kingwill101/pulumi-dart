@@ -24,6 +24,13 @@ class const HciEdgeDeviceJobArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
   required final pulumi.Input<String> resourceUri,
 }) {
+  /// Typed view of [properties].
+  pulumi.Output<HciEdgeDeviceJobArgsPropertiesUnion> get propertiesValue =>
+      pulumi.decodeUnionInput<HciEdgeDeviceJobArgsPropertiesUnion>(
+        properties,
+        HciEdgeDeviceJobArgsPropertiesUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'edgeDeviceName': edgeDeviceName,
@@ -61,6 +68,21 @@ sealed class HciEdgeDeviceJobArgsPropertiesUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    HciEdgeDeviceJobArgsPropertiesUnion item => item,
+    HciCollectLogJobProperties item =>
+      HciEdgeDeviceJobArgsPropertiesUnionAsHciCollectLogJobProperties(item),
+    HciRemoteSupportJobProperties item =>
+      HciEdgeDeviceJobArgsPropertiesUnionAsHciRemoteSupportJobProperties(item),
+    Map map => pulumi.decodeObject(
+      map,
+      HciEdgeDeviceJobArgsPropertiesUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid HciEdgeDeviceJobArgsPropertiesUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['jobType']) {
     'CollectLog' =>

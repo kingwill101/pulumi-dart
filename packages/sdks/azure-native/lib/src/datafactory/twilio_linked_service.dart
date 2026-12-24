@@ -32,6 +32,13 @@ class const TwilioLinkedService({
   /// Version of the linked service.
   final pulumi.Input<String?>? version,
 }) {
+  /// Typed view of [password].
+  pulumi.Output<TwilioLinkedServicePasswordUnion> get passwordValue =>
+      pulumi.decodeUnionInput<TwilioLinkedServicePasswordUnion>(
+        password,
+        TwilioLinkedServicePasswordUnion.fromValue,
+      );
+
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -97,6 +104,20 @@ sealed class TwilioLinkedServicePasswordUnion
   @override
   pulumi.Output<Map<String, dynamic>> toOutput() =>
       pulumi.Output.create(toMap());
+
+  factory fromValue(dynamic value) => switch (value) {
+    TwilioLinkedServicePasswordUnion item => item,
+    AzureKeyVaultSecretReference item =>
+      TwilioLinkedServicePasswordUnionAsAzureKeyVaultSecretReference(item),
+    SecureString item => TwilioLinkedServicePasswordUnionAsSecureString(item),
+    Map map => pulumi.decodeObject(
+      map,
+      TwilioLinkedServicePasswordUnion.fromMap,
+    ),
+    _ => throw FormatException(
+      'Invalid TwilioLinkedServicePasswordUnion value',
+    ),
+  };
 
   factory fromMap(Map<String, dynamic> map) => switch (map['type']) {
     'AzureKeyVaultSecret' =>
